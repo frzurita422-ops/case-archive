@@ -15,6 +15,9 @@ export function HomeScreen() {
           <Link href="/social-media" className="btn btn-paper btn-sm">
             Social Media
           </Link>
+          <Link href="/cuedeck" className="btn btn-paper btn-sm">
+            CueDeck Studio
+          </Link>
           <button className="btn btn-secondary btn-sm" id="btn-open-guide">How to investigate</button>
         </div>
       </header>

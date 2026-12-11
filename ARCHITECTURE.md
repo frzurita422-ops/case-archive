@@ -54,6 +54,7 @@ Everything stays **stateless and in-memory**—no database or backend API is req
 | `src/app/page.tsx` | Ultra-clean entry component (`'use client'`). Initializes `createInitialAppState()`, boots `createHomePageRuntime()`, binds DOM/keyboard events on mount, and renders the 5 declarative screen/modal containers. |
 | `src/app/career-path/page.tsx` | Dedicated **Career Path Builder** route (`/career-path`). Mirrors Case Archive's 2-step flow: Step 0 Career Path Generator Prompt, Step 1 JSON paste/upload validation with summary metrics, Step 2 collapsed Theme Picker + explicit **Enter Career Path →** launch trigger (with persistent **Clear** reset), leading into the phase-by-phase viewer and full PDF export. |
 | `src/app/social-media/page.tsx` | Dedicated **Social Media Simulator** route (`/social-media`). Uses the same 2-step flow (Step 0 Social Media Generator Prompt → Step 1 JSON paste/upload → Step 2 collapsed Theme Picker + **Enter Social Feed →**), opening a full Twitter/X-style timeline (`SocialFeedView.tsx`) with clickable nested comment threads, likes/retweets/bookmarks, hashtag/author filters, local replies, and safely sanitized AI-generated inline SVG visuals. |
+| `src/app/cuedeck/page.tsx` | Ultra-clean ~32-line entry shell for **CueDeck Studio** (`/cuedeck`), a stateless YouTube (16:9) & Shorts (9:16) teleprompter and visual recording studio. Mounts 5 modular view/modal components inside `.cuedeck-root` (isolated CSS via `src/components/cuedeck/cuedeck.css`) and runs `createCueDeckRuntime()`. |
 
 ---
 
@@ -72,6 +73,7 @@ Each file here is a **pure layout container**—it defines the HTML structure an
 | `src/components/CareerPathDocument.tsx` | **Career Path Editorial Viewer:** Renders the loaded Career Path JSON (overview banner, strategy & prerequisites, phase jump pills, topic cards with progress checkmarks, one-click `Copy Full Prompt (Prompt 01 + Topic)` / `Copy Topic Only` buttons, capstone section, and Download/Print PDF & Markdown controls). |
 | `src/components/AnnotationToolkit.tsx` | **Floating Page Annotation Bubble:** Docked on the right side of the Investigation Workspace & open section modals. Lets you highlight text, write freehand ink, and place draggable sticky notes anchored directly to each section's scrollable content (persisted per section in `localStorage` via `annotationStorage.ts`, `annotationHighlighter.ts`, and `annotationLayer.ts`). |
 | `src/components/PwaRegistrar.tsx` | **PWA Service Worker Registrar:** Registers `/sw.js` cleanly on load so deployed HTTPS builds install as standalone mobile/tablet apps. |
+| `src/components/cuedeck/*` | **CueDeck Studio Containers:** `CueDeckHeader.tsx`, `CueDeckSetupView.tsx`, `CueDeckMediaView.tsx`, `CueDeckStudioView.tsx`, `CueDeckModals.tsx`, and `.cuedeck-root`-scoped `cuedeck.css`. |
 
 ---
 
@@ -81,6 +83,7 @@ Each file here is a **pure layout container**—it defines the HTML structure an
 | :--- | :--- |
 | `src/types/case.ts` | Single source of truth for the Case Archive JSON protocol. Declares `ThemeId`, `QuizQuestion`, `ArchiveTable`, `ChartBlock` (all 7 chart types), the 14-variant `RecordBlock` discriminated union, `CaseRecord`, `CaseDictionary`, and `UploadedImageItem`. |
 | `src/types/careerPath.ts` | TypeScript contract for the Career Path Builder JSON (`CareerPathDictionary`, `CareerPathMeta`, `CareerStrategy`, `CareerPhase`, `CareerTopic` with `case_study_prompt`, and `CareerCapstone`). |
+| `src/types/cuedeck.ts` | TypeScript contracts for CueDeck Studio (`CueDeckProject`, `CueDeckSlide`, `CueDeckSlideVisual`, `CueDeckStroke`, `CueDeckCustomMeme`, `CueDeckState`). |
 
 ---
 
@@ -133,6 +136,15 @@ Each file here is a **pure layout container**—it defines the HTML structure an
 - **`src/lib/careerPathParser.ts`** — Auto-sanitizes AI JSON output, validates required Career Path fields, and normalizes phase/topic IDs and counts.
 - **`src/lib/careerPathExport.ts`** — Builds combined `Prompt 01 + Topic` prompts (`buildCombinedCasePrompt`), clean filenames, and downloadable Markdown (`.md`) study guides (`buildCareerPathMarkdown`).
 - **`src/lib/careerPathStorage.ts`** — Persists the loaded Career Path JSON, studied-topic checkmarks, and selected theme in browser `localStorage` (`case_archive_career_path_v1`).
+
+#### 6. CueDeck Studio Modules (`/cuedeck`)
+- **`src/lib/cuedeck/promptsAndSample.ts`** — 10-YouTube-link Storyboard Generator Prompt, 5 shared themes, and built-in 9-slide demo storyboard.
+- **`src/lib/cuedeck/memeLibrary.ts`** — 28 built-in offline SVG templates (14 classic memes + 14 hand-sketched stick-figure illustrations).
+- **`src/lib/cuedeck/storage.ts`** — Client-side `IndexedDB` (`CueDeckStudioDB` for uploaded slide images & reusable custom memes) + `localStorage` session persistence (`cuedeck_studio_session_v3`).
+- **`src/lib/cuedeck/parser.ts`** — Forgiving AI JSON sanitizer/normalizer, keyword extractor, highlight tokenizer, and Markdown shot-list / Full `.json` Bundle exporters.
+- **`src/lib/cuedeck/stageRenderer.ts`** — Renders all 8 visual modes (`kinetic-full`, `kinetic-keywords`, `image`, `meme`, `hybrid`, `stat`, `quote`, `compare`), 9 background presets, custom colors/grids, 7 image filters, and 5 Ken Burns motions.
+- **`src/lib/cuedeck/annotationEngine.ts`** — Per-slide normalized `<canvas>` drawing controller (Pen, Highlighter, Arrow, Box, Circle, 6 colors, stroke width, Undo, Clear Slide).
+- **`src/lib/cuedeck/runtime.ts`** — AbortController-backed runtime wiring all 3 CueDeck views, live Mode Content Inspector, Teleprompter reveal engine, Recording Timer, modals, drag-and-drop uploads, and keyboard shortcuts.
 
 ---
 

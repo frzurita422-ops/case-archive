@@ -17,6 +17,7 @@ A stateless, domain-agnostic case investigation and study studio built with **Ne
 - **Engineered Prompt Kit:** Includes downloadable/copyable prompts for both **Case Dictionary Generation** (interview-first workflow with adaptive `subject_type`, dynamic length/depth, and narrative coherence rules) and **Gemini Live Screen-Share Tutoring** (Socratic, zero-spoiler guidance).
 - **Career Path Builder (`/career-path`):** Dedicated curricular roadmap studio accessible directly from the Home screen. Provides an interview-driven Career Path Generator Prompt (calibrating scope from a quick mini-course to a full university career path), renders the resulting JSON in any of the 5 live themes with studied-topic tracking, embeds a ready-to-copy Case Archive starter prompt (plus one-click `Prompt 01 + Topic` copy) on every topic, and exports a clean printable PDF or Markdown (`.md`) guide.
 - **Social Media Simulator (`/social-media`):** Dedicated Twitter/X-style timeline studio accessible directly from the Home screen. Includes an interview-driven prompt (post volume from Few to Very Long, speech style, 4-tier emoji intensity, and inline SVG visuals) and renders an interactive multi-post feed with clickable nested comment threads, likes/retweets/bookmarks, hashtag & author filtering, local replies, and zoomable SVG graphics.
+- **CueDeck Studio (`/cuedeck`):** Dedicated stateless YouTube (16:9) & Shorts (9:16) teleprompter and recording stage accessible directly from the Home screen. Includes the 10-YouTube-link Storyboard Generator Prompt, a 9-slide demo, 28 offline SVG templates (14 classic memes + 14 stick-figure sketches) plus custom IndexedDB meme storage, 8 visual modes with live Mode Content editing, 9 backgrounds + custom grid/filters/Ken Burns motions, per-slide persistent canvas annotations, Zen/Fullscreen modes, and Markdown shot-list + full `.json` bundle exports.
 
 ---
 
@@ -28,9 +29,14 @@ src/
 │   ├── layout.tsx               # Fonts + offline KaTeX CSS + globals.css
 │   ├── globals.css              # Design tokens, 5 themes, Career Path & print styles
 │   ├── page.tsx                 # Lightweight client shell mounting the Case Studio runtime
-│   └── career-path/
-│       └── page.tsx             # Dedicated Career Path Builder page (/career-path)
+│   ├── career-path/
+│   │   └── page.tsx             # Dedicated Career Path Builder page (/career-path)
+│   ├── social-media/
+│   │   └── page.tsx             # Dedicated Social Media Simulator page (/social-media)
+│   └── cuedeck/
+│       └── page.tsx             # Lightweight client shell for CueDeck Studio (/cuedeck)
 ├── components/
+│   ├── cuedeck/                 # Scoped CueDeck CSS + Header, Setup, Media, Studio & Modals
 │   ├── BrandWordmark.tsx        # Archive icon + clickable return-home wordmark
 │   ├── HomeScreen.tsx           # Setup: Career Path link, Prompt Kit, JSON input & Theme Picker
 │   ├── InvestigationHeader.tsx  # Anchored header: progress, accuracy & live theme switcher
