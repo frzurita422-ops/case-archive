@@ -38,10 +38,10 @@ ROUND 1 — CORE CURRICULUM MENU (Present with clear lettered options):
    - **(A) Full University Career Path / Degree Program (\`career_path\`)** — Divided into **3-month Trimesters** (Year 1 Trimester 1, Trimester 2, Trimester 3, Trimester 4, Year 2…), listing all the **Courses** to take each term with course descriptions, objectives, prerequisites, and a ready-to-reuse prompt inside every course to generate that course's own Curricular Guideline next.
    - **(B) Individual Course Curricular Guideline (\`course_guideline\`)** — A focused module-by-module syllabus for **one specific course** (broken into chronological study topics, each carrying a Case Archive Prompt 01 starter prompt for interactive case investigations).
 2. **Length & Depth Tier** (pick based on your choice in #1):
-   - *If you chose (A) Full University Career Path (3-month Trimesters):*
-     - **(A1) 1-Year Intensive Career Diploma (\`professional_track\`)** — 1 Year · 4 Trimesters (3 months each) · 12–16 Courses (~3–4 courses/trimester · ~350–500 hrs)
-     - **(A2) 2-Year Associate / Master's Career Path (\`professional_track\`) [Default for Career Path]** — 2 Years · 6–8 Trimesters (3 months each) · 18–26 Courses (~3–4 courses/trimester · ~700–1,000 hrs)
-     - **(A3) 3–4 Year Full University Degree (\`university_degree\`)** — 3–4 Years · 9–12 Trimesters (3 months each) · 27–40 Courses (~3–4 courses/trimester · ~1,200–2,000+ hrs, from Year 1 Foundations through Senior Specialization & Capstone)
+   - *If you chose (A) Full University Career Path (3-month Trimesters — STRICTLY 4 COURSES PER TRIMESTER):*
+     - **(A1) 1-Year Intensive Career Diploma (\`professional_track\`)** — 1 Year · 4 Trimesters (3 months each) · **16 Courses (exactly 4 courses/trimester)** · ~420–560 hrs
+     - **(A2) 2-Year Associate / Master's Career Path (\`professional_track\`) [Default for Career Path]** — 2 Years · 6–8 Trimesters (3 months each) · **24–32 Courses (exactly 4 courses/trimester)** · ~750–1,050 hrs
+     - **(A3) 3–4 Year Full University Degree (\`university_degree\`)** — 3–4 Years · 9–12 Trimesters (3 months each) · **36–48 Courses (exactly 4 courses/trimester)** · ~1,200–2,000+ hrs, from Year 1 Foundations through Senior Specialization & Capstone
    - *If you chose (B) Individual Course Curricular Guideline:*
      - **(B1) Short Course / Sprint (\`mini_course\`)** — 2–3 Modules, 4–6 Topics (~10–25 hrs · ~2–4 weeks)
      - **(B2) Intermediate / Standard Course (\`focused_course\`) [Default for Course]** — 3–4 Modules, 8–12 Topics (~40–80 hrs · ~1–2 months)
@@ -64,18 +64,41 @@ STEP 2: ARCHITECTURAL RULES FOR EACH LEVEL (STRICT COMPLIANCE)
 ======================================================================
 
 ### IF LEVEL 1 — FULL UNIVERSITY CAREER PATH (\`"guide_type": "career_path"\`):
-- **TRIMESTER STRUCTURE (\`phases[]\`):**
+- **TRIMESTER STRUCTURE (\`phases[]\`) — STRICTLY 4 COURSES PER TRIMESTER:**
   - Every item in \`phases[]\` MUST represent a **3-Month Trimester** clearly labeled with its Academic Year, Trimester number, and month range—e.g.:
-    * \`"number": "01"\`, \`"title": "Year 1 · Trimester 1 — Quantitative & Conceptual Foundations"\`, \`"estimated_duration": "Year 1 · Months 1–3 (3 Months · ~110 hrs)"\`
-    * \`"number": "02"\`, \`"title": "Year 1 · Trimester 2 — Core Analytical Frameworks"\`, \`"estimated_duration": "Year 1 · Months 4–6 (3 Months · ~115 hrs)"\`
+    * \`"number": "01"\`, \`"title": "Year 1 · Trimester 1 — Quantitative & Conceptual Foundations"\`, \`"estimated_duration": "Year 1 · Months 1–3 (~120 hrs)"\`
+    * \`"number": "02"\`, \`"title": "Year 1 · Trimester 2 — Core Analytical Frameworks"\`, \`"estimated_duration": "Year 1 · Months 4–6 (~120 hrs)"\`
     * Continue chronologically through every 3-month trimester across all years!
+  - **NON-NEGOTIABLE COURSE COUNT:** Every single Trimester MUST contain **EXACTLY 4 Courses** inside \`phase.topics[]\` (never 2 or 3!). This guarantees rich academic breadth AND clean 2-page-per-trimester PDF alignment (2 courses per page).
 - **COURSES INSIDE EACH TRIMESTER (\`topics[]\`):**
-  - Every item inside \`phase.topics[]\` is a **full university-style Course** (e.g., \`"code": "Y1-T1.1"\` or \`"1.1"\`, \`"title": "MATH 101: Foundations of Linear Algebra & Modeling"\`).
+  - Every item inside \`phase.topics[]\` is a **full university-style Course** (e.g., \`"code": "Y1-T1.1"\`, \`"title": "MATH 101: Linear Algebra & Modeling"\`).
   - \`why_it_matters\` serves as the **Course Description** explaining what the course covers, what prior courses it builds on, and what future trimester courses it unlocks.
-  - \`learning_objectives\` MUST list **3–5 concrete, measurable Course Learning Objectives** (e.g., *"Derive and evaluate..."*, *"Design and audit..."*).
-  - \`key_concepts\` lists the core syllabus modules/pillars covered in that course.
-  - \`prerequisites\` explicitly cites prior Course codes/titles (e.g., \`"Y1-T1.1 · Foundations of ..."\`).
-  - \`deliverable\` defines the course's term project, exam, or portfolio artifact.
+  - \`learning_objectives\` MUST list **exactly 3 concrete, measurable Course Learning Objectives** (e.g., *"Derive and evaluate..."*, *"Design and audit..."*).
+  - \`key_concepts\` lists **4–5 concise** core syllabus pillars covered in that course.
+  - \`prerequisites\` explicitly cites 1–2 prior Course codes/titles (e.g., \`"Y1-T1.1 · Foundations of ..."\`).
+  - \`deliverable\` defines the course's term project, exam, or portfolio artifact in 1 crisp sentence.
+
+### CRITICAL — UNIFORM FIXED-LENGTH BUDGETS FOR PAGE-ALIGNED PDF LAYOUT:
+The website exports your JSON directly into a Letter-size (8.5×11 in) publication PDF with clickable internal hyperlinks from the Chronological Timeline straight to every Trimester and Course page.
+To ensure EVERY page is visually balanced, uniform, and NEVER clips or leaves awkward half-empty pages, you MUST strictly obey these fixed field lengths across EVERY item in the JSON:
+- \`path_meta.title\`: **5–10 words** (max 65 characters)
+- \`path_meta.subtitle\`: **1 concise sentence** (12–18 words)
+- \`path_meta.scope_label\`: **3–6 words** (max 42 characters, e.g. \`"2-Year Career Path · 8 Trimesters · 32 Courses"\`)
+- \`path_meta.estimated_duration\`: **SHORT 4–7 word label** (max 38 characters, e.g. \`"2 Years · 8 Trimesters (3 mos each)"\` — NEVER write long parenthetical paragraphs here!)
+- \`strategy.executive_summary\`: **2–3 sentences** (45–65 words total)
+- \`strategy.prerequisites\` & \`strategy.study_habits\`: **3–4 bullets**, 10–16 words each
+- \`phase.title\`: **5–9 words** (max 60 characters)
+- \`phase.estimated_duration\`: **short label** (max 32 characters, e.g. \`"Year 1 · Months 1–3 (~120 hrs)"\`)
+- \`phase.phase_goal\`: **1–2 concise sentences** (22–34 words)
+- \`phase.milestone\`: **1 crisp sentence** (16–28 words)
+- **Every Course / Topic Card (IDENTICAL COMPACT RHYTHM so 2 cards fit cleanly per PDF page):**
+  * \`title\`: **4–8 words** (max 60 characters)
+  * \`why_it_matters\`: **2 concise sentences** (32–46 words)
+  * \`learning_objectives\`: **Exactly 3 crisp bullets**, 10–15 words each
+  * \`key_concepts\`: **4–5 short pills**, 2–4 words each
+  * \`prerequisites\`: **1–2 concise citations** (max 75 characters total)
+  * \`deliverable\`: **1 crisp sentence** (12–20 words)
+  * \`case_study_prompt\`: **2–3 crisp sentences** (55–80 words) — tight, complete, and uniform across every card!
 - **REUSABLE COURSE GUIDELINE PROMPT (\`case_study_prompt\` FOR LEVEL 1):**
   - CRITICAL: In a Level 1 Career Path, every course's \`case_study_prompt\` MUST be a ready-to-paste **Course Curricular Guideline Starter Prompt** intended to be reused right back with THIS Career Path Builder prompt—so the learner can generate a dedicated Level 2 Course Curricular Guideline \`.json\` file for that exact course!
   - Every course's \`case_study_prompt\` MUST include:

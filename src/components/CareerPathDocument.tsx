@@ -114,6 +114,18 @@ export function CareerPathDocument({
     }
   };
 
+  const handleNavigateToTopic = (phaseId: string, topicId: string) => {
+    onSelectSection(phaseId);
+    if (typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        const el = document.getElementById(`topic-${topicId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+  };
+
   return (
     <section className="career-document" aria-label="Career Path Curricular Guide">
       {/* Screen-only Action, Theme & Sequential Phase Stepper Card */}
@@ -337,6 +349,7 @@ export function CareerPathDocument({
           careerPath={careerPath}
           completedTopics={completedTopics}
           onSelectSection={handleNavigateSection}
+          onSelectTopic={handleNavigateToTopic}
         />
       </div>
 
@@ -362,9 +375,14 @@ export function CareerPathDocument({
                     <p className="career-phase-subtitle">{phase.subtitle}</p>
                   )}
                 </div>
-                <span className="career-phase-progress">
-                  {phaseDone}/{phase.topics.length} completed
-                </span>
+                <div className="career-phase-band-right">
+                  <span className="career-phase-progress">
+                    {phaseDone}/{phase.topics.length} completed
+                  </span>
+                  <a href="#career-timeline" className="career-print-back-link">
+                    ↑ Back to Timeline
+                  </a>
+                </div>
               </div>
 
               <div className="card-body">
@@ -383,6 +401,7 @@ export function CareerPathDocument({
                     return (
                       <article
                         key={topic.id}
+                        id={`topic-${topic.id}`}
                         className={`career-topic-card ${isDone ? 'is-completed' : ''}`}
                       >
                         <div className="career-topic-header">
@@ -525,7 +544,12 @@ export function CareerPathDocument({
               <span className="micro-label">FINAL SYNTHESIS · CAPSTONE</span>
               <h3 className="serif-title career-phase-title">{capstone.title}</h3>
             </div>
-            <span className="micro-label">PATH COMPLETION</span>
+            <div className="career-phase-band-right">
+              <span className="micro-label">PATH COMPLETION</span>
+              <a href="#career-timeline" className="career-print-back-link">
+                ↑ Back to Timeline
+              </a>
+            </div>
           </div>
           <div className="card-body">
             <p className="career-summary-text">{capstone.description}</p>

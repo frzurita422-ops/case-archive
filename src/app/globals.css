@@ -2321,15 +2321,36 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
 .career-print-footer {
   display: none;
 }
+.career-phase-band-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.career-print-back-link {
+  display: none;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--accent-green);
+}
 
 /* Chronological Scaffolding & Curriculum Timeline */
 .career-timeline-card {
   margin-top: 18px;
 }
 .career-timeline-band {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 6px;
   padding-top: 15px;
   padding-bottom: 15px;
+}
+.career-timeline-band-meta {
+  color: var(--ink-muted);
+  line-height: 1.45;
 }
 .career-timeline-heading {
   font-size: 22px;
@@ -2339,27 +2360,25 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
 }
 .career-arc-strip {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 12px 14px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 15px;
   margin-bottom: 18px;
   background: var(--surface-paper-warm);
   border: 1px solid var(--border-hairline);
 }
-.career-arc-endpoint {
+.career-arc-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 140px;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-.career-arc-endpoint strong {
+.career-arc-label {
+  flex-shrink: 0;
+}
+.career-arc-value {
   font-size: 13px;
   color: var(--ink-primary);
-}
-.career-arc-endpoint-end {
-  text-align: right;
 }
 .career-arc-steps {
   display: flex;
@@ -2378,6 +2397,8 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   color: var(--ink-muted);
 }
 .career-arc-chip {
+  display: inline-block;
+  text-decoration: none;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
@@ -2385,11 +2406,28 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   background: var(--surface-paper);
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.career-arc-chip:hover {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--surface-paper);
 }
 .career-arc-chip.is-capstone {
   background: var(--surface-teal);
   border-color: var(--border-teal);
   color: var(--accent-green);
+}
+.career-arc-chip.is-capstone:hover {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #ffffff;
+}
+.career-timeline-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 .career-timeline-list {
   list-style: none;
@@ -2466,11 +2504,15 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   gap: 8px;
 }
 .career-timeline-phase-tag {
+  text-decoration: none;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent-green);
+}
+.career-timeline-phase-tag:hover {
+  text-decoration: underline;
 }
 .career-timeline-duration {
   font-family: var(--font-mono);
@@ -2496,6 +2538,14 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   line-height: 1.22;
   color: var(--ink-primary);
 }
+.career-timeline-link {
+  color: inherit;
+  text-decoration: none;
+}
+.career-timeline-link:hover {
+  color: var(--accent-green);
+  text-decoration: underline;
+}
 .career-timeline-phase-goal {
   margin: 0 0 11px;
   font-size: 13.5px;
@@ -2511,17 +2561,26 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   gap: 6px;
 }
 .career-timeline-topic-row {
+  background: var(--surface-paper);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.career-timeline-topic-row:hover {
+  border-color: var(--accent-green);
+  background: var(--surface-paper-warm);
+}
+.career-timeline-topic-row.is-done {
+  border-color: var(--border-teal);
+  background: var(--surface-teal);
+}
+.career-timeline-topic-anchor {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
   align-items: baseline;
   padding: 7px 10px;
-  background: var(--surface-paper);
-  border: 1px solid var(--border-hairline);
-}
-.career-timeline-topic-row.is-done {
-  border-color: var(--border-teal);
-  background: var(--surface-teal);
+  text-decoration: none;
+  color: inherit;
 }
 .career-timeline-topic-code {
   font-family: var(--font-mono);
@@ -2531,6 +2590,7 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   white-space: nowrap;
 }
 .career-timeline-topic-body {
+  display: block;
   min-width: 0;
 }
 .career-timeline-topic-main {
@@ -2545,12 +2605,24 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   font-weight: 600;
   color: var(--ink-primary);
 }
+.career-timeline-topic-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 .career-timeline-topic-meta {
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--ink-muted);
 }
+.career-timeline-jump-cue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-green);
+}
 .career-timeline-prereq {
+  display: block;
   margin-top: 3px;
   font-size: 11.8px;
   line-height: 1.4;
@@ -2571,15 +2643,17 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   color: var(--ink-secondary);
 }
 .career-timeline-bridge {
+  display: inline-block;
+  text-decoration: none;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--accent-green);
 }
+.career-timeline-bridge:hover {
+  text-decoration: underline;
+}
 @media (max-width: 640px) {
-  .career-arc-endpoint-end {
-    text-align: left;
-  }
   .career-timeline-item {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 10px;
@@ -3468,7 +3542,7 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
 .print-report { display: none; }
 @page {
   size: letter portrait;
-  margin: 13mm 14mm 15mm 14mm;
+  margin: 11mm 13mm 12mm 13mm;
 }
 @media print {
   * {
@@ -3563,279 +3637,348 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
     background: #ffffff !important;
     overflow: visible !important;
   }
+  /* Prevent Chromium flex-split header bugs on ALL card bands in print */
+  .career-document .card-band {
+    display: block !important;
+    width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    overflow: visible !important;
+  }
   .career-hero-card {
     border: 1px solid var(--border-strong) !important;
-    margin-bottom: 14px !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .career-hero-card .card-band {
+    padding: 8px 14px !important;
+  }
+  .career-hero-card .career-scope-badge {
+    display: inline-block !important;
+    margin-top: 4px !important;
   }
   .career-strategy-card {
     border: 1px solid var(--border-strong) !important;
     margin-top: 0 !important;
-    margin-bottom: 16px !important;
+    margin-bottom: 12px !important;
   }
-  /* Chronological Scaffolding & Timeline in Print/PDF */
+  .career-strategy-card .card-band {
+    padding: 8px 14px !important;
+  }
+  .career-hero-body,
+  .career-strategy-card .card-body,
+  .career-capstone-card .card-body {
+    padding: 12px 14px !important;
+  }
+  /* Chronological Scaffolding & Interactive PDF Index (starts cleanly on Page 2) */
   .career-timeline-card {
     border: none !important;
     margin-top: 0 !important;
-    margin-bottom: 16px !important;
+    margin-bottom: 12px !important;
+    break-before: page !important;
+    page-break-before: always !important;
   }
   .career-timeline-card .card-band {
     border: 1px solid var(--border-strong) !important;
     border-top: 3px solid var(--accent-green) !important;
-    padding: 10px 14px !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-    break-after: avoid;
-    page-break-after: avoid;
+    padding: 9px 13px !important;
+  }
+  .career-timeline-band-meta {
+    display: block !important;
+    margin-top: 4px !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
   }
   .career-timeline-card > .card-body {
-    padding: 10px 0 0 0 !important;
+    padding: 8px 0 0 0 !important;
   }
   .career-timeline-heading {
-    font-size: 18px !important;
-    line-height: 1.18 !important;
+    font-size: 17px !important;
+    line-height: 1.16 !important;
+    margin: 2px 0 0 !important;
   }
   .career-arc-strip {
+    display: block !important;
     padding: 8px 11px !important;
-    margin-bottom: 12px !important;
-    gap: 8px !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    break-after: avoid;
-    page-break-after: avoid;
+    margin-bottom: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
-  .career-arc-endpoint strong {
-    font-size: 11px !important;
+  .career-arc-row {
+    display: block !important;
+    margin-bottom: 4px !important;
+  }
+  .career-arc-label {
+    margin-right: 6px !important;
+  }
+  .career-arc-value {
+    font-size: 10.5px !important;
+  }
+  .career-arc-steps {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin: 5px 0 6px !important;
   }
   .career-arc-chip {
-    font-size: 9.5px !important;
-    padding: 2px 5px !important;
+    font-size: 9px !important;
+    padding: 1.5px 5px !important;
+    text-decoration: none !important;
+  }
+  .career-timeline-hint {
+    font-size: 9.2px !important;
+    margin-top: 3px !important;
   }
   .career-timeline-list {
     display: block !important;
     width: 100% !important;
   }
+  /* Pure block flow (zero grid/flex stretch glitches) — ~245px per 4-course trimester => 3 trimesters/page */
   .career-timeline-item {
-    display: grid !important;
-    grid-template-columns: 30px minmax(0, 1fr) !important;
-    gap: 10px !important;
+    display: block !important;
     width: 100% !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    margin-bottom: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
-  .career-timeline-marker {
-    width: 26px !important;
-    height: 26px !important;
-    font-size: 10.5px !important;
+  .career-timeline-rail {
+    display: none !important;
   }
   .career-timeline-node {
-    padding: 9px 12px !important;
-    margin-bottom: 10px !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 7px 11px !important;
+    margin-bottom: 0 !important;
     border: 1px solid var(--border-strong) !important;
+    border-left: 3px solid var(--accent-green) !important;
     background: var(--surface-card-inner) !important;
     overflow: visible !important;
   }
   .career-timeline-node.is-capstone-node {
     border-color: var(--border-teal) !important;
+    border-left: 3px solid var(--accent-green) !important;
     background: var(--surface-teal) !important;
   }
+  .career-timeline-node-head {
+    display: block !important;
+    margin-bottom: 2px !important;
+  }
+  .career-timeline-node-meta {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
   .career-timeline-phase-tag {
-    font-size: 9.5px !important;
+    font-size: 9px !important;
+    text-decoration: none !important;
   }
   .career-timeline-duration,
   .career-timeline-count {
-    font-size: 9.8px !important;
+    font-size: 9px !important;
+    padding: 1px 5px !important;
   }
   .career-timeline-phase-title {
-    font-size: 15px !important;
-    margin: 2px 0 3px !important;
+    font-size: 13.5px !important;
+    line-height: 1.18 !important;
+    margin: 2px 0 2px !important;
+  }
+  .career-timeline-link {
+    text-decoration: none !important;
+    color: var(--ink-primary) !important;
   }
   .career-timeline-phase-goal {
-    font-size: 11px !important;
-    line-height: 1.42 !important;
-    margin: 0 0 8px !important;
+    font-size: 10px !important;
+    line-height: 1.34 !important;
+    margin: 0 0 6px !important;
   }
   .career-timeline-topics {
     display: block !important;
   }
   .career-timeline-topic-row {
-    display: grid !important;
-    grid-template-columns: auto minmax(0, 1fr) !important;
-    gap: 8px !important;
-    padding: 5px 8px !important;
-    margin-bottom: 4px !important;
+    display: block !important;
+    margin-bottom: 3px !important;
     background: #ffffff !important;
     border: 1px solid var(--border-hairline) !important;
   }
   .career-timeline-topic-row:last-child {
     margin-bottom: 0 !important;
   }
+  .career-timeline-topic-anchor {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 7px !important;
+    padding: 4px 7px !important;
+    text-decoration: none !important;
+    color: var(--ink-primary) !important;
+  }
   .career-timeline-topic-code {
-    font-size: 10px !important;
+    font-size: 9.5px !important;
   }
   .career-timeline-topic-title {
-    font-size: 11.2px !important;
+    font-size: 10.4px !important;
+    line-height: 1.25 !important;
     overflow-wrap: anywhere !important;
   }
   .career-timeline-topic-meta {
+    font-size: 8.8px !important;
+  }
+  .career-timeline-jump-cue {
     font-size: 9.5px !important;
   }
   .career-timeline-prereq {
-    font-size: 10px !important;
-    line-height: 1.35 !important;
+    margin-top: 1px !important;
+    font-size: 9.2px !important;
+    line-height: 1.28 !important;
   }
   .career-timeline-handoff {
-    margin-top: 7px !important;
-    padding-top: 6px !important;
-    gap: 3px !important;
+    margin-top: 5px !important;
+    padding-top: 4px !important;
+    gap: 2px !important;
   }
   .career-timeline-milestone {
-    font-size: 10.5px !important;
-    line-height: 1.38 !important;
+    font-size: 9.5px !important;
+    line-height: 1.32 !important;
   }
   .career-timeline-bridge {
-    font-size: 9.8px !important;
+    font-size: 9.2px !important;
+    text-decoration: none !important;
   }
-  /* Start every Phase cleanly on a fresh page without an outer clipping box */
+  /* Start every Trimester / Phase cleanly on a fresh page (~2 uniform cards per page) */
   .career-phase-card {
     border: none !important;
     margin-top: 0 !important;
-    margin-bottom: 18px !important;
-    break-before: page;
-    page-break-before: always;
+    margin-bottom: 12px !important;
+    break-before: page !important;
+    page-break-before: always !important;
   }
   .career-phase-card .card-band {
     border: 1px solid var(--border-strong) !important;
     border-top: 3px solid var(--accent-green) !important;
-    padding: 11px 14px !important;
+    padding: 9px 13px !important;
+  }
+  .career-phase-band-right {
     display: flex !important;
+    align-items: center !important;
     justify-content: space-between !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-    break-after: avoid;
-    page-break-after: avoid;
+    margin-top: 5px !important;
+  }
+  .career-print-back-link {
+    display: inline-block !important;
   }
   .career-phase-card > .card-body {
-    padding: 12px 0 0 0 !important;
-  }
-  .career-hero-card .card-band,
-  .career-strategy-card .card-band,
-  .career-capstone-card .card-band {
-    padding: 10px 14px !important;
-  }
-  .career-hero-body,
-  .career-strategy-card .card-body,
-  .career-capstone-card .card-body {
-    padding: 14px 16px !important;
+    padding: 9px 0 0 0 !important;
   }
   .career-doc-title {
-    font-size: 24px !important;
+    font-size: 22px !important;
     line-height: 1.14 !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 5px !important;
   }
   .career-doc-subtitle {
-    font-size: 13.5px !important;
-    margin-bottom: 12px !important;
+    font-size: 12.5px !important;
+    margin-bottom: 10px !important;
   }
   .career-scope-badge {
-    font-size: 9.5px !important;
-    padding: 3px 8px !important;
+    font-size: 9px !important;
+    padding: 2px 7px !important;
     white-space: normal !important;
   }
   .career-goal-callout {
-    padding: 9px 12px !important;
-    margin-bottom: 12px !important;
+    padding: 8px 11px !important;
+    margin-bottom: 10px !important;
   }
   .career-goal-callout p {
-    font-size: 12px !important;
-    line-height: 1.45 !important;
+    font-size: 11.2px !important;
+    line-height: 1.42 !important;
   }
   .career-metrics-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 7px !important;
     width: 100% !important;
   }
   .career-metric-cell {
-    padding: 7px 10px !important;
+    padding: 6px 9px !important;
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
   }
   .career-metric-cell strong {
-    font-size: 11.5px !important;
+    font-size: 11px !important;
   }
   .career-summary-text {
-    font-size: 12px !important;
-    line-height: 1.5 !important;
-    margin-bottom: 10px !important;
+    font-size: 11.2px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 8px !important;
   }
   .career-workflow-callout {
-    padding: 9px 12px !important;
-    margin-bottom: 12px !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    padding: 8px 11px !important;
+    margin-bottom: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
   .career-workflow-callout p {
-    font-size: 11.5px !important;
-    line-height: 1.45 !important;
+    font-size: 10.8px !important;
+    line-height: 1.42 !important;
   }
   .career-strategy-columns {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    gap: 9px !important;
     width: 100% !important;
   }
   .career-strategy-box {
-    padding: 10px 12px !important;
+    padding: 8px 10px !important;
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
   .career-strategy-box .bullet-list {
-    font-size: 11.5px !important;
-    line-height: 1.44 !important;
-    padding-left: 16px !important;
+    font-size: 10.8px !important;
+    line-height: 1.4 !important;
+    padding-left: 15px !important;
   }
   .career-phase-title {
-    font-size: 19px !important;
-    line-height: 1.18 !important;
+    font-size: 17px !important;
+    line-height: 1.16 !important;
   }
   .career-phase-subtitle {
-    font-size: 11.5px !important;
+    font-size: 10.8px !important;
   }
   .career-phase-progress {
-    font-size: 10px !important;
-    padding: 3px 7px !important;
+    font-size: 9.2px !important;
+    padding: 2px 6px !important;
   }
   .career-phase-goal {
-    font-size: 12px !important;
-    line-height: 1.46 !important;
-    margin-bottom: 10px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 7px !important;
   }
   .career-milestone-banner {
-    padding: 8px 11px !important;
-    margin-bottom: 12px !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    padding: 6px 10px !important;
+    margin-bottom: 9px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
   .career-milestone-banner p {
-    font-size: 11.5px !important;
-    line-height: 1.42 !important;
+    font-size: 10.6px !important;
+    line-height: 1.38 !important;
   }
-  /* Crisp, self-contained Topic Cards that never clip or split across pages */
+  /* Calibrated ~350–380px Course/Topic Cards => 2 uniform cards cleanly per Letter page */
   .career-topic-card {
     display: block !important;
     width: 100% !important;
     border: 1px solid var(--border-strong) !important;
-    padding: 11px 13px !important;
-    margin-bottom: 11px !important;
+    padding: 9px 11px !important;
+    margin-bottom: 9px !important;
     background: var(--surface-card-inner) !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
     overflow: visible !important;
   }
   .career-topic-header {
@@ -3844,7 +3987,7 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
   .career-topic-title-wrap {
     display: flex !important;
     align-items: flex-start !important;
-    gap: 9px !important;
+    gap: 8px !important;
     min-width: 0 !important;
     width: 100% !important;
   }
@@ -3853,71 +3996,71 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
     flex: 1 1 auto !important;
   }
   .career-topic-code {
-    font-size: 10.5px !important;
+    font-size: 9.8px !important;
     padding: 2px 6px !important;
   }
   .career-topic-title {
-    font-size: 15px !important;
-    line-height: 1.24 !important;
+    font-size: 13.8px !important;
+    line-height: 1.22 !important;
     overflow-wrap: anywhere !important;
   }
   .career-topic-meta {
-    font-size: 10px !important;
+    font-size: 9.2px !important;
     margin-top: 2px !important;
   }
   .print-checkbox {
     display: inline !important;
   }
   .career-topic-why {
-    font-size: 11.5px !important;
-    line-height: 1.46 !important;
-    margin-top: 7px !important;
+    font-size: 10.6px !important;
+    line-height: 1.4 !important;
+    margin-top: 5px !important;
     overflow-wrap: anywhere !important;
   }
   .career-topic-objectives {
-    margin-top: 7px !important;
-    padding: 7px 10px !important;
+    margin-top: 6px !important;
+    padding: 6px 9px !important;
     background: #ffffff !important;
     border: 1px solid var(--border-hairline) !important;
     border-left: 3px solid var(--accent-green) !important;
   }
   .career-topic-objectives .bullet-list {
-    margin: 4px 0 0 !important;
-    font-size: 10.8px !important;
-    line-height: 1.4 !important;
-    padding-left: 16px !important;
+    margin: 3px 0 0 !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    padding-left: 15px !important;
   }
   .career-topic-concepts {
-    margin-top: 8px !important;
+    margin-top: 6px !important;
   }
   .concept-pills {
-    gap: 4px !important;
-    margin-top: 5px !important;
+    gap: 3px !important;
+    margin-top: 4px !important;
   }
   .concept-pill {
-    font-size: 9.8px !important;
-    padding: 2px 6px !important;
+    font-size: 9px !important;
+    padding: 1.5px 5px !important;
     max-width: 100% !important;
     overflow-wrap: anywhere !important;
   }
   .career-topic-details-row {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    margin-top: 8px !important;
-    padding-top: 7px !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+    padding-top: 5px !important;
   }
   .career-topic-details-row > div {
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
   }
   .career-topic-details-row p {
-    font-size: 11px !important;
-    line-height: 1.4 !important;
+    font-size: 10px !important;
+    line-height: 1.34 !important;
   }
   .career-prompt-box {
-    margin-top: 9px !important;
-    padding: 8px 10px !important;
+    margin-top: 7px !important;
+    padding: 6px 9px !important;
     border: 1px solid var(--border-strong) !important;
     border-left: 3px solid var(--accent-green) !important;
     background: #ffffff !important;
@@ -3926,11 +4069,11 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
     overflow: visible !important;
   }
   .career-prompt-box-head {
-    margin-bottom: 4px !important;
+    margin-bottom: 3px !important;
   }
   .career-prompt-text {
-    font-size: 10px !important;
-    line-height: 1.44 !important;
+    font-size: 9.4px !important;
+    line-height: 1.38 !important;
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
@@ -3938,10 +4081,13 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
   .career-capstone-card {
     border: 1px solid var(--border-strong) !important;
     margin-top: 0 !important;
-    break-before: page;
-    page-break-before: always;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .career-capstone-card .card-band {
+    padding: 9px 13px !important;
   }
   .career-print-footer {
     display: flex !important;
