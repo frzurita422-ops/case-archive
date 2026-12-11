@@ -347,7 +347,7 @@ img { max-width: 100%; display: block; }
 .home-shell {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 36px 28px 64px;
+  padding: 36px 28px 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -399,6 +399,7 @@ img { max-width: 100%; display: block; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
+  margin-bottom: 36px;
 }
 .paper-card {
   background: var(--surface-paper);
@@ -632,7 +633,7 @@ input[type="checkbox"]:checked + .toggle-switch::after { transform: translateX(1
 
 .home-footer {
   margin-top: auto;
-  padding-top: 34px;
+  padding: 18px 0;
   border-top: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
@@ -1901,6 +1902,7 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   flex-direction: column;
   gap: 22px;
   margin-top: 8px;
+  margin-bottom: 36px;
 }
 .career-toolbar-card .card-band {
   gap: 14px;
@@ -2665,6 +2667,7 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
   flex-direction: column;
   gap: 18px;
   margin-top: 8px;
+  margin-bottom: 36px;
 }
 .social-submeta-row {
   display: flex;

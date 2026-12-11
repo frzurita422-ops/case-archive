@@ -3,7 +3,7 @@
 export function CueDeckMediaView() {
   return (
     <main id="cd-viewMedia" className="cd-view">
-      <div className="home-shell" style={{ paddingTop: '26px' }}>
+      <div className="home-shell" style={{ paddingTop: '26px', paddingBottom: '26px' }}>
         <article className="paper-card">
           <div className="card-band">
             <div>
