@@ -17,12 +17,30 @@ const SKIP_TAGS = new Set([
   'PRE',
 ]);
 
+export interface CaretPoint {
+  node: Text;
+  offset: number;
+}
+
+interface CaretPositionLike {
+  offsetNode: Node;
+  offset: number;
+}
+
+type DocumentWithCaret = Document & {
+  caretPositionFromPoint?: (x: number, y: number) => CaretPositionLike | null;
+  caretRangeFromPoint?: (x: number, y: number) => Range | null;
+};
+
 function isNodeHighlightable(node: Node, root: HTMLElement): boolean {
   let curr: Node | null = node.parentNode;
   while (curr && curr !== root) {
     if (curr instanceof HTMLElement) {
       if (SKIP_TAGS.has(curr.tagName)) return false;
-      if (curr.classList.contains('katex') || curr.classList.contains('annotation-layer-ignore')) {
+      if (
+        curr.classList.contains('katex') ||
+        curr.classList.contains('annotation-layer-ignore')
+      ) {
         return false;
       }
       if (curr.classList.contains('case-highlight')) return false;
@@ -48,6 +66,168 @@ function collectTextNodes(root: HTMLElement): Text[] {
     current = walker.nextNode();
   }
   return nodes;
+}
+
+function isPointNearTextNode(node: Text, offset: number, x: number, y: number): boolean {
+  const len = node.nodeValue?.length || 0;
+  if (len === 0) return false;
+  try {
+    const testRange = document.createRange();
+    const start = Math.max(0, Math.min(offset, len - 1));
+    const end = Math.min(len, start + 1);
+    testRange.setStart(node, start);
+    testRange.setEnd(node, end);
+    const rect = testRange.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return false;
+    const padX = 24;
+    const padY = 18;
+    return (
+      x >= rect.left - padX &&
+      x <= rect.right + padX &&
+      y >= rect.top - padY &&
+      y <= rect.bottom + padY
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Resolves the exact highlightable text node + character offset under viewport
+ * coordinates (x, y). Works across iPadOS Safari, Android Chrome, Desktop Chrome,
+ * Edge, and Firefox.
+ */
+export function getCaretAtPoint(
+  x: number,
+  y: number,
+  root: HTMLElement
+): CaretPoint | null {
+  const doc = document as DocumentWithCaret;
+  let node: Node | null = null;
+  let offset = 0;
+
+  if (typeof doc.caretRangeFromPoint === 'function') {
+    const r = doc.caretRangeFromPoint(x, y);
+    if (r) {
+      node = r.startContainer;
+      offset = r.startOffset;
+    }
+  } else if (typeof doc.caretPositionFromPoint === 'function') {
+    const pos = doc.caretPositionFromPoint(x, y);
+    if (pos) {
+      node = pos.offsetNode;
+      offset = pos.offset;
+    }
+  }
+
+  if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+  const textNode = node as Text;
+  if (!root.contains(textNode)) return null;
+  if (!isNodeHighlightable(textNode, root)) return null;
+  if (!textNode.nodeValue || !textNode.nodeValue.trim()) return null;
+  if (!isPointNearTextNode(textNode, offset, x, y)) return null;
+
+  return { node: textNode, offset };
+}
+
+function expandStartToWordBoundary(node: Text, offset: number): number {
+  const text = node.nodeValue || '';
+  let idx = Math.max(0, Math.min(offset, text.length));
+  while (idx > 0 && /\S/.test(text[idx - 1])) {
+    idx--;
+  }
+  return idx;
+}
+
+function expandEndToWordBoundary(node: Text, offset: number): number {
+  const text = node.nodeValue || '';
+  let idx = Math.max(0, Math.min(offset, text.length));
+  while (idx < text.length && /\S/.test(text[idx])) {
+    idx++;
+  }
+  return idx;
+}
+
+/**
+ * Builds an ordered DOM Range between two touch/stylus CaretPoints,
+ * automatically supporting both left-to-right and right-to-left swipes
+ * and snapping cleanly to whole words for easy finger highlighting on tablets.
+ */
+export function buildRangeFromCarets(
+  anchor: CaretPoint,
+  focus: CaretPoint,
+  snapToWords = true
+): Range | null {
+  try {
+    const aRange = document.createRange();
+    aRange.setStart(anchor.node, anchor.offset);
+    aRange.collapse(true);
+
+    const fRange = document.createRange();
+    fRange.setStart(focus.node, focus.offset);
+    fRange.collapse(true);
+
+    const cmp = aRange.compareBoundaryPoints(Range.START_TO_START, fRange);
+    const startPt = cmp <= 0 ? anchor : focus;
+    const endPt = cmp <= 0 ? focus : anchor;
+
+    const startOffset = snapToWords
+      ? expandStartToWordBoundary(startPt.node, startPt.offset)
+      : startPt.offset;
+    const endOffset = snapToWords
+      ? expandEndToWordBoundary(endPt.node, endPt.offset)
+      : endPt.offset;
+
+    const range = document.createRange();
+    range.setStart(startPt.node, startOffset);
+    range.setEnd(endPt.node, endOffset);
+    return range.collapsed ? null : range;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Removes any temporary live swipe preview highlight overlay rectangles.
+ */
+export function clearDraftHighlights(root: HTMLElement): void {
+  root.querySelectorAll<HTMLElement>('.annotation-draft-rects').forEach((el) => el.remove());
+}
+
+/**
+ * Renders a zero-mutation live translucent highlight preview using Range.getClientRects()
+ * so text nodes are NEVER split or invalidated mid-swipe on tablets.
+ */
+export function applyDraftHighlightRange(
+  root: HTMLElement,
+  range: Range,
+  color: AnnotationColor
+): void {
+  clearDraftHighlights(root);
+  const rects = Array.from(range.getClientRects()).filter(
+    (r) => r.width > 1 && r.height > 1
+  );
+  if (!rects.length) return;
+
+  const rootRect = root.getBoundingClientRect();
+  const scrollTop = root.id === 'modal-body' ? root.scrollTop : 0;
+  const scrollLeft = root.id === 'modal-body' ? root.scrollLeft : 0;
+
+  const layer = document.createElement('div');
+  layer.className = 'annotation-draft-rects annotation-layer-ignore';
+  layer.dataset.hlColor = color;
+
+  for (const r of rects) {
+    const box = document.createElement('span');
+    box.className = 'annotation-draft-rect';
+    box.style.left = `${Math.round(r.left - rootRect.left + scrollLeft)}px`;
+    box.style.top = `${Math.round(r.top - rootRect.top + scrollTop)}px`;
+    box.style.width = `${Math.round(r.width)}px`;
+    box.style.height = `${Math.round(r.height)}px`;
+    layer.appendChild(box);
+  }
+
+  root.appendChild(layer);
 }
 
 function wrapTextSlice(
@@ -79,21 +259,38 @@ function wrapTextSlice(
 }
 
 /**
- * Highlights the user's current text selection inside `root` and returns a
- * persistable TextHighlight descriptor (with surrounding context for reliable restore).
+ * Checks whether the current browser Selection has highlightable text inside `root`.
  */
-export function highlightSelectionInRoot(
+export function hasValidSelectionInRoot(root: HTMLElement): boolean {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return false;
+  if (!selection.toString().trim()) return false;
+  const range = selection.getRangeAt(0);
+  return (
+    root.contains(range.commonAncestorContainer) ||
+    root.contains(range.startContainer) ||
+    root.contains(range.endContainer)
+  );
+}
+
+/**
+ * Commits a DOM Range inside `root` into a persistent `<mark class="case-highlight">`
+ * highlight and returns its storage descriptor.
+ */
+export function highlightRangeInRoot(
   root: HTMLElement,
+  range: Range,
   color: AnnotationColor
 ): TextHighlight | null {
-  const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+  clearDraftHighlights(root);
 
-  const range = selection.getRangeAt(0);
-  if (!root.contains(range.commonAncestorContainer)) return null;
-
-  const selectedText = selection.toString();
-  if (!selectedText || !selectedText.trim()) return null;
+  if (
+    !root.contains(range.commonAncestorContainer) &&
+    !root.contains(range.startContainer) &&
+    !root.contains(range.endContainer)
+  ) {
+    return null;
+  }
 
   const allNodes = collectTextNodes(root);
   const segments: Array<{ node: Text; start: number; end: number }> = [];
@@ -110,11 +307,19 @@ export function highlightSelectionInRoot(
 
   if (segments.length === 0) return null;
 
-  // Capture prefix/suffix context from the full plain text of root for exact restoration
-  const fullText = root.textContent || '';
+  const selectedText = segments
+    .map((seg) => (seg.node.nodeValue || '').slice(seg.start, seg.end))
+    .join('');
+  if (!selectedText.trim()) return null;
+
+  // Capture prefix/suffix context from eligible text for exact restoration
+  const fullText = allNodes.map((n) => n.nodeValue || '').join('');
   const firstSeg = segments[0];
   const lastSeg = segments[segments.length - 1];
-  const prefixRaw = (firstSeg.node.nodeValue || '').slice(Math.max(0, firstSeg.start - 24), firstSeg.start);
+  const prefixRaw = (firstSeg.node.nodeValue || '').slice(
+    Math.max(0, firstSeg.start - 24),
+    firstSeg.start
+  );
   const suffixRaw = (lastSeg.node.nodeValue || '').slice(lastSeg.end, lastSeg.end + 24);
 
   const id = makeAnnotationId('hl');
@@ -124,16 +329,15 @@ export function highlightSelectionInRoot(
     wrapTextSlice(seg.node, seg.start, seg.end, id, color);
   }
 
-  selection.removeAllRanges();
-
-  // Compute slightly richer fallback context if prefix/suffix were empty
   let prefix = prefixRaw;
   let suffix = suffixRaw;
   if (!prefix || !suffix) {
     const idx = fullText.indexOf(selectedText);
     if (idx !== -1) {
       if (!prefix) prefix = fullText.slice(Math.max(0, idx - 24), idx);
-      if (!suffix) suffix = fullText.slice(idx + selectedText.length, idx + selectedText.length + 24);
+      if (!suffix) {
+        suffix = fullText.slice(idx + selectedText.length, idx + selectedText.length + 24);
+      }
     }
   }
 
@@ -147,10 +351,31 @@ export function highlightSelectionInRoot(
 }
 
 /**
+ * Highlights the user's current text selection inside `root` and returns a
+ * persistable TextHighlight descriptor (with surrounding context for reliable restore).
+ */
+export function highlightSelectionInRoot(
+  root: HTMLElement,
+  color: AnnotationColor
+): TextHighlight | null {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+
+  const range = selection.getRangeAt(0).cloneRange();
+  const created = highlightRangeInRoot(root, range, color);
+  if (created) {
+    selection.removeAllRanges();
+  }
+  return created;
+}
+
+/**
  * Removes a single highlight ID from the DOM, unwrapping all its <mark> tags cleanly.
  */
 export function unwrapHighlightById(root: HTMLElement, hlId: string): void {
-  const marks = root.querySelectorAll<HTMLElement>(`mark.case-highlight[data-hl-id="${CSS.escape(hlId)}"]`);
+  const marks = root.querySelectorAll<HTMLElement>(
+    `mark.case-highlight[data-hl-id="${CSS.escape(hlId)}"]`
+  );
   marks.forEach((mark) => {
     const parent = mark.parentNode;
     if (!parent) return;
@@ -166,6 +391,7 @@ export function unwrapHighlightById(root: HTMLElement, hlId: string): void {
  * Unwraps all highlights inside `root`.
  */
 export function clearHighlightsInDom(root: HTMLElement): void {
+  clearDraftHighlights(root);
   const marks = root.querySelectorAll<HTMLElement>('mark.case-highlight');
   marks.forEach((mark) => {
     const parent = mark.parentNode;
@@ -186,7 +412,6 @@ export function restoreHighlightsInDom(root: HTMLElement, highlights: TextHighli
   if (!highlights.length) return;
 
   for (const hl of highlights) {
-    // Skip if already present in DOM
     if (root.querySelector(`mark.case-highlight[data-hl-id="${CSS.escape(hl.id)}"]`)) {
       continue;
     }
@@ -194,7 +419,6 @@ export function restoreHighlightsInDom(root: HTMLElement, highlights: TextHighli
     const nodes = collectTextNodes(root);
     if (nodes.length === 0) continue;
 
-    // Build concatenated text map across eligible text nodes
     const offsets: Array<{ node: Text; start: number; end: number }> = [];
     let joined = '';
     for (const node of nodes) {

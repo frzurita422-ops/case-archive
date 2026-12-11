@@ -2311,12 +2311,14 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   pointer-events: none;
   touch-action: none;
 }
 .annotation-notes-layer {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
 .annotation-sticky-note {
@@ -2328,18 +2330,70 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   pointer-events: auto;
   z-index: 30;
   color: #1a2420;
+  transition: box-shadow 0.12s ease;
+}
+.annotation-sticky-note.is-dragging {
+  box-shadow: 0 14px 32px rgba(14, 28, 22, 0.28);
+  opacity: 0.96;
 }
 .annotation-note-handle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 8px;
+  padding: 7px 10px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
 .annotation-note-handle:active {
   cursor: grabbing;
+}
+.annotation-highlight-touch-mode {
+  -webkit-touch-callout: none;
+}
+.annotation-draft-rects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 24;
+}
+.annotation-draft-rect {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.annotation-draft-rects[data-hl-color="amber"] .annotation-draft-rect {
+  background: rgba(251, 211, 77, 0.45);
+}
+.annotation-draft-rects[data-hl-color="mint"] .annotation-draft-rect {
+  background: rgba(110, 207, 162, 0.4);
+}
+.annotation-draft-rects[data-hl-color="rose"] .annotation-draft-rect {
+  background: rgba(242, 140, 128, 0.38);
+}
+.annotation-draft-rects[data-hl-color="blue"] .annotation-draft-rect {
+  background: rgba(125, 179, 245, 0.4);
+}
+.annotation-selection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--accent-green);
+  color: #ffffff;
+  border: 1px solid var(--dock-border);
+  box-shadow: var(--shadow-dock);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.annotation-selection-pill:hover {
+  background: var(--accent-green-hover);
 }
 .annotation-note-label {
   font-family: var(--font-mono);
@@ -2415,6 +2469,9 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
   right: 20px;
   bottom: 20px;
   z-index: 88;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 .annotation-fab {
   position: relative;

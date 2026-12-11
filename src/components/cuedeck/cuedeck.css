@@ -427,8 +427,8 @@
 }
 
 .cuedeck-root .color-dot {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -628,8 +628,15 @@ html[data-theme="midnight-archive"] .cuedeck-root .stage-frame.light-slide-bg.fo
   z-index: 20;
   pointer-events: none;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.cuedeck-root .annot-canvas.drawing-active { pointer-events: auto; cursor: crosshair; }
+.cuedeck-root .annot-canvas.drawing-active {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
 
 .cuedeck-root .stage-layer-bg { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
 .cuedeck-root .stage-img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }

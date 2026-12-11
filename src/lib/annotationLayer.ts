@@ -76,6 +76,7 @@ export class SurfaceAnnotationLayer {
   private isDrawing = false;
   private lastW = 0;
   private lastH = 0;
+  private noteZCounter = 31;
   private resizeObserver: ResizeObserver | null = null;
   private controller = new AbortController();
 
@@ -183,20 +184,25 @@ export class SurfaceAnnotationLayer {
 
     for (const note of notes) {
       const palette = getColorConfig(note.color);
+      let curX = note.x;
+      let curY = note.y;
+
       const card = document.createElement('div');
       card.className = 'annotation-sticky-note annotation-layer-ignore';
-      card.style.left = `${note.x}px`;
-      card.style.top = `${note.y}px`;
+      card.style.left = `${curX}px`;
+      card.style.top = `${curY}px`;
       card.style.background = palette.noteBg;
       card.style.borderColor = palette.noteBorder;
 
       const handle = document.createElement('div');
       handle.className = 'annotation-note-handle';
       handle.style.borderBottomColor = palette.noteBorder;
+      handle.setAttribute('role', 'button');
+      handle.setAttribute('aria-label', 'Drag sticky note');
 
       const label = document.createElement('span');
       label.className = 'annotation-note-label';
-      label.textContent = 'NOTE · DRAG';
+      label.textContent = '⋮⋮ NOTE · DRAG';
       handle.appendChild(label);
 
       const delBtn = document.createElement('button');
@@ -204,6 +210,7 @@ export class SurfaceAnnotationLayer {
       delBtn.className = 'annotation-note-del';
       delBtn.title = 'Delete note';
       delBtn.textContent = '×';
+      delBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
       delBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.cb.onDeleteNote(note.id);
@@ -218,36 +225,90 @@ export class SurfaceAnnotationLayer {
       textarea.addEventListener('input', () => {
         this.cb.onUpdateNote(note.id, { text: textarea.value });
       });
-      textarea.addEventListener('pointerdown', (e) => e.stopPropagation());
+      textarea.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        card.style.zIndex = String(++this.noteZCounter);
+      });
 
-      // Dragging logic anchored to container coordinates
+      // Prevent tablet Safari/Chrome from scrolling when grabbing the drag handle
+      handle.addEventListener(
+        'touchstart',
+        (e) => {
+          if ((e.target as HTMLElement).closest('.annotation-note-del')) return;
+          if (e.touches.length === 1) e.preventDefault();
+        },
+        { passive: false }
+      );
+
+      // Smooth pointer-captured dragging anchored to container coordinates (desktop + tablet)
       handle.addEventListener('pointerdown', (e) => {
         if ((e.target as HTMLElement).closest('.annotation-note-del')) return;
         e.preventDefault();
         e.stopPropagation();
+
+        card.style.zIndex = String(++this.noteZCounter);
+        card.classList.add('is-dragging');
+        try {
+          handle.setPointerCapture(e.pointerId);
+        } catch {
+          // Pointer capture may fail on synthetic events
+        }
+
         const startX = e.clientX;
         const startY = e.clientY;
-        const origX = note.x;
-        const origY = note.y;
-        const maxW = Math.max(40, this.container.clientWidth - 220);
-        const maxH = Math.max(40, Math.min(this.container.scrollHeight, MAX_CANVAS_HEIGHT) - 100);
+        const origX = curX;
+        const origY = curY;
+        const cardW = card.offsetWidth || 215;
+        const cardH = card.offsetHeight || 110;
+        const maxW = Math.max(16, this.container.clientWidth - cardW - 8);
+        const containerH = Math.max(
+          this.container.scrollHeight,
+          this.container.offsetHeight,
+          this.lastH,
+          cardH + 40
+        );
+        const maxH = Math.max(16, Math.min(containerH, MAX_CANVAS_HEIGHT) - cardH - 8);
+
+        let latestX = origX;
+        let latestY = origY;
+
+        const updatePos = (clientX: number, clientY: number) => {
+          latestX = Math.max(8, Math.min(maxW, origX + (clientX - startX)));
+          latestY = Math.max(8, Math.min(maxH, origY + (clientY - startY)));
+          card.style.left = `${latestX}px`;
+          card.style.top = `${latestY}px`;
+        };
 
         const onMove = (ev: PointerEvent) => {
-          const nextX = Math.max(8, Math.min(maxW, origX + (ev.clientX - startX)));
-          const nextY = Math.max(8, Math.min(maxH, origY + (ev.clientY - startY)));
-          card.style.left = `${nextX}px`;
-          card.style.top = `${nextY}px`;
-        };
-        const onUp = (ev: PointerEvent) => {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          const nextX = Math.max(8, Math.min(maxW, origX + (ev.clientX - startX)));
-          const nextY = Math.max(8, Math.min(maxH, origY + (ev.clientY - startY)));
-          this.cb.onUpdateNote(note.id, { x: Math.round(nextX), y: Math.round(nextY) });
+          if (ev.pointerId !== e.pointerId) return;
+          ev.preventDefault();
+          updatePos(ev.clientX, ev.clientY);
         };
 
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        const finishDrag = (ev: PointerEvent) => {
+          if (ev.pointerId !== e.pointerId) return;
+          updatePos(ev.clientX, ev.clientY);
+          card.classList.remove('is-dragging');
+          try {
+            if (handle.hasPointerCapture(e.pointerId)) {
+              handle.releasePointerCapture(e.pointerId);
+            }
+          } catch {
+            // Ignore
+          }
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', finishDrag);
+          window.removeEventListener('pointercancel', finishDrag);
+          curX = Math.round(latestX);
+          curY = Math.round(latestY);
+          card.style.left = `${curX}px`;
+          card.style.top = `${curY}px`;
+          this.cb.onUpdateNote(note.id, { x: curX, y: curY });
+        };
+
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', finishDrag);
+        window.addEventListener('pointercancel', finishDrag);
       });
 
       card.appendChild(handle);

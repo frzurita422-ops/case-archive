@@ -289,7 +289,7 @@ export default function SocialMediaPage() {
         {viewMode === 'setup' && (
           <>
             <section className="home-hero">
-              <span className="serif-italic home-kicker">Interactive social timeline &amp; threaded discourse</span>
+              <span className="serif-italic home-kicker">💬 Interactive social timeline &amp; threaded discourse</span>
               <h1 className="serif-title home-headline">
                 Browse the topic
                 <em>like a live feed.</em>

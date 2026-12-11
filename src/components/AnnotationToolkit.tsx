@@ -14,10 +14,17 @@ import {
   type SurfaceAnnotations,
 } from '@/lib/annotationStorage';
 import {
+  applyDraftHighlightRange,
+  buildRangeFromCarets,
+  clearDraftHighlights,
   clearHighlightsInDom,
+  getCaretAtPoint,
+  hasValidSelectionInRoot,
+  highlightRangeInRoot,
   highlightSelectionInRoot,
   restoreHighlightsInDom,
   unwrapHighlightById,
+  type CaretPoint,
 } from '@/lib/annotationHighlighter';
 import {
   SurfaceAnnotationLayer,
@@ -73,6 +80,15 @@ function detectActiveSurface(): ActiveSurfaceInfo | null {
   };
 }
 
+function isInteractiveControl(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(
+    target.closest(
+      '.annotation-layer-ignore, button, a, input, textarea, select, label, summary, [role="button"]'
+    )
+  );
+}
+
 export function AnnotationToolkit() {
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -81,6 +97,7 @@ export function AnnotationToolkit() {
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [surfaceLabel, setSurfaceLabel] = useState('Investigation Workspace');
   const [markCount, setMarkCount] = useState(0);
+  const [hasSelection, setHasSelection] = useState(false);
   const [statusHint, setStatusHint] = useState<string | null>(null);
 
   const toolRef = useRef<AnnotationTool>(tool);
@@ -90,11 +107,12 @@ export function AnnotationToolkit() {
   const dataRef = useRef<SurfaceAnnotations>(createEmptySurfaceAnnotations());
   const layerRef = useRef<SurfaceAnnotationLayer | null>(null);
   const hintTimerRef = useRef<number | null>(null);
+  const lastHighlightCommitRef = useRef<number>(0);
 
   const flashHint = useCallback((msg: string) => {
     setStatusHint(msg);
     if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
-    hintTimerRef.current = window.setTimeout(() => setStatusHint(null), 2200);
+    hintTimerRef.current = window.setTimeout(() => setStatusHint(null), 2400);
   }, []);
 
   const persistCurrentData = useCallback(() => {
@@ -105,10 +123,14 @@ export function AnnotationToolkit() {
     setMarkCount(d.strokes.length + d.highlights.length + d.notes.length);
   }, []);
 
-  // Keep refs synced with state and update canvas cursor
+  // Keep refs synced with state and update canvas cursor & touch callout mode
   useEffect(() => {
     toolRef.current = tool;
     layerRef.current?.syncToolCursor();
+    const container = surfaceRef.current?.container;
+    if (container) {
+      container.classList.toggle('annotation-highlight-touch-mode', tool === 'highlight');
+    }
   }, [tool]);
 
   useEffect(() => {
@@ -122,18 +144,28 @@ export function AnnotationToolkit() {
   const attachOrRefreshSurface = useCallback(() => {
     const detected = detectActiveSurface();
     if (!detected) {
+      surfaceRef.current?.container.classList.remove('annotation-highlight-touch-mode');
       layerRef.current?.destroy();
       layerRef.current = null;
       surfaceRef.current = null;
       setVisible(false);
+      setHasSelection(false);
       setTool('browse');
       return;
     }
 
     setVisible(true);
-    const prevKey = surfaceRef.current?.key;
-    const keyChanged = prevKey !== detected.key;
+    const prevSurface = surfaceRef.current;
+    const keyChanged = prevSurface?.key !== detected.key;
+    if (prevSurface && prevSurface.container !== detected.container) {
+      prevSurface.container.classList.remove('annotation-highlight-touch-mode');
+      clearDraftHighlights(prevSurface.container);
+    }
     surfaceRef.current = detected;
+    detected.container.classList.toggle(
+      'annotation-highlight-touch-mode',
+      toolRef.current === 'highlight'
+    );
 
     if (keyChanged) {
       dataRef.current = loadSurfaceAnnotations(detected.key);
@@ -143,6 +175,7 @@ export function AnnotationToolkit() {
           dataRef.current.highlights.length +
           dataRef.current.notes.length
       );
+      setHasSelection(false);
     }
 
     // Re-apply saved text highlights inside the active container (safe if already applied)
@@ -251,40 +284,206 @@ export function AnnotationToolkit() {
       window.clearTimeout(syncTimer);
       if (debounceTimer) window.clearTimeout(debounceTimer);
       observer.disconnect();
+      surfaceRef.current?.container.classList.remove('annotation-highlight-touch-mode');
       layerRef.current?.destroy();
       layerRef.current = null;
     };
   }, [attachOrRefreshSurface]);
 
-  // Highlight text automatically on mouseup in Highlight mode, or remove highlight on click in Eraser mode
+  // Desktop mouse highlighting + Tablet finger/stylus swipe-to-highlight + Native selectionchange pill
   useEffect(() => {
-    const onMouseUp = (e: MouseEvent) => {
-      if (toolRef.current !== 'highlight') return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('.annotation-layer-ignore')) return;
-      const surface = surfaceRef.current;
-      if (!surface) return;
+    let swipeAnchor: CaretPoint | null = null;
+    let swipeFocus: CaretPoint | null = null;
+    let swipePointerId: number | null = null;
+    let swipeActive = false;
 
-      const created = highlightSelectionInRoot(surface.container, colorRef.current);
+    const resetSwipe = () => {
+      swipeAnchor = null;
+      swipeFocus = null;
+      swipePointerId = null;
+      swipeActive = false;
+      if (surfaceRef.current) {
+        clearDraftHighlights(surfaceRef.current.container);
+      }
+    };
+
+    const commitHighlightFromRange = (root: HTMLElement, range: Range) => {
+      const created = highlightRangeInRoot(root, range, colorRef.current);
       if (created) {
+        lastHighlightCommitRef.current = Date.now();
         dataRef.current = {
           ...dataRef.current,
           highlights: [...dataRef.current.highlights, created],
         };
         persistCurrentData();
+        setHasSelection(false);
         flashHint('Highlighted & saved.');
       }
     };
 
+    // 1. Track native text selections (for tablets using long-press handles or Browse mode)
+    const onSelectionChange = () => {
+      const surface = surfaceRef.current;
+      if (!surface) {
+        setHasSelection(false);
+        return;
+      }
+      setHasSelection(hasValidSelectionInRoot(surface.container));
+    };
+
+    // 2. Direct finger swipe-to-highlight on tablets (touch events lock scroll ONLY when starting on text)
+    const onTouchStart = (e: TouchEvent) => {
+      if (toolRef.current !== 'highlight') return;
+      if (swipeActive && swipePointerId !== null) return;
+      if (e.touches.length !== 1) {
+        resetSwipe();
+        return;
+      }
+      if (isInteractiveControl(e.target)) return;
+      if ((e.target as HTMLElement | null)?.closest('mark.case-highlight')) return;
+
+      const surface = surfaceRef.current;
+      if (!surface) return;
+      const touch = e.touches[0];
+      const caret = getCaretAtPoint(touch.clientX, touch.clientY, surface.container);
+      if (!caret) return;
+
+      e.preventDefault();
+      swipeActive = true;
+      swipeAnchor = caret;
+      swipeFocus = caret;
+      const draftRange = buildRangeFromCarets(swipeAnchor, swipeFocus, true);
+      if (draftRange) {
+        applyDraftHighlightRange(surface.container, draftRange, colorRef.current);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!swipeActive || !swipeAnchor) return;
+      if (e.touches.length !== 1) {
+        resetSwipe();
+        return;
+      }
+      const surface = surfaceRef.current;
+      if (!surface) {
+        resetSwipe();
+        return;
+      }
+      e.preventDefault();
+      const touch = e.touches[0];
+      const caret = getCaretAtPoint(touch.clientX, touch.clientY, surface.container);
+      if (caret) {
+        swipeFocus = caret;
+        const draftRange = buildRangeFromCarets(swipeAnchor, swipeFocus, true);
+        if (draftRange) {
+          applyDraftHighlightRange(surface.container, draftRange, colorRef.current);
+        }
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (!swipeActive || !swipeAnchor) return;
+      const surface = surfaceRef.current;
+      const anchor = swipeAnchor;
+      const focus = swipeFocus || swipeAnchor;
+      resetSwipe();
+
+      if (!surface) return;
+      const finalRange = buildRangeFromCarets(anchor, focus, true);
+      if (finalRange) {
+        commitHighlightFromRange(surface.container, finalRange);
+      }
+    };
+
+    // 3. Stylus (Apple Pencil / S-Pen) direct swipe-to-highlight + Desktop mouse instant highlight
+    const onPointerDown = (e: PointerEvent) => {
+      if (toolRef.current !== 'highlight') return;
+      if (e.pointerType !== 'pen') return;
+      if (swipeActive) return;
+      if (isInteractiveControl(e.target)) return;
+      if ((e.target as HTMLElement | null)?.closest('mark.case-highlight')) return;
+
+      const surface = surfaceRef.current;
+      if (!surface) return;
+      const caret = getCaretAtPoint(e.clientX, e.clientY, surface.container);
+      if (!caret) return;
+
+      e.preventDefault();
+      swipeActive = true;
+      swipePointerId = e.pointerId;
+      swipeAnchor = caret;
+      swipeFocus = caret;
+      const draftRange = buildRangeFromCarets(swipeAnchor, swipeFocus, true);
+      if (draftRange) {
+        applyDraftHighlightRange(surface.container, draftRange, colorRef.current);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!swipeActive || swipePointerId !== e.pointerId || !swipeAnchor) return;
+      const surface = surfaceRef.current;
+      if (!surface) {
+        resetSwipe();
+        return;
+      }
+      e.preventDefault();
+      const caret = getCaretAtPoint(e.clientX, e.clientY, surface.container);
+      if (caret) {
+        swipeFocus = caret;
+        const draftRange = buildRangeFromCarets(swipeAnchor, swipeFocus, true);
+        if (draftRange) {
+          applyDraftHighlightRange(surface.container, draftRange, colorRef.current);
+        }
+      }
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      // Stylus swipe completion
+      if (swipeActive && swipePointerId === e.pointerId && swipeAnchor) {
+        const surface = surfaceRef.current;
+        const anchor = swipeAnchor;
+        const focus = swipeFocus || swipeAnchor;
+        resetSwipe();
+        if (surface) {
+          const finalRange = buildRangeFromCarets(anchor, focus, true);
+          if (finalRange) {
+            commitHighlightFromRange(surface.container, finalRange);
+          }
+        }
+        return;
+      }
+
+      // Desktop mouse highlight on selection drag release
+      if (toolRef.current !== 'highlight') return;
+      if (e.pointerType !== 'mouse') return;
+      if ((e.target as HTMLElement | null)?.closest('.annotation-layer-ignore')) return;
+      const surface = surfaceRef.current;
+      if (!surface) return;
+
+      const created = highlightSelectionInRoot(surface.container, colorRef.current);
+      if (created) {
+        lastHighlightCommitRef.current = Date.now();
+        dataRef.current = {
+          ...dataRef.current,
+          highlights: [...dataRef.current.highlights, created],
+        };
+        persistCurrentData();
+        setHasSelection(false);
+        flashHint('Highlighted & saved.');
+      }
+    };
+
+    // 4. Tap / Click existing highlight to remove in Highlight or Eraser mode
     const onClick = (e: MouseEvent) => {
       if (toolRef.current !== 'eraser' && toolRef.current !== 'highlight') return;
+      if (Date.now() - lastHighlightCommitRef.current < 350) return;
+
       const mark = (e.target as HTMLElement | null)?.closest<HTMLElement>('mark.case-highlight');
       if (!mark) return;
       const hlId = mark.dataset.hlId;
       const surface = surfaceRef.current;
       if (!hlId || !surface) return;
 
-      // In highlight mode, only remove if user clicked without selecting new text
       if (toolRef.current === 'highlight' && window.getSelection()?.toString().trim()) {
         return;
       }
@@ -300,26 +499,66 @@ export function AnnotationToolkit() {
       flashHint('Highlight removed.');
     };
 
-    document.addEventListener('mouseup', onMouseUp);
+    document.addEventListener('selectionchange', onSelectionChange);
+    document.addEventListener('touchstart', onTouchStart, { passive: false });
+    document.addEventListener('touchmove', onTouchMove, { passive: false });
+    document.addEventListener('touchend', onTouchEnd);
+    document.addEventListener('touchcancel', resetSwipe);
+    document.addEventListener('pointerdown', onPointerDown, { passive: false });
+    document.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', resetSwipe);
     document.addEventListener('click', onClick, true);
+
     return () => {
-      document.removeEventListener('mouseup', onMouseUp);
+      resetSwipe();
+      document.removeEventListener('selectionchange', onSelectionChange);
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('touchend', onTouchEnd);
+      document.removeEventListener('touchcancel', resetSwipe);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', resetSwipe);
       document.removeEventListener('click', onClick, true);
     };
   }, [flashHint, persistCurrentData]);
 
+  const handleApplyNativeSelection = () => {
+    const surface = surfaceRef.current;
+    if (!surface) return;
+    const created = highlightSelectionInRoot(surface.container, colorRef.current);
+    if (created) {
+      lastHighlightCommitRef.current = Date.now();
+      dataRef.current = {
+        ...dataRef.current,
+        highlights: [...dataRef.current.highlights, created],
+      };
+      persistCurrentData();
+      setHasSelection(false);
+      flashHint('Highlighted & saved.');
+    } else {
+      setHasSelection(false);
+      flashHint('Select words inside this section first.');
+    }
+  };
+
   const handleQuickAddNote = () => {
     const surface = surfaceRef.current;
     if (!surface) return;
-    const scrollTop =
-      surface.container.id === 'modal-body'
-        ? surface.container.scrollTop
-        : window.scrollY;
-    const maxX = Math.max(16, surface.container.clientWidth - 230);
+    let visibleTop = 48;
+    if (surface.container.id === 'modal-body') {
+      visibleTop = Math.max(20, Math.round(surface.container.scrollTop + 48));
+    } else {
+      const rect = surface.container.getBoundingClientRect();
+      visibleTop = Math.max(20, Math.round(-rect.top + 88));
+    }
+    const maxX = Math.max(12, surface.container.clientWidth - 230);
     const note: StickyNote = {
       id: makeAnnotationId('note'),
-      x: Math.min(maxX, Math.max(24, Math.round(surface.container.clientWidth * 0.56))),
-      y: Math.max(20, Math.round(scrollTop + 48)),
+      x: Math.min(maxX, Math.max(16, Math.round(surface.container.clientWidth * 0.5))),
+      y: visibleTop,
       text: '',
       color,
     };
@@ -330,7 +569,7 @@ export function AnnotationToolkit() {
     persistCurrentData();
     layerRef.current?.renderNotes();
     setTool('browse');
-    flashHint('Sticky note added to section.');
+    flashHint('Sticky note added — drag its header to move.');
   };
 
   const handleUndo = () => {
@@ -367,6 +606,7 @@ export function AnnotationToolkit() {
     dataRef.current = createEmptySurfaceAnnotations();
     clearSurfaceAnnotations(surface.key);
     setMarkCount(0);
+    setHasSelection(false);
     layerRef.current?.redrawCanvas();
     layerRef.current?.renderNotes();
     setTool('browse');
@@ -380,6 +620,18 @@ export function AnnotationToolkit() {
       className={`annotation-bubble-dock annotation-layer-ignore no-print ${expanded ? 'is-open' : ''}`}
       aria-label="Page annotation toolkit"
     >
+      {hasSelection && (
+        <button
+          type="button"
+          className="annotation-selection-pill"
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={handleApplyNativeSelection}
+          title="Highlight the currently selected text"
+        >
+          <span aria-hidden="true">🖍</span> Highlight selection
+        </button>
+      )}
+
       {!expanded ? (
         <button
           type="button"
@@ -429,9 +681,9 @@ export function AnnotationToolkit() {
               className={`annotation-tool-btn ${tool === 'highlight' ? 'active' : ''}`}
               onClick={() => {
                 setTool('highlight');
-                flashHint('Select any words to highlight. Click a highlight to remove.');
+                flashHint('Swipe over words to highlight · tap a highlight to remove.');
               }}
-              title="Highlight selected words (click a highlight to remove)"
+              title="Swipe or select words to highlight (works on tablets & desktop)"
             >
               <span>🖍</span> Highlight
             </button>
@@ -459,9 +711,9 @@ export function AnnotationToolkit() {
               className={`annotation-tool-btn ${tool === 'eraser' ? 'active' : ''}`}
               onClick={() => {
                 setTool('eraser');
-                flashHint('Click ink strokes or highlights to erase.');
+                flashHint('Tap ink strokes or highlights to erase.');
               }}
-              title="Erase pen strokes or click highlighted words to remove"
+              title="Erase pen strokes or tap highlighted words to remove"
             >
               <span>⌫</span> Eraser
             </button>
@@ -528,11 +780,11 @@ export function AnnotationToolkit() {
           <div className="annotation-status-line">
             {statusHint ||
               (tool === 'highlight'
-                ? 'Drag over words to highlight · click a mark to remove.'
+                ? 'Swipe or select words to highlight · tap a mark to remove.'
                 : tool === 'pen'
                   ? 'Pen active · ink scrolls with this section.'
                   : tool === 'eraser'
-                    ? 'Click any stroke or highlight to erase.'
+                    ? 'Tap any stroke or highlight to erase.'
                     : 'Saved per section across reloads.')}
           </div>
         </div>

@@ -10,20 +10,20 @@ export function HomeScreen() {
         <BrandWordmark />
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <Link href="/career-path" className="btn btn-paper btn-sm">
-            Career Path Builder
+            🧭 Career Path Builder
           </Link>
           <Link href="/social-media" className="btn btn-paper btn-sm">
-            Social Media
+            💬 Social Media
           </Link>
           <Link href="/cuedeck" className="btn btn-paper btn-sm">
-            CueDeck Studio
+            🎬 CueDeck Studio
           </Link>
           <button className="btn btn-secondary btn-sm" id="btn-open-guide">How to investigate</button>
         </div>
       </header>
 
       <section className="home-hero">
-        <span className="serif-italic home-kicker">A supervised case investigation</span>
+        <span className="serif-italic home-kicker">🔎 A supervised case investigation</span>
         <h1 className="serif-title home-headline">
           Every record
           <em>keeps a reason.</em>

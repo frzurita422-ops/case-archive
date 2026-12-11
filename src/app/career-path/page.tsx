@@ -249,7 +249,7 @@ export default function CareerPathPage() {
         {viewMode === 'setup' && (
           <>
             <section className="home-hero no-print">
-              <span className="serif-italic home-kicker">Curricular roadmap &amp; study guide</span>
+              <span className="serif-italic home-kicker">🧭 Curricular roadmap &amp; study guide</span>
               <h1 className="serif-title home-headline">
                 Chart the path
                 <em>before the study.</em>

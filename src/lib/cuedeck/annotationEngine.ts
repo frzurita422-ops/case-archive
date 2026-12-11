@@ -139,6 +139,9 @@ export function createCueDeckAnnotationController(
       const el = root.querySelector<HTMLElement>(`#cd-tool${label}`);
       if (el) el.classList.toggle('btn-active', label.toLowerCase() === tool);
     });
+    if (!state.annot.active) {
+      toggleAnnotMode(true);
+    }
   };
 
   const setAnnotColor = (color: string, btnEl?: HTMLElement | null) => {
@@ -147,17 +150,32 @@ export function createCueDeckAnnotationController(
     if (btnEl) btnEl.classList.add('active');
   };
 
-  const getNormalizedPoint = (e: PointerEvent): CueDeckPoint => {
+  const getNormalizedPointFromCoords = (clientX: number, clientY: number): CueDeckPoint => {
     if (!annotCanvas) return { x: 0, y: 0 };
     const rect = annotCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
     return {
-      x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
-      y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+      x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+      y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)),
     };
   };
 
-  const finishStroke = () => {
+  let activePointerId: number | null = null;
+
+  const finishStroke = (pointerId?: number) => {
     if (!state.annot.isDrawing || !state.annot.draftStroke) return;
+    if (pointerId !== undefined && activePointerId !== null && pointerId !== activePointerId) {
+      return;
+    }
+    if (annotCanvas && activePointerId !== null) {
+      try {
+        if (annotCanvas.hasPointerCapture(activePointerId)) {
+          annotCanvas.releasePointerCapture(activePointerId);
+        }
+      } catch {
+        // Ignore capture release errors
+      }
+    }
     const sid = getCurrentSlideId();
     if (sid && state.annot.draftStroke.points.length >= 2) {
       if (!state.annotations[sid]) state.annotations[sid] = [];
@@ -165,34 +183,64 @@ export function createCueDeckAnnotationController(
       callbacks.saveSession();
       callbacks.renderSlideRail();
     }
+    activePointerId = null;
     state.annot.isDrawing = false;
     state.annot.draftStroke = null;
     redrawAnnotations();
   };
 
   if (annotCanvas) {
+    // Non-passive touch listeners prevent iPadOS Safari & Android Chrome from scrolling
+    // or triggering callouts when dragging Highlighter, Pen, Arrow, Box, or Circle.
+    annotCanvas.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!state.annot.active || !getCurrentSlideId()) return;
+        if (e.touches.length === 1) e.preventDefault();
+      },
+      { signal, passive: false }
+    );
+
+    annotCanvas.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!state.annot.active || !state.annot.isDrawing) return;
+        if (e.touches.length === 1) e.preventDefault();
+      },
+      { signal, passive: false }
+    );
+
     annotCanvas.addEventListener(
       'pointerdown',
       (e) => {
         if (!state.annot.active || !getCurrentSlideId()) return;
-        annotCanvas.setPointerCapture(e.pointerId);
+        if (!e.isPrimary) return;
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        try {
+          annotCanvas.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore on synthetic events
+        }
         state.annot.isDrawing = true;
         state.annot.draftStroke = {
           tool: state.annot.tool,
           color: state.annot.color,
           width: state.annot.width,
-          points: [getNormalizedPoint(e)],
+          points: [getNormalizedPointFromCoords(e.clientX, e.clientY)],
         };
         redrawAnnotations();
       },
-      { signal }
+      { signal, passive: false }
     );
 
     annotCanvas.addEventListener(
       'pointermove',
       (e) => {
         if (!state.annot.isDrawing || !state.annot.draftStroke) return;
-        const pt = getNormalizedPoint(e);
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        e.preventDefault();
+        const pt = getNormalizedPointFromCoords(e.clientX, e.clientY);
         if (
           state.annot.tool === 'arrow' ||
           state.annot.tool === 'box' ||
@@ -204,11 +252,22 @@ export function createCueDeckAnnotationController(
         }
         redrawAnnotations();
       },
-      { signal }
+      { signal, passive: false }
     );
 
-    annotCanvas.addEventListener('pointerup', finishStroke, { signal });
-    annotCanvas.addEventListener('pointercancel', finishStroke, { signal });
+    annotCanvas.addEventListener('pointerup', (e) => finishStroke(e.pointerId), { signal });
+    annotCanvas.addEventListener('pointercancel', (e) => finishStroke(e.pointerId), { signal });
+  }
+
+  const stageFrame = root.querySelector<HTMLElement>('#cd-stageFrame');
+  if (stageFrame && typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      if (root.querySelector('#cd-viewStudio')?.classList.contains('active')) {
+        resizeAnnotCanvas();
+      }
+    });
+    ro.observe(stageFrame);
+    signal.addEventListener('abort', () => ro.disconnect(), { once: true });
   }
 
   window.addEventListener(
