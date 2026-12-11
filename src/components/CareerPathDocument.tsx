@@ -4,13 +4,15 @@ import Link from 'next/link';
 import type { ThemeId } from '@/types/case';
 import type { CareerPathDictionary, CareerTopic } from '@/types/careerPath';
 import { THEMES } from '@/lib/themeManager';
-import { countCareerPathTopics } from '@/lib/careerPathParser';
+import { countCareerPathTopics, isCareerPathGuide } from '@/lib/careerPathParser';
 import {
   buildCareerPathMarkdown,
   buildCareerPathSlug,
   buildCombinedCasePrompt,
+  buildCombinedCourseGuidelinePrompt,
 } from '@/lib/careerPathExport';
 import { copyText, downloadText } from '@/lib/formatters';
+import { CareerPathTimeline } from '@/components/CareerPathTimeline';
 
 interface CareerPathDocumentProps {
   careerPath: CareerPathDictionary;
@@ -38,6 +40,11 @@ export function CareerPathDocument({
   onToast,
 }: CareerPathDocumentProps) {
   const { path_meta: meta, strategy, phases, capstone } = careerPath;
+  const isDegree = isCareerPathGuide(careerPath);
+  const groupLabel = isDegree ? 'Trimester' : 'Phase';
+  const groupLabelPlural = isDegree ? 'Trimesters' : 'Phases';
+  const unitLabel = isDegree ? 'Course' : 'Topic';
+  const unitLabelPlural = isDegree ? 'Courses' : 'Topics';
   const totalTopics = countCareerPathTopics(careerPath);
   const doneCount = completedTopics.size;
   const progressPct = totalTopics > 0 ? Math.round((doneCount / totalTopics) * 100) : 0;
@@ -47,8 +54,8 @@ export function CareerPathDocument({
     { id: 'overview', shortLabel: 'Overview', title: 'Overview & Strategy' },
     ...phases.map((p) => ({
       id: p.id,
-      shortLabel: `Phase ${p.number}`,
-      title: `Phase ${p.number}: ${p.title}`,
+      shortLabel: isDegree ? `Term ${p.number}` : `Phase ${p.number}`,
+      title: `${groupLabel} ${p.number}: ${p.title}`,
     })),
     ...(capstone ? [{ id: 'capstone', shortLabel: 'Capstone', title: capstone.title }] : []),
   ];
@@ -83,10 +90,19 @@ export function CareerPathDocument({
   };
 
   const handleCopyStarter = (topic: CareerTopic) => {
-    void copyText(topic.case_study_prompt.trim(), `Topic ${topic.code} starter prompt`, onToast);
+    void copyText(
+      topic.case_study_prompt.trim(),
+      `${unitLabel} ${topic.code} starter prompt`,
+      onToast
+    );
   };
 
   const handleCopyCombined = (phaseTitle: string, topic: CareerTopic) => {
+    if (isDegree) {
+      const combined = buildCombinedCourseGuidelinePrompt(careerPath, phaseTitle, topic);
+      void copyText(combined, `Full Course Guideline Prompt (${topic.code})`, onToast);
+      return;
+    }
     const combined = buildCombinedCasePrompt(careerPath, phaseTitle, topic);
     void copyText(combined, `Combined Prompt 01 + Topic ${topic.code}`, onToast);
   };
@@ -104,9 +120,13 @@ export function CareerPathDocument({
       <div className="paper-card career-toolbar-card no-print">
         <div className="card-band">
           <div>
-            <span className="micro-label">ACTIVE CAREER PATH · {meta.field.toUpperCase()}</span>
+            <span className="micro-label">
+              {isDegree ? 'ACTIVE UNIVERSITY CAREER PATH' : 'ACTIVE COURSE CURRICULUM'} ·{' '}
+              {meta.field.toUpperCase()}
+            </span>
             <strong style={{ display: 'block', fontSize: '15px' }}>
-              {meta.title} — {doneCount}/{totalTopics} topics studied ({progressPct}%)
+              {meta.title} — {doneCount}/{totalTopics} {unitLabelPlural.toLowerCase()} studied (
+              {progressPct}%)
             </strong>
           </div>
           <div className="career-export-actions">
@@ -205,7 +225,10 @@ export function CareerPathDocument({
       >
         <article className="paper-card career-hero-card">
           <div className="card-band">
-            <span className="micro-label">CURRICULAR CAREER GUIDE · {meta.field.toUpperCase()}</span>
+            <span className="micro-label">
+              {isDegree ? 'UNIVERSITY CAREER PATH GUIDE' : 'COURSE CURRICULAR GUIDE'} ·{' '}
+              {meta.field.toUpperCase()}
+            </span>
             <span className="career-scope-badge">{meta.scope_label}</span>
           </div>
 
@@ -222,7 +245,7 @@ export function CareerPathDocument({
               <div className="career-metric-cell">
                 <span className="micro-label">STRUCTURE</span>
                 <strong>
-                  {phases.length} Phases · {totalTopics} Topics
+                  {phases.length} {groupLabelPlural} · {totalTopics} {unitLabelPlural}
                 </strong>
               </div>
               <div className="career-metric-cell">
@@ -249,7 +272,7 @@ export function CareerPathDocument({
               <div className="career-metric-cell">
                 <span className="micro-label">STUDY PROGRESS</span>
                 <strong>
-                  {doneCount}/{totalTopics} topics ({progressPct}%)
+                  {doneCount}/{totalTopics} {unitLabelPlural.toLowerCase()} ({progressPct}%)
                 </strong>
               </div>
             </div>
@@ -307,37 +330,14 @@ export function CareerPathDocument({
                 </div>
               </div>
             )}
-
-            {/* Quick Phase Map on Overview */}
-            <div className="career-overview-roadmap no-print">
-              <span className="micro-label">CURRICULUM PHASES (CLICK ANY PHASE TO OPEN)</span>
-              <div className="career-overview-phase-grid">
-                {phases.map((p) => {
-                  const pDone = p.topics.filter((t) => completedTopics.has(t.id)).length;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className="career-overview-phase-btn"
-                      onClick={() => handleNavigateSection(p.id)}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
-                        <span className="micro-label">PHASE {p.number}</span>
-                        <span className="micro-label">
-                          {pDone}/{p.topics.length} DONE
-                        </span>
-                      </div>
-                      <strong className="career-overview-phase-name">{p.title}</strong>
-                      {p.estimated_duration && (
-                        <span className="career-overview-phase-meta">{p.estimated_duration}</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </article>
+
+        <CareerPathTimeline
+          careerPath={careerPath}
+          completedTopics={completedTopics}
+          onSelectSection={handleNavigateSection}
+        />
       </div>
 
       {/* Individual Phases (one at a time on screen, ALL printed in PDF) */}
@@ -353,7 +353,8 @@ export function CareerPathDocument({
               <div className="card-band career-phase-band">
                 <div>
                   <span className="micro-label">
-                    PHASE {phase.number} OF {String(phases.length).padStart(2, '0')}
+                    {groupLabel.toUpperCase()} {phase.number} OF{' '}
+                    {String(phases.length).padStart(2, '0')}
                     {phase.estimated_duration ? ` · ${phase.estimated_duration.toUpperCase()}` : ''}
                   </span>
                   <h3 className="serif-title career-phase-title">{phase.title}</h3>
@@ -398,7 +399,10 @@ export function CareerPathDocument({
                                 {topic.estimated_hours && <span>{topic.estimated_hours}</span>}
                                 {topic.difficulty && <span>· {topic.difficulty}</span>}
                                 {topic.recommended_case_length && (
-                                  <span>· Suggested Case: {topic.recommended_case_length}</span>
+                                  <span>
+                                    · {isDegree ? 'Suggested Course Depth' : 'Suggested Case'}:{' '}
+                                    {topic.recommended_case_length}
+                                  </span>
                                 )}
                               </div>
                             </div>
@@ -414,6 +418,19 @@ export function CareerPathDocument({
                         </div>
 
                         <p className="career-topic-why">{topic.why_it_matters}</p>
+
+                        {topic.learning_objectives && topic.learning_objectives.length > 0 && (
+                          <div className="career-topic-objectives">
+                            <span className="micro-label">
+                              {isDegree ? 'COURSE LEARNING OBJECTIVES' : 'LEARNING OBJECTIVES'}
+                            </span>
+                            <ul className="bullet-list">
+                              {topic.learning_objectives.map((obj, oIdx) => (
+                                <li key={oIdx}>{obj}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
 
                         {topic.key_concepts && topic.key_concepts.length > 0 && (
                           <div className="career-topic-concepts">
@@ -449,7 +466,9 @@ export function CareerPathDocument({
                         <div className="career-prompt-box">
                           <div className="career-prompt-box-head">
                             <span className="micro-label">
-                              CASE ARCHIVE TOPIC PROMPT · PAIR WITH HOME PROMPT 01
+                              {isDegree
+                                ? 'COURSE CURRICULAR GUIDELINE PROMPT · REUSE IN CAREER PATH BUILDER'
+                                : 'CASE ARCHIVE TOPIC PROMPT · PAIR WITH HOME PROMPT 01'}
                             </span>
                             <div className="career-prompt-actions no-print">
                               <button
@@ -457,18 +476,30 @@ export function CareerPathDocument({
                                 className="btn btn-primary btn-sm"
                                 onClick={() => handleCopyCombined(phase.title, topic)}
                               >
-                                Copy Full Prompt (Prompt 01 + Topic)
+                                {isDegree
+                                  ? 'Copy Full Course Prompt (Curriculum Prompt + Course)'
+                                  : 'Copy Full Prompt (Prompt 01 + Topic)'}
                               </button>
                               <button
                                 type="button"
                                 className="btn btn-paper btn-sm"
                                 onClick={() => handleCopyStarter(topic)}
                               >
-                                Copy Topic Only
+                                {isDegree ? 'Copy Course Brief Only' : 'Copy Topic Only'}
                               </button>
-                              <Link href="/" className="btn btn-secondary btn-sm">
-                                Open Case Studio →
-                              </Link>
+                              {isDegree ? (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary btn-sm"
+                                  onClick={onBackToSetup}
+                                >
+                                  Load Course in Builder →
+                                </button>
+                              ) : (
+                                <Link href="/" className="btn btn-secondary btn-sm">
+                                  Open Case Studio →
+                                </Link>
+                              )}
                             </div>
                           </div>
                           <p className="career-prompt-text">{topic.case_study_prompt}</p>
@@ -563,9 +594,11 @@ export function CareerPathDocument({
 
       {/* Print-only editorial colophon */}
       <footer className="career-print-footer">
-        <span>Case Archive · Career Path Curricular Guide</span>
         <span>
-          {meta.title} · {phases.length} Phases · {totalTopics} Topics
+          Case Archive · {isDegree ? 'University Career Path Guide' : 'Course Curricular Guide'}
+        </span>
+        <span>
+          {meta.title} · {phases.length} {groupLabelPlural} · {totalTopics} {unitLabelPlural}
         </span>
       </footer>
     </section>

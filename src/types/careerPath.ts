@@ -1,6 +1,9 @@
+export type CareerGuideType = 'career_path' | 'course_guideline';
+
 export type CareerScopeTier =
   | 'mini_course'
   | 'focused_course'
+  | 'comprehensive_course'
   | 'professional_track'
   | 'university_degree';
 
@@ -11,6 +14,7 @@ export type RecommendedCaseLength =
   | 'Extremely Long';
 
 export interface CareerPathMeta {
+  guide_type?: CareerGuideType;
   title: string;
   subtitle?: string;
   field: string;
@@ -41,16 +45,22 @@ export interface CareerTopic {
   estimated_hours?: string;
   difficulty?: string;
   why_it_matters: string;
+  learning_objectives?: string[];
   key_concepts?: string[];
   prerequisites?: string[];
   recommended_case_length?: RecommendedCaseLength | string;
   deliverable?: string;
   /**
-   * Short, self-contained topic prompt meant to be paired with Case Archive's
-   * main Case Dictionary Generator Prompt (Prompt 01) so the AI knows the exact
-   * topic and immediately begins its Step 1 customization interview.
+   * For a Level 1 University Career Path (guide_type: "career_path"):
+   *   Self-contained Course Curricular Guideline starter prompt meant to be paired
+   *   with the Career Path Generator Prompt to build a dedicated Course syllabus JSON.
+   * For a Level 2 Course Curricular Guideline (guide_type: "course_guideline"):
+   *   Self-contained Topic starter prompt meant to be paired with Case Archive's
+   *   main Case Dictionary Generator Prompt (Prompt 01) on the Home page.
    */
   case_study_prompt: string;
+  /** Optional alias accepted by parser and normalized into case_study_prompt */
+  course_guideline_prompt?: string;
 }
 
 export interface CareerPhase {

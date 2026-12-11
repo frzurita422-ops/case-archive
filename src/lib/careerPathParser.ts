@@ -97,7 +97,10 @@ export function validateCareerPath(
         phase.topics.forEach((topic: Partial<CareerTopic>, tIdx: number) => {
           const tLabel = `${pLabel}.topics[${tIdx}]`;
           if (!topic?.title) errors.push(`${tLabel} is missing "title".`);
-          if (!topic?.case_study_prompt || !String(topic.case_study_prompt).trim()) {
+          const promptText = String(
+            topic?.case_study_prompt || topic?.course_guideline_prompt || ''
+          ).trim();
+          if (!promptText) {
             errors.push(`${tLabel} (${topic?.title || 'untitled'}) is missing "case_study_prompt".`);
           }
         });
@@ -117,6 +120,10 @@ export function normalizeCareerPath(data: CareerPathDictionary): CareerPathDicti
     ...data,
     path_meta: {
       ...data.path_meta,
+      guide_type:
+        data.path_meta.guide_type === 'career_path'
+          ? 'career_path'
+          : 'course_guideline',
       scope_label: data.path_meta.scope_label || formatScopeTierLabel(data.path_meta.scope_tier),
       target_goal: data.path_meta.target_goal || 'Structured subject mastery',
       starting_level: data.path_meta.starting_level || 'Balanced entry',
@@ -140,8 +147,14 @@ export function normalizeCareerPath(data: CareerPathDictionary): CareerPathDicti
           ...topic,
           id: topic.id || `${phaseId}_topic_${tIdx + 1}`,
           code: topic.code || `${pIdx + 1}.${tIdx + 1}`,
+          learning_objectives: Array.isArray(topic.learning_objectives)
+            ? topic.learning_objectives
+            : [],
           key_concepts: Array.isArray(topic.key_concepts) ? topic.key_concepts : [],
           prerequisites: Array.isArray(topic.prerequisites) ? topic.prerequisites : [],
+          case_study_prompt: String(
+            topic.case_study_prompt || topic.course_guideline_prompt || ''
+          ).trim(),
         })),
       };
     }),
@@ -151,16 +164,22 @@ export function normalizeCareerPath(data: CareerPathDictionary): CareerPathDicti
 export function formatScopeTierLabel(tier?: string): string {
   switch (tier) {
     case 'mini_course':
-      return 'Quick Mini-Course';
+      return 'Short Course / Sprint';
     case 'focused_course':
-      return 'Focused Skill Course';
+      return 'Intermediate Course';
+    case 'comprehensive_course':
+      return 'Comprehensive Full-Term Course';
     case 'professional_track':
-      return 'Professional Career Roadmap';
+      return 'Career Path · 1–2 Year Trimester Program';
     case 'university_degree':
-      return 'Full University Career Path';
+      return 'Full University Degree · Multi-Year Trimesters';
     default:
       return tier ? String(tier).replace(/_/g, ' ') : 'Curricular Roadmap';
   }
+}
+
+export function isCareerPathGuide(data: CareerPathDictionary): boolean {
+  return data.path_meta.guide_type === 'career_path';
 }
 
 export function countCareerPathTopics(data: CareerPathDictionary): number {

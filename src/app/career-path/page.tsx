@@ -258,14 +258,14 @@ export default function CareerPathPage() {
                 <em>before the study.</em>
               </h1>
               <p className="home-lead">
-                Generate a tailored Career Path JSON—from a focused 2-week mini-course to a full multi-year university curriculum. Step through each phase cleanly in your chosen theme, export a complete PDF study guide, and launch every topic straight into Case Archive.
+                Build a full university-style Career Path divided into 3-month trimesters and courses—then copy any course&apos;s built-in prompt back into this builder to generate its own Short, Intermediate, or Full-Trimester Course Curricular Guideline and launch every topic straight into Case Archive.
               </p>
               <div className="home-links">
-                <span>Mini-course to full university scope</span>
+                <span>Level 1: Trimester Career Path → Courses</span>
                 <span>·</span>
-                <span>Phase-by-phase sequential navigation</span>
+                <span>Level 2: Course Curricular Guideline → Topics</span>
                 <span>·</span>
-                <span>Topic-by-topic Case Archive prompts</span>
+                <span>Chronological scaffolding timeline</span>
                 <span>·</span>
                 <span>Printable PDF &amp; Markdown export</span>
               </div>
@@ -289,7 +289,7 @@ export default function CareerPathPage() {
                       <span className="micro-label">PROMPT · CAREER PATH ARCHITECT</span>
                       <h3>Career Path &amp; Curricular Guide Generator Prompt</h3>
                       <p>
-                        Instructs any AI to interview you with lettered options and smart defaults—calibrating scope (Quick Mini-Course, Focused Course, Professional Roadmap, or Full University Career Path), end goals, pace, and study style—then outputs a sequentially scaffolded Career Path JSON where every topic carries a ready-to-use starter prompt for Case Archive&apos;s Home page.
+                        Two-level academic prompt: first generate a full University Career Path divided into 3-month trimesters &amp; courses (each course carrying its own Course Guideline prompt), then paste any course back here to generate a dedicated Short, Intermediate, or Full-Trimester Course Curricular Guideline whose topics launch directly into Case Archive Prompt 01.
                       </p>
                     </div>
                     <div className="prompt-actions">
