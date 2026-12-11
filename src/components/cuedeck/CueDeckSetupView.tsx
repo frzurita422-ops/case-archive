@@ -32,9 +32,6 @@ export function CueDeckSetupView() {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <Link href="/" className="btn btn-sm btn-secondary">
-              ← Back to Case Studio
-            </Link>
             <select className="select-pill" id="cd-homeThemeSelect" aria-label="Visual Design Theme">
               <option value="clinical-sage">Clinical Sage</option>
               <option value="judicial-parchment">Judicial Parchment</option>
@@ -45,6 +42,9 @@ export function CueDeckSetupView() {
             <button type="button" className="btn btn-sm btn-paper" data-cd-action="open-help">
               Shortcuts &amp; OBS Guide
             </button>
+            <Link href="/" className="btn btn-sm btn-secondary">
+              ← Back to Case Studio
+            </Link>
           </div>
         </div>
 
