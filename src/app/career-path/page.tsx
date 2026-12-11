@@ -6,6 +6,7 @@ import type { ThemeId } from '@/types/case';
 import type { CareerPathDictionary } from '@/types/careerPath';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { CareerPathDocument } from '@/components/CareerPathDocument';
+import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { CAREER_PATH_GENERATOR_PROMPT } from '@/lib/careerPathPrompt';
 import {
   countCareerPathTopics,
@@ -59,13 +60,14 @@ export default function CareerPathPage() {
     }, 2600);
   }, []);
 
-  // Restore saved Career Path session, screen & theme after hydration
+  // Restore saved Career Path session, screen & shared global theme after hydration
   useEffect(() => {
     const saved = loadSavedCareerPathState();
-    applyDocumentTheme(saved.theme);
+    const initialTheme = loadGlobalTheme(saved.theme);
+    applyDocumentTheme(initialTheme);
 
     const timer = window.setTimeout(() => {
-      setTheme(saved.theme);
+      setTheme(initialTheme);
       if (saved.careerPath) {
         const normalized = normalizeCareerPath(saved.careerPath);
         setCareerPath(normalized);
@@ -108,6 +110,7 @@ export default function CareerPathPage() {
   const handleSelectTheme = (nextTheme: ThemeId) => {
     setTheme(nextTheme);
     applyDocumentTheme(nextTheme);
+    saveGlobalTheme(nextTheme);
   };
 
   /**
@@ -236,7 +239,7 @@ export default function CareerPathPage() {
             >
               {THEMES.map((t) => (
                 <option key={t.id} value={t.id}>
-                  Theme: {t.name}
+                  {t.name}
                 </option>
               ))}
             </select>

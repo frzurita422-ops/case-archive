@@ -40,6 +40,7 @@ import {
 } from '@/lib/cuedeck/parser';
 import { buildStageHtml, isLightBgSlide, MODE_LABELS } from '@/lib/cuedeck/stageRenderer';
 import { createCueDeckAnnotationController } from '@/lib/cuedeck/annotationEngine';
+import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 
 function createInitialCueDeckState(): CueDeckState {
   const docTheme =
@@ -217,7 +218,10 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     const lbl = $('cd-activeThemeLabel');
     if (lbl && meta) lbl.textContent = meta.name.toUpperCase();
     renderThemeGrid();
-    if (persist) saveSession();
+    if (persist) {
+      saveGlobalTheme(valid);
+      saveSession();
+    }
     if ($('cd-viewStudio')?.classList.contains('active') && state.data) {
       syncFxControls(state.data.slides[state.currentIndex]);
     }
@@ -1827,8 +1831,8 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     const saved = loadCueDeckSession();
     if (signal.aborted) return;
 
-    if (saved?.theme) setTheme(saved.theme, false);
-    else setTheme(state.theme, false);
+    const resolvedTheme = loadGlobalTheme(saved?.theme || state.theme);
+    setTheme(resolvedTheme, false);
 
     if (saved?.orientation) setOrientation(saved.orientation, false);
     else setOrientation('landscape', false);

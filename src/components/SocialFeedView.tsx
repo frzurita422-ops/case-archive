@@ -9,6 +9,7 @@ import {
   countVisualSvgPosts,
   formatCompactCount,
 } from '@/lib/socialMediaParser';
+import { renderSocialPresetMemeSvg } from '@/lib/socialMediaMemes';
 import { renderMathInElement } from '@/lib/mathRenderer';
 import { THEMES } from '@/lib/themeManager';
 
@@ -28,6 +29,7 @@ interface SocialFeedViewProps {
   onToggleRead: (postId: string) => void;
   onAddReply: (postId: string, text: string) => void;
   onSelectTheme: (themeId: ThemeId) => void;
+  onOpenMemeLibrary: () => void;
   onBackToSetup: () => void;
   onClearFeed: () => void;
 }
@@ -174,6 +176,7 @@ export function SocialFeedView({
   onToggleRead,
   onAddReply,
   onSelectTheme,
+  onOpenMemeLibrary,
   onBackToSetup,
   onClearFeed,
 }: SocialFeedViewProps) {
@@ -273,7 +276,7 @@ export function SocialFeedView({
     const q = searchQuery.trim().toLowerCase();
     return feed.posts.filter((p) => {
       if (filterTab === 'unread' && readPostIds.has(p.id)) return false;
-      if (filterTab === 'visuals' && !p.svg_graphic) return false;
+      if (filterTab === 'visuals' && !p.svg_graphic && !p.meme?.meme_id) return false;
       if (filterTab === 'bookmarked' && !bookmarkedIds.has(p.id)) return false;
       if (
         activeTag &&
@@ -314,6 +317,10 @@ export function SocialFeedView({
     const likesCount = post.likes + (liked ? 1 : 0);
     const retweetsCount = post.retweets + (retweeted ? 1 : 0);
     const replyCount = getTotalRepliesForPost(post);
+    const visualSvg = post.meme?.meme_id
+      ? renderSocialPresetMemeSvg(post.meme, false)
+      : post.svg_graphic;
+    const visualCaption = post.meme?.caption || post.svg_caption;
 
     return (
       <article
@@ -371,21 +378,21 @@ export function SocialFeedView({
                 {renderFormattedBody(post.body, handleTagClick)}
               </div>
 
-              {post.svg_graphic && (
+              {visualSvg && (
                 <figure
                   className="social-svg-frame"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setLightboxSvg({ svg: post.svg_graphic!, caption: post.svg_caption });
+                    setLightboxSvg({ svg: visualSvg, caption: visualCaption });
                   }}
-                  title="Click to enlarge SVG graphic"
+                  title="Click to enlarge visual"
                 >
                   <div
                     className="social-svg-canvas"
-                    dangerouslySetInnerHTML={{ __html: post.svg_graphic }}
+                    dangerouslySetInnerHTML={{ __html: visualSvg }}
                   />
-                  {post.svg_caption && (
-                    <figcaption className="social-svg-caption">{post.svg_caption}</figcaption>
+                  {visualCaption && (
+                    <figcaption className="social-svg-caption">{visualCaption}</figcaption>
                   )}
                 </figure>
               )}
@@ -479,6 +486,9 @@ export function SocialFeedView({
             </strong>
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-paper btn-sm" onClick={onOpenMemeLibrary}>
+              Browse 30 Memes
+            </button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToSetup}>
               ← Setup &amp; Prompt
             </button>
@@ -497,7 +507,7 @@ export function SocialFeedView({
             )}
             <span className="micro-label">
               {readPostIds.size}/{feed.posts.length} READ · {countAllFeedComments(feed)} REPLIES ·{' '}
-              {countVisualSvgPosts(feed)} SVG VISUALS
+              {countVisualSvgPosts(feed)} VISUALS / MEMES
             </span>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { CaseDictionary, ThemeId } from '@/types/case';
 import type { AppState } from '@/lib/stateStore';
 import { applyTheme, renderThemePicker } from '@/lib/themeManager';
+import { loadGlobalTheme } from '@/lib/globalTheme';
 import { clearSavedSession, restoreSessionIntoState, saveSession } from '@/lib/sessionStorage';
 import type { ImageSlotContext } from '@/lib/imageSlots';
 import type { DictionaryLoaderContext } from '@/lib/dictionaryLoader';
@@ -404,6 +405,7 @@ export function createHomePageRuntime(
     showToast,
     bindEvents: () => {
       const restored = restoreSessionIntoState(state);
+      state.theme = loadGlobalTheme(state.theme);
       renderThemePicker(state.theme, getElementById, selectTheme);
       applyTheme(state.theme, getElementById);
 

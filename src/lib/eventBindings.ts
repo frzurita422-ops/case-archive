@@ -147,16 +147,20 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
     { signal }
   );
 
-  $('hdr-theme-select')?.addEventListener(
-    'change',
-    (e) => {
-      const val = (e.target as HTMLSelectElement).value;
-      if (isValidThemeId(val)) {
-        ctx.selectTheme(val);
-      }
-    },
-    { signal }
-  );
+  const bindThemeSelect = (id: string) => {
+    $(id)?.addEventListener(
+      'change',
+      (e) => {
+        const val = (e.target as HTMLSelectElement).value;
+        if (isValidThemeId(val)) {
+          ctx.selectTheme(val);
+        }
+      },
+      { signal }
+    );
+  };
+  bindThemeSelect('hdr-theme-select');
+  bindThemeSelect('home-theme-select');
 
   $('btn-launch-case')?.addEventListener('click', () => ctx.getCaseData() && ctx.renderBriefingScreen(), { signal });
   $('btn-enter-workspace')?.addEventListener('click', ctx.renderWorkspace, { signal });

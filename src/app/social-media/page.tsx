@@ -6,7 +6,9 @@ import type { ThemeId } from '@/types/case';
 import type { SocialComment, SocialFeedDictionary } from '@/types/socialMedia';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { SocialFeedView } from '@/components/SocialFeedView';
+import { SocialMemeLibraryModal } from '@/components/SocialMemeLibraryModal';
 import { SOCIAL_MEDIA_GENERATOR_PROMPT } from '@/lib/socialMediaPrompt';
+import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import {
   countAllFeedComments,
   countVisualSvgPosts,
@@ -45,6 +47,7 @@ export default function SocialMediaPage() {
   const [userRepliesByPost, setUserRepliesByPost] = useState<Record<string, SocialComment[]>>({});
   const [dragOver, setDragOver] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [memeLibraryOpen, setMemeLibraryOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     kind: 'success' | 'error';
@@ -64,10 +67,11 @@ export default function SocialMediaPage() {
 
   useEffect(() => {
     const saved = loadSavedSocialState();
-    applyDocumentTheme(saved.theme);
+    const initialTheme = loadGlobalTheme(saved.theme);
+    applyDocumentTheme(initialTheme);
 
     const timer = window.setTimeout(() => {
-      setTheme(saved.theme);
+      setTheme(initialTheme);
       if (saved.feed) {
         const normalized = normalizeSocialFeed(saved.feed);
         setFeed(normalized);
@@ -128,6 +132,7 @@ export default function SocialMediaPage() {
   const handleSelectTheme = (nextTheme: ThemeId) => {
     setTheme(nextTheme);
     applyDocumentTheme(nextTheme);
+    saveGlobalTheme(nextTheme);
   };
 
   const parseAndStageJson = (text: string) => {
@@ -276,7 +281,7 @@ export default function SocialMediaPage() {
             >
               {THEMES.map((t) => (
                 <option key={t.id} value={t.id}>
-                  Theme: {t.name}
+                  {t.name}
                 </option>
               ))}
             </select>
@@ -302,7 +307,7 @@ export default function SocialMediaPage() {
                 <span>·</span>
                 <span>Clickable nested comment threads</span>
                 <span>·</span>
-                <span>AI-generated inline SVG visuals</span>
+                <span>30 built-in preset memes (with optional top/bottom text)</span>
                 <span>·</span>
                 <span>Custom speech &amp; emoji intensity</span>
               </div>
@@ -326,7 +331,7 @@ export default function SocialMediaPage() {
                       <span className="micro-label">PROMPT · SOCIAL TIMELINE ARCHITECT</span>
                       <h3>Social Media Feed &amp; Thread Generator Prompt</h3>
                       <p>
-                        Instructs any AI to interview you first with lettered options and smart defaults—topic, feed size (Few, Normal, A Lot, or Very Long), speech style (Casual, Smart-Casual, Academic, Playful, ELI5), emoji intensity (None, Light, A Lot, or Maximum), and AI-generated inline SVG graphics—then outputs a complete interactive feed JSON.
+                        Instructs any AI to interview you first with lettered options and smart defaults—topic, feed size (Few, Normal, A Lot, or Very Long), speech style, emoji intensity, and visual density using <strong>30 zero-token built-in preset memes</strong> (with optional top/bottom phrases or clean image-only reactions) plus optional custom SVGs.
                       </p>
                     </div>
                     <div className="prompt-actions">
@@ -355,6 +360,13 @@ export default function SocialMediaPage() {
                         }
                       >
                         Download .txt
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-paper btn-sm"
+                        onClick={() => setMemeLibraryOpen(true)}
+                      >
+                        Browse 30 Preset Memes
                       </button>
                       <button
                         type="button"
@@ -563,6 +575,7 @@ export default function SocialMediaPage() {
             onToggleRead={(postId) => toggleSetId(setReadPostIds, postId)}
             onAddReply={handleAddReply}
             onSelectTheme={handleSelectTheme}
+            onOpenMemeLibrary={() => setMemeLibraryOpen(true)}
             onBackToSetup={() => setViewMode('setup')}
             onClearFeed={handleClear}
           />
@@ -573,6 +586,12 @@ export default function SocialMediaPage() {
           <span className="micro-label">BROWSE · QUESTION · DEBATE</span>
         </footer>
       </main>
+
+      <SocialMemeLibraryModal
+        open={memeLibraryOpen}
+        onClose={() => setMemeLibraryOpen(false)}
+        onCopyMemeId={(id) => void copyText(id, `Meme ID "${id}"`, showToast)}
+      />
 
       {/* Prompt Preview Modal */}
       {previewOpen && (

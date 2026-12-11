@@ -1,5 +1,6 @@
 import type { ThemeId } from '@/types/case';
 import { esc } from '@/lib/formatters';
+import { saveGlobalTheme } from '@/lib/globalTheme';
 
 export interface ThemeDefinition {
   id: ThemeId;
@@ -61,6 +62,7 @@ export function applyTheme(
   }
 
   onThemeApplied?.(chosen.id);
+  saveGlobalTheme(chosen.id);
 
   const activeLabel = getElementById('active-theme-label');
   if (activeLabel) activeLabel.textContent = chosen.name.toUpperCase();
@@ -68,6 +70,11 @@ export function applyTheme(
   const headerSelect = getElementById('hdr-theme-select') as HTMLSelectElement | null;
   if (headerSelect && headerSelect.value !== chosen.id) {
     headerSelect.value = chosen.id;
+  }
+
+  const homeSelect = getElementById('home-theme-select') as HTMLSelectElement | null;
+  if (homeSelect && homeSelect.value !== chosen.id) {
+    homeSelect.value = chosen.id;
   }
 
   const grid = getElementById('theme-grid');

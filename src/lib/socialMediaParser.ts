@@ -1,5 +1,11 @@
-import type { SocialComment, SocialFeedDictionary, SocialPost } from '@/types/socialMedia';
+import type {
+  SocialComment,
+  SocialFeedDictionary,
+  SocialPost,
+  SocialPostMeme,
+} from '@/types/socialMedia';
 import { extractJsonString, stripCommentsAndTrailingCommas } from '@/lib/caseParser';
+import { getSocialMemeById } from '@/lib/socialMediaMemes';
 
 export interface ParsedSocialFeedResult {
   parsed: SocialFeedDictionary;
@@ -81,8 +87,8 @@ export function validateSocialFeed(
       if (!p.author_name && !p.handle) {
         errors.push(`posts[${idx}] is missing "author_name" or "handle".`);
       }
-      if (!p.body && !p.svg_graphic) {
-        errors.push(`posts[${idx}] must have "body" text or an "svg_graphic".`);
+      if (!p.body && !p.svg_graphic && !p.meme?.meme_id) {
+        errors.push(`posts[${idx}] must have "body" text, a "meme", or an "svg_graphic".`);
       }
     });
   }
@@ -110,6 +116,36 @@ function normalizeComments(comments: unknown, prefix: string): SocialComment[] {
     });
 }
 
+function normalizeMeme(raw: unknown): SocialPostMeme | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const obj = raw as Record<string, unknown>;
+  const id = String(obj.meme_id || obj.memeId || obj.id || '').trim().toLowerCase();
+  if (!id) return undefined;
+  const matched = getSocialMemeById(id);
+  const top = typeof obj.top_text === 'string'
+    ? obj.top_text.trim()
+    : typeof obj.topText === 'string'
+      ? obj.topText.trim()
+      : undefined;
+  const bottom = typeof obj.bottom_text === 'string'
+    ? obj.bottom_text.trim()
+    : typeof obj.bottomText === 'string'
+      ? obj.bottomText.trim()
+      : undefined;
+  const labels = Array.isArray(obj.labels)
+    ? obj.labels.map((x) => String(x || '').trim()).filter(Boolean)
+    : undefined;
+  const caption = typeof obj.caption === 'string' ? obj.caption.trim() : undefined;
+
+  return {
+    meme_id: matched ? matched.id : id,
+    ...(top ? { top_text: top } : {}),
+    ...(bottom ? { bottom_text: bottom } : {}),
+    ...(labels && labels.length > 0 ? { labels } : {}),
+    ...(caption ? { caption } : {}),
+  };
+}
+
 export function normalizeSocialFeed(data: SocialFeedDictionary): SocialFeedDictionary {
   const posts: SocialPost[] = (data.posts || []).map((p, idx) => {
     const id = p.id || `post_${idx + 1}`;
@@ -134,6 +170,7 @@ export function normalizeSocialFeed(data: SocialFeedDictionary): SocialFeedDicti
       timestamp: p.timestamp || `${idx + 1}h`,
       body: String(p.body || ''),
       hashtags: extractedTags,
+      meme: normalizeMeme(p.meme),
       svg_graphic: p.svg_graphic ? sanitizeInlineSvg(p.svg_graphic) : undefined,
       likes: typeof p.likes === 'number' && Number.isFinite(p.likes) ? p.likes : 0,
       retweets: typeof p.retweets === 'number' && Number.isFinite(p.retweets) ? p.retweets : 0,
@@ -194,7 +231,7 @@ export function countAllFeedComments(feed: SocialFeedDictionary): number {
 }
 
 export function countVisualSvgPosts(feed: SocialFeedDictionary): number {
-  return feed.posts.filter((p) => Boolean(p.svg_graphic)).length;
+  return feed.posts.filter((p) => Boolean(p.svg_graphic || p.meme?.meme_id)).length;
 }
 
 export function formatCompactCount(num: number): string {

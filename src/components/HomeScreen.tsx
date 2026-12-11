@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { BrandWordmark } from '@/components/BrandWordmark';
+import { THEMES } from '@/lib/themeManager';
 
 export function HomeScreen() {
   return (
     <main id="screen-home" className="home-shell">
       <header className="home-topbar">
         <BrandWordmark />
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <Link href="/career-path" className="btn btn-paper btn-sm">
             🧭 Career Path Builder
           </Link>
@@ -18,7 +19,18 @@ export function HomeScreen() {
           <Link href="/cuedeck" className="btn btn-paper btn-sm">
             🎬 CueDeck Studio
           </Link>
-          <button className="btn btn-secondary btn-sm" id="btn-open-guide">How to investigate</button>
+          <select
+            id="home-theme-select"
+            className="theme-select-compact"
+            aria-label="Color theme"
+            defaultValue="clinical-sage"
+          >
+            {THEMES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
         </div>
       </header>
 
@@ -31,6 +43,11 @@ export function HomeScreen() {
         <p className="home-lead">
           Paste any AI-generated case dictionary to hydrate a full clinical-style investigation workspace—across medicine, law, psychology, repair diagnostics, business, PR, or any analytical discipline. Nothing is saved permanently to the server.
         </p>
+        <div style={{ marginBottom: '16px' }}>
+          <button className="btn btn-paper btn-sm" id="btn-open-guide">
+            How to investigate
+          </button>
+        </div>
         <div className="home-links">
           <span>5-Slide Presentation + Check</span>
           <span>·</span>
