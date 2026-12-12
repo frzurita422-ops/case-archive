@@ -964,19 +964,21 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(18px * var(--sl-scale));
-  align-items: center;
+  align-items: stretch;
 }
 
 .sl-warmup-card {
   background: var(--sl-surface);
   border: 1.5px solid var(--sl-border);
   border-radius: 14px;
-  padding: calc(20px * var(--sl-scale)) calc(18px * var(--sl-scale));
+  padding: calc(22px * var(--sl-scale)) calc(20px * var(--sl-scale));
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  gap: calc(9px * var(--sl-scale));
+  gap: calc(10px * var(--sl-scale));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
 }
 
 .sl-warmup-orb {
@@ -1184,9 +1186,18 @@
 .sl-reading-split {
   flex: 1;
   display: grid;
-  grid-template-columns: 1.55fr 0.75fr;
+  grid-template-columns: 1.52fr 0.78fr;
   gap: calc(18px * var(--sl-scale));
-  align-items: center;
+  align-items: stretch;
+}
+
+.sl-reading-aside {
+  display: flex;
+  flex-direction: column;
+}
+
+.sl-reading-aside > * {
+  flex: 1;
 }
 
 .sl-comp-split {
@@ -1194,7 +1205,13 @@
   display: grid;
   grid-template-columns: 1.05fr 1.1fr;
   gap: calc(16px * var(--sl-scale));
-  align-items: start;
+  align-items: stretch;
+}
+
+.sl-comp-questions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .sl-passage-card {
@@ -1204,7 +1221,9 @@
   padding: calc(18px * var(--sl-scale)) calc(20px * var(--sl-scale));
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: calc(10px * var(--sl-scale));
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
 }
 
 .sl-passage-compact {
@@ -1259,6 +1278,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-evenly;
   gap: calc(12px * var(--sl-scale));
 }
 
@@ -1322,6 +1342,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-evenly;
   gap: calc(12px * var(--sl-scale));
 }
 
@@ -1431,6 +1452,10 @@
 }
 
 /* 13. Quote Reflection */
+.sl-quote-layout {
+  justify-content: space-between;
+}
+
 .sl-quote-hero {
   background: var(--sl-surface);
   border: 1.5px solid var(--sl-border);

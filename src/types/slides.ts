@@ -281,6 +281,9 @@ export interface SlideDeckMeta {
   level?: string;
   estimated_minutes?: string;
   default_decoration?: SlideDecorationId;
+  /** Fixed orientation predetermined during Step 1 interview ('landscape' | 'portrait') */
+  orientation?: SlideOrientation;
+  /** Legacy alias for orientation */
   default_orientation?: SlideOrientation;
   bilingual_mode?: string;
   /** Localized default answer badge for auto-generated exact-replica answer slides (e.g. "✅ CORRIGÉ", "✅ RESPUESTAS") */

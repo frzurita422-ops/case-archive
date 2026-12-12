@@ -26,7 +26,6 @@ interface SlideSetupViewProps {
   globalDecoration: SlideDecorationId;
   onSelectDecoration: (d: SlideDecorationId) => void;
   orientation: SlideOrientation;
-  onSelectOrientation: (o: SlideOrientation) => void;
   feedback: { kind: 'success' | 'error'; title: string; details?: string[] } | null;
   dragOver: boolean;
   onDragOver: (over: boolean) => void;
@@ -52,7 +51,6 @@ export function SlideSetupView({
   globalDecoration,
   onSelectDecoration,
   orientation,
-  onSelectOrientation,
   feedback,
   dragOver,
   onDragOver,
@@ -435,31 +433,30 @@ export function SlideSetupView({
                 </p>
               )}
 
-              {/* Orientation & Collapsible 20-Decoration Picker */}
+              {/* Locked Predetermined Orientation Readout */}
               <div
                 style={{
                   display: 'flex',
                   gap: '10px',
                   alignItems: 'center',
+                  justifyContent: 'space-between',
                   flexWrap: 'wrap',
                   marginBottom: '12px',
+                  padding: '9px 12px',
+                  borderRadius: '7px',
+                  background: 'var(--surface-paper-warm)',
+                  border: '1px solid var(--border-hairline)',
                 }}
               >
-                <span className="micro-label">ORIENTATION:</span>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${orientation === 'landscape' ? 'btn-primary' : 'btn-paper'}`}
-                  onClick={() => onSelectOrientation('landscape')}
-                >
-                  ▬ Landscape (16:9)
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${orientation === 'portrait' ? 'btn-primary' : 'btn-paper'}`}
-                  onClick={() => onSelectOrientation('portrait')}
-                >
-                  ▮ Portrait (3:4)
-                </button>
+                <span className="micro-label" style={{ color: 'var(--accent-green)' }}>
+                  🔒 LOCKED DECK FORMAT:{' '}
+                  {orientation === 'portrait'
+                    ? '▮ PORTRAIT 3:4 (680 × 907 PX · LETTER PORTRAIT)'
+                    : '▬ LANDSCAPE 16:9 (1020 × 574 PX · LETTER LANDSCAPE)'}
+                </span>
+                <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
+                  Predetermined in Step 1 interview for exact page density
+                </span>
               </div>
 
               <details className="career-theme-drawer">

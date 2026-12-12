@@ -443,8 +443,10 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
     ? rawMeta.default_decoration
     : 'botanical-sage';
 
-  const defaultOrientation =
-    rawMeta.default_orientation === 'portrait' ? 'portrait' : 'landscape';
+  const lockedOrientation =
+    rawMeta.orientation === 'portrait' || rawMeta.default_orientation === 'portrait'
+      ? 'portrait'
+      : 'landscape';
 
   const language = typeof rawMeta.language === 'string' ? rawMeta.language : 'English';
   const defaultAnswerBadge =
@@ -530,7 +532,8 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
       level: typeof rawMeta.level === 'string' ? rawMeta.level : undefined,
       estimated_minutes: typeof rawMeta.estimated_minutes === 'string' ? rawMeta.estimated_minutes : undefined,
       default_decoration: defaultDec,
-      default_orientation: defaultOrientation,
+      orientation: lockedOrientation,
+      default_orientation: lockedOrientation,
       bilingual_mode: typeof rawMeta.bilingual_mode === 'string' ? rawMeta.bilingual_mode : undefined,
       answer_badge_label: defaultAnswerBadge,
       author_note: typeof rawMeta.author_note === 'string' ? rawMeta.author_note : undefined,

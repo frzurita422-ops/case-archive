@@ -114,7 +114,11 @@ export function SlideStudio() {
         setActiveSlideIndex(
           Math.min(saved.activeSlideIndex, Math.max(0, normalized.slides.length - 1))
         );
-        setOrientation(saved.orientation);
+        setOrientation(
+          normalized.deck_meta.orientation ||
+            normalized.deck_meta.default_orientation ||
+            'landscape'
+        );
         setFontScale(saved.fontScale);
         setGlobalDecoration(saved.globalDecoration);
         setStageDisplayMode(saved.stageDisplayMode);
@@ -235,9 +239,11 @@ export function SlideStudio() {
     if (normalized.deck_meta.default_decoration) {
       setGlobalDecoration(normalized.deck_meta.default_decoration);
     }
-    if (normalized.deck_meta.default_orientation) {
-      setOrientation(normalized.deck_meta.default_orientation);
-    }
+    setOrientation(
+      normalized.deck_meta.orientation ||
+        normalized.deck_meta.default_orientation ||
+        'landscape'
+    );
     setFeedback({
       kind: 'success',
       title: `Loaded "${normalized.deck_meta.title}" — ${normalized.slides.length} slides ready.`,
@@ -253,7 +259,11 @@ export function SlideStudio() {
     setRawJson(jsonStr);
     setActiveSlideIndex(0);
     setGlobalDecoration(normalized.deck_meta.default_decoration || 'botanical-sage');
-    setOrientation(normalized.deck_meta.default_orientation || 'landscape');
+    setOrientation(
+      normalized.deck_meta.orientation ||
+        normalized.deck_meta.default_orientation ||
+        'landscape'
+    );
     setFeedback({
       kind: 'success',
       title: `Loaded built-in ${normalized.slides.length}-slide demo (with Exact-Replica Answer Slides): "${normalized.deck_meta.title}"`,
@@ -479,7 +489,6 @@ export function SlideStudio() {
           globalDecoration={globalDecoration}
           onSelectDecoration={setGlobalDecoration}
           orientation={orientation}
-          onSelectOrientation={setOrientation}
           feedback={feedback}
           dragOver={dragOver}
           onDragOver={setDragOver}
@@ -582,26 +591,27 @@ export function SlideStudio() {
           {/* Studio Workspace: Left Control Sidebar + Right Preview Stage */}
           <div className="slides-workspace no-print">
             <aside className="slides-sidebar">
-              {/* Format & Typography Controls */}
+              {/* Locked Deck Format & Font Scale Controls */}
               <div className="slides-sb-block">
-                <div className="micro-label" style={{ marginBottom: '8px' }}>
-                  PAGE ORIENTATION &amp; READABILITY
+                <div className="micro-label" style={{ marginBottom: '6px' }}>
+                  FIXED DECK FORMAT (LOCKED)
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '10px' }}>
-                  <button
-                    type="button"
-                    className={`btn btn-sm ${orientation === 'landscape' ? 'btn-primary' : 'btn-paper'}`}
-                    onClick={() => setOrientation('landscape')}
-                  >
-                    ▬ Landscape 16:9
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn btn-sm ${orientation === 'portrait' ? 'btn-primary' : 'btn-paper'}`}
-                    onClick={() => setOrientation('portrait')}
-                  >
-                    ▮ Portrait 3:4
-                  </button>
+                <div
+                  style={{
+                    padding: '7px 10px',
+                    borderRadius: '6px',
+                    background: 'var(--surface-teal)',
+                    border: '1px solid var(--border-teal)',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    color: 'var(--accent-green)',
+                    marginBottom: '12px',
+                  }}
+                >
+                  {orientation === 'portrait'
+                    ? '🔒 ▮ PORTRAIT 3:4 · 680 × 907 PX'
+                    : '🔒 ▬ LANDSCAPE 16:9 · 1020 × 574 PX'}
                 </div>
 
                 <div className="micro-label" style={{ marginBottom: '6px' }}>
@@ -834,7 +844,7 @@ export function SlideStudio() {
                   </button>
                 </div>
                 <span className="micro-label">
-                  USE ← / → KEYS · SWITCH LANDSCAPE/PORTRAIT BEFORE EXPORTING PDF
+                  USE ← / → KEYS · LOCKED TO {orientation.toUpperCase()} FOR EXACT PDF FIT
                 </span>
               </div>
 
