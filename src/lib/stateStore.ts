@@ -17,12 +17,15 @@ export interface AppState {
   completedRecords: Set<string>;
   atlasCompleted: boolean;
   forumCompleted: boolean;
+  evidenceDrawerCompleted: boolean;
   recordAnswers: Record<string, (number | null)[]>;
   recordFeedback: Record<string, MasteryFeedback>;
   atlasAnswers: (number | null)[];
   atlasFeedback: MasteryFeedback | null;
   forumAnswer: number | null;
   forumFeedback: { submitted: boolean; passed: boolean } | null;
+  evidenceDrawerAnswers: (number | null)[];
+  evidenceDrawerFeedback: MasteryFeedback | null;
   finalAnswers: (number | null)[];
   finalSubmitted: boolean;
   journalNotes: string;
@@ -48,12 +51,15 @@ export function createInitialAppState(): AppState {
     completedRecords: new Set<string>(),
     atlasCompleted: false,
     forumCompleted: false,
+    evidenceDrawerCompleted: false,
     recordAnswers: {},
     recordFeedback: {},
     atlasAnswers: [],
     atlasFeedback: null,
     forumAnswer: null,
     forumFeedback: null,
+    evidenceDrawerAnswers: [],
+    evidenceDrawerFeedback: null,
     finalAnswers: [],
     finalSubmitted: false,
     journalNotes: '',
@@ -81,12 +87,15 @@ export function resetAppProgress(state: AppState, getElementById: (id: string) =
   state.completedRecords = new Set<string>();
   state.atlasCompleted = false;
   state.forumCompleted = false;
+  state.evidenceDrawerCompleted = false;
   state.recordAnswers = {};
   state.recordFeedback = {};
   state.atlasAnswers = [];
   state.atlasFeedback = null;
   state.forumAnswer = null;
   state.forumFeedback = null;
+  state.evidenceDrawerAnswers = [];
+  state.evidenceDrawerFeedback = null;
   state.finalAnswers = [];
   state.finalSubmitted = false;
   state.journalNotes = '';
@@ -114,29 +123,39 @@ export function hasForumRequirement(state: AppState): boolean {
   );
 }
 
+export function hasEvidenceDrawerRequirement(state: AppState): boolean {
+  return Boolean(
+    state.caseData &&
+      Array.isArray(state.caseData.image_requests) &&
+      state.caseData.image_requests.length > 0
+  );
+}
+
 export function getCompletedItemCount(state: AppState): number {
   const presDone = hasPresentationRequirement(state) && state.presentationCompleted ? 1 : 0;
   const forumDone = hasForumRequirement(state) && state.forumCompleted ? 1 : 0;
+  const drawerDone = hasEvidenceDrawerRequirement(state) && state.evidenceDrawerCompleted ? 1 : 0;
   return (
     (state.clipboardInspected ? 1 : 0) +
     presDone +
     state.completedRecords.size +
     (state.atlasCompleted ? 1 : 0) +
-    forumDone
+    forumDone +
+    drawerDone
   );
 }
 
 /**
  * Total gated sections = Clipboard (1) + Presentation Deck (1 when present)
- * + Evidence Records (5 or 10) + Reference Atlas (1) + Forum Discussion (1 when present).
- * Automatically adapts to 9/9 (5 records + deck + forum), 14/14 (10 records + deck + forum),
- * or legacy JSONs without a presentation deck or forum thread.
+ * + Evidence Records (5 or 10) + Reference Atlas (1) + Forum Discussion (1 when present)
+ * + Evidence Drawer (1 when images are requested).
  */
 export function getTotalSectionCount(state: AppState): number {
   const recCount = state.caseData?.records?.length || 5;
   const presCount = state.caseData ? (hasPresentationRequirement(state) ? 1 : 0) : 1;
   const forumCount = state.caseData ? (hasForumRequirement(state) ? 1 : 0) : 1;
-  return 1 + presCount + recCount + 1 + forumCount;
+  const drawerCount = state.caseData ? (hasEvidenceDrawerRequirement(state) ? 1 : 0) : 0;
+  return 1 + presCount + recCount + 1 + forumCount + drawerCount;
 }
 
 export function getArchiveLabels(state: AppState) {
@@ -148,6 +167,7 @@ export function getArchiveLabels(state: AppState) {
     practitioner_note_title: "PRACTITIONER'S NOTE",
     atlas_title: 'Atlas',
     forum_title: 'Forum Discussion',
+    evidence_drawer_title: 'Evidence Drawer',
     journal_title: 'Working Journal',
     final_quiz_title: 'FINAL CASE ASSESSMENT',
     ...(state.caseData?.archive_meta?.labels || {}),

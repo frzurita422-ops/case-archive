@@ -1,5 +1,6 @@
 import type { CaseRecord, QuizQuestion } from '@/types/case';
 import { esc, sanitizeExplanation } from '@/lib/formatters';
+import { isTrueFalseQuestion } from '@/lib/caseParser';
 import {
   bindReadingGuideToggles,
   normalizeRecordToBlocks,
@@ -16,12 +17,14 @@ export interface MasteryFeedback {
 }
 
 export interface OpenModalPayload {
+  scopeKey?: string;
   kicker: string;
   title: string;
   provenanceLeft?: string;
   provenanceRight?: string;
   bodyHtml: string;
   footerHtml?: string;
+  showJournalAction?: boolean;
   preserveScroll?: boolean;
 }
 
@@ -78,11 +81,12 @@ export function renderSectionMasteryHtml({
         .map((q, qIdx) => {
           const chosen = answers[qIdx];
           const res = feedback?.results?.[qIdx];
+          const isTF = isTrueFalseQuestion(q);
           return `
             <div class="mcq-card">
-              <span class="micro-label">QUESTION ${String(qIdx + 1).padStart(2, '0')}</span>
+              <span class="micro-label">QUESTION ${String(qIdx + 1).padStart(2, '0')}${isTF ? ' · TRUE / FALSE' : ' · MULTIPLE CHOICE'}</span>
               <div class="mcq-question">${esc(q.question)}</div>
-              <div class="mcq-options">
+              <div class="mcq-options ${isTF ? 'mcq-options-tf' : ''}">
                 ${q.options
                   .map((opt, oIdx) => {
                     let cls = 'mcq-option';
@@ -92,9 +96,10 @@ export function renderSectionMasteryHtml({
                       else if (!isDone && chosen === oIdx && res === true) cls += ' correct';
                       else if (chosen === oIdx && res === false) cls += ' wrong';
                     }
+                    const badge = isTF ? (oIdx === 0 ? 'T' : 'F') : letters[oIdx] || String(oIdx + 1);
                     return `
                       <button type="button" class="${cls}" data-prefix="${prefix}" data-q="${qIdx}" data-o="${oIdx}" ${isDone ? 'disabled' : ''}>
-                        <span class="opt-letter">${letters[oIdx]}</span>
+                        <span class="opt-letter">${badge}</span>
                         <span>${esc(opt)}</span>
                       </button>
                     `;
@@ -105,7 +110,7 @@ export function renderSectionMasteryHtml({
                 feedback?.submitted
                   ? res
                     ? `<div class="mcq-feedback pass"><strong>Correct.</strong> ${esc(sanitizeExplanation(q.explanation || ''))}</div>`
-                    : `<div class="mcq-feedback fail"><strong>Not quite.</strong> Re-examine the record's evidence, tables, charts, code, proofs, or limitations above and try another option.</div>`
+                    : `<div class="mcq-feedback fail"><strong>Not quite.</strong> Re-examine the evidence, tables, charts, code, proofs, or limitations above and try another option.</div>`
                   : ''
               }
             </div>
@@ -227,15 +232,19 @@ export function openEvidenceRecordModal(
   `;
 
   ctx.openModal({
+    scopeKey: `record-${rec.id}`,
     kicker: `${labels.record_modal_kicker} · ${rec.number} · ${rec.category || 'EVIDENCE'}`,
     title: rec.title,
     provenanceLeft: rec.source_tag || 'Case Archive · Verified record',
-    provenanceRight: isDone ? `Status: Completed (${qCount}/${qCount})` : 'Status: Mastery quiz required',
+    provenanceRight: isDone ? `Status: Completed (${qCount}/${qCount})` : 'Status: Mastery check required',
     bodyHtml,
     preserveScroll,
+    showJournalAction: true,
     footerHtml: `
-      <button class="btn btn-secondary btn-sm" id="modal-return-btn">Return to the chart</button>
-      <button class="btn btn-primary btn-sm" id="modal-open-journal-btn">Open journal</button>
+      <div class="detail-nav-group">
+        <button class="btn btn-secondary btn-sm" id="modal-return-btn">← Back</button>
+        <button class="btn btn-paper btn-sm" id="modal-open-journal-btn">Open Journal</button>
+      </div>
     `,
   });
 

@@ -6,15 +6,23 @@ import { clearSavedSession, restoreSessionIntoState, saveSession } from '@/lib/s
 import type { ImageSlotContext } from '@/lib/imageSlots';
 import type { DictionaryLoaderContext } from '@/lib/dictionaryLoader';
 import type { WorkspaceRendererContext } from '@/lib/workspaceRenderer';
-import type { ModalControllerContext, OpenModalParams } from '@/lib/modalController';
+import type { DetailViewEntry, ModalControllerContext, OpenModalParams } from '@/lib/modalController';
 import type { EventBindingsContext } from '@/lib/eventBindings';
-import { getImagesForTarget, renderImageUploadPanel, updateLaunchButtonState } from '@/lib/imageSlots';
+import {
+  getAllCaseImages,
+  getImagesForTarget,
+  renderImageUploadPanel,
+  updateLaunchButtonState,
+} from '@/lib/imageSlots';
 import { handleParseDictionary, loadJsonFile } from '@/lib/dictionaryLoader';
 import { renderPlateCard } from '@/lib/plateRenderer';
 import { renderBriefingScreen, renderWorkspace, updateHeaderStats } from '@/lib/workspaceRenderer';
 import {
+  closeAllDetailPages,
   closeModal,
   openAtlasModal,
+  openClipboardView,
+  openEvidenceDrawerView,
   openFinalQuizModal,
   openForumModal,
   openGuideModal,
@@ -27,6 +35,8 @@ import { bindAppEvents } from '@/lib/eventBindings';
 import { sanitizeAndParseAiJson, shuffleAllCaseQuizzes, validateDictionary } from '@/lib/caseParser';
 import { copyText, downloadText, esc, targetDisplayName } from '@/lib/formatters';
 import { buildMarkdownReport, printCaseReport } from '@/lib/reportGenerator';
+import { openClipboardPage } from '@/lib/clipboardPage';
+import { openEvidenceDrawerPage } from '@/lib/evidenceDrawerPage';
 import { openEvidenceRecordModal } from '@/lib/recordModal';
 import { openReferenceAtlasModal } from '@/lib/atlasModal';
 import { openForumDiscussionModal } from '@/lib/forumModal';
@@ -51,6 +61,7 @@ export function createHomePageRuntime(
   prompts: { dictionaryGeneratorPrompt: string; tutorScreensharePrompt: string }
 ): HomePageRuntime {
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
+  let detailStack: DetailViewEntry[] = [];
 
   const showToast = (msg: string) => {
     const el = getElementById('toast');
@@ -65,8 +76,10 @@ export function createHomePageRuntime(
   const getTotalSections = () => getTotalSectionCount(state);
   const getLabels = () => getArchiveLabels(state);
   const getTargetImages = (target: string) => getImagesForTarget(state.caseData, state.uploadedImages, target);
+  const getAllImages = () => getAllCaseImages(state.caseData, state.uploadedImages);
   const persist = () => saveSession(state);
   const resetProgressState = () => {
+    detailStack = [];
     resetAppProgress(state, getElementById);
     persist();
   };
@@ -95,6 +108,7 @@ export function createHomePageRuntime(
 
   const showScreen = (name: 'home' | 'briefing' | 'workspace') => {
     state.activeScreen = name;
+    getElementById('screen-detail')?.classList.add('hidden');
     getElementById('screen-home')?.classList.toggle('hidden', name !== 'home');
     getElementById('app-header')?.classList.toggle('hidden', name === 'home');
     getElementById('screen-briefing')?.classList.toggle('hidden', name !== 'briefing');
@@ -154,9 +168,9 @@ export function createHomePageRuntime(
     getTotalSections,
     getCompletedRecordIds: () => state.completedRecords,
     isClipboardInspected: () => state.clipboardInspected,
-    isClipboardOpen: () => state.clipboardOpen,
     isAtlasCompleted: () => state.atlasCompleted,
     isForumCompleted: () => state.forumCompleted,
+    isEvidenceDrawerCompleted: () => state.evidenceDrawerCompleted,
     getNudgesRevealed: () => state.nudgesRevealed,
     getTotalAttempts: () => state.totalAttempts,
     getTotalCorrectAttempts: () => state.totalCorrectAttempts,
@@ -203,13 +217,25 @@ export function createHomePageRuntime(
 
   const modalControllerCtx: ModalControllerContext = {
     getElementById,
+    getActiveScreen: () => state.activeScreen,
+    showScreen,
+    getDetailStack: () => detailStack,
+    setDetailStack: (nextStack) => {
+      detailStack = nextStack;
+    },
     getCaseData: () => state.caseData,
     getLabels,
     getCompletedCount,
     getTotalSections,
     getCompletedRecordIds: () => state.completedRecords,
+    isClipboardInspected: () => state.clipboardInspected,
+    markClipboardInspected: () => {
+      state.clipboardInspected = true;
+      persist();
+    },
     getTargetImages,
-    getRecordAnswers: (id) => state.recordAnswers[id] || [null, null],
+    getAllCaseImages: getAllImages,
+    getRecordAnswers: (id) => state.recordAnswers[id] || [],
     setRecordAnswers: (id, ans) => {
       state.recordAnswers[id] = ans;
       persist();
@@ -251,6 +277,21 @@ export function createHomePageRuntime(
     isForumCompleted: () => state.forumCompleted,
     markForumCompleted: () => {
       state.forumCompleted = true;
+      persist();
+    },
+    getEvidenceDrawerAnswers: () => state.evidenceDrawerAnswers,
+    setEvidenceDrawerAnswers: (ans) => {
+      state.evidenceDrawerAnswers = ans;
+      persist();
+    },
+    getEvidenceDrawerFeedback: () => state.evidenceDrawerFeedback,
+    setEvidenceDrawerFeedback: (fb) => {
+      state.evidenceDrawerFeedback = fb;
+      persist();
+    },
+    isEvidenceDrawerCompleted: () => state.evidenceDrawerCompleted,
+    markEvidenceDrawerCompleted: () => {
+      state.evidenceDrawerCompleted = true;
       persist();
     },
     getJournalTab: () => state.journalTab,
@@ -303,6 +344,8 @@ export function createHomePageRuntime(
     updateHeaderStats: () => updateHeaderStats(workspaceRendererCtx),
     showToast,
     esc,
+    openClipboardPage,
+    openEvidenceDrawerPage,
     openEvidenceRecordModal,
     openReferenceAtlasModal,
     openForumDiscussionModal,
@@ -325,16 +368,6 @@ export function createHomePageRuntime(
       if (!data) clearSavedSession();
       else persist();
     },
-    isClipboardInspected: () => state.clipboardInspected,
-    setClipboardInspected: (inspected) => {
-      state.clipboardInspected = inspected;
-      persist();
-    },
-    isClipboardOpen: () => state.clipboardOpen,
-    setClipboardOpen: (open) => {
-      state.clipboardOpen = open;
-      persist();
-    },
     getTotalSections,
     getNudgesRevealed: () => state.nudgesRevealed,
     incrementNudgesRevealed: () => {
@@ -353,6 +386,8 @@ export function createHomePageRuntime(
     renderBriefingScreen: () => renderBriefingScreen(workspaceRendererCtx),
     renderWorkspace: () => renderWorkspace(workspaceRendererCtx),
     showScreen,
+    openClipboardView: () => openClipboardView(modalControllerCtx),
+    openEvidenceDrawerView: (opts) => openEvidenceDrawerView(modalControllerCtx, opts),
     openGuideModal: () => openGuideModal(modalControllerCtx),
     openPromptPreview: (title, text, filename) => openPromptPreview(title, text, filename, modalControllerCtx),
     openJournalModal: () => openJournalModal(modalControllerCtx),
@@ -360,6 +395,7 @@ export function createHomePageRuntime(
     openForumModal: (opts) => openForumModal(modalControllerCtx, opts),
     openFinalQuizModal: (opts) => openFinalQuizModal(modalControllerCtx, opts),
     closeModal: () => closeModal(modalControllerCtx),
+    closeAllDetailPages: () => closeAllDetailPages(modalControllerCtx),
     copyText,
     downloadText,
     showToast,
@@ -388,7 +424,14 @@ export function createHomePageRuntime(
       const recordMcqTotal = d.records.reduce((sum, r) => sum + (r.quiz?.length || 0), 0);
       const presMcqTotal = d.presentation?.quiz ? 1 : 0;
       const forumMcqTotal = d.forum?.quiz ? 1 : 0;
-      const totalMcqs = recordMcqTotal + presMcqTotal + forumMcqTotal + d.atlas.quiz.length + d.final_quiz.questions.length;
+      const drawerMcqTotal = d.evidence_drawer?.quiz?.length || 0;
+      const totalMcqs =
+        recordMcqTotal +
+        presMcqTotal +
+        forumMcqTotal +
+        drawerMcqTotal +
+        d.atlas.quiz.length +
+        d.final_quiz.questions.length;
       summary.innerHTML = `
         <div class="metric-cell"><span class="micro-label">DOMAIN</span><div class="metric-val">${esc(d.archive_meta?.domain || 'General')}</div></div>
         <div class="metric-cell"><span class="micro-label">RECORDS</span><div class="metric-val">${d.records.length}</div></div>

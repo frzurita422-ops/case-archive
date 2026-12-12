@@ -27,6 +27,7 @@ export interface AtlasModalContext {
   recordAttempt: (correctCount: number, totalCount: number) => void;
   openModal: (payload: OpenModalPayload) => void;
   closeModal: () => void;
+  openJournalModal: () => void;
   refreshWorkspace: () => void;
   showToast: (msg: string) => void;
 }
@@ -185,16 +186,24 @@ export function openReferenceAtlasModal(
   `;
 
   ctx.openModal({
+    scopeKey: 'atlas',
     kicker: atlas.kicker || 'COMPREHENSIVE REFERENCE ATLAS',
     title: atlas.title || labels.atlas_title,
     provenanceLeft: `${caseData.archive_meta?.domain || 'Reference'} · Conceptual guide`,
     provenanceRight: isDone ? `Status: Completed (${qCount}/${qCount})` : 'Status: Mastery quiz required',
     bodyHtml,
     preserveScroll,
-    footerHtml: `<button class="btn btn-primary btn-sm" id="modal-return-btn">Return to workspace</button>`,
+    showJournalAction: true,
+    footerHtml: `
+      <div class="detail-nav-group">
+        <button class="btn btn-secondary btn-sm" id="modal-return-btn">← Back</button>
+        <button class="btn btn-paper btn-sm" id="modal-open-journal-btn">Open Journal</button>
+      </div>
+    `,
   });
 
   ctx.getElementById('modal-return-btn')?.addEventListener('click', ctx.closeModal);
+  ctx.getElementById('modal-open-journal-btn')?.addEventListener('click', ctx.openJournalModal);
 
   bindMasteryQuizEvents(
     ctx.getElementById('modal-body'),

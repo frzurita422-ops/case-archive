@@ -49,28 +49,43 @@ function slugifyScope(text: string): string {
 
 /**
  * Inspects the live DOM to determine whether the user is inside the Investigation
- * Workspace or inside an open section modal (e.g. Record 01, Reference Atlas, Journal).
+ * Workspace or inside a dedicated full-page section (Clipboard, Record, Evidence Drawer,
+ * Reference Atlas, Forum Discussion, Working Journal, or Final Quiz).
  */
 function detectActiveSurface(): ActiveSurfaceInfo | null {
   if (typeof document === 'undefined') return null;
+
+  const crumbText =
+    document.getElementById('hdr-case-crumb')?.textContent?.trim() ||
+    document.getElementById('sb-case-title')?.textContent?.trim() ||
+    'case';
+  const caseKey = slugifyScope(crumbText);
+
+  const detailScreen = document.getElementById('screen-detail');
+  const detailArticle = document.getElementById('detail-article');
+  const detailBody = document.getElementById('modal-body');
+  if (detailScreen && !detailScreen.classList.contains('hidden') && detailArticle && detailBody) {
+    const scopeKey = detailArticle.dataset.scopeKey || '';
+    const appHeader = document.getElementById('app-header');
+    // Hide annotation bubble on Home-launched guide / prompt previews when no case is active
+    if (
+      (scopeKey === 'guide' || scopeKey.startsWith('prompt-')) &&
+      (!appHeader || appHeader.classList.contains('hidden'))
+    ) {
+      return null;
+    }
+    const pageTitle =
+      document.getElementById('modal-title')?.textContent?.trim() || 'Active Section';
+    return {
+      key: `${caseKey}::page::${slugifyScope(scopeKey || pageTitle)}`,
+      label: pageTitle,
+      container: detailBody,
+    };
+  }
+
   const workspace = document.getElementById('screen-workspace');
   if (!workspace || workspace.classList.contains('hidden')) {
     return null;
-  }
-
-  const crumbText = document.getElementById('hdr-crumb')?.textContent?.trim() || 'case';
-  const caseKey = slugifyScope(crumbText);
-
-  const modalBackdrop = document.getElementById('modal-backdrop');
-  const modalBody = document.getElementById('modal-body');
-  if (modalBackdrop && !modalBackdrop.classList.contains('hidden') && modalBody) {
-    const modalTitle =
-      document.getElementById('modal-title')?.textContent?.trim() || 'Active Section';
-    return {
-      key: `${caseKey}::modal::${slugifyScope(modalTitle)}`,
-      label: modalTitle,
-      container: modalBody,
-    };
   }
 
   return {
@@ -264,19 +279,20 @@ export function AnnotationToolkit() {
 
     const targets = [
       document.getElementById('screen-workspace'),
-      document.getElementById('modal-backdrop'),
+      document.getElementById('screen-detail'),
+      document.getElementById('detail-article'),
       document.getElementById('modal-body'),
       document.getElementById('modal-title'),
-      document.getElementById('hdr-crumb'),
+      document.getElementById('hdr-case-crumb'),
     ].filter((el): el is HTMLElement => Boolean(el));
 
     targets.forEach((el) => {
       observer.observe(el, {
         attributes: true,
-        attributeFilter: ['class'],
+        attributeFilter: ['class', 'data-scope-key'],
         childList: true,
-        subtree: el.id === 'modal-title' || el.id === 'hdr-crumb',
-        characterData: el.id === 'modal-title' || el.id === 'hdr-crumb',
+        subtree: el.id === 'modal-title' || el.id === 'hdr-case-crumb',
+        characterData: el.id === 'modal-title' || el.id === 'hdr-case-crumb',
       });
     });
 
@@ -547,13 +563,8 @@ export function AnnotationToolkit() {
   const handleQuickAddNote = () => {
     const surface = surfaceRef.current;
     if (!surface) return;
-    let visibleTop = 48;
-    if (surface.container.id === 'modal-body') {
-      visibleTop = Math.max(20, Math.round(surface.container.scrollTop + 48));
-    } else {
-      const rect = surface.container.getBoundingClientRect();
-      visibleTop = Math.max(20, Math.round(-rect.top + 88));
-    }
+    const rect = surface.container.getBoundingClientRect();
+    const visibleTop = Math.max(20, Math.round(-rect.top + 88));
     const maxX = Math.max(12, surface.container.clientWidth - 230);
     const note: StickyNote = {
       id: makeAnnotationId('note'),

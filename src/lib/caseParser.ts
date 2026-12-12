@@ -114,6 +114,16 @@ export function sanitizeAndParseAiJson(raw: string): { parsed: CaseDictionary; r
   }
 }
 
+export function isTrueFalseQuestion(q: Partial<QuizQuestion> | null | undefined): boolean {
+  if (!q) return false;
+  if (q.type === 'true_false') return true;
+  if (Array.isArray(q.options) && q.options.length === 2) {
+    const joined = q.options.map((o) => String(o || '').trim().toLowerCase()).sort().join('|');
+    if (joined === 'false|true') return true;
+  }
+  return false;
+}
+
 export function validateQuizArray(
   arr: unknown,
   minCount: number,
@@ -129,11 +139,21 @@ export function validateQuizArray(
     if (!q || typeof q.question !== 'string' || !q.question.trim()) {
       errors.push(`${contextName} question #${idx + 1} is missing "question" text.`);
     }
-    if (!Array.isArray(q.options) || q.options.length !== 4) {
-      errors.push(`${contextName} question #${idx + 1} must have exactly 4 "options".`);
-    }
-    if (typeof q.correct_index !== 'number' || q.correct_index < 0 || q.correct_index > 3) {
-      errors.push(`${contextName} question #${idx + 1} must have "correct_index" between 0 and 3.`);
+    const isTF = isTrueFalseQuestion(q);
+    if (isTF) {
+      if (!Array.isArray(q.options) || q.options.length !== 2) {
+        errors.push(`${contextName} True/False question #${idx + 1} must have 2 "options" (["True", "False"]).`);
+      }
+      if (typeof q.correct_index !== 'number' || q.correct_index < 0 || q.correct_index > 1) {
+        errors.push(`${contextName} True/False question #${idx + 1} must have "correct_index" of 0 (True) or 1 (False).`);
+      }
+    } else {
+      if (!Array.isArray(q.options) || q.options.length !== 4) {
+        errors.push(`${contextName} question #${idx + 1} must have 4 "options" (or 2 options for True/False).`);
+      }
+      if (typeof q.correct_index !== 'number' || q.correct_index < 0 || q.correct_index > 3) {
+        errors.push(`${contextName} question #${idx + 1} must have "correct_index" between 0 and 3.`);
+      }
     }
   });
 }
@@ -174,6 +194,10 @@ export function validateDictionary(data: Partial<CaseDictionary> | null | undefi
     errors.push('"image_requests" must be an array when provided.');
   }
 
+  if (data.evidence_drawer?.quiz && data.evidence_drawer.quiz.length > 0) {
+    validateQuizArray(data.evidence_drawer.quiz, 1, 'evidence_drawer.quiz', errors);
+  }
+
   if (data.presentation) {
     if (!Array.isArray(data.presentation.slides) || data.presentation.slides.length < 1) {
       errors.push('"presentation.slides" must contain at least 1 slide (5 recommended).');
@@ -210,6 +234,14 @@ export function shuffleAllCaseQuizzes(data: CaseDictionary) {
     if (!Array.isArray(questions)) return;
     questions.forEach((q) => {
       if (!q || !Array.isArray(q.options) || q.options.length < 2) return;
+      // Keep True/False always ordered as ["True", "False"] (never scramble to False/True)
+      if (isTrueFalseQuestion(q)) {
+        q.type = 'true_false';
+        const correctText = String(q.options[q.correct_index] || '').trim().toLowerCase();
+        q.options = ['True', 'False'];
+        q.correct_index = correctText === 'false' ? 1 : 0;
+        return;
+      }
       const correctIdx = typeof q.correct_index === 'number' ? q.correct_index : 0;
       const paired = q.options.map((text, idx) => ({
         text,
@@ -236,6 +268,9 @@ export function shuffleAllCaseQuizzes(data: CaseDictionary) {
   }
   if (data.forum?.quiz) {
     shuffleList([data.forum.quiz]);
+  }
+  if (data.evidence_drawer?.quiz) {
+    shuffleList(data.evidence_drawer.quiz);
   }
   if (Array.isArray(data.records)) {
     data.records.forEach((r) => shuffleList(r.quiz));

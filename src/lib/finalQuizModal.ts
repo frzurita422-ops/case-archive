@@ -45,8 +45,10 @@ export function openFinalAssessmentModal(
   if (ctx.getCompletedCount() < totalSections) {
     const presLabel = caseData.presentation?.quiz ? ' + Concept Presentation' : '';
     const forumLabel = caseData.forum?.quiz ? ' + Forum Discussion' : '';
+    const drawerLabel =
+      (caseData.image_requests?.length || 0) > 0 ? ' + Evidence Drawer' : '';
     ctx.showToast(
-      `Complete all ${totalSections} sections (Clipboard${presLabel} + ${totalRecords} Records + Atlas${forumLabel}) first.`
+      `Complete all ${totalSections} sections (Clipboard${presLabel} + ${totalRecords} Records + Atlas${forumLabel}${drawerLabel}) first.`
     );
     return;
   }
@@ -107,20 +109,34 @@ export function openFinalAssessmentModal(
         `;
       })
       .join('')}
+    ${
+      !submitted
+        ? `
+          <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary" id="fq-submit" ${answeredCount < totalQ ? 'disabled' : ''}>
+              Submit Final Quiz (${answeredCount}/${totalQ})
+            </button>
+          </div>
+        `
+        : ''
+    }
   `;
 
   ctx.openModal({
+    scopeKey: 'final-quiz',
     kicker: fq.subtitle || 'FINAL CASE ASSESSMENT',
     title: fq.title || ctx.getLabels().final_quiz_title,
     provenanceLeft: `${totalSections}/${totalSections} sections completed`,
     provenanceRight: submitted ? `Score: ${score} / ${totalQ}` : `${answeredCount} of ${totalQ} answered`,
     bodyHtml,
     preserveScroll,
-    footerHtml: `<button class="btn btn-secondary btn-sm" id="fq-review-journal">Review journal</button>${
-      submitted
-        ? `<button class="btn btn-primary btn-sm" id="fq-close-done">Return to workspace</button>`
-        : `<button class="btn btn-primary btn-sm" id="fq-submit" ${answeredCount < totalQ ? 'disabled' : ''}>Submit Final Quiz (${answeredCount}/${totalQ})</button>`
-    }`,
+    showJournalAction: true,
+    footerHtml: `
+      <div class="detail-nav-group">
+        <button class="btn btn-secondary btn-sm" id="fq-close-done">← Back</button>
+        <button class="btn btn-paper btn-sm" id="fq-review-journal">Open Journal</button>
+      </div>
+    `,
   });
 
   ctx.getElementById('fq-review-journal')?.addEventListener('click', ctx.openJournalModal);

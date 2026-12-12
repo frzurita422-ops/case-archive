@@ -14,15 +14,18 @@ export interface ForumModalContext {
   markCompleted: () => void;
   recordAttempt: (correctCount: number, totalCount: number) => void;
   openModal: (params: {
+    scopeKey?: string;
     kicker: string;
     title: string;
     provenanceLeft?: string;
     provenanceRight?: string;
     bodyHtml: string;
     footerHtml?: string;
+    showJournalAction?: boolean;
     preserveScroll?: boolean;
   }) => void;
   closeModal: () => void;
+  openJournalModal: () => void;
   refreshWorkspace: () => void;
   showToast: (msg: string) => void;
 }
@@ -188,16 +191,25 @@ export function openForumDiscussionModal(
   `;
 
   ctx.openModal({
+    scopeKey: 'forum',
     kicker: forum.kicker || 'PEER DISCUSSION THREAD',
     title: forum.title || ctx.getLabels().forum_title || 'Forum Discussion',
     provenanceLeft: forum.subtitle || `${totalComments} threaded replies`,
     provenanceRight: completed ? 'Completed (1/1)' : '1 comprehension question required',
     bodyHtml: `${opHtml}${threadHtml}${quizHtml}`,
     preserveScroll,
-    footerHtml: `<span class="micro-label">WEIGH EACH ARGUMENT AGAINST THE EVIDENCE RECORDS</span><button class="btn btn-secondary btn-sm" id="modal-done-btn">Return to workspace</button>`,
+    showJournalAction: true,
+    footerHtml: `
+      <div class="detail-nav-group">
+        <button class="btn btn-secondary btn-sm" id="modal-done-btn">← Back</button>
+        <button class="btn btn-paper btn-sm" id="modal-open-journal-btn">Open Journal</button>
+      </div>
+      <span class="micro-label">WEIGH EACH ARGUMENT AGAINST THE EVIDENCE RECORDS</span>
+    `,
   });
 
   ctx.getElementById('modal-done-btn')?.addEventListener('click', ctx.closeModal);
+  ctx.getElementById('modal-open-journal-btn')?.addEventListener('click', ctx.openJournalModal);
 
   const bodyEl = ctx.getElementById('modal-body');
   if (bodyEl && !completed) {

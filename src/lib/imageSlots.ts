@@ -16,14 +16,54 @@ export interface ImageSlotContext {
   showToast: (msg: string) => void;
 }
 
+function extractRecordOrdinal(value: string): number | null {
+  const s = String(value || '').trim().toLowerCase();
+  const match = s.match(/^(?:record|rec|evidence|case|doc)[_\s-]*0*(\d+)$|^0*(\d+)$/);
+  if (!match) return null;
+  const num = Number(match[1] ?? match[2]);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
+
 export function getImagesForTarget(
   caseData: CaseDictionary | null,
   uploadedImages: Record<string, UploadedImageItem>,
   target: string
 ): Array<ImageRequest & { file: UploadedImageItem | null }> {
-  return (caseData?.image_requests || [])
-    .filter((r) => r.target === target)
+  const reqs = caseData?.image_requests || [];
+  const normTarget = String(target || '').trim().toLowerCase();
+
+  // Resolve record ordinal if target matches one of caseData.records (by id or number)
+  let targetOrdinal = extractRecordOrdinal(normTarget);
+  if (caseData?.records) {
+    const idx = caseData.records.findIndex(
+      (r) => String(r.id || '').trim().toLowerCase() === normTarget
+    );
+    if (idx !== -1) {
+      targetOrdinal = Number(caseData.records[idx].number) || idx + 1;
+    }
+  }
+
+  return reqs
+    .filter((r) => {
+      const reqTarget = String(r.target || '').trim().toLowerCase();
+      if (reqTarget === normTarget) return true;
+      if (targetOrdinal !== null) {
+        const reqOrd = extractRecordOrdinal(reqTarget);
+        if (reqOrd !== null && reqOrd === targetOrdinal) return true;
+      }
+      return false;
+    })
     .map((r) => ({ ...r, file: uploadedImages[r.id] || null }));
+}
+
+export function getAllCaseImages(
+  caseData: CaseDictionary | null,
+  uploadedImages: Record<string, UploadedImageItem>
+): Array<ImageRequest & { file: UploadedImageItem | null }> {
+  return (caseData?.image_requests || []).map((r) => ({
+    ...r,
+    file: uploadedImages[r.id] || null,
+  }));
 }
 
 export function updateLaunchButtonState(ctx: ImageSlotContext): void {

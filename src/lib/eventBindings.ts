@@ -5,10 +5,6 @@ export interface EventBindingsContext {
   getElementById: (id: string) => HTMLElement | null;
   getCaseData: () => CaseDictionary | null;
   setCaseData: (data: CaseDictionary | null) => void;
-  isClipboardInspected: () => boolean;
-  setClipboardInspected: (inspected: boolean) => void;
-  isClipboardOpen: () => boolean;
-  setClipboardOpen: (open: boolean) => void;
   getTotalSections: () => number;
   getNudgesRevealed: () => number;
   incrementNudgesRevealed: () => void;
@@ -21,6 +17,8 @@ export interface EventBindingsContext {
   renderBriefingScreen: () => void;
   renderWorkspace: () => void;
   showScreen: (name: 'home' | 'briefing' | 'workspace') => void;
+  openClipboardView: () => void;
+  openEvidenceDrawerView: (opts?: { preserveScroll?: boolean }) => void;
   openGuideModal: () => void;
   openPromptPreview: (title: string, text: string, filename: string) => void;
   openJournalModal: () => void;
@@ -28,6 +26,7 @@ export interface EventBindingsContext {
   openForumModal: (opts?: { preserveScroll?: boolean }) => void;
   openFinalQuizModal: (opts?: { preserveScroll?: boolean }) => void;
   closeModal: () => void;
+  closeAllDetailPages: () => void;
   copyText: (text: string, label: string, onToast: (msg: string) => void) => void;
   downloadText: (filename: string, text: string, onToast: (msg: string) => void) => void;
   showToast: (msg: string) => void;
@@ -167,7 +166,7 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
   $('btn-return-home')?.addEventListener(
     'click',
     () => {
-      ctx.closeModal();
+      ctx.closeAllDetailPages();
       ctx.showScreen('home');
     },
     { signal }
@@ -175,25 +174,13 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
   $('btn-new-case')?.addEventListener(
     'click',
     () => {
-      ctx.closeModal();
+      ctx.closeAllDetailPages();
       ctx.showScreen('home');
     },
     { signal }
   );
 
-  $('btn-toggle-clipboard')?.addEventListener(
-    'click',
-    () => {
-      const nextOpen = !ctx.isClipboardOpen();
-      ctx.setClipboardOpen(nextOpen);
-      if (nextOpen && !ctx.isClipboardInspected()) {
-        ctx.setClipboardInspected(true);
-        showToast(`Case clipboard inspected (1/${ctx.getTotalSections()}).`);
-      }
-      ctx.renderWorkspace();
-    },
-    { signal }
-  );
+  $('btn-toggle-clipboard')?.addEventListener('click', ctx.openClipboardView, { signal });
 
   $('btn-sidebar-nudge')?.addEventListener(
     'click',
@@ -212,12 +199,11 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
   $('dock-journal')?.addEventListener('click', ctx.openJournalModal, { signal });
   $('dock-atlas')?.addEventListener('click', () => ctx.openAtlasModal(), { signal });
   $('dock-forum')?.addEventListener('click', () => ctx.openForumModal(), { signal });
+  $('dock-evidence-drawer')?.addEventListener('click', () => ctx.openEvidenceDrawerView(), { signal });
   $('dock-final-quiz')?.addEventListener('click', () => ctx.openFinalQuizModal(), { signal });
 
-  $('modal-close-btn')?.addEventListener('click', ctx.closeModal, { signal });
-  $('modal-backdrop')?.addEventListener('click', (e) => e.target === $('modal-backdrop') && ctx.closeModal(), {
-    signal,
-  });
+  $('detail-top-back-btn')?.addEventListener('click', ctx.closeModal, { signal });
+  $('detail-top-journal-btn')?.addEventListener('click', ctx.openJournalModal, { signal });
   $('lightbox-close')?.addEventListener('click', () => $('lightbox')?.classList.add('hidden'), { signal });
   $('lightbox')?.addEventListener('click', (e) => e.target === $('lightbox') && $('lightbox')?.classList.add('hidden'), {
     signal,
@@ -225,11 +211,11 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
 
   const handleKeyDown = (e: KeyboardEvent) => {
     const lb = $('lightbox');
-    const mb = $('modal-backdrop');
+    const detail = $('screen-detail');
     const ws = $('screen-workspace');
     if (e.key === 'Escape') {
       if (lb && !lb.classList.contains('hidden')) lb.classList.add('hidden');
-      else if (mb && !mb.classList.contains('hidden')) ctx.closeModal();
+      else if (detail && !detail.classList.contains('hidden')) ctx.closeModal();
       return;
     }
     const tag = document.activeElement?.tagName;
@@ -237,6 +223,9 @@ export function bindAppEvents(ctx: EventBindingsContext): () => void {
     if (e.key.toLowerCase() === 'j') ctx.openJournalModal();
     if (e.key.toLowerCase() === 'g') ctx.openAtlasModal();
     if (e.key.toLowerCase() === 'f') ctx.openForumModal();
+    if (e.key.toLowerCase() === 'e' && (ctx.getCaseData()?.image_requests?.length || 0) > 0) {
+      ctx.openEvidenceDrawerView();
+    }
   };
 
   document.addEventListener('keydown', handleKeyDown, { signal });

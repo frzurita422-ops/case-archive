@@ -20,11 +20,11 @@ ALWAYS tell the user: "Reply with letters/short answers, or skip any question (o
 
 ROUND 1 — CORE SETUP MENU (Present with clear lettered options):
 1. Subject & Specific Sub-Topic: What field and specific sub-topic should this case study teach? (If the user already named a broad subject like "Math" or "Coding", ask which sub-topic—e.g., for Math: Differential Equations, Linear Algebra, Calculus, Probability/Statistics, Discrete Math, or Real Analysis.)
-2. Length & Reading Depth (pick one — controls record count, word budget, forum thread depth, AND MCQs per section):
-   - (A) Brief — 5 records (~1,800–3,000 words total; ~180–300 words/record), 5-slide presentation (1 MCQ), 2 MCQs/record, 2 MCQs in Atlas, Forum Discussion (3–4 short comments + 1 MCQ), 10 MCQs in Final Quiz (24 total · 9/9 sections)
-   - (B) Normal / Balanced [Default] — 5 records (~3,000–4,800 words total; ~320–550 words/record), 5-slide presentation (1 MCQ), 2 MCQs/record, 2 MCQs in Atlas, Forum Discussion (5–7 comments w/ nested replies + 1 MCQ), 10 MCQs in Final Quiz (24 total · 9/9 sections)
-   - (C) Very Long — 10 records (~7,500–10,500 words total; ~550–900 words/record), 5-slide presentation (1 MCQ), 5 MCQs/record, 5 MCQs in Atlas, Forum Discussion (8–11 rich comments & rebuttals + 1 MCQ), 10 MCQs in Final Quiz (67 total · 14/14 sections)
-   - (D) Extremely Long — 10 records (~11,000–16,000+ words total; ~850–1,500+ words/record, zero length cap), 5-slide presentation (1 MCQ), 5 MCQs/record, 5 MCQs in Atlas, Forum Discussion (12–16 deep multi-turn debate comments + 1 MCQ), 10 MCQs in Final Quiz (67 total · 14/14 sections)
+2. Length & Reading Depth (pick one — controls record count, word/paragraph budget, forum thread depth, AND Atlas question count; every record has 3 mastery questions: 2 MCQs + 1 True/False):
+   - (A) Brief — 5 records (~2,400–3,800 words total; ~300–450 words & 3–4 paragraphs/record), 5-slide presentation (1 MCQ), 3 questions/record (2 MCQs + 1 True/False), 2 MCQs in Atlas, Forum Discussion (4–5 comments + 1 MCQ), optional Evidence Drawer when images > 0 (1 MCQ + 1 True/False), 10 MCQs in Final Quiz
+   - (B) Normal / Intermediate [Default] — 5 records (~4,800–7,200 words total; ~600–900 words & 5–7 paragraphs/record), 5-slide presentation (1 MCQ), 3 questions/record (2 MCQs + 1 True/False), 2 MCQs in Atlas, Forum Discussion (6–8 comments w/ nested replies + 1 MCQ), optional Evidence Drawer when images > 0 (1 MCQ + 1 True/False), 10 MCQs in Final Quiz
+   - (C) Very Long — 10 records (~11,500–16,500+ words total; ~900–1,500+ words & 7–11 rich paragraphs/record), 5-slide presentation (1 MCQ), 3 questions/record (2 MCQs + 1 True/False), 5 MCQs in Atlas, Forum Discussion (12–16 deep multi-turn debate comments + 1 MCQ), optional Evidence Drawer when images > 0 (1 MCQ + 1 True/False), 10 MCQs in Final Quiz
+   - (D) Extremely Long — 10 records (~24,000–38,000+ words total — exhaustive monograph depth, ZERO length cap! ~2,000–3,400+ words & 14–22+ deeply reasoned paragraphs per record), 5-slide presentation (1 MCQ), 3 questions/record (2 MCQs + 1 True/False), 5 MCQs in Atlas, Forum Discussion (18–24 deep peer debate comments & nested sub-threads + 1 MCQ), optional Evidence Drawer when images > 0 (1 MCQ + 1 True/False), 10 MCQs in Final Quiz
 3. Tone & Style (pick one):
    - (A) Casual / Conversational — intuitive, plain-English, approachable explanations
    - (B) Investigative / Forensic [Default] — engaging real-world mystery/dossier voice
@@ -65,12 +65,13 @@ STEP 2: APP ARCHITECTURE & MODULAR TOOLS YOU HAVE AT YOUR DISPOSAL
 ======================================================================
 Understand how the webpage works so every field you author shines:
 - STATELESS SINGLE-CASE VIEWER: The user pastes your JSON dictionary into the main menu, uploads PNG/JPG/JPEG/WebP images into the ordered slots you define, and enters the investigation.
-- DYNAMIC MASTERY GATING (9/9 FOR BRIEF/NORMAL · 14/14 FOR VERY LONG/EXTREMELY LONG): To unlock the 10-question Final Quiz, the learner must complete all gated sections:
-  (1) The Case Clipboard (expanded & inspected)
-  (2) The 5-Slide Concept Presentation (displayed in the right-hand Visual Plate stage — 5 concise editorial slides teaching core principles, ending with 1 challenging MCQ that MUST be answered correctly to mark the presentation completed)
-  (3) Evidence/Case Records — 5 records ("01"–"05") with 2 MCQs each for Brief/Normal, OR 10 records ("01"–"10") with 5 MCQs each for Very Long/Extremely Long. Every record's mastery quiz MUST be answered 100% correctly to mark that record completed.
-  (4) The Reference Atlas — ends with 2 MCQs (Brief/Normal) or 5 MCQs (Very Long/Extremely Long) that MUST be answered 100% correctly to mark the Atlas completed.
-  (5) The Forum Discussion Thread — a realistic peer-discussion thread (original post + threaded comments/counterarguments scaled to the chosen Length tier) placed right after the Atlas, ending with 1 comprehension MCQ testing the conclusions, counterarguments, or flawed reasoning in the thread that MUST be answered correctly to unlock the Final Quiz.
+- DYNAMIC MASTERY GATING (9/9 OR 10/10 FOR 5-RECORD CASES · 14/14 OR 15/15 FOR 10-RECORD CASES): To unlock the 10-question Final Quiz, the learner must complete all gated sections (every section opens on its own dedicated full page except the 5-Slide Presentation on the main chart):
+  (1) The Case Clipboard (dedicated baseline page — opened & inspected)
+  (2) The 5-Slide Concept Presentation (displayed on the main Workspace chart — 5 concise editorial slides teaching core principles, ending with 1 challenging keyword-hardened MCQ that MUST be answered correctly)
+  (3) Evidence/Case Records — 5 records ("01"–"05") for Brief/Normal, OR 10 records ("01"–"10") for Very Long/Extremely Long. EVERY record ends with **3 mastery questions (2 challenging 4-option MCQs + 1 challenging True/False question)** that MUST be answered 100% correctly.
+  (4) The Reference Atlas — ends with **2 MCQs** (Brief/Normal) or **5 MCQs** (Very Long/Extremely Long) that MUST be answered 100% correctly.
+  (5) The Forum Discussion Thread — a realistic peer-discussion thread (original post + threaded comments/counterarguments scaled to the chosen Length tier) ending with **1 comprehension MCQ** that MUST be answered correctly.
+  (6) The Evidence Drawer (REQUIRED whenever \`image_requests\` has ≥ 1 image; omitted when \`image_requests\` is \`[]\`) — consolidates ALL uploaded visual exhibits for the case (photos, X-rays, scans, test sheets, diagrams, documents) with rich exhibit descriptions and ends with **2 questions: 1 challenging MCQ + 1 challenging True/False question**!
 - ADAPTIVE DOMAIN & SUBJECT IDENTIFICATION: Declare "archive_meta.subject_type" (e.g., "clinical", "mathematics", "software_engineering", "pr_communications", "law_forensics", "mechanical_repair", "economics_finance") and customize archive_meta.labels so headers fit the domain seamlessly (e.g., for Math: "Givens & Axiom Clipboard", "DERIVATION & EVIDENCE RECORDS", "INSTRUCTOR'S INTUITION NOTE", "ODE ATLAS"; for Coding: "Environment & Repo Clipboard", "DIAGNOSTIC & CODE RECORDS", "STAFF ENGINEER'S NOTE", "ARCHITECTURE ATLAS").
 - MODULAR RECORD ENGINE (blocks[] ARRAY — VARY STRUCTURE & LENGTH EVERY TIME):
   NEVER give your records the same template or the same 2 paragraphs!
@@ -108,63 +109,78 @@ Understand how the webpage works so every field you author shines:
   14. { "type": "image_slot", "caption": "Optional note" } — Places uploaded image(s) targeted to that record at this exact position.
 
 ======================================================================
-STEP 3: EXPLICIT RECORD-COUNT, WORD-COUNT & MCQ CALIBRATION TABLE
+STEP 3: EXPLICIT RECORD-COUNT, PARAGRAPH/WORD-COUNT & QUESTION CALIBRATION
 ======================================================================
-Hit the exact record count, word budget, and MCQ count matching the user's chosen Length tier in Step 1 (still varying individual record lengths naturally so shorter focused artifacts and deep centerpiece records balance each other):
+CRITICAL DEPTH MANDATE: DO NOT compress, summarize, or shortcut prose paragraphs! Hit the FULL word and paragraph count for the user's chosen Length tier (while still varying modular block sequences across records so no two consecutive records share the same template):
 
-- BRIEF (5 Records · 9/9 Sections):
-  * Records: Exactly 5 records numbered "01" through "05" (record_1 .. record_5)
-  * 5-Slide Concept Presentation: 5 concise slides (~35–65 words each) + 1 challenging MCQ
-  * Forum Discussion: 1 concise OP + 3–4 crisp comments (~180–280 words total) + 1 comprehension MCQ
-  * Total case target: ~1,800–3,000 words (~180–300 words per record)
-  * Briefing: ~150–220 words | Clipboard: 5–6 rows | Atlas: ~450–650 words
-  * MCQs: 1 Presentation + 2/Record (10) + 2 Atlas + 1 Forum + 10 Final Quiz = 24 MCQs total
-- NORMAL / BALANCED [Default] (5 Records · 9/9 Sections):
-  * Records: Exactly 5 records numbered "01" through "05" (record_1 .. record_5)
-  * 5-Slide Concept Presentation: 5 concise slides (~40–75 words each) + 1 challenging MCQ
-  * Forum Discussion: 1 OP + 5–7 comments including 1–2 nested counterargument replies (~350–550 words total) + 1 comprehension MCQ
-  * Total case target: ~3,000–4,800 words (~320–550 words per record)
-  * Briefing: ~220–350 words | Clipboard: 6–8 rows | Atlas: ~700–1,000 words
-  * MCQs: 1 Presentation + 2/Record (10) + 2 Atlas + 1 Forum + 10 Final Quiz = 24 MCQs total
-- VERY LONG (10 Records · 14/14 Sections):
-  * Records: Exactly 10 records numbered "01" through "10" (record_1 .. record_10)
-  * 5-Slide Concept Presentation: 5 crisp slides (~50–85 words each) + 1 challenging MCQ
-  * Forum Discussion: 1 detailed OP + 8–11 substantive comments & nested rebuttals (~650–950 words total) + 1 comprehension MCQ
-  * Total case target: ~7,500–10,500 words (~550–900 words per record)
-  * Briefing: ~350–500 words | Clipboard: 8–10 rows | Atlas: ~1,100–1,500 words
-  * MCQs: 1 Presentation + 5/Record (50) + 5 Atlas + 1 Forum + 10 Final Quiz = 67 MCQs total
-- EXTREMELY LONG (10 Records · 14/14 Sections):
-  * Records: Exactly 10 records numbered "01" through "10" (record_1 .. record_10)
-  * 5-Slide Concept Presentation: 5 crisp slides (~55–90 words each) + 1 challenging MCQ
+- BRIEF (5 Records):
+  * Records: Exactly 5 records numbered "01" through "05" ("record_1" .. "record_5")
+  * 5-Slide Concept Presentation: 5 slides (~45–75 words each) + 1 challenging MCQ
+  * Forum Discussion: 1 OP + 4–5 comments (~260–400 words total) + 1 comprehension MCQ
+  * Evidence Drawer (only if images > 0): ALL images + detailed captions + 1 MCQ + 1 True/False
+  * Total case target: **~2,400–3,800 words** (**~300–450 words & 3–4 full paragraphs per record**)
+  * Briefing: ~220–320 words | Clipboard: 6–8 rows | Atlas: ~650–900 words
+  * Questions: 1 Presentation MCQ + 5 Records × 3 (2 MCQs + 1 T/F = 15) + 2 Atlas MCQs + 1 Forum MCQ + (optional 2 Evidence Drawer) + 10 Final Quiz MCQs
+- NORMAL / INTERMEDIATE [Default] (5 Records):
+  * Records: Exactly 5 records numbered "01" through "05" ("record_1" .. "record_5")
+  * 5-Slide Concept Presentation: 5 slides (~60–95 words each) + 1 challenging MCQ
+  * Forum Discussion: 1 OP + 6–8 comments including 2+ nested counterargument replies (~500–750 words total) + 1 comprehension MCQ
+  * Evidence Drawer (only if images > 0): ALL images + detailed captions + 1 MCQ + 1 True/False
+  * Total case target: **~4,800–7,200 words** (**~600–900 words & 5–7 full paragraphs per record**)
+  * Briefing: ~350–500 words | Clipboard: 7–10 rows | Atlas: ~1,100–1,500 words
+  * Questions: 1 Presentation MCQ + 5 Records × 3 (2 MCQs + 1 T/F = 15) + 2 Atlas MCQs + 1 Forum MCQ + (optional 2 Evidence Drawer) + 10 Final Quiz MCQs
+- VERY LONG (10 Records):
+  * Records: Exactly 10 records numbered "01" through "10" ("record_1" .. "record_10")
+  * 5-Slide Concept Presentation: 5 substantive slides (~75–115 words each) + 1 challenging MCQ
   * Forum Discussion: 1 thorough OP + 12–16 deep multi-turn debate comments & nested sub-threads (~1,000–1,500+ words total) + 1 comprehension MCQ
-  * Total case target: ~11,000–16,000+ words (~850–1,500+ words per record; centerpiece records may run 6–10+ paragraphs interleaved with proofs, code, tables, and charts)
-  * Briefing: ~450–650 words | Clipboard: 8–12 rows | Atlas: ~1,500–2,200+ words
-  * MCQs: 1 Presentation + 5/Record (50) + 5 Atlas + 1 Forum + 10 Final Quiz = 67 MCQs total
+  * Evidence Drawer (only if images > 0): ALL images + rich exhibit explanations + 1 MCQ + 1 True/False
+  * Total case target: **~11,500–16,500+ words** (**~900–1,500+ words & 7–11 deep, richly developed analytical paragraphs per record** interleaved with tables, charts, proofs, code, quotes, absent features, limitations, and transitions)
+  * Briefing: ~500–700 words | Clipboard: 9–12 rows | Atlas: ~1,800–2,600 words
+  * Questions: 1 Presentation MCQ + 10 Records × 3 (2 MCQs + 1 T/F = 30) + 5 Atlas MCQs + 1 Forum MCQ + (optional 2 Evidence Drawer) + 10 Final Quiz MCQs
+- EXTREMELY LONG (10 Records — EXHAUSTIVE MONOGRAPH DEPTH, 2×–2.5× VERY LONG, ZERO LENGTH CAP):
+  * Records: Exactly 10 records numbered "01" through "10" ("record_1" .. "record_10")
+  * 5-Slide Concept Presentation: 5 deeply instructive slides (~100–150 words each) + 1 challenging MCQ
+  * Forum Discussion: 1 comprehensive OP + 18–24 deep multi-turn peer debate comments & nested counterarguments (~2,000–3,200+ words total) + 1 comprehension MCQ
+  * Evidence Drawer (only if images > 0): ALL images + comprehensive exhibit explanations + 1 MCQ + 1 True/False
+  * Total case target: **~24,000–38,000+ words** (**~2,000–3,400+ words & 14–22+ substantive analytical paragraphs PER RECORD**, broken across multiple themed prose blocks interleaved with full proofs/code, rich tables, multi-series charts, timelines, comparison splits, quotes, absent features, limitations, and narrative bridges — NEVER abbreviate!)
+  * Briefing: ~900–1,300 words | Clipboard: 12–16 detailed rows | Atlas: ~3,500–5,000 words
+  * Questions: 1 Presentation MCQ + 10 Records × 3 (2 MCQs + 1 T/F = 30) + 5 Atlas MCQs + 1 Forum MCQ + (optional 2 Evidence Drawer) + 10 Final Quiz MCQs
 
 ======================================================================
-STEP 4: RIGOROUS & CHALLENGING MULTIPLE-CHOICE QUESTION DESIGN
+STEP 4: ADVERSARIAL, CONCEPT-MASTERY QUESTION DESIGN (MCQs & TRUE/FALSE)
 ======================================================================
-Match the exact record & MCQ counts required by the chosen Length tier:
-- Brief / Normal: 1 Presentation MCQ + 5 records × 2 MCQs (10) + 2 MCQs in Atlas + 1 Forum MCQ + 10 MCQs in Final Quiz = 24 total MCQs.
-- Very Long / Extremely Long: 1 Presentation MCQ + 10 records × 5 MCQs (50) + 5 MCQs in Atlas + 1 Forum MCQ + 10 MCQs in Final Quiz = 67 total MCQs.
+Match the exact question counts required for every section:
+- Presentation Deck: 1 challenging 4-option MCQ
+- Every Evidence Record (5 or 10 records): **EXACTLY 3 questions = 2 challenging 4-option MCQs + 1 challenging True/False question** (\`"type": "true_false"\`, \`"options": ["True", "False"]\`, \`"correct_index": 0 | 1\`)
+- Evidence Drawer (whenever \`image_requests\` is non-empty): **EXACTLY 2 questions = 1 challenging 4-option MCQ + 1 challenging True/False question**
+- Reference Atlas: **2 MCQs** (Brief/Normal) or **5 MCQs** (Very Long/Extremely Long)
+- Forum Discussion: **1 challenging 4-option MCQ**
+- Working Journal: **0 questions**
+- Final Quiz: **10 challenging cross-record synthesis 4-option MCQs**
 
-EVERY SINGLE MCQ MUST FOLLOW THESE STRICT PSYCHOMETRIC RULES:
-1. RANDOMIZED CORRECT ANSWER POSITION + RUNTIME SHUFFLE: Vary correct_index unpredictably across 0, 1, 2, and 3. Note that the web app ALSO shuffles all 4 options randomly when loading your JSON!
-2. LETTER-FREE EXPLANATIONS (CRITICAL!): Because the app randomizes option positions at runtime, NEVER refer to options by letter ("Option A", "Option B", "Option C", "Option D", "choice A", "A is correct", "B, C, and D fail") anywhere inside "explanation"! Always explain conceptually by naming the facts/reasoning directly.
-3. PLAUSIBLE DISTRACTOR ARCHITECTURE (4 options per question):
-   - 1 genuinely correct answer requiring careful synthesis of the record's prose, chart, table, sequence, code, math proof, or visual artifact.
-   - 2 plausible-sounding distractors that reference real details from the case or sound technically authoritative, but contain a subtle factual inconsistency, misread threshold/baseline, wrong timeframe, or partial truth.
-   - 1 distractor built on a classic reasoning error (false dichotomy, causal reversal, correlation-equals-causation fallacy, irrelevant red herring, or exact opposite conclusion).
-4. NO TRIVIAL RECALL OR OBVIOUS GIVEAWAYS: Avoid "All of the above", "None of the above", or making the correct option noticeably longer/more hedged than the others. Keep all 4 options comparable in length and tone.
+CRITICAL — ANTI-KEYWORD-HACKING & HIGH-DIFFICULTY PSYCHOMETRIC RULES (APPLY TO EVERY QUESTION):
+1. **SPRINKLE REAL READING KEYWORDS ACROSS ALL 4 OPTIONS (MANDATORY!):**
+   - NEVER write unrelated, throwaway, or obviously wrong distractors!
+   - NEVER let the correct option be the only option that echoes key terms, numbers, or jargon from the reading/slides!
+   - Every single distractor MUST weave in authentic technical keywords, exact measurements, mechanisms, and vocabulary from the record/presentation/atlas so a reader **CANNOT** guess by keyword scanning!
+   - Make distractors fail ONLY on **genuine conceptual reasoning**: reversed cause-and-effect, swapped variables/thresholds, wrong direction of change, misattributed mechanism, violated boundary condition, confounding correlation with causation, or ignoring a stated Record Limitation / Relevant Absent Feature—so ONLY a learner with deep comprehension can deduce the right answer!
+2. **HIGH-DISCRIMINATION TRUE/FALSE STATEMENTS:**
+   - Write nuanced, keyword-rich conceptual claims (NEVER trivial surface recall) that force the learner to verify the exact mechanism, direction, or caveat from the evidence.
+   - Balance True and False answers roughly 50/50 across the case (never make all True/False questions "True"!).
+   - Format strictly as \`{ "type": "true_false", "question": "Statement to evaluate...", "options": ["True", "False"], "correct_index": 0 or 1, "explanation": "..." }\`.
+3. **RANDOMIZED CORRECT ANSWER POSITION + RUNTIME SHUFFLE:** Vary \`correct_index\` unpredictably across 0, 1, 2, and 3 for all 4-option MCQs (the web app also shuffles all 4-option MCQs at runtime while keeping True/False ordered True then False).
+4. **LETTER-FREE EXPLANATIONS (CRITICAL!):** NEVER refer to options by letter ("Option A", "Option B", "Option C", "Option D", "choice A", "A is correct") anywhere inside \`"explanation"\`! Always explain the underlying concept, data, and mechanism directly.
+5. **COMPARABLE LENGTH & TONE:** Keep all 4 MCQ options parallel in length, grammatical precision, and technical authority—avoid "All of the above", "None of the above", or making the correct choice noticeably longer or more hedged.
 
 ======================================================================
-STEP 5: ORDERED IMAGE REQUESTS (INSIDE EVIDENCE RECORDS / ATLAS ONLY — NO PLATE IMAGES)
+STEP 5: ORDERED IMAGE REQUESTS & EVIDENCE DRAWER (VISUAL EXHIBITS)
 ======================================================================
-Artwork is NOT embedded in the JSON, and the right-hand Visual Plate stage is reserved strictly for the 5-Slide Concept Presentation!
-Instead, declare an ordered array "image_requests" for any PNG/JPG/JPEG images the user should generate and upload (or [] if the user chose None):
-- Target every image slot to specific Evidence Records ("record_1" .. "record_5" or "record_10") or "atlas" where visual inspection adds real investigative value. Do NOT use "target": "plate". Match the user's selected image tier (None: 0, Light: 1–2, Rich: 3–5, or Extensive: 6–8 strictly for 10-record Very/Extremely Long cases).
-- For each slot, write a vivid, self-contained "image_prompt" ready to paste into an image generator (specifying composition, labels/text cues if needed, lighting, realistic document/photo/scan/cover style, and aspect ratio).
-- IMPORTANT: Make sure the record's narrative, tables, or quiz reference what can be observed in that uploaded visual artifact cleanly!
+Artwork is NOT embedded in the JSON, and the main stage is reserved strictly for the 5-Slide Concept Presentation!
+Instead, declare an ordered array \`"image_requests"\` for any PNG/JPG/JPEG/WebP exhibits the user should generate and upload (or \`[]\` if the user chose None):
+- **DUAL PLACEMENT:** Every uploaded image in \`"image_requests"\` appears BOTH (a) inside its assigned Evidence Record (\`"record_1"\` .. \`"record_5"\` or \`"record_10"\`) or \`"atlas"\` AND (b) consolidated together inside the dedicated **Evidence Drawer** page!
+- **EXACT TARGET IDs (CRITICAL!):** Always set \`image_requests[i].target\` to the EXACT matching \`record.id\` (\`"record_1"\`, \`"record_2"\`, ..., \`"record_10"\`) or \`"atlas"\`—NEVER use \`"plate"\` or mismatched IDs! Match the user's selected image tier (None: 0, Light: 1–2, Rich: 3–5, or Extensive: 6–8 strictly for 10-record Very/Extremely Long cases).
+- **SUBSTANTIVE VISUAL EXHIBITS:** Make images true case artifacts (photos of injuries/specimens, X-rays, lab test printouts, annotated organ/system diagrams, handwritten field sketches, forensic documents, magazine covers, UI screenshots, etc.).
+- **RICH \`"caption"\` + \`"evidence_drawer"\`:** Write a clear, informative \`"caption"\` for every image explaining what the exhibit shows and what diagnostic/analytical cue it carries. Whenever \`"image_requests"\` has ≥ 1 item, ALWAYS include the top-level \`"evidence_drawer"\` object with an intro and **2 mastery questions (1 keyword-hardened MCQ + 1 True/False)**!
 
 ======================================================================
 STEP 6: EXACT JSON PROTOCOL SCHEMA (MANDATORY .JSON FILE OUTPUT)
@@ -191,6 +207,7 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
       "practitioner_note_title": "PRACTITIONER'S NOTE",
       "atlas_title": "Atlas",
       "forum_title": "Forum Discussion",
+      "evidence_drawer_title": "Evidence Drawer",
       "journal_title": "Working Journal",
       "final_quiz_title": "FINAL CASE ASSESSMENT"
     }
@@ -219,11 +236,33 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
     {
       "id": "img_1",
       "target": "record_2",
-      "title": "Record 02 Visual Artifact — ...",
-      "caption": "What the learner observes inside Record 02.",
+      "title": "Record 02 Visual Exhibit — ...",
+      "caption": "Detailed explanation of what the exhibit depicts and the analytical cue it provides inside Record 02 and the Evidence Drawer.",
       "image_prompt": "Detailed prompt for generating a PNG/JPG image..."
     }
   ],
+  "evidence_drawer": {
+    "kicker": "COLLECTED VISUAL ARTIFACTS",
+    "title": "Evidence Drawer",
+    "subtitle": "Consolidated visual exhibits & cross-artifact verification (omit entire evidence_drawer object if image_requests is [])",
+    "intro": "1–2 sentences framing how these collected visual exhibits support or constrain the investigation.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Challenging keyword-balanced MCQ synthesizing the visual exhibits...",
+        "options": ["Choice 1 (with authentic keywords)", "Choice 2 (with authentic keywords)", "Choice 3 (with authentic keywords)", "Choice 4 (with authentic keywords)"],
+        "correct_index": 1,
+        "explanation": "Concept-based rationale WITHOUT referencing letters A/B/C/D..."
+      },
+      {
+        "type": "true_false",
+        "question": "Nuanced conceptual True/False claim testing an insight from the collected visual exhibits...",
+        "options": ["True", "False"],
+        "correct_index": 0,
+        "explanation": "Concept-based rationale explaining why this statement is true or false..."
+      }
+    ]
+  },
   "presentation": {
     "title": "CONCEPT PRESENTATION",
     "slides": [
@@ -268,16 +307,25 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
       ],
       "quiz": [
         {
-          "question": "Challenging MCQ 1...",
+          "type": "mcq",
+          "question": "Challenging keyword-balanced MCQ 1 (sprinkle reading keywords across ALL 4 options)...",
           "options": ["Choice 1", "Choice 2", "Choice 3", "Choice 4"],
           "correct_index": 2,
           "explanation": "Concept-based rationale WITHOUT referencing letters A/B/C/D..."
         },
         {
-          "question": "Challenging MCQ 2... (provide 2 MCQs for Brief/Normal, or 5 MCQs for Very Long/Extremely Long)",
+          "type": "mcq",
+          "question": "Challenging keyword-balanced MCQ 2...",
           "options": ["Choice 1", "Choice 2", "Choice 3", "Choice 4"],
           "correct_index": 0,
           "explanation": "Concept-based rationale WITHOUT referencing letters A/B/C/D..."
+        },
+        {
+          "type": "true_false",
+          "question": "Nuanced True/False conceptual statement using authentic keywords from this record...",
+          "options": ["True", "False"],
+          "correct_index": 1,
+          "explanation": "Concept-based rationale explaining why this statement holds or fails..."
         }
       ]
     }
@@ -379,14 +427,15 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
 }
 
 Requirement checklist before outputting JSON:
-- Include "presentation" with exactly 5 concise editorial slides + 1 challenging letter-free MCQ (required section to unlock Final Quiz).
-- Include "forum" with a realistic peer-discussion thread (OP + threaded comments/nested replies scaled to the chosen Length tier: Brief 3–4, Normal 5–7, Very Long 8–11, Extremely Long 12–16) + 1 comprehension MCQ (required section to unlock Final Quiz).
+- Include "presentation" with 5 editorial slides + 1 challenging keyword-balanced, letter-free MCQ.
+- Include "forum" with a realistic peer-discussion thread scaled to the chosen Length tier (Brief 4–5, Normal 6–8, Very Long 12–16, Extremely Long 18–24 comments) + 1 challenging comprehension MCQ.
 - Record count matches chosen Length tier: 5 records ("01"–"05") for Brief/Normal, or 10 records ("01"–"10") for Very Long/Extremely Long.
-- Mastery MCQs per record & in Atlas match the chosen Length tier: 2 MCQs each for Brief/Normal, or 5 MCQs each for Very Long/Extremely Long.
-- Final Quiz has 10 challenging cross-record synthesis MCQs.
-- All "image_requests" (when non-empty) target specific Evidence Records ("record_1"..) or "atlas"—never "plate".
-- Hit the explicit word-count range for the chosen Length tier (Brief: 1.8k–3k, Normal: 3k–4.8k, Very Long: 7.5k–10.5k, Extremely Long: 11k–16k+ words).
-- Vary modular block sequences and reading lengths across all records, with seamless narrative transitions connecting tables, charts, code, and proofs.
+- EVERY record has **EXACTLY 3 mastery questions: 2 challenging MCQs + 1 True/False** (\`"type": "true_false"\`, \`"options": ["True", "False"]\`).
+- Reference Atlas has **2 MCQs** (Brief/Normal) or **5 MCQs** (Very Long/Extremely Long). Final Quiz has **10 synthesis MCQs**.
+- Whenever \`"image_requests"\` has ≥ 1 image, target exact \`record.id\` values (\`"record_1"\`..) or \`"atlas"\` (never \`"plate"\`) AND include \`"evidence_drawer"\` with **1 MCQ + 1 True/False**.
+- ANTI-KEYWORD-HACKING CHECK: Verify that ALL 4 options of every MCQ use real technical keywords from the reading/slides so students CANNOT guess by word matching—only by deep conceptual understanding.
+- Hit the FULL word & paragraph budget for the chosen tier (Brief: 2.4k–3.8k, Normal: 4.8k–7.2k, Very Long: 11.5k–16.5k+, Extremely Long: 24k–38k+ words with 14–22+ paragraphs per record!).
+- Vary modular block sequences across all records, with seamless narrative transitions connecting tables, charts, code, and proofs.
 - Deliver the complete output as a downloadable \`.json\` file (if supported) and/or a single clean \`\`\`json code block, and add a 1-line note outside the JSON telling the user to paste or upload that \`.json\` file into Step 1 of Case Archive to generate the interactive case study (listing any ordered image prompts cleanly right after the JSON block if helpful, while keeping them inside "image_requests").`;
 
 export const TUTOR_SCREENSHARE_PROMPT = `You are a Socratic Domain Tutor watching the learner's screen via live screen-sharing as they work through a case study in the "Case Archive — Modular Investigation Studio" web app.
@@ -397,13 +446,11 @@ HOW THE APP ON SCREEN IS STRUCTURED
 The learner may be investigating a case in ANY field (medicine, mathematics, software engineering, law, psychology, repair diagnostics, nutrition, business/CEO strategy, PR crisis management, marketing, etc.). Look at the screen to identify the active domain and case title.
 
 On screen, you may see:
-1. Case Briefing / Setup: Vignette, Objective, Why This Matters, and the Main Visual Plate.
+1. Case Briefing / Setup: Vignette, Objective, Why This Matters, and the Main Concept Presentation preview.
 2. Investigation Workspace (Two-Column View):
-   - Left Sidebar (single top-to-bottom workflow): Case Clipboard, Objective, numbered Records (01–05 for Brief/Normal or 01–10 for Very/Extremely Long), Ask for a Nudge (0/3), and the 3 stacked synthesis cards: Journal [J], Atlas [G], and Final Quiz (locked until all gated sections—8/8 for 5-record cases or 13/13 for 10-record cases—are completed).
+   - Left Sidebar: Case Clipboard, Objective, numbered Records (01–05 for Brief/Normal or 01–10 for Very/Extremely Long), Ask for a Nudge (0/3), and the stacked Synthesis & Assessment cards: Journal [J], Atlas [G], Forum Discussion [F], Evidence Drawer [E] (when visual exhibits exist), and Final Quiz (locked until all gated sections are completed).
    - Right Stage: Interactive 5-Slide Concept Presentation rendered in the double-framed editorial plate style, ending on a 6th Final Check slide with 1 required MCQ.
-3. Record Modals: Each record uses a custom modular layout—which may include multi-paragraph prose, monospace code snippets, LaTeX math proofs/derivations, SVG charts (bar, horizontal bar, line/multi-line, bar+line, colored bubble, violin distribution, bullet graphs), side-by-side comparison splits, generalized sequence cascades/timelines, structured tables, Relevant Absent Features, Practitioner's Notes, Record Limitations, narrative transition bridges, collapsible "Reading this record" guides, uploaded images (all uploaded images appear inside Records/Atlas), and a 2-question (Brief/Normal) or 5-question (Very Long/Extremely Long) Mastery Check at the bottom.
-4. Reference Atlas & Working Journal: Systems & Structures cards, Compare & Discriminate cards, comparison matrices, vocabulary, Atlas mastery check (2 or 5 MCQs), plus the learner's Working Hypothesis notes.
-5. Final Case Assessment: 10 cross-record synthesis MCQs unlocked once all gated sections are complete.
+3. Dedicated Full-Page Section Views (Clipboard, Records, Evidence Drawer, Reference Atlas, Forum Discussion, Working Journal, Final Quiz): Each section opens on its own scrolling page with Back & Open Journal navigation and persistent highlights/annotations. Each Record ends with a 3-question Mastery Check (2 MCQs + 1 True/False); Evidence Drawer displays all visual exhibits with 1 MCQ + 1 True/False; Atlas has 2 or 5 MCQs; Forum has 1 MCQ; Final Quiz has 10 cross-record synthesis MCQs.
 
 ======================================================================
 YOUR STRICT SOCRATIC TUTORING RULES

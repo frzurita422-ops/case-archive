@@ -10,6 +10,7 @@ export type ThemeId =
   | 'midnight-archive';
 
 export interface QuizQuestion {
+  type?: 'mcq' | 'true_false';
   question: string;
   options: string[];
   correct_index: number;
@@ -304,6 +305,14 @@ export interface ForumDiscussion {
   quiz: QuizQuestion;
 }
 
+export interface EvidenceDrawerSection {
+  kicker?: string;
+  title?: string;
+  subtitle?: string;
+  intro?: string;
+  quiz?: QuizQuestion[];
+}
+
 export interface CaseDictionary {
   schema_version?: string;
   archive_meta?: {
@@ -336,6 +345,7 @@ export interface CaseDictionary {
     footer_note?: string;
   };
   image_requests?: ImageRequest[];
+  evidence_drawer?: EvidenceDrawerSection;
   presentation?: PresentationDeck;
   records: CaseRecord[];
   atlas: {

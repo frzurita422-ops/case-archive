@@ -12,6 +12,7 @@ export interface WorkspaceRendererContext {
     practitioner_note_title: string;
     atlas_title: string;
     forum_title: string;
+    evidence_drawer_title: string;
     journal_title: string;
     final_quiz_title: string;
   };
@@ -19,9 +20,9 @@ export interface WorkspaceRendererContext {
   getTotalSections: () => number;
   getCompletedRecordIds: () => Set<string>;
   isClipboardInspected: () => boolean;
-  isClipboardOpen: () => boolean;
   isAtlasCompleted: () => boolean;
   isForumCompleted: () => boolean;
+  isEvidenceDrawerCompleted: () => boolean;
   getNudgesRevealed: () => number;
   getTotalAttempts: () => number;
   getTotalCorrectAttempts: () => number;
@@ -87,6 +88,30 @@ export function updateHeaderStats(ctx: WorkspaceRendererContext): void {
     forumBadge.classList.toggle('done', forumCompleted);
   }
 
+  const hasDrawer = Boolean(caseData.image_requests && caseData.image_requests.length > 0);
+  const drawerBtn = ctx.getElementById('dock-evidence-drawer');
+  if (drawerBtn) {
+    drawerBtn.classList.toggle('hidden', !hasDrawer);
+  }
+  const drawerLabelEl = ctx.getElementById('dock-evidence-drawer-label');
+  if (drawerLabelEl) {
+    drawerLabelEl.textContent = labels.evidence_drawer_title || 'Evidence Drawer';
+  }
+  const drawerBadge = ctx.getElementById('badge-evidence-drawer');
+  if (drawerBadge) {
+    const drawerDone = ctx.isEvidenceDrawerCompleted();
+    const drawerQuizLen = caseData.evidence_drawer?.quiz?.length || 0;
+    drawerBadge.textContent =
+      drawerQuizLen > 0
+        ? drawerDone
+          ? `✓ ${drawerQuizLen}/${drawerQuizLen}`
+          : `0/${drawerQuizLen}`
+        : drawerDone
+          ? '✓ Inspected'
+          : 'Open';
+    drawerBadge.classList.toggle('done', drawerDone);
+  }
+
   const quizProgressEl = ctx.getElementById('dock-quiz-progress');
   if (quizProgressEl) quizProgressEl.textContent = `${comp}/${totalSections}`;
 
@@ -145,8 +170,10 @@ export function renderBriefingScreen(ctx: WorkspaceRendererContext): void {
     const presNote = caseData.presentation?.quiz
       ? `, complete the <strong>${caseData.presentation.slides.length}-Slide Presentation + Check</strong>`
       : '';
-    const forumNote = caseData.forum?.quiz ? `, and the <strong>Forum Discussion</strong>` : '';
-    briefProtocolEl.innerHTML = `Inspect the <strong>${ctx.esc(ctx.getLabels().clipboard_title)}</strong>${presNote}, pass the ${qDesc}mastery checks inside all <strong>${recCount} Records</strong>, the <strong>Reference Atlas</strong>${forumNote} (${totalSections}/${totalSections} sections total) to unlock the <strong>Final Quiz</strong> (${finalCount} questions).`;
+    const forumNote = caseData.forum?.quiz ? `, the <strong>Forum Discussion</strong>` : '';
+    const drawerNote =
+      (caseData.image_requests?.length || 0) > 0 ? `, and the <strong>Evidence Drawer</strong>` : '';
+    briefProtocolEl.innerHTML = `Inspect the <strong>${ctx.esc(ctx.getLabels().clipboard_title)}</strong>${presNote}, pass the ${qDesc}mastery checks inside all <strong>${recCount} Records</strong>, the <strong>Reference Atlas</strong>${forumNote}${drawerNote} (${totalSections}/${totalSections} sections total) to unlock the <strong>Final Quiz</strong> (${finalCount} questions).`;
   }
 
   const tagsEl = ctx.getElementById('brief-tags');
@@ -165,7 +192,6 @@ export function renderWorkspace(ctx: WorkspaceRendererContext): void {
   const labels = ctx.getLabels();
   const completedRecords = ctx.getCompletedRecordIds();
   const clipboardInspected = ctx.isClipboardInspected();
-  const clipboardOpen = ctx.isClipboardOpen();
   const nudgesRevealed = ctx.getNudgesRevealed();
 
   const caseTitleEl = ctx.getElementById('sb-case-title');
@@ -176,8 +202,8 @@ export function renderWorkspace(ctx: WorkspaceRendererContext): void {
 
   const mcqMetaEl = ctx.getElementById('sb-mcq-meta');
   if (mcqMetaEl) {
-    const counts = [...new Set(d.records.map((r) => r.quiz?.length || 2))];
-    mcqMetaEl.textContent = counts.length === 1 ? `${counts[0]} MCQs EACH` : 'MASTERY MCQs';
+    const counts = [...new Set(d.records.map((r) => r.quiz?.length || 3))];
+    mcqMetaEl.textContent = counts.length === 1 ? `${counts[0]} QUESTIONS EACH` : 'MASTERY CHECKS';
   }
 
   const clipLabelEl = ctx.getElementById('sb-clipboard-label');
@@ -191,34 +217,9 @@ export function renderWorkspace(ctx: WorkspaceRendererContext): void {
 
   const clipBadge = ctx.getElementById('badge-clipboard');
   if (clipBadge) {
-    clipBadge.textContent = clipboardInspected ? '✓ Inspected' : 'Inspect';
+    clipBadge.textContent = clipboardInspected ? '✓ Inspected' : 'Open';
     clipBadge.classList.toggle('done', clipboardInspected);
   }
-
-  ctx.getElementById('clipboard-sheet')?.classList.toggle('hidden', !clipboardOpen);
-  ctx.getElementById('btn-toggle-clipboard')?.setAttribute('aria-expanded', String(clipboardOpen));
-
-  const clipBadgeEl = ctx.getElementById('clip-badge');
-  if (clipBadgeEl) clipBadgeEl.textContent = labels.clipboard_badge;
-
-  const clipHeaderEl = ctx.getElementById('clip-header');
-  if (clipHeaderEl) clipHeaderEl.textContent = d.clipboard.header || '';
-
-  const clipSubheaderEl = ctx.getElementById('clip-subheader');
-  if (clipSubheaderEl) clipSubheaderEl.textContent = d.clipboard.subheader || '';
-
-  const clipRowsEl = ctx.getElementById('clip-rows');
-  if (clipRowsEl) {
-    clipRowsEl.innerHTML = (d.clipboard.rows || [])
-      .map(
-        (row) =>
-          `<div class="clipboard-row"><div class="clipboard-row-label">${ctx.esc(row.label)}</div><div>${ctx.esc(row.value)}</div></div>`
-      )
-      .join('');
-  }
-
-  const clipFooterEl = ctx.getElementById('clip-footer');
-  if (clipFooterEl) clipFooterEl.textContent = d.clipboard.footer_note || '';
 
   const recListEl = ctx.getElementById('sb-record-list');
   if (recListEl) {

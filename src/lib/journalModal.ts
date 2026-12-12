@@ -126,12 +126,17 @@ export function openWorkingJournalModal(
   }
 
   ctx.openModal({
+    scopeKey: 'journal',
     kicker: 'INVESTIGATION LOG',
     title: labels.journal_title,
     provenanceLeft: `${ctx.getCompletedCount()}/${ctx.getTotalSections()} sections completed`,
     provenanceRight: 'Session notes',
     bodyHtml: tabsHtml + contentHtml,
-    footerHtml: `<button class="btn btn-primary btn-sm" id="modal-return-btn">Return to workspace</button>`,
+    footerHtml: `
+      <div class="detail-nav-group">
+        <button class="btn btn-secondary btn-sm" id="modal-return-btn">← Back</button>
+      </div>
+    `,
   });
 
   ctx.getElementById('modal-return-btn')?.addEventListener('click', ctx.closeModal);

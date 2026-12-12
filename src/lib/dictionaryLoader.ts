@@ -83,8 +83,14 @@ export function handleParseDictionary(ctx: DictionaryLoaderContext): void {
   const recordMcqTotal = parsed.records.reduce((sum, r) => sum + (r.quiz?.length || 0), 0);
   const presMcqTotal = parsed.presentation?.quiz ? 1 : 0;
   const forumMcqTotal = parsed.forum?.quiz ? 1 : 0;
+  const drawerMcqTotal = parsed.evidence_drawer?.quiz?.length || 0;
   const totalMcqs =
-    recordMcqTotal + presMcqTotal + forumMcqTotal + parsed.atlas.quiz.length + parsed.final_quiz.questions.length;
+    recordMcqTotal +
+    presMcqTotal +
+    forumMcqTotal +
+    drawerMcqTotal +
+    parsed.atlas.quiz.length +
+    parsed.final_quiz.questions.length;
 
   pill.textContent = 'DICTIONARY VALIDATED';
   feedback.className = 'status-banner success';

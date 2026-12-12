@@ -11,7 +11,7 @@ export function WorkspaceScreen() {
           </div>
           <h2 className="serif-title" id="sb-case-title" style={{ fontSize: '26px', marginTop: '4px' }} />
 
-          <button className="clipboard-toggle" id="btn-toggle-clipboard" aria-expanded="false">
+          <button className="clipboard-toggle" id="btn-toggle-clipboard">
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '13.5px' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <rect x="6" y="4" width="12" height="17" rx="1" />
@@ -19,18 +19,8 @@ export function WorkspaceScreen() {
               </svg>
               <span id="sb-clipboard-label">Case clipboard</span>
             </span>
-            <span className="check-badge" id="badge-clipboard">Inspect</span>
+            <span className="check-badge" id="badge-clipboard">Open</span>
           </button>
-
-          <div id="clipboard-sheet" className="clipboard-sheet hidden">
-            <div className="clipboard-clip" aria-hidden="true" />
-            <span className="micro-label" id="clip-badge">SUBJECT PROFILE</span>
-            <div style={{ fontFamily: 'var(--font-serif)', fontSize: '19px', fontWeight: 500, marginTop: '2px' }} id="clip-header" />
-            <div style={{ fontSize: '12px', color: 'var(--ink-muted)', marginBottom: '10px' }} id="clip-subheader" />
-            <div style={{ borderTop: '2px solid var(--ink-primary)' }} />
-            <div id="clip-rows" />
-            <div id="clip-footer" style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-hairline)', fontSize: '11.5px', color: 'var(--ink-muted)' }} />
-          </div>
 
           <div style={{ marginTop: '16px' }}>
             <span className="micro-label">YOUR OBJECTIVE</span>
@@ -92,6 +82,17 @@ export function WorkspaceScreen() {
                 </span>
               </button>
 
+              <button className="sidebar-tool-card hidden" id="dock-evidence-drawer">
+                <span className="sidebar-tool-main">
+                  <span className="sidebar-tool-title" id="dock-evidence-drawer-label">Evidence Drawer</span>
+                  <span className="sidebar-tool-sub">All collected visual exhibits &amp; check</span>
+                </span>
+                <span className="sidebar-tool-meta">
+                  <span className="check-badge" id="badge-evidence-drawer">0/2</span>
+                  <span className="sidebar-kbd">E</span>
+                </span>
+              </button>
+
               <button className="sidebar-tool-card sidebar-final-quiz" id="dock-final-quiz" disabled>
                 <span className="sidebar-tool-main">
                   <span className="sidebar-tool-title">Final quiz</span>
@@ -124,19 +125,19 @@ export function WorkspaceScreen() {
                   <div className="workspace-guide-step">
                     <span className="micro-label" style={{ color: 'var(--accent-green)' }}>STEP 01 · BASELINE &amp; SLIDES</span>
                     <h4 className="serif-title">Inspect Clipboard &amp; Slide Deck</h4>
-                    <p>Expand the <strong>Clipboard</strong> in the left sidebar to review baseline parameters, then step through all <strong>5 Concept Slides</strong> above and pass the Final Check question.</p>
+                    <p>Open the <strong>Clipboard</strong> page in the left sidebar to review and highlight baseline parameters, then step through all <strong>5 Concept Slides</strong> above and pass the Final Check question.</p>
                   </div>
 
                   <div className="workspace-guide-step">
                     <span className="micro-label" style={{ color: 'var(--accent-green)' }}>STEP 02 · EVIDENCE AUDIT</span>
                     <h4 className="serif-title">Master Each Evidence Record</h4>
-                    <p>Open every numbered record on the left to inspect prose, tables, charts, code, proofs, and limitations. Answer all mastery questions correctly to earn each record&apos;s green checkmark.</p>
+                    <p>Open every numbered record on the left to inspect prose, tables, charts, code, proofs, and limitations. Answer the mastery questions (2 MCQs + 1 True/False) correctly to earn each record&apos;s green checkmark.</p>
                   </div>
 
                   <div className="workspace-guide-step">
                     <span className="micro-label" style={{ color: 'var(--accent-green)' }}>STEP 03 · SYNTHESIS</span>
-                    <h4 className="serif-title">Journal, Atlas &amp; Forum</h4>
-                    <p>Draft competing theories in the <strong>Journal</strong>, request up to 3 progressive <strong>Nudges</strong>, complete the <strong>Reference Atlas</strong>, and pass the <strong>Forum Discussion</strong> thread check.</p>
+                    <h4 className="serif-title">Journal, Atlas, Forum &amp; Drawer</h4>
+                    <p>Draft competing theories in the <strong>Journal</strong>, complete the <strong>Reference Atlas</strong>, pass the <strong>Forum Discussion</strong> check, and inspect the <strong>Evidence Drawer</strong> whenever visual exhibits are included.</p>
                   </div>
 
                   <div className="workspace-guide-step">
@@ -147,7 +148,7 @@ export function WorkspaceScreen() {
                 </div>
 
                 <div className="workspace-guide-tips">
-                  <span><strong>Shortcuts:</strong> <kbd className="sidebar-kbd">J</kbd> Journal · <kbd className="sidebar-kbd">G</kbd> Atlas · <kbd className="sidebar-kbd">F</kbd> Forum · <kbd className="sidebar-kbd">Esc</kbd> Close dialog</span>
+                  <span><strong>Shortcuts:</strong> <kbd className="sidebar-kbd">J</kbd> Journal · <kbd className="sidebar-kbd">G</kbd> Atlas · <kbd className="sidebar-kbd">F</kbd> Forum · <kbd className="sidebar-kbd">E</kbd> Evidence Drawer · <kbd className="sidebar-kbd">Esc</kbd> Back</span>
                   <span><strong>Tip:</strong> Switch among 5 themes in the top bar, or open <strong>Guide &amp; Tutor</strong> for the live screen-share prompt.</span>
                 </div>
               </div>

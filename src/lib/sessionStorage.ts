@@ -18,12 +18,15 @@ interface SerializedSession {
   completedRecords: string[];
   atlasCompleted: boolean;
   forumCompleted: boolean;
+  evidenceDrawerCompleted?: boolean;
   recordAnswers: AppState['recordAnswers'];
   recordFeedback: AppState['recordFeedback'];
   atlasAnswers: AppState['atlasAnswers'];
   atlasFeedback: AppState['atlasFeedback'];
   forumAnswer: number | null;
   forumFeedback: AppState['forumFeedback'];
+  evidenceDrawerAnswers?: AppState['evidenceDrawerAnswers'];
+  evidenceDrawerFeedback?: AppState['evidenceDrawerFeedback'];
   finalAnswers: AppState['finalAnswers'];
   finalSubmitted: boolean;
   journalNotes: string;
@@ -64,12 +67,15 @@ export function saveSession(state: AppState): void {
       completedRecords: Array.from(state.completedRecords),
       atlasCompleted: state.atlasCompleted,
       forumCompleted: state.forumCompleted,
+      evidenceDrawerCompleted: state.evidenceDrawerCompleted,
       recordAnswers: state.recordAnswers,
       recordFeedback: state.recordFeedback,
       atlasAnswers: state.atlasAnswers,
       atlasFeedback: state.atlasFeedback,
       forumAnswer: state.forumAnswer,
       forumFeedback: state.forumFeedback,
+      evidenceDrawerAnswers: state.evidenceDrawerAnswers,
+      evidenceDrawerFeedback: state.evidenceDrawerFeedback,
       finalAnswers: state.finalAnswers,
       finalSubmitted: state.finalSubmitted,
       journalNotes: state.journalNotes,
@@ -117,6 +123,9 @@ export function restoreSessionIntoState(state: AppState): boolean {
     if (Array.isArray(saved.completedRecords)) state.completedRecords = new Set(saved.completedRecords);
     if (typeof saved.atlasCompleted === 'boolean') state.atlasCompleted = saved.atlasCompleted;
     if (typeof saved.forumCompleted === 'boolean') state.forumCompleted = saved.forumCompleted;
+    if (typeof saved.evidenceDrawerCompleted === 'boolean') {
+      state.evidenceDrawerCompleted = saved.evidenceDrawerCompleted;
+    }
     if (saved.recordAnswers) state.recordAnswers = saved.recordAnswers;
     if (saved.recordFeedback) state.recordFeedback = saved.recordFeedback;
     if (Array.isArray(saved.atlasAnswers)) state.atlasAnswers = saved.atlasAnswers;
@@ -125,6 +134,12 @@ export function restoreSessionIntoState(state: AppState): boolean {
       state.forumAnswer = saved.forumAnswer;
     }
     if (saved.forumFeedback !== undefined) state.forumFeedback = saved.forumFeedback;
+    if (Array.isArray(saved.evidenceDrawerAnswers)) {
+      state.evidenceDrawerAnswers = saved.evidenceDrawerAnswers;
+    }
+    if (saved.evidenceDrawerFeedback !== undefined) {
+      state.evidenceDrawerFeedback = saved.evidenceDrawerFeedback;
+    }
     if (Array.isArray(saved.finalAnswers)) state.finalAnswers = saved.finalAnswers;
     if (typeof saved.finalSubmitted === 'boolean') state.finalSubmitted = saved.finalSubmitted;
     if (typeof saved.journalNotes === 'string') state.journalNotes = saved.journalNotes;
