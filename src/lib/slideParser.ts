@@ -29,7 +29,7 @@ export const SLIDE_LAYOUTS: SlideLayoutMeta[] = [
   { type: 'chart_insight', label: 'Data & Concept Chart', emoji: '📊', category: 'Visual & Data', description: 'Vector SVG chart (7 chart types) + key takeaways + optional check question.' },
   { type: 'quote_reflection', label: 'Quote / Proverb Reflection', emoji: '💬', category: 'Interactive', description: 'Centered serif quote or cultural proverb with translation & reflection prompts.' },
   { type: 'debate', label: 'Structured Debate', emoji: '⚖️', category: 'Interactive', description: 'Team A (For) vs. Team B (Against) cards + Sentence Starters footer bar.' },
-  { type: 'answer_key', label: 'Self-Study Answer Key', emoji: '✅', category: 'Structure', description: 'Numbered answers, highlighted corrections, and concise rationales after graded slides.' },
+  { type: 'answer_key', label: 'Summary Answer Key', emoji: '✅', category: 'Structure', description: 'Optional standalone answer list (or use Exact-Replica Answer Slides on any activity).' },
   { type: 'recap', label: 'Lesson Recap & Confidence', emoji: '⭐', category: 'Structure', description: 'Key takeaway pillars + 1–5 star self-assessment + exit goal / homework box.' },
   { type: 'back_cover', label: 'Back Cover', emoji: '🏁', category: 'Structure', description: 'Warm target-language closing slide, emblem/image, and final parting takeaway.' },
 ];
@@ -38,6 +38,90 @@ export const VALID_LAYOUT_SET = new Set<string>(SLIDE_LAYOUTS.map((l) => l.type)
 
 export function getLayoutMeta(layout: SlideLayoutType): SlideLayoutMeta {
   return SLIDE_LAYOUTS.find((l) => l.type === layout) || SLIDE_LAYOUTS[0];
+}
+
+export function getDefaultAnswerBadgeForLanguage(language?: string): string {
+  const lang = (language || '').toLowerCase();
+  if (lang.includes('fr') || lang.includes('french') || lang.includes('français')) return '✅ CORRIGÉ';
+  if (lang.includes('es') || lang.includes('span') || lang.includes('español')) return '✅ RESPUESTAS';
+  if (lang.includes('de') || lang.includes('germ') || lang.includes('deutsch')) return '✅ LÖSUNGEN';
+  if (lang.includes('it') || lang.includes('ital')) return '✅ SOLUZIONI';
+  if (lang.includes('pt') || lang.includes('port')) return '✅ GABARITO';
+  if (lang.includes('ja') || lang.includes('japan')) return '✅ 解答・解説';
+  if (lang.includes('ko') || lang.includes('kor')) return '✅ 정답 확인';
+  if (lang.includes('zh') || lang.includes('chin')) return '✅ 参考答案';
+  return '✅ ANSWER KEY';
+}
+
+/**
+ * Checks whether a slide contains embedded answer metadata that can power an
+ * exact-replica solved slide automatically.
+ */
+export function slideHasEmbeddedAnswers(slide: SlideItem): boolean {
+  if (slide.is_answer_slide || slide.layout === 'answer_key') return false;
+
+  if (
+    Array.isArray(slide.questions) &&
+    slide.questions.some(
+      (q) =>
+        typeof q.correct_option_index === 'number' ||
+        typeof q.correct_bool === 'boolean' ||
+        (typeof q.correct_answer === 'string' && q.correct_answer.trim().length > 0)
+    )
+  ) {
+    return true;
+  }
+
+  if (
+    Array.isArray(slide.match_pairs) &&
+    slide.match_pairs.some((p) => typeof p.match_letter === 'string' && p.match_letter.trim().length > 0)
+  ) {
+    return true;
+  }
+
+  if (Array.isArray(slide.memory_cards) && slide.memory_cards.some((c) => Boolean(c.is_correct))) {
+    return true;
+  }
+
+  if (Array.isArray(slide.correct_choices) && slide.correct_choices.length > 0) {
+    return true;
+  }
+
+  if (typeof slide.drill_passage === 'string' && /\[[^\]]*\*[^\]]*\]/.test(slide.drill_passage)) {
+    return true;
+  }
+
+  if (Array.isArray(slide.corrections) && slide.corrections.length > 0) {
+    return true;
+  }
+
+  if (
+    Array.isArray(slide.categories) &&
+    slide.categories.some((c) => Array.isArray(c.solution_items) && c.solution_items.length > 0)
+  ) {
+    return true;
+  }
+
+  if (Array.isArray(slide.correct_order) && slide.correct_order.length > 0) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Clones an activity slide into a 100% pixel-identical Exact-Replica Answer Slide.
+ */
+export function createAnswerReplicaSlide(
+  source: SlideItem,
+  fallbackBadge = '✅ ANSWER KEY'
+): SlideItem {
+  const clone = JSON.parse(JSON.stringify(source)) as SlideItem;
+  clone.id = `${source.id}-answers`;
+  clone.is_answer_slide = true;
+  clone.auto_answer_slide = false;
+  clone.answer_badge = source.answer_badge || fallbackBadge;
+  return clone;
 }
 
 /**
@@ -56,7 +140,7 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         badge: 'Level: Intermediate',
         hero_emoji: '📚',
         footer_left: 'Interactive Learning & Self-Check',
-        footer_right: 'Guided Concepts & Exercises',
+        footer_right: 'Guided Concepts & Exact-Replica Keys',
       };
     case 'overview_map':
       return {
@@ -69,7 +153,7 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         stations: [
           { number: '01', emoji: '🌱', title: 'Foundations', description: 'Key terms and core mental model.' },
           { number: '02', emoji: '📖', title: 'Guided Reading', description: 'Applied passage with highlighted cues.' },
-          { number: '03', emoji: '📐', title: 'Rules & Drills', description: 'Structured practice with instant answer keys.' },
+          { number: '03', emoji: '📐', title: 'Rules & Drills', description: 'Structured practice with instant replica answer slides.' },
           { number: '04', emoji: '⭐', title: 'Synthesis', description: 'Debate, reflection, and confidence check.' },
         ],
       };
@@ -105,12 +189,12 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         layout,
         kicker: 'VOCABULARY MATCH',
         title: 'Connect Each Term to Its Meaning',
-        subtitle: 'Match items 1–4 with definitions A–D, then check the next Answer Key slide.',
+        subtitle: 'Match items 1–4 with definitions A–D, then flip to the next slide to check.',
         match_pairs: [
-          { term: 'Concept A', emoji: '🔹', letter: 'A', definition: 'Definition belonging to one of the terms.' },
-          { term: 'Concept B', emoji: '🔸', letter: 'B', definition: 'Another concise definition to pair.' },
-          { term: 'Concept C', emoji: '🌿', letter: 'C', definition: 'Third shuffled definition.' },
-          { term: 'Concept D', emoji: '🧭', letter: 'D', definition: 'Fourth shuffled definition.' },
+          { term: 'Concept A', emoji: '🔹', letter: 'A', definition: 'Definition belonging to Concept C.', match_letter: 'B' },
+          { term: 'Concept B', emoji: '🔸', letter: 'B', definition: 'Definition belonging to Concept A.', match_letter: 'D' },
+          { term: 'Concept C', emoji: '🌿', letter: 'C', definition: 'Definition belonging to Concept D.', match_letter: 'A' },
+          { term: 'Concept D', emoji: '🧭', letter: 'D', definition: 'Definition belonging to Concept B.', match_letter: 'C' },
         ],
       };
     case 'vocab_memory':
@@ -121,7 +205,7 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         title: 'Memory Grid Check',
         memory_prompt: 'Without looking back, recall which numbered tile matches the target definition.',
         memory_cards: [
-          { number: 1, emoji: '🌿', term: 'Card 1', clue: 'Key idea #1' },
+          { number: 1, emoji: '🌿', term: 'Card 1', clue: 'Key idea #1', is_correct: true },
           { number: 2, emoji: '🔥', term: 'Card 2', clue: 'Key idea #2' },
           { number: 3, emoji: '🌊', term: 'Card 3', clue: 'Key idea #3' },
           { number: 4, emoji: '⛰️', term: 'Card 4', clue: 'Key idea #4' },
@@ -149,11 +233,11 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         title: 'Read & Verify Understanding',
         passage_label: 'Excerpt',
         passage_paragraphs: [
-          'A concise passage sits cleanly on the left while targeted comprehension checks sit on the right. Keep each reading block crisp and scannable.',
+          'A concise passage sits cleanly on the left while targeted comprehension checks sit on the right. Flip to the replica answer slide to see green checkmarks right in place.',
         ],
         questions: [
-          { kind: 'mcq', prompt: 'What is the main takeaway of the excerpt?', options: ['Option 1', 'Option 2', 'Option 3'] },
-          { kind: 'true_false', prompt: 'True or False: The passage emphasizes brevity and clarity.' },
+          { kind: 'mcq', prompt: 'What is the main takeaway of the excerpt?', options: ['Clarity and focus', 'Long dense text', 'Skipping checks'], correct_option_index: 0, explanation: 'The excerpt highlights brevity and clarity.' },
+          { kind: 'true_false', prompt: 'The passage emphasizes brevity and clarity.', correct_bool: true, explanation: 'Stated directly in the opening sentence.' },
         ],
       };
     case 'grammar_focus':
@@ -169,8 +253,8 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
           { label: 'Pattern B', form: 'Expanded form', usage: 'Action currently unfolding', example: 'We ==are reviewing== the slides right now.' },
         ],
         questions: [
-          { kind: 'fill_blank', prompt: 'Complete the sentence: She ________ (study) every morning.' },
-          { kind: 'rewrite', prompt: 'Rewrite in the progressive form: They read the article.' },
+          { kind: 'fill_blank', prompt: 'Complete the sentence: She ________ (study) every morning.', correct_answer: 'studies', explanation: 'Routine habit takes present simple.' },
+          { kind: 'rewrite', prompt: 'Rewrite in the progressive form: They read the article.', correct_answer: 'They are reading the article.' },
         ],
       };
     case 'grammar_drill':
@@ -178,13 +262,13 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         id,
         layout,
         kicker: 'PRACTICE DRILL',
-        title: 'Sort & Apply',
-        drill_mode: 'categorize',
-        word_bank: ['Item 1', 'Item 2', 'Item 3', 'Item 4'],
-        categories: [
-          { title: 'Category A', items: [] },
-          { title: 'Category B', items: [] },
-        ],
+        title: 'Choose the Correct Form',
+        subtitle: 'Select the right option inside each bracket, then flip to the solved replica slide.',
+        hero_emoji: '✍️',
+        drill_mode: 'choose_form',
+        drill_passage: 'Yesterday morning, I [*walked / was walking] to the market while the sun [rose / *was rising] over the rooftops. Suddenly, a friend [*called / was calling] my name.',
+        drill_tip_label: 'QUICK CUE',
+        drill_tip: 'Use **Past Continuous** for ongoing scenery and **Past Simple** for completed or interrupting actions.',
       };
     case 'visual_observe':
       return {
@@ -281,7 +365,7 @@ export function createBlankSlide(layout: SlideLayoutType, index: number): SlideI
         layout: 'back_cover',
         kicker: 'END OF DECK',
         title: 'Well Done!',
-        subtitle: 'Review your Answer Key slides anytime to reinforce long-term retention.',
+        subtitle: 'Review your solved replica slides anytime to reinforce long-term retention.',
         hero_emoji: '🎉',
         footer_note: 'Ready for the next study presentation.',
       };
@@ -301,21 +385,18 @@ export function sanitizeAndParseSlideJson(raw: string): {
     return { data: null, error: 'The JSON input box is empty. Paste or upload a generated presentation JSON first.' };
   }
 
-  // Strip BOM and markdown fences
   cleaned = cleaned.replace(/^\uFEFF/, '');
   const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenceMatch && fenceMatch[1]) {
     cleaned = fenceMatch[1].trim();
   }
 
-  // Extract outermost { ... }
   const firstBrace = cleaned.indexOf('{');
   const lastBrace = cleaned.lastIndexOf('}');
   if (firstBrace !== -1 && lastBrace > firstBrace) {
     cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   }
 
-  // Normalize curly quotes inside structure if JSON.parse fails initially
   const tryParse = (str: string) => {
     try {
       return { ok: true as const, value: JSON.parse(str) };
@@ -327,7 +408,6 @@ export function sanitizeAndParseSlideJson(raw: string): {
   let attempt = tryParse(cleaned);
   if (attempt.ok) return { data: attempt.value };
 
-  // Repair pass: remove trailing commas before } or ] and convert smart quotes outside strings if needed
   const repaired = cleaned
     .replace(/,\s*([}\]])/g, '$1')
     .replace(/[\u201C\u201D]/g, '"')
@@ -343,7 +423,10 @@ export function sanitizeAndParseSlideJson(raw: string): {
 }
 
 /**
- * Normalizes loosely formatted AI output into a strict SlideDeckDictionary.
+ * Normalizes loosely formatted AI output into a strict SlideDeckDictionary,
+ * AND automatically expands any activity slide carrying embedded answers
+ * (when auto_answer_slide !== false and not already followed by an answer slide)
+ * into a 100% pixel-identical Exact-Replica Answer Slide right after it!
  */
 export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
   const obj = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -363,6 +446,12 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
   const defaultOrientation =
     rawMeta.default_orientation === 'portrait' ? 'portrait' : 'landscape';
 
+  const language = typeof rawMeta.language === 'string' ? rawMeta.language : 'English';
+  const defaultAnswerBadge =
+    typeof rawMeta.answer_badge_label === 'string' && rawMeta.answer_badge_label.trim()
+      ? rawMeta.answer_badge_label.trim()
+      : getDefaultAnswerBadgeForLanguage(language);
+
   const image_requests: SlideImageRequest[] = rawImages
     .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
     .map((item, idx) => ({
@@ -379,7 +468,7 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
             : 'Clean editorial illustration matching the slide topic.',
     }));
 
-  const slides: SlideItem[] = rawSlides
+  const parsedSlides: SlideItem[] = rawSlides
     .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
     .map((s, idx) => {
       const rawLayout = typeof s.layout === 'string' ? s.layout.trim().toLowerCase() : 'reading_passage';
@@ -395,7 +484,6 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
         title: typeof s.title === 'string' && s.title.trim() ? s.title.trim() : `Slide ${idx + 1}`,
       } as SlideItem;
 
-      // Normalize string-only passage into passage_paragraphs array
       const maybeBody = (s as Record<string, unknown>).body;
       if (!slide.passage_paragraphs && typeof maybeBody === 'string' && maybeBody.trim()) {
         slide.passage_paragraphs = maybeBody
@@ -407,6 +495,29 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
       return slide;
     });
 
+  // Expand auto exact-replica answer slides safely (never double-expand already-saved decks)
+  const slides: SlideItem[] = [];
+  for (let i = 0; i < parsedSlides.length; i++) {
+    const current = parsedSlides[i];
+    const next = parsedSlides[i + 1];
+    slides.push(current);
+
+    const alreadyFollowedByAnswer =
+      next &&
+      (next.is_answer_slide === true ||
+        next.layout === 'answer_key' ||
+        next.id === `${current.id}-answers`);
+
+    const shouldAutoClone =
+      !alreadyFollowedByAnswer &&
+      current.auto_answer_slide !== false &&
+      (current.auto_answer_slide === true || slideHasEmbeddedAnswers(current));
+
+    if (shouldAutoClone) {
+      slides.push(createAnswerReplicaSlide(current, defaultAnswerBadge));
+    }
+  }
+
   return {
     deck_meta: {
       title:
@@ -415,12 +526,13 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
           : slides[0]?.title || 'Untitled Study Presentation',
       subtitle: typeof rawMeta.subtitle === 'string' ? rawMeta.subtitle : undefined,
       topic: typeof rawMeta.topic === 'string' ? rawMeta.topic : undefined,
-      language: typeof rawMeta.language === 'string' ? rawMeta.language : 'English',
+      language,
       level: typeof rawMeta.level === 'string' ? rawMeta.level : undefined,
       estimated_minutes: typeof rawMeta.estimated_minutes === 'string' ? rawMeta.estimated_minutes : undefined,
       default_decoration: defaultDec,
       default_orientation: defaultOrientation,
       bilingual_mode: typeof rawMeta.bilingual_mode === 'string' ? rawMeta.bilingual_mode : undefined,
+      answer_badge_label: defaultAnswerBadge,
       author_note: typeof rawMeta.author_note === 'string' ? rawMeta.author_note : undefined,
     },
     image_requests,
@@ -442,12 +554,20 @@ export function validateSlideDeck(deck: SlideDeckDictionary): {
   if (!Array.isArray(deck.slides) || deck.slides.length === 0) {
     errors.push('Deck must contain at least 1 slide in the "slides" array.');
   } else {
-    const answerKeys = deck.slides.filter((s) => s.layout === 'answer_key').length;
-    const graded = deck.slides.filter((s) =>
-      ['vocab_match', 'vocab_memory', 'reading_comprehension', 'grammar_focus', 'grammar_drill'].includes(s.layout)
+    const answerCount = deck.slides.filter(
+      (s) => s.is_answer_slide || s.layout === 'answer_key'
     ).length;
-    if (graded > 0 && answerKeys === 0) {
-      warnings.push('No answer_key slides detected. You can add Answer Key slides directly inside the Studio editor.');
+    const graded = deck.slides.filter(
+      (s) =>
+        !s.is_answer_slide &&
+        ['vocab_match', 'vocab_memory', 'reading_comprehension', 'grammar_focus', 'grammar_drill'].includes(
+          s.layout
+        )
+    ).length;
+    if (graded > 0 && answerCount === 0) {
+      warnings.push(
+        'No Answer Replica slides detected. Add embedded answer fields or click "+ Create Answer Replica" in the Studio editor.'
+      );
     }
   }
 

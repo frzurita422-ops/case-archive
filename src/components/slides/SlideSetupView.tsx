@@ -73,7 +73,7 @@ export function SlideSetupView({
     imageRequests.length === 0 || skipImages || uploadedCount >= imageRequests.length;
 
   const answerKeyCount = deck
-    ? deck.slides.filter((s) => s.layout === 'answer_key').length
+    ? deck.slides.filter((s) => s.is_answer_slide || s.layout === 'answer_key').length
     : 0;
   const chartCount = deck
     ? deck.slides.filter((s) => s.layout === 'chart_insight').length
@@ -122,7 +122,7 @@ export function SlideSetupView({
         </p>
         <div style={{ marginBottom: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={onLoadSample}>
-            Load 16-Slide Sample Demo
+            Load Sample Demo (Exact-Replica Keys)
           </button>
           <button type="button" className="btn btn-paper btn-sm" onClick={onOpenPromptPreview}>
             Preview Generator Prompt

@@ -4,7 +4,7 @@ import type { ChartBlock, ThemeId } from '@/types/case';
    Slide Studio — Strict TypeScript Contracts
    Powers stateless, AI-generated printable study presentations with 17
    modular layouts, 20 reusable decorations, Landscape/Portrait adaptability,
-   optional image uploads, emojis, charts, and self-study Answer Key slides.
+   optional image uploads, emojis, charts, and EXACT-REPLICA Answer Slides.
    ========================================================================== */
 
 export type SlideOrientation = 'landscape' | 'portrait';
@@ -82,6 +82,9 @@ export interface SlideMatchPair {
   emoji?: string;
   letter: string;
   definition: string;
+  /** Correct letter matching this term (e.g. "C") — revealed on exact-replica answer slide */
+  match_letter?: string;
+  explanation?: string;
 }
 
 export interface SlideMemoryCard {
@@ -90,6 +93,8 @@ export interface SlideMemoryCard {
   term: string;
   clue?: string;
   revealed?: boolean;
+  /** True if this tile answers the memory_prompt — highlighted green on exact-replica answer slide */
+  is_correct?: boolean;
 }
 
 export interface SlideQuestionItem {
@@ -98,6 +103,13 @@ export interface SlideQuestionItem {
   prompt: string;
   options?: string[];
   helper?: string;
+  /** Exact-replica answer metadata (hidden on activity slide, revealed on replica answer slide) */
+  correct_option_index?: number;
+  correct_bool?: boolean;
+  correct_answer?: string;
+  /** Localized True/False button labels (e.g. ["Vrai", "Faux"] or ["Verdadero", "Falso"]) */
+  tf_labels?: [string, string];
+  explanation?: string;
 }
 
 export interface SlideRuleRow {
@@ -110,6 +122,14 @@ export interface SlideRuleRow {
 export interface SlideDrillCategory {
   title: string;
   items?: string[];
+  /** Solved items shown inside this category on exact-replica answer slide */
+  solution_items?: string[];
+}
+
+export interface SlideSpotCorrection {
+  wrong: string;
+  right: string;
+  note?: string;
 }
 
 export interface SlideAnswerItem {
@@ -142,11 +162,28 @@ export interface SlideItem {
   subtitle?: string;
   badge?: string;
   hero_emoji?: string;
+  /** Optional extra accent emojis shown as subtle lively motifs */
+  accent_emojis?: string[];
   image_id?: string; // Links to image_requests[].id
   image_caption?: string;
   footer_note?: string;
   footer_left?: string;
   footer_right?: string;
+
+  /**
+   * Exact-Replica Self-Study Answer Slide Controls:
+   * - Set `is_answer_slide: true` on a slide to render the EXACT SAME layout with
+   *   all answers highlighted in emerald green, checkmarks (✅), green True/False pills,
+   *   filled blanks, and concise explanations.
+   * - Or set `auto_answer_slide: true` on any activity slide with answer fields so the
+   *   parser automatically generates the pixel-identical Answer Replica slide right after it!
+   */
+  is_answer_slide?: boolean;
+  auto_answer_slide?: boolean;
+  /** Localized badge shown on the exact-replica answer slide (e.g. "✅ ANSWER KEY", "✅ CORRIGÉ", "✅ RESPUESTAS") */
+  answer_badge?: string;
+  /** Optional localized summary note shown at the bottom of the answer replica slide */
+  answer_summary_note?: string;
 
   // Cover & Overview Map
   stations?: SlideStationItem[];
@@ -154,6 +191,9 @@ export interface SlideItem {
     title?: string;
     question: string;
     options?: string[];
+    correct_option_index?: number;
+    correct_answer?: string;
+    explanation?: string;
   };
 
   // Warm-up / Conversation Break
@@ -177,10 +217,20 @@ export interface SlideItem {
   rule_formula?: string;
   rule_rows?: SlideRuleRow[];
   drill_mode?: 'spot_error' | 'categorize' | 'choose_form' | 'sequencing';
-  drill_passage?: string; // Used for spot_error or choose_form
+  /** For choose_form, use [option A / option B] brackets; mark correct with correct_choices[] or prefix * inside brackets like [*suis allé / allais] */
+  drill_passage?: string;
+  /** Ordered list of correct strings for each [a / b] bracket in drill_passage */
+  correct_choices?: string[];
+  /** Ordered error replacements for spot_error drills */
+  corrections?: SlideSpotCorrection[];
   word_bank?: string[];
   categories?: SlideDrillCategory[];
   sequence_steps?: string[];
+  /** Ordered correct step numbers for sequence_steps (e.g. [2, 1, 4, 3]) */
+  correct_order?: number[];
+  /** Optional quick clue/tip box for drills so single-activity slides stay visually full */
+  drill_tip?: string;
+  drill_tip_label?: string;
 
   // Visual Observation
   observation_prompts?: string[];
@@ -200,8 +250,8 @@ export interface SlideItem {
   debate_against?: SlideDebateSide;
   sentence_starters?: string[];
 
-  // Self-Study Answer Key
-  answer_for_slide?: string; // e.g., "Slide 6 · Reading Comprehension"
+  // Legacy / Standalone Self-Study Answer Key
+  answer_for_slide?: string;
   answers?: SlideAnswerItem[];
 
   // Recap & Self-Assessment
@@ -233,6 +283,8 @@ export interface SlideDeckMeta {
   default_decoration?: SlideDecorationId;
   default_orientation?: SlideOrientation;
   bilingual_mode?: string;
+  /** Localized default answer badge for auto-generated exact-replica answer slides (e.g. "✅ CORRIGÉ", "✅ RESPUESTAS") */
+  answer_badge_label?: string;
   author_note?: string;
 }
 

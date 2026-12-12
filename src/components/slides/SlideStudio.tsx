@@ -19,7 +19,9 @@ import { SlideEditorPanel } from '@/components/slides/SlideEditorPanel';
 import { SlideSetupView } from '@/components/slides/SlideSetupView';
 import { SLIDE_DECORATIONS } from '@/lib/slideDecorations';
 import {
+  createAnswerReplicaSlide,
   createBlankSlide,
+  getDefaultAnswerBadgeForLanguage,
   getLayoutMeta,
   normalizeSlideDeck,
   sanitizeAndParseSlideJson,
@@ -245,18 +247,18 @@ export function SlideStudio() {
   };
 
   const handleLoadSample = () => {
-    const cloned: SlideDeckDictionary = JSON.parse(JSON.stringify(SAMPLE_SLIDE_DECK));
-    const jsonStr = JSON.stringify(cloned, null, 2);
-    setDeck(cloned);
+    const normalized = normalizeSlideDeck(JSON.parse(JSON.stringify(SAMPLE_SLIDE_DECK)));
+    const jsonStr = JSON.stringify(normalized, null, 2);
+    setDeck(normalized);
     setRawJson(jsonStr);
     setActiveSlideIndex(0);
-    setGlobalDecoration(cloned.deck_meta.default_decoration || 'botanical-sage');
-    setOrientation(cloned.deck_meta.default_orientation || 'landscape');
+    setGlobalDecoration(normalized.deck_meta.default_decoration || 'botanical-sage');
+    setOrientation(normalized.deck_meta.default_orientation || 'landscape');
     setFeedback({
       kind: 'success',
-      title: `Loaded built-in 16-slide demo: "${cloned.deck_meta.title}"`,
+      title: `Loaded built-in ${normalized.slides.length}-slide demo (with Exact-Replica Answer Slides): "${normalized.deck_meta.title}"`,
     });
-    showToast('Sample 16-slide deck loaded — click Enter Slide Studio!');
+    showToast(`Sample ${normalized.slides.length}-slide deck loaded — click Enter Slide Studio!`);
   };
 
   const handleClear = () => {
@@ -338,6 +340,23 @@ export function SlideStudio() {
     });
     setActiveSlideIndex(idx + 1);
     showToast('Slide duplicated');
+  };
+
+  const handleCloneAsAnswerReplica = (idx: number) => {
+    if (!deck) return;
+    const source = deck.slides[idx];
+    const badge =
+      deck.deck_meta.answer_badge_label ||
+      getDefaultAnswerBadgeForLanguage(deck.deck_meta.language);
+    const replica = createAnswerReplicaSlide(source, badge);
+    replica.id = `${source.id}-answers-${Date.now().toString(36)}`;
+    updateDeckSlides((slides) => {
+      const copy = [...slides];
+      copy.splice(idx + 1, 0, replica);
+      return copy;
+    });
+    setActiveSlideIndex(idx + 1);
+    showToast('Inserted Exact-Replica Answer Slide next');
   };
 
   const handleDeleteSlide = (idx: number) => {
@@ -676,6 +695,7 @@ export function SlideStudio() {
                             <span className="slides-nav-info">
                               <span className="slides-nav-title">{s.title}</span>
                               <span className="slides-nav-type">
+                                {s.is_answer_slide ? '✅ Answer Replica · ' : ''}
                                 {meta.emoji} {meta.label}
                               </span>
                             </span>
@@ -770,6 +790,7 @@ export function SlideStudio() {
                           imagesByKey[activeSlide.id]
                       )}
                       onChange={handleUpdateActiveSlide}
+                      onCloneAsAnswerReplica={() => handleCloneAsAnswerReplica(activeSlideIndex)}
                       onUploadImage={(file) => {
                         const targetKey = activeSlide.image_id || activeSlide.id;
                         void handleUploadImageForKey(targetKey, file);

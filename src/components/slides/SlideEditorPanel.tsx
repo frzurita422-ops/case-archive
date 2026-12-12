@@ -9,6 +9,7 @@ interface SlideEditorPanelProps {
   slide: SlideItem;
   hasImage: boolean;
   onChange: (updated: SlideItem) => void;
+  onCloneAsAnswerReplica: () => void;
   onUploadImage: (file: File) => void;
   onRemoveImage: () => void;
   onToast: (msg: string) => void;
@@ -18,6 +19,7 @@ export function SlideEditorPanel({
   slide,
   hasImage,
   onChange,
+  onCloneAsAnswerReplica,
   onUploadImage,
   onRemoveImage,
   onToast,
@@ -110,6 +112,54 @@ export function SlideEditorPanel({
             </option>
           ))}
         </select>
+      </div>
+
+      {/* Exact-Replica Answer Slide Controls */}
+      <div
+        style={{
+          padding: '8px 10px',
+          borderRadius: '6px',
+          background: slide.is_answer_slide ? 'var(--surface-teal)' : 'var(--surface-paper-warm)',
+          border: '1px solid var(--border-hairline)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '7px',
+        }}
+      >
+        <label
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 600,
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={Boolean(slide.is_answer_slide)}
+            onChange={(e) => patch({ is_answer_slide: e.target.checked })}
+          />
+          <span>✅ Reveal Answers on This Slide (Exact Replica)</span>
+        </label>
+        {slide.is_answer_slide ? (
+          <input
+            className="slides-input"
+            value={slide.answer_badge || ''}
+            onChange={(e) => patch({ answer_badge: e.target.value })}
+            placeholder="Badge (e.g. ✅ ANSWER KEY or ✅ CORRIGÉ)"
+          />
+        ) : (
+          <button
+            type="button"
+            className="btn btn-paper btn-sm"
+            style={{ width: '100%' }}
+            onClick={onCloneAsAnswerReplica}
+          >
+            + Insert Exact-Replica Answer Slide Next
+          </button>
+        )}
       </div>
 
       <div className="slides-field">
@@ -237,6 +287,33 @@ export function SlideEditorPanel({
               className="slides-input"
               value={slide.rule_formula || ''}
               onChange={(e) => patch({ rule_formula: e.target.value })}
+            />
+          </div>
+        </>
+      )}
+
+      {slide.layout === 'grammar_drill' && (
+        <>
+          <div className="slides-field">
+            <label htmlFor="sl-ed-drill">
+              Drill Passage (use [*correct / wrong] for green replica choices)
+            </label>
+            <textarea
+              id="sl-ed-drill"
+              className="slides-textarea"
+              style={{ minHeight: '96px' }}
+              value={slide.drill_passage || ''}
+              onChange={(e) => patch({ drill_passage: e.target.value })}
+            />
+          </div>
+          <div className="slides-field">
+            <label htmlFor="sl-ed-dtip">Quick Study Tip / Cue</label>
+            <input
+              id="sl-ed-dtip"
+              className="slides-input"
+              value={slide.drill_tip || ''}
+              onChange={(e) => patch({ drill_tip: e.target.value })}
+              placeholder="Helpful hint shown beneath the drill"
             />
           </div>
         </>

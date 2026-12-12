@@ -80,8 +80,11 @@ export function SlideDecorationOverlay({ preset }: SlideDecorationOverlayProps) 
 
         {ornamentKind === 'bistro-stars' && (
           <>
-            <rect x="22" y="22" width="1156" height="756" stroke={accentSecondary} strokeOpacity="0.55" strokeWidth="2" />
-            <rect x="31" y="31" width="1138" height="738" stroke={accent} strokeOpacity="0.28" strokeWidth="1" />
+            <circle cx="48" cy="752" r="95" fill={accentSecondary} fillOpacity="0.07" />
+            <circle cx="1152" cy="48" r="95" fill={accent} fillOpacity="0.06" />
+            <rect x="22" y="22" width="1156" height="756" stroke={accentSecondary} strokeOpacity="0.58" strokeWidth="2" />
+            <rect x="31" y="31" width="1138" height="738" stroke={accent} strokeOpacity="0.3" strokeWidth="1" />
+            <path d="M22 68 H68 V22 M1132 22 V68 H1178 M22 732 H68 V778 M1132 778 V732 H1178" stroke={accentSecondary} strokeOpacity="0.55" strokeWidth="1.8" />
             <polygon points="600,12 604,22 614,22 606,28 609,38 600,32 591,38 594,28 586,22 596,22" fill={accentSecondary} />
             <polygon points="600,762 604,772 614,772 606,778 609,788 600,782 591,788 594,778 586,772 596,772" fill={accentSecondary} />
           </>

@@ -7,6 +7,7 @@ import type {
   SlideItem,
   SlideOrientation,
   SlideQuestionItem,
+  SlideSpotCorrection,
 } from '@/types/slides';
 import { getSlideDecoration } from '@/lib/slideDecorations';
 import { SlideDecorationOverlay } from '@/components/slides/SlideDecorationOverlay';
@@ -32,46 +33,362 @@ const FONT_SCALE_FACTOR: Record<SlideFontScale, number> = {
   xl: 1.24,
 };
 
-function QuestionList({ questions }: { questions?: SlideQuestionItem[] }) {
+interface ParsedBracketChoice {
+  index: number;
+  options: string[];
+  correctOption?: string;
+}
+
+/**
+ * Extracts all `[optA / optB]` groups from a choose_form drill passage.
+ * Supports either `*` marker inside brackets (e.g. `[*suis allé / allais]`)
+ * or an external `correctChoices[]` array aligned by bracket index.
+ */
+function parseBracketChoices(
+  passage: string,
+  correctChoices?: string[]
+): ParsedBracketChoice[] {
+  const results: ParsedBracketChoice[] = [];
+  const regex = /\[([^\]]+?\/[^\]]+?)\]/g;
+  let match: RegExpExecArray | null;
+  let idx = 0;
+
+  while ((match = regex.exec(passage)) !== null) {
+    const rawParts = match[1].split('/').map((s) => s.trim()).filter(Boolean);
+    let starred: string | undefined;
+    const cleaned = rawParts.map((part) => {
+      if (part.startsWith('*')) {
+        const clean = part.slice(1).trim();
+        starred = clean;
+        return clean;
+      }
+      return part;
+    });
+    const external = correctChoices?.[idx]?.trim();
+    results.push({
+      index: idx,
+      options: cleaned,
+      correctOption: starred || external,
+    });
+    idx += 1;
+  }
+
+  return results;
+}
+
+/**
+ * Renders a drill passage with interactive workbook pills for `[optA / optB]`
+ * and inline error corrections for `spot_error` drills.
+ * - Unsolved slide: neutral crisp workbook pills (never leaking `*` markers).
+ * - Exact-replica answer slide (`reveal=true`): highlights winning choice in
+ *   vivid emerald green with ✅ checkmark and softly crosses out wrong option.
+ */
+function renderDrillPassage(
+  passage: string,
+  reveal: boolean,
+  correctChoices?: string[],
+  corrections?: SlideSpotCorrection[]
+): React.ReactNode {
+  const lines = passage.split(/\n+/).filter(Boolean);
+  let bracketCounter = 0;
+
+  return lines.map((line, lineIdx) => {
+    // 1. Handle [option A / option B] brackets
+    const hasBrackets = /\[[^\]]+?\/[^\]]+?\]/.test(line);
+    if (hasBrackets) {
+      const parts: React.ReactNode[] = [];
+      const regex = /\[([^\]]+?\/[^\]]+?)\]/g;
+      let lastIdx = 0;
+      let match: RegExpExecArray | null;
+
+      while ((match = regex.exec(line)) !== null) {
+        if (match.index > lastIdx) {
+          parts.push(
+            <SlideRichText key={`t-${lineIdx}-${lastIdx}`} text={line.slice(lastIdx, match.index)} />
+          );
+        }
+
+        const currentBracketIdx = bracketCounter++;
+        const rawParts = match[1].split('/').map((s) => s.trim()).filter(Boolean);
+        let starred: string | undefined;
+        const cleaned = rawParts.map((part) => {
+          if (part.startsWith('*')) {
+            const clean = part.slice(1).trim();
+            starred = clean;
+            return clean;
+          }
+          return part;
+        });
+        const targetAnswer = (starred || correctChoices?.[currentBracketIdx] || '').trim().toLowerCase();
+
+        parts.push(
+          <span
+            key={`b-${lineIdx}-${currentBracketIdx}`}
+            className={`sl-choice-group ${reveal ? 'sl-choice-solved' : ''}`}
+          >
+            <span className="sl-choice-num">{currentBracketIdx + 1}</span>
+            {cleaned.map((opt, oi) => {
+              const isWinner =
+                reveal && targetAnswer.length > 0 && opt.trim().toLowerCase() === targetAnswer;
+              const isLoser = reveal && targetAnswer.length > 0 && !isWinner;
+              return (
+                <React.Fragment key={oi}>
+                  {oi > 0 && !reveal && <span className="sl-choice-sep">/</span>}
+                  <span
+                    className={`sl-choice-opt ${isWinner ? 'sl-choice-correct' : ''} ${
+                      isLoser ? 'sl-choice-wrong' : ''
+                    }`}
+                  >
+                    {isWinner ? `✅ ${opt}` : opt}
+                  </span>
+                </React.Fragment>
+              );
+            })}
+          </span>
+        );
+
+        lastIdx = match.index + match[0].length;
+      }
+
+      if (lastIdx < line.length) {
+        parts.push(<SlideRichText key={`t-${lineIdx}-end`} text={line.slice(lastIdx)} />);
+      }
+
+      return <p key={lineIdx}>{parts}</p>;
+    }
+
+    // 2. Handle spot_error inline corrections
+    if (corrections && corrections.length > 0) {
+      let nodes: React.ReactNode[] = [line];
+      corrections.forEach((corr, ci) => {
+        if (!corr.wrong) return;
+        const nextNodes: React.ReactNode[] = [];
+        nodes.forEach((node, ni) => {
+          if (typeof node !== 'string') {
+            nextNodes.push(node);
+            return;
+          }
+          const pos = node.indexOf(corr.wrong);
+          if (pos === -1) {
+            nextNodes.push(node);
+            return;
+          }
+          if (pos > 0) nextNodes.push(node.slice(0, pos));
+          if (reveal) {
+            nextNodes.push(
+              <span key={`err-${ci}-${ni}`} className="sl-error-fixed-wrap">
+                <span className="sl-error-strike">{corr.wrong}</span>
+                <span className="sl-error-right">✅ {corr.right}</span>
+              </span>
+            );
+          } else {
+            nextNodes.push(
+              <span key={`err-${ci}-${ni}`} className="sl-error-candidate">
+                {corr.wrong}
+              </span>
+            );
+          }
+          if (pos + corr.wrong.length < node.length) {
+            nextNodes.push(node.slice(pos + corr.wrong.length));
+          }
+        });
+        nodes = nextNodes;
+      });
+
+      return (
+        <p key={lineIdx}>
+          {nodes.map((n, ni) =>
+            typeof n === 'string' ? <SlideRichText key={`s-${ni}`} text={n} /> : n
+          )}
+        </p>
+      );
+    }
+
+    return (
+      <p key={lineIdx}>
+        <SlideRichText text={line} />
+      </p>
+    );
+  });
+}
+
+/**
+ * Renders fill-in-the-blank prompts: shows clean blank slots on the activity
+ * slide and fills them inline with vivid emerald green ✅ pills on the replica answer slide!
+ */
+function renderFillBlankPrompt(prompt: string, answer: string | undefined, reveal: boolean) {
+  const blankRegex = /_{3,}/g;
+  if (!blankRegex.test(prompt)) {
+    return (
+      <>
+        <SlideRichText text={prompt} />
+        {reveal && answer && (
+          <span className="sl-blank-solved" style={{ marginLeft: '6px' }}>
+            ✅ {answer}
+          </span>
+        )}
+      </>
+    );
+  }
+
+  const answerParts = answer
+    ? answer
+        .split(/\s*(?:…|\.\.\.|;|\/|\|)\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  const segments = prompt.split(/_{3,}/);
+  return segments.map((seg, i) => (
+    <React.Fragment key={i}>
+      <SlideRichText text={seg} />
+      {i < segments.length - 1 &&
+        (reveal && (answerParts[i] || answer) ? (
+          <span className="sl-blank-solved">✅ {answerParts[i] || answer}</span>
+        ) : (
+          <span className="sl-blank-slot" aria-label="blank">
+            ________
+          </span>
+        ))}
+    </React.Fragment>
+  ));
+}
+
+function QuestionList({
+  questions,
+  reveal = false,
+}: {
+  questions?: SlideQuestionItem[];
+  reveal?: boolean;
+}) {
   if (!questions || questions.length === 0) return null;
+
   return (
     <div className="sl-questions">
-      {questions.map((q, idx) => (
-        <div key={q.id || `q-${idx}`} className="sl-question-card">
-          <div className="sl-question-head">
-            <span className="sl-num-pill">{idx + 1}</span>
-            <p className="sl-question-prompt">
-              <SlideRichText text={q.prompt} />
-            </p>
-          </div>
-          {q.options && q.options.length > 0 && (
-            <ul className="sl-option-list">
-              {q.options.map((opt, oi) => (
-                <li key={oi} className="sl-option-item">
-                  <span className="sl-option-bullet">{String.fromCharCode(65 + oi)}</span>
-                  <span>
-                    <SlideRichText text={opt} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {q.kind === 'true_false' && (!q.options || q.options.length === 0) && (
-            <div className="sl-tf-row">
-              <span className="sl-tf-pill">○ True</span>
-              <span className="sl-tf-pill">○ False</span>
+      {questions.map((q, idx) => {
+        const isFillBlank = q.kind === 'fill_blank' || /_{3,}/.test(q.prompt);
+        const tfTrueLabel = q.tf_labels?.[0] || 'True';
+        const tfFalseLabel = q.tf_labels?.[1] || 'False';
+
+        // Determine resolved True/False boolean answer
+        let resolvedBool: boolean | undefined = q.correct_bool;
+        if (resolvedBool === undefined && typeof q.correct_answer === 'string') {
+          const norm = q.correct_answer.trim().toLowerCase();
+          if (['true', 'vrai', 'verdadero', 'wahr', 'vero', 'verdadeiro', 't'].includes(norm)) {
+            resolvedBool = true;
+          } else if (['false', 'faux', 'falso', 'falsch', 'f'].includes(norm)) {
+            resolvedBool = false;
+          }
+        }
+
+        return (
+          <div
+            key={q.id || `q-${idx}`}
+            className={`sl-question-card ${reveal ? 'sl-question-solved' : ''}`}
+          >
+            <div className="sl-question-head">
+              <span className="sl-num-pill">{idx + 1}</span>
+              <p className="sl-question-prompt">
+                {isFillBlank ? (
+                  renderFillBlankPrompt(q.prompt, q.correct_answer, reveal)
+                ) : (
+                  <SlideRichText text={q.prompt} />
+                )}
+              </p>
             </div>
-          )}
-          {(q.kind === 'open' || q.kind === 'rewrite' || q.kind === 'unscramble') && (
-            <div className="sl-write-line" aria-hidden="true" />
-          )}
-          {q.helper && (
-            <p className="sl-question-helper">
-              <SlideRichText text={q.helper} />
-            </p>
-          )}
-        </div>
-      ))}
+
+            {/* Multiple Choice Options */}
+            {q.options && q.options.length > 0 && (
+              <ul className="sl-option-list">
+                {q.options.map((opt, oi) => {
+                  const isCorrectOpt =
+                    reveal &&
+                    (q.correct_option_index === oi ||
+                      (typeof q.correct_answer === 'string' &&
+                        opt.trim().toLowerCase() === q.correct_answer.trim().toLowerCase()));
+                  const hasKnownCorrect =
+                    reveal &&
+                    (typeof q.correct_option_index === 'number' || Boolean(q.correct_answer));
+
+                  return (
+                    <li
+                      key={oi}
+                      className={`sl-option-item ${
+                        isCorrectOpt
+                          ? 'sl-option-correct'
+                          : hasKnownCorrect
+                            ? 'sl-option-dim'
+                            : ''
+                      }`}
+                    >
+                      <span className="sl-option-bullet">
+                        {isCorrectOpt ? '✅' : String.fromCharCode(65 + oi)}
+                      </span>
+                      <span>
+                        <SlideRichText text={opt} />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {/* True / False Pills */}
+            {q.kind === 'true_false' && (!q.options || q.options.length === 0) && (
+              <div className="sl-tf-row">
+                <span
+                  className={`sl-tf-pill ${
+                    reveal && resolvedBool === true
+                      ? 'sl-tf-correct'
+                      : reveal && resolvedBool === false
+                        ? 'sl-tf-dim'
+                        : ''
+                  }`}
+                >
+                  {reveal && resolvedBool === true ? `✅ ${tfTrueLabel}` : `○ ${tfTrueLabel}`}
+                </span>
+                <span
+                  className={`sl-tf-pill ${
+                    reveal && resolvedBool === false
+                      ? 'sl-tf-correct'
+                      : reveal && resolvedBool === true
+                        ? 'sl-tf-dim'
+                        : ''
+                  }`}
+                >
+                  {reveal && resolvedBool === false ? `✅ ${tfFalseLabel}` : `○ ${tfFalseLabel}`}
+                </span>
+              </div>
+            )}
+
+            {/* Open-Ended / Rewrite / Unscramble */}
+            {(q.kind === 'open' || q.kind === 'rewrite' || q.kind === 'unscramble') &&
+              (reveal && q.correct_answer ? (
+                <div className="sl-open-answer-box">
+                  <span className="sl-open-answer-check">✅</span>
+                  <span>
+                    <SlideRichText text={q.correct_answer} />
+                  </span>
+                </div>
+              ) : (
+                <div className="sl-write-line" aria-hidden="true" />
+              ))}
+
+            {/* Hint on unsolved slide OR concise explanation on solved replica slide */}
+            {reveal && q.explanation ? (
+              <p className="sl-answer-inline-note">
+                💡 <SlideRichText text={q.explanation} />
+              </p>
+            ) : (
+              q.helper && (
+                <p className="sl-question-helper">
+                  <SlideRichText text={q.helper} />
+                </p>
+              )
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -79,7 +396,8 @@ function QuestionList({ questions }: { questions?: SlideQuestionItem[] }) {
 /**
  * Renders any of the 17 modular slide archetypes in both Landscape (16:9)
  * and Portrait (3:4 / Letter Portrait) modes with crisp vector decorations,
- * uploaded images or big-emoji fallbacks, inline highlights, KaTeX math, and SVG charts.
+ * rich visual fill (no half-empty slides!), exact-replica solved answer overlays,
+ * uploaded images or lively emoji emblems, inline highlights, KaTeX math, and SVG charts.
  */
 export function SlideCanvas({
   slide,
@@ -94,6 +412,7 @@ export function SlideCanvas({
 }: SlideCanvasProps) {
   const activeDecId = slide.decoration || globalDecoration;
   const preset = getSlideDecoration(activeDecId);
+  const reveal = Boolean(slide.is_answer_slide);
 
   const resolvedImage =
     (slide.image_id && imagesByKey[slide.image_id]) || imagesByKey[slide.id] || null;
@@ -134,7 +453,14 @@ export function SlideCanvas({
           </p>
         )}
       </div>
-      {slide.badge && <span className="sl-top-badge">{slide.badge}</span>}
+      <div className="sl-header-badges">
+        {reveal && (
+          <span className="sl-answer-replica-badge">
+            {slide.answer_badge || '✅ ANSWER KEY'}
+          </span>
+        )}
+        {slide.badge && <span className="sl-top-badge">{slide.badge}</span>}
+      </div>
     </header>
   );
 
@@ -143,16 +469,31 @@ export function SlideCanvas({
       return (
         <figure className={`sl-media-frame ${extraClass}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={resolvedImage} alt={slide.image_caption || slide.title} className="sl-media-img" />
-          {slide.image_caption && <figcaption className="sl-media-cap">{slide.image_caption}</figcaption>}
+          <img
+            src={resolvedImage}
+            alt={slide.image_caption || slide.title}
+            className="sl-media-img"
+          />
+          {slide.image_caption && (
+            <figcaption className="sl-media-cap">{slide.image_caption}</figcaption>
+          )}
         </figure>
       );
     }
     return (
       <div className={`sl-emoji-stage ${extraClass}`}>
-        <span className="sl-emoji-giant" role="img" aria-hidden="true">
-          {slide.hero_emoji || fallbackEmoji}
-        </span>
+        <div className="sl-emoji-medallion">
+          <span className="sl-emoji-giant" role="img" aria-hidden="true">
+            {slide.hero_emoji || fallbackEmoji}
+          </span>
+        </div>
+        {slide.accent_emojis && slide.accent_emojis.length > 0 && (
+          <div className="sl-emoji-constellation" aria-hidden="true">
+            {slide.accent_emojis.slice(0, 4).map((em, i) => (
+              <span key={i}>{em}</span>
+            ))}
+          </div>
+        )}
         {slide.image_caption && <span className="sl-media-cap">{slide.image_caption}</span>}
       </div>
     );
@@ -195,7 +536,9 @@ export function SlideCanvas({
               <div className="sl-stations-list">
                 {(slide.stations || []).map((st, idx) => (
                   <div key={idx} className="sl-station-card">
-                    <div className="sl-station-num">{st.number || String(idx + 1).padStart(2, '0')}</div>
+                    <div className="sl-station-num">
+                      {st.number || String(idx + 1).padStart(2, '0')}
+                    </div>
                     <div className="sl-station-content">
                       <div className="sl-station-title">
                         {st.emoji && <span className="sl-inline-emoji">{st.emoji}</span>}
@@ -211,19 +554,35 @@ export function SlideCanvas({
               <div className="sl-overview-side">
                 {renderVisualBox('🗺️', 'sl-media-compact')}
                 {slide.trivia_box && (
-                  <div className="sl-trivia-box">
+                  <div className={`sl-trivia-box ${reveal ? 'sl-trivia-solved' : ''}`}>
                     <div className="sl-box-label">{slide.trivia_box.title || 'QUICK CHECK'}</div>
                     <p className="sl-trivia-q">
                       <SlideRichText text={slide.trivia_box.question} />
                     </p>
                     {slide.trivia_box.options && (
                       <div className="sl-chip-row">
-                        {slide.trivia_box.options.map((opt, oi) => (
-                          <span key={oi} className="sl-chip">
-                            {String.fromCharCode(65 + oi)}. {opt}
-                          </span>
-                        ))}
+                        {slide.trivia_box.options.map((opt, oi) => {
+                          const isHit =
+                            reveal &&
+                            (slide.trivia_box?.correct_option_index === oi ||
+                              (typeof slide.trivia_box?.correct_answer === 'string' &&
+                                opt.trim().toLowerCase() ===
+                                  slide.trivia_box.correct_answer.trim().toLowerCase()));
+                          return (
+                            <span
+                              key={oi}
+                              className={`sl-chip ${isHit ? 'sl-chip-correct' : ''}`}
+                            >
+                              {isHit ? `✅ ${opt}` : `${String.fromCharCode(65 + oi)}. ${opt}`}
+                            </span>
+                          );
+                        })}
                       </div>
+                    )}
+                    {reveal && slide.trivia_box.explanation && (
+                      <p className="sl-answer-inline-note" style={{ marginLeft: 0 }}>
+                        💡 <SlideRichText text={slide.trivia_box.explanation} />
+                      </p>
                     )}
                   </div>
                 )}
@@ -279,7 +638,9 @@ export function SlideCanvas({
                     <span className="sl-num-pill">{idx + 1}</span>
                     <div className="sl-vocab-term-wrap">
                       <span className="sl-vocab-term">{v.term}</span>
-                      {v.part_of_speech && <span className="sl-vocab-pos">({v.part_of_speech})</span>}
+                      {v.part_of_speech && (
+                        <span className="sl-vocab-pos">({v.part_of_speech})</span>
+                      )}
                     </div>
                     {v.emoji && <span className="sl-vocab-emoji">{v.emoji}</span>}
                   </div>
@@ -298,35 +659,72 @@ export function SlideCanvas({
         );
       }
 
-      /* 5. VOCABULARY MATCH */
-      case 'vocab_match':
+      /* 5. VOCABULARY MATCH (Exact-replica answer fills [ ___ ] with ✅ C + highlights pairs!) */
+      case 'vocab_match': {
+        const pairs = slide.match_pairs || [];
+        // Map each right-hand letter to the matching term number for solved visual clarity
+        const numberByLetter = new Map<string, number>();
+        pairs.forEach((p, idx) => {
+          if (p.match_letter) {
+            numberByLetter.set(p.match_letter.trim().toUpperCase(), idx + 1);
+          }
+        });
+
         return (
           <div className="sl-body-std">
             {renderHeader()}
             <div className="sl-match-grid">
               <div className="sl-match-col">
-                {(slide.match_pairs || []).map((pair, idx) => (
-                  <div key={`t-${idx}`} className="sl-match-term">
+                {pairs.map((pair, idx) => (
+                  <div
+                    key={`t-${idx}`}
+                    className={`sl-match-term ${reveal && pair.match_letter ? 'sl-match-solved' : ''}`}
+                  >
                     <span className="sl-num-pill">{idx + 1}</span>
                     {pair.emoji && <span className="sl-inline-emoji">{pair.emoji}</span>}
                     <span className="sl-match-term-text">{pair.term}</span>
-                    <span className="sl-match-blank">[ ___ ]</span>
+                    {reveal && pair.match_letter ? (
+                      <span className="sl-match-solved-pill">
+                        ✅ {pair.match_letter.toUpperCase()}
+                      </span>
+                    ) : (
+                      <span className="sl-match-blank">[ ___ ]</span>
+                    )}
                   </div>
                 ))}
               </div>
               <div className="sl-match-col">
-                {(slide.match_pairs || []).map((pair, idx) => (
-                  <div key={`d-${idx}`} className="sl-match-def">
-                    <span className="sl-letter-pill">{pair.letter || String.fromCharCode(65 + idx)}</span>
-                    <p className="sl-match-def-text">
-                      <SlideRichText text={pair.definition} />
-                    </p>
-                  </div>
-                ))}
+                {pairs.map((pair, idx) => {
+                  const letter = (pair.letter || String.fromCharCode(65 + idx)).toUpperCase();
+                  const matchedNum = numberByLetter.get(letter);
+                  return (
+                    <div
+                      key={`d-${idx}`}
+                      className={`sl-match-def ${reveal && matchedNum ? 'sl-match-solved' : ''}`}
+                    >
+                      <span className="sl-letter-pill">{letter}</span>
+                      <p className="sl-match-def-text">
+                        <SlideRichText text={pair.definition} />
+                      </p>
+                      {reveal && matchedNum && (
+                        <span className="sl-match-pair-tag">#{matchedNum} ✅</span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
+            {reveal && slide.answer_summary_note && (
+              <div className="sl-callout-bar sl-callout-answer">
+                <span>💡</span>
+                <span>
+                  <SlideRichText text={slide.answer_summary_note} />
+                </span>
+              </div>
+            )}
           </div>
         );
+      }
 
       /* 6. MEMORY / RETRIEVAL RECALL GRID */
       case 'vocab_memory':
@@ -342,18 +740,25 @@ export function SlideCanvas({
               </div>
             )}
             <div className="sl-memory-grid">
-              {(slide.memory_cards || []).map((card, idx) => (
-                <div key={idx} className="sl-memory-tile">
-                  <div className="sl-memory-num">{card.number ?? idx + 1}</div>
-                  <div className="sl-memory-emoji">{card.emoji || '🃏'}</div>
-                  <div className="sl-memory-term">{card.term}</div>
-                  {card.clue && (
-                    <div className="sl-memory-clue">
-                      <SlideRichText text={card.clue} />
-                    </div>
-                  )}
-                </div>
-              ))}
+              {(slide.memory_cards || []).map((card, idx) => {
+                const isWinner = reveal && Boolean(card.is_correct);
+                return (
+                  <div
+                    key={idx}
+                    className={`sl-memory-tile ${isWinner ? 'sl-memory-correct' : ''}`}
+                  >
+                    <div className="sl-memory-num">{card.number ?? idx + 1}</div>
+                    {isWinner && <div className="sl-memory-check">✅</div>}
+                    <div className="sl-memory-emoji">{card.emoji || '🃏'}</div>
+                    <div className="sl-memory-term">{card.term}</div>
+                    {card.clue && (
+                      <div className="sl-memory-clue">
+                        <SlideRichText text={card.clue} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         );
@@ -365,7 +770,9 @@ export function SlideCanvas({
             {renderHeader()}
             <div className="sl-reading-split">
               <article className="sl-passage-card">
-                {slide.passage_label && <div className="sl-passage-badge">{slide.passage_label}</div>}
+                {slide.passage_label && (
+                  <div className="sl-passage-badge">{slide.passage_label}</div>
+                )}
                 <div className="sl-passage-prose">
                   {(slide.passage_paragraphs || []).map((para, idx) => (
                     <p key={idx}>
@@ -389,14 +796,16 @@ export function SlideCanvas({
           </div>
         );
 
-      /* 8. READING + COMPREHENSION SPLIT */
+      /* 8. READING + COMPREHENSION SPLIT (Exact-replica answer marks MCQ/T-F/Open green!) */
       case 'reading_comprehension':
         return (
           <div className="sl-body-std">
             {renderHeader()}
             <div className="sl-comp-split">
               <article className="sl-passage-card sl-passage-compact">
-                {slide.passage_label && <div className="sl-passage-badge">{slide.passage_label}</div>}
+                {slide.passage_label && (
+                  <div className="sl-passage-badge">{slide.passage_label}</div>
+                )}
                 <div className="sl-passage-prose">
                   {(slide.passage_paragraphs || []).map((para, idx) => (
                     <p key={idx}>
@@ -404,9 +813,17 @@ export function SlideCanvas({
                     </p>
                   ))}
                 </div>
+                {slide.reading_tip && (
+                  <div className="sl-reading-tip">
+                    <span>💡</span>
+                    <span>
+                      <SlideRichText text={slide.reading_tip} />
+                    </span>
+                  </div>
+                )}
               </article>
               <div className="sl-comp-questions">
-                <QuestionList questions={slide.questions} />
+                <QuestionList questions={slide.questions} reveal={reveal} />
               </div>
             </div>
           </div>
@@ -450,15 +867,118 @@ export function SlideCanvas({
               </div>
               {slide.questions && slide.questions.length > 0 && (
                 <div className="sl-grammar-practice">
-                  <QuestionList questions={slide.questions} />
+                  <QuestionList questions={slide.questions} reveal={reveal} />
                 </div>
               )}
             </div>
           </div>
         );
 
-      /* 10. PRACTICE DRILL PACK (Spot Error / Categorize / Choose Form / Sequencing) */
-      case 'grammar_drill':
+      /* 10. PRACTICE DRILL PACK — Rich, balanced workbook layout with zero blank voids! */
+      case 'grammar_drill': {
+        const hasPassageOnly =
+          Boolean(slide.drill_passage) &&
+          (!slide.categories || slide.categories.length === 0) &&
+          (!slide.sequence_steps || slide.sequence_steps.length === 0) &&
+          (!slide.questions || slide.questions.length === 0);
+
+        const parsedBrackets = slide.drill_passage
+          ? parseBracketChoices(slide.drill_passage, slide.correct_choices)
+          : [];
+
+        if (hasPassageOnly && slide.drill_passage) {
+          return (
+            <div className="sl-body-std">
+              {renderHeader()}
+              <div className="sl-drill-hero-split">
+                <article className="sl-passage-card sl-drill-passage-hero">
+                  {slide.passage_label && (
+                    <div className="sl-passage-badge">{slide.passage_label}</div>
+                  )}
+                  <div className="sl-passage-prose sl-passage-large">
+                    {renderDrillPassage(
+                      slide.drill_passage,
+                      reveal,
+                      slide.correct_choices,
+                      slide.corrections
+                    )}
+                  </div>
+                  {(slide.drill_tip || slide.reading_tip || slide.rule_summary) && (
+                    <div className="sl-reading-tip">
+                      <span>💡</span>
+                      <span>
+                        {slide.drill_tip_label && <strong>{slide.drill_tip_label}: </strong>}
+                        <SlideRichText
+                          text={slide.drill_tip || slide.reading_tip || slide.rule_summary}
+                        />
+                      </span>
+                    </div>
+                  )}
+                </article>
+
+                <aside className="sl-drill-companion">
+                  {renderVisualBox('✍️', 'sl-media-compact')}
+
+                  {/* Numbered Workbook Answer Tracker (mirrors every bracket or error!) */}
+                  {parsedBrackets.length > 0 && (
+                    <div className={`sl-tracker-card ${reveal ? 'sl-tracker-solved' : ''}`}>
+                      <div className="sl-box-label">
+                        {reveal
+                          ? slide.answer_badge || '✅ SOLUTIONS'
+                          : slide.drill_tip_label || `1–${parsedBrackets.length}`}
+                      </div>
+                      <div className="sl-tracker-list">
+                        {parsedBrackets.map((b) => (
+                          <div key={b.index} className="sl-tracker-row">
+                            <span className="sl-num-pill">{b.index + 1}</span>
+                            {reveal && b.correctOption ? (
+                              <span className="sl-tracker-answer">✅ {b.correctOption}</span>
+                            ) : (
+                              <span className="sl-tracker-blank" aria-hidden="true" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {parsedBrackets.length === 0 &&
+                    slide.corrections &&
+                    slide.corrections.length > 0 && (
+                      <div className={`sl-tracker-card ${reveal ? 'sl-tracker-solved' : ''}`}>
+                        <div className="sl-box-label">
+                          {reveal
+                            ? slide.answer_badge || '✅ CORRECTIONS'
+                            : `1–${slide.corrections.length}`}
+                        </div>
+                        <div className="sl-tracker-list">
+                          {slide.corrections.map((c, ci) => (
+                            <div key={ci} className="sl-tracker-row">
+                              <span className="sl-num-pill">{ci + 1}</span>
+                              {reveal ? (
+                                <span className="sl-tracker-answer">✅ {c.right}</span>
+                              ) : (
+                                <span className="sl-tracker-blank" aria-hidden="true" />
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                </aside>
+              </div>
+              {reveal && slide.answer_summary_note && (
+                <div className="sl-callout-bar sl-callout-answer">
+                  <span>✨</span>
+                  <span>
+                    <SlideRichText text={slide.answer_summary_note} />
+                  </span>
+                </div>
+              )}
+            </div>
+          );
+        }
+
         return (
           <div className="sl-body-std">
             {renderHeader()}
@@ -479,57 +999,93 @@ export function SlideCanvas({
               {slide.drill_passage && (
                 <div className="sl-passage-card">
                   <div className="sl-passage-prose">
-                    {slide.drill_passage.split(/\n+/).map((line, idx) => (
-                      <p key={idx}>
-                        <SlideRichText text={line} />
-                      </p>
-                    ))}
+                    {renderDrillPassage(
+                      slide.drill_passage,
+                      reveal,
+                      slide.correct_choices,
+                      slide.corrections
+                    )}
                   </div>
                 </div>
               )}
 
               {slide.categories && slide.categories.length > 0 && (
                 <div className="sl-cat-grid">
-                  {slide.categories.map((cat, idx) => (
-                    <div key={idx} className="sl-cat-box">
-                      <div className="sl-cat-title">{cat.title}</div>
-                      {cat.items && cat.items.length > 0 ? (
-                        <ul className="sl-simple-list">
-                          {cat.items.map((it, ii) => (
-                            <li key={ii}>
-                              <SlideRichText text={it} />
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className="sl-write-lines">
-                          <div className="sl-write-line" />
-                          <div className="sl-write-line" />
-                          <div className="sl-write-line" />
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                  {slide.categories.map((cat, idx) => {
+                    const displayItems =
+                      reveal && cat.solution_items && cat.solution_items.length > 0
+                        ? cat.solution_items
+                        : cat.items;
+                    return (
+                      <div
+                        key={idx}
+                        className={`sl-cat-box ${
+                          reveal && cat.solution_items?.length ? 'sl-cat-solved' : ''
+                        }`}
+                      >
+                        <div className="sl-cat-title">{cat.title}</div>
+                        {displayItems && displayItems.length > 0 ? (
+                          <div className="sl-chip-row" style={{ marginTop: '6px' }}>
+                            {displayItems.map((it, ii) => (
+                              <span
+                                key={ii}
+                                className={`sl-chip ${reveal ? 'sl-chip-correct' : ''}`}
+                              >
+                                {reveal ? '✅ ' : ''}
+                                <SlideRichText text={it} />
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="sl-write-lines">
+                            <div className="sl-write-line" />
+                            <div className="sl-write-line" />
+                            <div className="sl-write-line" />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
               {slide.sequence_steps && slide.sequence_steps.length > 0 && (
                 <div className="sl-seq-list">
-                  {slide.sequence_steps.map((step, idx) => (
-                    <div key={idx} className="sl-seq-item">
-                      <span className="sl-seq-box">[ &nbsp; ]</span>
-                      <span className="sl-seq-text">
-                        <SlideRichText text={step} />
-                      </span>
-                    </div>
-                  ))}
+                  {slide.sequence_steps.map((step, idx) => {
+                    const orderNum = slide.correct_order?.[idx];
+                    return (
+                      <div
+                        key={idx}
+                        className={`sl-seq-item ${reveal && orderNum ? 'sl-seq-solved' : ''}`}
+                      >
+                        {reveal && orderNum !== undefined ? (
+                          <span className="sl-seq-badge-solved">✅ {orderNum}</span>
+                        ) : (
+                          <span className="sl-seq-box">[ &nbsp; ]</span>
+                        )}
+                        <span className="sl-seq-text">
+                          <SlideRichText text={step} />
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
-              <QuestionList questions={slide.questions} />
+              <QuestionList questions={slide.questions} reveal={reveal} />
+
+              {(slide.drill_tip || slide.reading_tip) && (
+                <div className="sl-reading-tip">
+                  <span>💡</span>
+                  <span>
+                    <SlideRichText text={slide.drill_tip || slide.reading_tip} />
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         );
+      }
 
       /* 11. VISUAL OBSERVATION ("What Do You See?") */
       case 'visual_observe':
@@ -537,7 +1093,9 @@ export function SlideCanvas({
           <div className="sl-body-std">
             {renderHeader()}
             <div className="sl-observe-split">
-              <div className="sl-observe-visual">{renderVisualBox('👀', 'sl-media-observe')}</div>
+              <div className="sl-observe-visual">
+                {renderVisualBox('👀', 'sl-media-observe')}
+              </div>
               <div className="sl-observe-side">
                 {slide.word_bank && slide.word_bank.length > 0 && (
                   <div className="sl-wordbank-box">
@@ -597,7 +1155,7 @@ export function SlideCanvas({
                     </ul>
                   </div>
                 )}
-                <QuestionList questions={slide.questions} />
+                <QuestionList questions={slide.questions} reveal={reveal} />
               </div>
             </div>
           </div>
@@ -618,7 +1176,9 @@ export function SlideCanvas({
                   <SlideRichText text={slide.quote_translation} />
                 </p>
               )}
-              {slide.quote_author && <div className="sl-quote-author">— {slide.quote_author}</div>}
+              {slide.quote_author && (
+                <div className="sl-quote-author">— {slide.quote_author}</div>
+              )}
             </div>
             {slide.reflection_prompts && slide.reflection_prompts.length > 0 && (
               <div className="sl-quote-prompts">
@@ -677,7 +1237,7 @@ export function SlideCanvas({
             {slide.sentence_starters && slide.sentence_starters.length > 0 && (
               <div className="sl-starters-bar">
                 <span className="sl-box-label" style={{ marginBottom: 0 }}>
-                  STARTERS:
+                  💬
                 </span>
                 <div className="sl-chip-row">
                   {slide.sentence_starters.map((st, idx) => (
@@ -691,7 +1251,7 @@ export function SlideCanvas({
           </div>
         );
 
-      /* 15. SELF-STUDY ANSWER KEY */
+      /* 15. LEGACY / STANDALONE ANSWER KEY */
       case 'answer_key':
         return (
           <div className="sl-body-std">
@@ -708,7 +1268,9 @@ export function SlideCanvas({
                   <span className="sl-answer-num">{ans.number || String(idx + 1)}</span>
                   <div className="sl-answer-body">
                     <div className="sl-answer-main">
-                      {ans.prompt_ref && <span className="sl-answer-ref">{ans.prompt_ref}: </span>}
+                      {ans.prompt_ref && (
+                        <span className="sl-answer-ref">{ans.prompt_ref}: </span>
+                      )}
                       <strong className="sl-answer-val">
                         <SlideRichText text={ans.answer} />
                       </strong>
@@ -759,7 +1321,7 @@ export function SlideCanvas({
               {slide.homework_prompt && (
                 <div className="sl-homework-box">
                   <span className="sl-box-label" style={{ marginBottom: '2px' }}>
-                    NEXT STEP
+                    🎯
                   </span>
                   <p>
                     <SlideRichText text={slide.homework_prompt} />
@@ -796,17 +1358,22 @@ export function SlideCanvas({
   return (
     <section
       className={`slide-sheet orient-${orientation} ${preset.isDark ? 'sl-dark' : ''} ${
-        compactPreview ? 'sl-compact-preview' : ''
-      }`}
+        reveal ? 'sl-is-answer-replica' : ''
+      } ${compactPreview ? 'sl-compact-preview' : ''}`}
       style={sheetStyle}
       data-slide-id={slide.id}
       data-layout={slide.layout}
+      data-answer-replica={reveal ? 'true' : 'false'}
     >
       <SlideDecorationOverlay preset={preset} />
       <div className="slide-inner">
         {renderBody()}
         <footer className="sl-page-foot">
-          <span className="sl-foot-deck">{slide.footer_note && slide.layout !== 'back_cover' ? slide.footer_note : deckTitle || ''}</span>
+          <span className="sl-foot-deck">
+            {slide.footer_note && slide.layout !== 'back_cover'
+              ? slide.footer_note
+              : deckTitle || ''}
+          </span>
           <span className="sl-foot-num">
             {slideNumber} / {totalSlides}
           </span>

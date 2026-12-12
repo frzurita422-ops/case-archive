@@ -514,6 +514,15 @@
   line-height: 1.38;
 }
 
+.sl-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .sl-top-badge {
   font-family: var(--font-mono);
   font-size: calc(10.5px * var(--sl-scale));
@@ -525,6 +534,24 @@
   border: 1px solid var(--sl-border);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.sl-answer-replica-badge {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--sl-scale));
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  border: 1.5px solid #166534;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+}
+
+.slide-sheet.sl-is-answer-replica {
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.35), 0 10px 34px rgba(15, 25, 20, 0.12);
 }
 
 .sl-page-foot {
@@ -1615,6 +1642,385 @@
 }
 
 /* ==========================================================================
+   EXACT-REPLICA ANSWER OVERLAYS & LIVELY WORKBOOK DRILL STYLING
+   ========================================================================== */
+
+/* Lively Emoji Medallion + Constellation */
+.sl-emoji-medallion {
+  width: calc(96px * var(--sl-scale));
+  height: calc(96px * var(--sl-scale));
+  border-radius: 999px;
+  background: var(--sl-accent-soft);
+  border: 2px solid var(--sl-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.sl-media-cover .sl-emoji-medallion {
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.sl-emoji-constellation {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  font-size: calc(18px * var(--sl-scale));
+  opacity: 0.85;
+}
+
+/* Balanced Hero Split for Passage-Only Grammar Drills (Eliminates Empty Voids!) */
+.sl-drill-hero-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.48fr 0.72fr;
+  gap: calc(18px * var(--sl-scale));
+  align-items: center;
+}
+
+.sl-drill-passage-hero {
+  height: 100%;
+  justify-content: center;
+  padding: calc(22px * var(--sl-scale)) calc(24px * var(--sl-scale));
+}
+
+.sl-passage-large p {
+  font-size: calc(18.5px * var(--sl-scale));
+  line-height: 1.72;
+}
+
+.sl-drill-companion {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--sl-scale));
+  height: 100%;
+  justify-content: center;
+}
+
+.sl-tracker-card {
+  background: var(--sl-surface);
+  border: 1.5px solid var(--sl-border);
+  border-radius: 10px;
+  padding: calc(12px * var(--sl-scale)) calc(14px * var(--sl-scale));
+}
+
+.sl-tracker-card.sl-tracker-solved {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.sl-dark .sl-tracker-card.sl-tracker-solved {
+  background: rgba(22, 163, 74, 0.16);
+}
+
+.sl-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(7px * var(--sl-scale));
+  margin-top: 4px;
+}
+
+.sl-tracker-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sl-tracker-blank {
+  flex: 1;
+  height: calc(16px * var(--sl-scale));
+  border-bottom: 1.5px dashed var(--sl-border);
+}
+
+.sl-tracker-answer {
+  font-size: calc(13px * var(--sl-scale));
+  font-weight: 700;
+  color: #15803d;
+}
+
+.sl-dark .sl-tracker-answer {
+  color: #86efac;
+}
+
+/* Interactive Workbook Choice Pills: [suis allé / allais] */
+.sl-choice-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: var(--sl-accent-soft);
+  border: 1px solid var(--sl-border);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.86em;
+  vertical-align: baseline;
+}
+
+.sl-choice-group.sl-choice-solved {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.sl-dark .sl-choice-group.sl-choice-solved {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: #4ade80;
+}
+
+.sl-choice-num {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--sl-accent);
+  margin-right: 2px;
+}
+
+.sl-choice-sep {
+  color: var(--sl-ink-muted);
+  font-weight: 600;
+}
+
+.sl-choice-opt {
+  font-weight: 600;
+}
+
+.sl-choice-opt.sl-choice-correct {
+  color: #15803d;
+  font-weight: 800;
+}
+
+.sl-dark .sl-choice-opt.sl-choice-correct {
+  color: #86efac;
+}
+
+.sl-choice-opt.sl-choice-wrong {
+  text-decoration: line-through;
+  opacity: 0.45;
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+/* Spot-the-Error Inline Markers */
+.sl-error-candidate {
+  border-bottom: 2px wavy var(--sl-accent-2);
+  padding-bottom: 1px;
+}
+
+.sl-error-fixed-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0 2px;
+}
+
+.sl-error-strike {
+  text-decoration: line-through;
+  color: #b91c1c;
+  opacity: 0.7;
+}
+
+.sl-error-right {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #16a34a;
+  border-radius: 5px;
+  padding: 0 6px;
+  font-weight: 700;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.88em;
+}
+
+/* Exact-Replica Question Solved States (MCQ, True/False, Fill-Blank, Open) */
+.sl-option-item {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.sl-option-item.sl-option-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.sl-dark .sl-option-item.sl-option-correct {
+  background: rgba(22, 163, 74, 0.24);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.sl-option-item.sl-option-dim {
+  opacity: 0.52;
+}
+
+.sl-tf-pill.sl-tf-correct {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #166534;
+  font-weight: 700;
+}
+
+.sl-tf-pill.sl-tf-dim {
+  opacity: 0.42;
+}
+
+.sl-blank-slot {
+  display: inline-block;
+  padding: 0 5px;
+  color: var(--sl-accent);
+  font-weight: 700;
+}
+
+.sl-blank-solved {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 3px;
+  border-radius: 5px;
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+  font-weight: 700;
+  font-size: 0.94em;
+}
+
+.sl-dark .sl-blank-solved {
+  background: rgba(22, 163, 74, 0.25);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.sl-open-answer-box {
+  margin: 7px 0 0 28px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #dcfce7;
+  border: 1.5px solid #16a34a;
+  color: #14532d;
+  font-size: calc(12.5px * var(--sl-scale));
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sl-dark .sl-open-answer-box {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.sl-answer-inline-note {
+  margin: 6px 0 0 28px;
+  font-size: calc(11.5px * var(--sl-scale));
+  color: #166534;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.sl-dark .sl-answer-inline-note {
+  color: #86efac;
+}
+
+/* Exact-Replica Vocab Match, Memory, Categorize, Sequencing & Trivia Solved States */
+.sl-match-solved {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.sl-dark .sl-match-solved {
+  background: rgba(22, 163, 74, 0.16);
+}
+
+.sl-match-solved-pill {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--sl-scale));
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.sl-match-pair-tag {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--sl-scale));
+  font-weight: 700;
+  color: #15803d;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.sl-dark .sl-match-pair-tag {
+  color: #86efac;
+}
+
+.sl-memory-tile.sl-memory-correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
+}
+
+.sl-dark .sl-memory-tile.sl-memory-correct {
+  background: rgba(22, 163, 74, 0.24);
+}
+
+.sl-memory-check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: calc(14px * var(--sl-scale));
+}
+
+.sl-chip.sl-chip-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.sl-dark .sl-chip.sl-chip-correct {
+  background: rgba(22, 163, 74, 0.26);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.sl-cat-box.sl-cat-solved {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.sl-dark .sl-cat-box.sl-cat-solved {
+  background: rgba(22, 163, 74, 0.15);
+}
+
+.sl-seq-item.sl-seq-solved {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.sl-dark .sl-seq-item.sl-seq-solved {
+  background: rgba(22, 163, 74, 0.15);
+}
+
+.sl-seq-badge-solved {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--sl-scale));
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
    PORTRAIT MODE ADAPTATION (Auto-reflow so text NEVER crowds or shrinks)
    ========================================================================== */
 
@@ -1625,7 +2031,8 @@
 .orient-portrait .sl-chart-split,
 .orient-portrait .sl-debate-grid,
 .orient-portrait .sl-recap-bottom,
-.orient-portrait .sl-quote-prompts {
+.orient-portrait .sl-quote-prompts,
+.orient-portrait .sl-drill-hero-split {
   grid-template-columns: 1fr;
 }
 
