@@ -320,6 +320,23 @@
   flex-wrap: wrap;
 }
 
+.slides-nav-fixed-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.slides-nav-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  min-width: 58px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .slides-single-wrap {
   width: 100%;
   display: flex;
@@ -440,8 +457,9 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: calc(14px * var(--sl-scale));
+  gap: calc(12px * var(--sl-scale));
   min-height: 0;
+  overflow: hidden;
 }
 
 /* ---------- Inline Highlighting & Math ---------- */
@@ -555,8 +573,9 @@
 }
 
 .sl-page-foot {
-  margin-top: auto;
-  padding-top: calc(10px * var(--sl-scale));
+  flex-shrink: 0;
+  margin-top: calc(8px * var(--sl-scale));
+  padding-top: calc(6px * var(--sl-scale));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1211,7 +1230,7 @@
 .sl-comp-questions {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .sl-passage-card {
@@ -1273,38 +1292,39 @@
   color: var(--sl-ink-muted);
 }
 
-/* 9. Grammar / Concept Focus */
+/* 9. Grammar / Concept Focus — Compact & top-anchored so Answer Replicas NEVER overflow! */
 .sl-grammar-layout {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: calc(12px * var(--sl-scale));
+  justify-content: flex-start;
+  gap: calc(9px * var(--sl-scale));
+  min-height: 0;
 }
 
 .sl-rule-panel {
   background: var(--sl-surface);
   border: 1.5px solid var(--sl-border);
   border-radius: 10px;
-  padding: calc(12px * var(--sl-scale)) calc(14px * var(--sl-scale));
+  padding: calc(9px * var(--sl-scale)) calc(13px * var(--sl-scale));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .sl-rule-summary {
   margin: 0;
-  font-size: calc(13.5px * var(--sl-scale));
-  line-height: 1.42;
+  font-size: calc(13px * var(--sl-scale));
+  line-height: 1.36;
 }
 
 .sl-rule-formula {
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 6px;
   background: var(--sl-accent-soft);
   color: var(--sl-accent);
   font-family: var(--font-mono);
-  font-size: calc(12px * var(--sl-scale));
+  font-size: calc(11.5px * var(--sl-scale));
   font-weight: 700;
   text-align: center;
 }
@@ -1312,17 +1332,17 @@
 .sl-rule-table {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .sl-rule-row {
   display: grid;
   grid-template-columns: 0.9fr 1fr 1.15fr;
-  gap: 10px;
-  padding: 6px 8px;
+  gap: 8px;
+  padding: 5px 8px;
   background: var(--sl-surface-soft);
   border-radius: 6px;
-  font-size: calc(12.5px * var(--sl-scale));
+  font-size: calc(12px * var(--sl-scale));
   align-items: center;
 }
 
@@ -1421,13 +1441,14 @@
   gap: 8px;
 }
 
-/* 12. Chart Insight */
+/* 12. Chart Insight — Top-anchored side cards so boxes NEVER shift on Answer Replica! */
 .sl-chart-split {
   flex: 1;
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;
   gap: calc(16px * var(--sl-scale));
-  align-items: center;
+  align-items: start;
+  padding-top: calc(6px * var(--sl-scale));
 }
 
 .sl-chart-embed .chart-card {
@@ -1441,6 +1462,7 @@
 .sl-chart-side {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: 10px;
 }
 
@@ -1502,43 +1524,106 @@
   gap: 12px;
 }
 
-/* 14. Structured Debate */
+/* 14. Structured Debate — Lush medallions, tinted point cards & decorative watermarks */
 .sl-debate-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(16px * var(--sl-scale));
   align-items: stretch;
+  min-height: 0;
 }
 
 .sl-debate-card {
+  position: relative;
+  overflow: hidden;
   background: var(--sl-surface);
   border: 1.5px solid var(--sl-border);
-  border-radius: 10px;
-  padding: calc(15px * var(--sl-scale));
+  border-radius: 12px;
+  padding: calc(16px * var(--sl-scale));
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: calc(12px * var(--sl-scale));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
 }
 
 .sl-debate-for {
-  border-top: 4px solid var(--sl-accent);
+  border-top: 5px solid var(--sl-accent);
 }
 
 .sl-debate-against {
-  border-top: 4px solid var(--sl-accent-2);
+  border-top: 5px solid var(--sl-accent-2);
+}
+
+.sl-card-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 4px;
+  font-size: calc(74px * var(--sl-scale));
+  opacity: 0.08;
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+
+.sl-card-medallion {
+  width: calc(40px * var(--sl-scale));
+  height: calc(40px * var(--sl-scale));
+  border-radius: 999px;
+  background: var(--sl-accent-soft);
+  border: 1.5px solid var(--sl-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(21px * var(--sl-scale));
+  flex-shrink: 0;
+}
+
+.sl-card-medallion-alt {
+  background: var(--sl-surface-soft);
 }
 
 .sl-debate-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--sl-border);
 }
 
 .sl-debate-head h3 {
   margin: 0;
   font-family: var(--font-serif, 'Newsreader', Georgia, serif);
-  font-size: calc(18px * var(--sl-scale));
+  font-size: calc(18.5px * var(--sl-scale));
+}
+
+.sl-debate-points {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: calc(9px * var(--sl-scale));
+}
+
+.sl-debate-point-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: calc(10px * var(--sl-scale)) calc(12px * var(--sl-scale));
+  background: var(--sl-surface-soft);
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+}
+
+.sl-debate-point-card p {
+  margin: 0;
+  font-size: calc(13.8px * var(--sl-scale));
+  line-height: 1.44;
+  color: var(--sl-ink);
 }
 
 .sl-starters-bar {
@@ -1605,32 +1690,72 @@
   line-height: 1.4;
 }
 
-/* 16. Lesson Recap & Confidence */
+/* 16. Lesson Recap & Confidence — Rich medallions + mastery check pills */
 .sl-recap-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(12px * var(--sl-scale));
   align-items: stretch;
+  min-height: 0;
 }
 
 .sl-recap-card {
+  position: relative;
+  overflow: hidden;
   background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
-  border-radius: 9px;
-  padding: calc(13px * var(--sl-scale));
+  border: 1.5px solid var(--sl-border);
+  border-top: 4px solid var(--sl-accent);
+  border-radius: 10px;
+  padding: calc(14px * var(--sl-scale));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--sl-scale));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .sl-recap-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 8px;
+  gap: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--sl-border);
 }
 
 .sl-recap-head h3 {
   margin: 0;
-  font-size: calc(15px * var(--sl-scale));
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: calc(16.5px * var(--sl-scale));
+}
+
+.sl-recap-items {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: calc(7px * var(--sl-scale));
+}
+
+.sl-recap-pill-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: calc(7px * var(--sl-scale)) calc(10px * var(--sl-scale));
+  background: var(--sl-surface-soft);
+  border: 1px solid var(--sl-border);
+  border-radius: 7px;
+  font-size: calc(13px * var(--sl-scale));
+  line-height: 1.38;
+}
+
+.sl-recap-check {
+  color: var(--sl-accent);
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .sl-recap-bottom {
@@ -1941,15 +2066,49 @@
 }
 
 .sl-answer-inline-note {
-  margin: 6px 0 0 28px;
+  margin: 5px 0 0 28px;
   font-size: calc(11.5px * var(--sl-scale));
   color: #166534;
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.36;
 }
 
 .sl-dark .sl-answer-inline-note {
   color: #86efac;
+}
+
+.sl-mcq-solved-slot {
+  margin: 7px 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sl-note-in-mcq {
+  margin: 2px 0 0 0 !important;
+}
+
+.sl-note-slot {
+  min-height: calc(18px * var(--sl-scale));
+}
+
+.sl-note-reserved {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sl-reading-tip.sl-tip-solved {
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.sl-dark .sl-reading-tip.sl-tip-solved {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: #4ade80;
+  color: #dcfce7;
 }
 
 /* Exact-Replica Vocab Match, Memory, Categorize, Sequencing & Trivia Solved States */

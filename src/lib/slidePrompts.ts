@@ -603,16 +603,18 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
         title: 'Team A · Introduce Daily Caps',
         emoji: '🛡️',
         points: [
-          'Protects quiet residential lanes and fragile wooden **heritage**.',
-          'Prevents residents from feeling ==overwhelmed== during peak seasons.',
+          'Protects quiet residential lanes and fragile centuries-old wooden **heritage**.',
+          'Prevents local residents from feeling ==overwhelmed== during sakura and foliage peaks.',
+          'Encourages deeper, slower visits instead of rushed ten-minute photo stops.',
         ],
       },
       debate_against: {
         title: 'Team B · Keep Access Open',
         emoji: '🌍',
         points: [
-          'Small family cafés and artisans rely on steady international visitors.',
-          'Caps can push prices up and turn culture into a luxury for the wealthy.',
+          'Small family cafés, tea masters, and artisans rely on steady international visitors.',
+          'Strict daily caps can drive up ticket prices and turn living culture into a luxury.',
+          'Smart timed-entry apps and early-morning incentives spread crowds without bans.',
         ],
       },
       sentence_starters: ['In my view…', 'While I understand that concern…', 'On the other hand…', 'A practical middle ground would be…'],
@@ -623,9 +625,33 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       kicker: 'LESSON RECAP & SELF-ASSESSMENT',
       title: 'What You Mastered Today',
       recap_pillars: [
-        { title: 'Vocabulary', emoji: '🗂️', items: ['itinerary · serene', 'off the beaten path', 'heritage · craftsmanship'] },
-        { title: 'Narrative Tenses', emoji: '📐', items: ['Past Simple (main action)', 'Past Continuous (background)', 'Past Perfect (earlier past)'] },
-        { title: 'Critical Thinking', emoji: '⚖️', items: ['Reading seasonal crowd charts', 'Balancing tourism & preservation'] },
+        {
+          title: 'Vocabulary',
+          emoji: '🗂️',
+          items: [
+            '**itinerary** & **serene** for trip planning and mood',
+            '==off the beaten path== for authentic detours',
+            '**heritage**, **overwhelmed** & **craftsmanship**',
+          ],
+        },
+        {
+          title: 'Narrative Tenses',
+          emoji: '📐',
+          items: [
+            '**Past Simple** for completed main events',
+            '==Past Continuous== for atmosphere & background',
+            '**Past Perfect** for events before another past moment',
+          ],
+        },
+        {
+          title: 'Critical Thinking',
+          emoji: '⚖️',
+          items: [
+            'Reading seasonal visitor crowd charts accurately',
+            'Choosing off-peak timing to travel thoughtfully',
+            'Weighing local preservation against economic access',
+          ],
+        },
       ],
       confidence_label: 'Rate your confidence with today’s deck (1–5 stars)',
       homework_prompt: 'Write a 5-sentence diary entry about a memorable morning using 2 highlighted vocabulary words and all 3 narrative tenses.',

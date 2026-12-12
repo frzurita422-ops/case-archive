@@ -829,28 +829,36 @@ export function SlideStudio() {
             <main className="slides-stage-pane">
               <div className="slides-stage-toolbar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn btn-paper btn-sm"
-                    disabled={activeSlideIndex <= 0}
-                    onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
-                  >
-                    ← Prev
-                  </button>
-                  <span className="micro-label">
-                    SLIDE {activeSlideIndex + 1} OF {deck.slides.length}
-                    {activeSlide ? ` · ${getLayoutMeta(activeSlide.layout).label.toUpperCase()}` : ''}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    disabled={activeSlideIndex >= deck.slides.length - 1}
-                    onClick={() =>
-                      setActiveSlideIndex((i) => Math.min(deck.slides.length - 1, i + 1))
-                    }
-                  >
-                    Next →
-                  </button>
+                  <div className="slides-nav-fixed-cluster">
+                    <button
+                      type="button"
+                      className="btn btn-paper btn-sm"
+                      disabled={activeSlideIndex <= 0}
+                      onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
+                    >
+                      ← Prev
+                    </button>
+                    <span className="slides-nav-counter">
+                      {String(activeSlideIndex + 1).padStart(2, '0')} /{' '}
+                      {String(deck.slides.length).padStart(2, '0')}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      disabled={activeSlideIndex >= deck.slides.length - 1}
+                      onClick={() =>
+                        setActiveSlideIndex((i) => Math.min(deck.slides.length - 1, i + 1))
+                      }
+                    >
+                      Next →
+                    </button>
+                  </div>
+                  {activeSlide && (
+                    <span className="micro-label" style={{ marginLeft: '4px' }}>
+                      {getLayoutMeta(activeSlide.layout).emoji}{' '}
+                      {getLayoutMeta(activeSlide.layout).label.toUpperCase()}
+                    </span>
+                  )}
                 </div>
                 <span className="micro-label">
                   USE ← / → KEYS · LOCKED TO {orientation.toUpperCase()} FOR EXACT PDF FIT

@@ -297,41 +297,47 @@ function QuestionList({
               </p>
             </div>
 
-            {/* Multiple Choice Options */}
-            {q.options && q.options.length > 0 && (
-              <ul className="sl-option-list">
-                {q.options.map((opt, oi) => {
-                  const isCorrectOpt =
-                    reveal &&
-                    (q.correct_option_index === oi ||
-                      (typeof q.correct_answer === 'string' &&
-                        opt.trim().toLowerCase() === q.correct_answer.trim().toLowerCase()));
-                  const hasKnownCorrect =
-                    reveal &&
-                    (typeof q.correct_option_index === 'number' || Boolean(q.correct_answer));
+            {/* Multiple Choice Options — On Answer Replica, drop wrong distractors to make room for green ✅ + explanation with ZERO overflow! */}
+            {q.options && q.options.length > 0 && (() => {
+              const matchedIdx = q.options.findIndex(
+                (opt, oi) =>
+                  q.correct_option_index === oi ||
+                  (typeof q.correct_answer === 'string' &&
+                    opt.trim().toLowerCase() === q.correct_answer.trim().toLowerCase())
+              );
+              const showCompactSolved = reveal && matchedIdx !== -1;
 
-                  return (
-                    <li
-                      key={oi}
-                      className={`sl-option-item ${
-                        isCorrectOpt
-                          ? 'sl-option-correct'
-                          : hasKnownCorrect
-                            ? 'sl-option-dim'
-                            : ''
-                      }`}
-                    >
-                      <span className="sl-option-bullet">
-                        {isCorrectOpt ? '✅' : String.fromCharCode(65 + oi)}
+              if (showCompactSolved) {
+                return (
+                  <div className="sl-mcq-solved-slot">
+                    <div className="sl-option-item sl-option-correct">
+                      <span className="sl-option-bullet">✅</span>
+                      <span>
+                        <SlideRichText text={q.options[matchedIdx]} />
                       </span>
+                    </div>
+                    {q.explanation && (
+                      <p className="sl-answer-inline-note sl-note-in-mcq">
+                        💡 <SlideRichText text={q.explanation} />
+                      </p>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <ul className="sl-option-list">
+                  {q.options.map((opt, oi) => (
+                    <li key={oi} className="sl-option-item">
+                      <span className="sl-option-bullet">{String.fromCharCode(65 + oi)}</span>
                       <span>
                         <SlideRichText text={opt} />
                       </span>
                     </li>
-                  );
-                })}
-              </ul>
-            )}
+                  ))}
+                </ul>
+              );
+            })()}
 
             {/* True / False Pills */}
             {q.kind === 'true_false' && (!q.options || q.options.length === 0) && (
@@ -374,17 +380,23 @@ function QuestionList({
                 <div className="sl-write-line" aria-hidden="true" />
               ))}
 
-            {/* Hint on unsolved slide OR concise explanation on solved replica slide */}
-            {reveal && q.explanation ? (
-              <p className="sl-answer-inline-note">
-                💡 <SlideRichText text={q.explanation} />
-              </p>
-            ) : (
-              q.helper && (
-                <p className="sl-question-helper">
-                  <SlideRichText text={q.helper} />
-                </p>
-              )
+            {/* Reserved in-place note slot for non-MCQ questions so box height NEVER jumps on Answer Replica! */}
+            {!(q.options && q.options.length > 0) && (q.explanation || q.helper) && (
+              <div className="sl-note-slot">
+                {reveal && q.explanation ? (
+                  <p className="sl-answer-inline-note">
+                    💡 <SlideRichText text={q.explanation} />
+                  </p>
+                ) : q.helper ? (
+                  <p className="sl-question-helper">
+                    <SlideRichText text={q.helper} />
+                  </p>
+                ) : (
+                  <p className="sl-answer-inline-note sl-note-reserved" aria-hidden="true">
+                    💡 {q.explanation}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         );
@@ -714,14 +726,6 @@ export function SlideCanvas({
                 })}
               </div>
             </div>
-            {reveal && slide.answer_summary_note && (
-              <div className="sl-callout-bar sl-callout-answer">
-                <span>💡</span>
-                <span>
-                  <SlideRichText text={slide.answer_summary_note} />
-                </span>
-              </div>
-            )}
           </div>
         );
       }
@@ -903,14 +907,20 @@ export function SlideCanvas({
                       slide.corrections
                     )}
                   </div>
-                  {(slide.drill_tip || slide.reading_tip || slide.rule_summary) && (
-                    <div className="sl-reading-tip">
-                      <span>💡</span>
+                  {(slide.drill_tip || slide.reading_tip || slide.rule_summary || slide.answer_summary_note) && (
+                    <div className={`sl-reading-tip ${reveal && slide.answer_summary_note ? 'sl-tip-solved' : ''}`}>
+                      <span>{reveal && slide.answer_summary_note ? '✨' : '💡'}</span>
                       <span>
-                        {slide.drill_tip_label && <strong>{slide.drill_tip_label}: </strong>}
-                        <SlideRichText
-                          text={slide.drill_tip || slide.reading_tip || slide.rule_summary}
-                        />
+                        {reveal && slide.answer_summary_note ? (
+                          <SlideRichText text={slide.answer_summary_note} />
+                        ) : (
+                          <>
+                            {slide.drill_tip_label && <strong>{slide.drill_tip_label}: </strong>}
+                            <SlideRichText
+                              text={slide.drill_tip || slide.reading_tip || slide.rule_summary}
+                            />
+                          </>
+                        )}
                       </span>
                     </div>
                   )}
@@ -967,14 +977,6 @@ export function SlideCanvas({
                     )}
                 </aside>
               </div>
-              {reveal && slide.answer_summary_note && (
-                <div className="sl-callout-bar sl-callout-answer">
-                  <span>✨</span>
-                  <span>
-                    <SlideRichText text={slide.answer_summary_note} />
-                  </span>
-                </div>
-              )}
             </div>
           );
         }
@@ -1197,7 +1199,7 @@ export function SlideCanvas({
           </div>
         );
 
-      /* 14. STRUCTURED DEBATE */
+      /* 14. STRUCTURED DEBATE — Rich emblem medallions, statement cards & subtle corner watermark */
       case 'debate':
         return (
           <div className="sl-body-std">
@@ -1205,32 +1207,46 @@ export function SlideCanvas({
             <div className="sl-debate-grid">
               {slide.debate_for && (
                 <div className="sl-debate-card sl-debate-for">
+                  <span className="sl-card-watermark" aria-hidden="true">
+                    {slide.debate_for.emoji || '👍'}
+                  </span>
                   <div className="sl-debate-head">
-                    <span>{slide.debate_for.emoji || '👍'}</span>
+                    <span className="sl-card-medallion">{slide.debate_for.emoji || '👍'}</span>
                     <h3>{slide.debate_for.title}</h3>
                   </div>
-                  <ul className="sl-simple-list">
+                  <div className="sl-debate-points">
                     {slide.debate_for.points.map((pt, idx) => (
-                      <li key={idx}>
-                        <SlideRichText text={pt} />
-                      </li>
+                      <div key={idx} className="sl-debate-point-card">
+                        <span className="sl-num-pill">{String(idx + 1).padStart(2, '0')}</span>
+                        <p>
+                          <SlideRichText text={pt} />
+                        </p>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
               {slide.debate_against && (
                 <div className="sl-debate-card sl-debate-against">
+                  <span className="sl-card-watermark" aria-hidden="true">
+                    {slide.debate_against.emoji || '🤔'}
+                  </span>
                   <div className="sl-debate-head">
-                    <span>{slide.debate_against.emoji || '🤔'}</span>
+                    <span className="sl-card-medallion sl-card-medallion-alt">
+                      {slide.debate_against.emoji || '🤔'}
+                    </span>
                     <h3>{slide.debate_against.title}</h3>
                   </div>
-                  <ul className="sl-simple-list">
+                  <div className="sl-debate-points">
                     {slide.debate_against.points.map((pt, idx) => (
-                      <li key={idx}>
-                        <SlideRichText text={pt} />
-                      </li>
+                      <div key={idx} className="sl-debate-point-card">
+                        <span className="sl-letter-pill">{String(idx + 1).padStart(2, '0')}</span>
+                        <p>
+                          <SlideRichText text={pt} />
+                        </p>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </div>
@@ -1287,7 +1303,7 @@ export function SlideCanvas({
           </div>
         );
 
-      /* 16. LESSON RECAP & SELF-ASSESSMENT */
+      /* 16. LESSON RECAP & SELF-ASSESSMENT — Big emoji medallions + mastery check pills */
       case 'recap':
         return (
           <div className="sl-body-std">
@@ -1295,17 +1311,23 @@ export function SlideCanvas({
             <div className="sl-recap-grid">
               {(slide.recap_pillars || []).map((pillar, idx) => (
                 <div key={idx} className="sl-recap-card">
+                  <span className="sl-card-watermark" aria-hidden="true">
+                    {pillar.emoji || '📌'}
+                  </span>
                   <div className="sl-recap-head">
-                    <span>{pillar.emoji || '📌'}</span>
+                    <span className="sl-card-medallion">{pillar.emoji || '📌'}</span>
                     <h3>{pillar.title}</h3>
                   </div>
-                  <ul className="sl-simple-list">
+                  <div className="sl-recap-items">
                     {pillar.items.map((item, ii) => (
-                      <li key={ii}>
-                        <SlideRichText text={item} />
-                      </li>
+                      <div key={ii} className="sl-recap-pill-item">
+                        <span className="sl-recap-check">✓</span>
+                        <span>
+                          <SlideRichText text={item} />
+                        </span>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>
