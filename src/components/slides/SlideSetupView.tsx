@@ -30,7 +30,8 @@ interface SlideSetupViewProps {
   dragOver: boolean;
   onDragOver: (over: boolean) => void;
   onParseJson: (text: string) => void;
-  onLoadSample: () => void;
+  onLoadLandscapeSample: () => void;
+  onLoadPortraitSample: () => void;
   onClear: () => void;
   onUploadSlotImage: (slotId: string, file: File) => void;
   onRemoveSlotImage: (slotId: string) => void;
@@ -55,7 +56,8 @@ export function SlideSetupView({
   dragOver,
   onDragOver,
   onParseJson,
-  onLoadSample,
+  onLoadLandscapeSample,
+  onLoadPortraitSample,
   onClear,
   onUploadSlotImage,
   onRemoveSlotImage,
@@ -119,8 +121,11 @@ export function SlideSetupView({
           modes, and clean 1-slide-per-page PDF export.
         </p>
         <div style={{ marginBottom: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-primary btn-sm" onClick={onLoadSample}>
-            Load Sample Demo (Exact-Replica Keys)
+          <button type="button" className="btn btn-primary btn-sm" onClick={onLoadLandscapeSample}>
+            ▬ Load Landscape Demo (16:9)
+          </button>
+          <button type="button" className="btn btn-primary btn-sm" onClick={onLoadPortraitSample}>
+            ▮ Load Portrait Demo (3:4)
           </button>
           <button type="button" className="btn btn-paper btn-sm" onClick={onOpenPromptPreview}>
             Preview Generator Prompt

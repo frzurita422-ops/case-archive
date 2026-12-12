@@ -28,7 +28,11 @@ import {
   SLIDE_LAYOUTS,
   validateSlideDeck,
 } from '@/lib/slideParser';
-import { SAMPLE_SLIDE_DECK, SLIDE_DECK_GENERATOR_PROMPT } from '@/lib/slidePrompts';
+import {
+  SAMPLE_PORTRAIT_SLIDE_DECK,
+  SAMPLE_SLIDE_DECK,
+  SLIDE_DECK_GENERATOR_PROMPT,
+} from '@/lib/slidePrompts';
 import {
   clearAllSlideImages,
   clearSlideStudioState,
@@ -252,8 +256,8 @@ export function SlideStudio() {
     showToast(`Validated ${normalized.slides.length} slides`);
   };
 
-  const handleLoadSample = () => {
-    const normalized = normalizeSlideDeck(JSON.parse(JSON.stringify(SAMPLE_SLIDE_DECK)));
+  const handleLoadSampleDeck = (sample: SlideDeckDictionary, label: string) => {
+    const normalized = normalizeSlideDeck(JSON.parse(JSON.stringify(sample)));
     const jsonStr = JSON.stringify(normalized, null, 2);
     setDeck(normalized);
     setRawJson(jsonStr);
@@ -266,9 +270,9 @@ export function SlideStudio() {
     );
     setFeedback({
       kind: 'success',
-      title: `Loaded built-in ${normalized.slides.length}-slide demo (with Exact-Replica Answer Slides): "${normalized.deck_meta.title}"`,
+      title: `Loaded ${label} (${normalized.slides.length} slides with Exact-Replica Answer Slides): "${normalized.deck_meta.title}"`,
     });
-    showToast(`Sample ${normalized.slides.length}-slide deck loaded — click Enter Slide Studio!`);
+    showToast(`${label} loaded (${normalized.slides.length} slides) — click Enter Slide Studio!`);
   };
 
   const handleClear = () => {
@@ -493,7 +497,12 @@ export function SlideStudio() {
           dragOver={dragOver}
           onDragOver={setDragOver}
           onParseJson={handleParseJson}
-          onLoadSample={handleLoadSample}
+          onLoadLandscapeSample={() =>
+            handleLoadSampleDeck(SAMPLE_SLIDE_DECK, 'Landscape 16:9 Demo')
+          }
+          onLoadPortraitSample={() =>
+            handleLoadSampleDeck(SAMPLE_PORTRAIT_SLIDE_DECK, 'Portrait 3:4 Demo')
+          }
           onClear={handleClear}
           onUploadSlotImage={(slotId, file) => void handleUploadImageForKey(slotId, file)}
           onRemoveSlotImage={(slotId) => void handleRemoveImageForKey(slotId)}
