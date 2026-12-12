@@ -70,7 +70,7 @@ export function openFinalAssessmentModal(
           <div class="callout-teal" style="margin-top:0;">
             <span class="micro-label" style="color:var(--accent-green);">FINAL ASSESSMENT COMPLETE</span>
             <h3 class="serif-title" style="font-size:26px; margin-top:4px;">Score: ${score} / ${totalQ}</h3>
-            <p style="margin:6px 0 12px; font-size:13.5px;">Review the detailed rationale below, or export your session post-mortem (working notes, accuracy, and full breakdown).</p>
+            <p style="margin:6px 0 12px; font-size:13.5px;">Review the detailed rationale below, or export your complete post-mortem study guide (master theoretical concepts index, slide deck, all records, atlas glossary, forum debate, working notes, and full quiz breakdown).</p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" id="fq-download-md">Download Report (.md)</button>
               <button class="btn btn-paper btn-sm" id="fq-print-pdf">Print / Save PDF</button>
