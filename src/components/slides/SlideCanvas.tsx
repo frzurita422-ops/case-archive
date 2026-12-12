@@ -492,9 +492,10 @@ export function SlideCanvas({
         </figure>
       );
     }
+    const isCover = extraClass.includes('sl-media-cover');
     return (
       <div className={`sl-emoji-stage ${extraClass}`}>
-        <div className="sl-emoji-medallion">
+        <div className={`sl-emoji-medallion ${isCover ? 'sl-emoji-medallion-cover' : ''}`}>
           <span className="sl-emoji-giant" role="img" aria-hidden="true">
             {slide.hero_emoji || fallbackEmoji}
           </span>
@@ -502,7 +503,9 @@ export function SlideCanvas({
         {slide.accent_emojis && slide.accent_emojis.length > 0 && (
           <div className="sl-emoji-constellation" aria-hidden="true">
             {slide.accent_emojis.slice(0, 4).map((em, i) => (
-              <span key={i}>{em}</span>
+              <span key={i} className="sl-constellation-item">
+                {em}
+              </span>
             ))}
           </div>
         )}
@@ -611,6 +614,9 @@ export function SlideCanvas({
             <div className="sl-warmup-grid">
               {(slide.prompt_cards || []).map((card, idx) => (
                 <div key={idx} className="sl-warmup-card">
+                  <span className="sl-card-watermark" aria-hidden="true">
+                    {card.emoji || (idx === 0 ? '💭' : '☕')}
+                  </span>
                   <div className="sl-warmup-orb">
                     <span>{card.emoji || (idx === 0 ? '💭' : '☕')}</span>
                   </div>
@@ -619,9 +625,12 @@ export function SlideCanvas({
                     <SlideRichText text={card.question} />
                   </p>
                   {card.hint && (
-                    <p className="sl-warmup-hint">
-                      <SlideRichText text={card.hint} />
-                    </p>
+                    <div className="sl-warmup-hint-box">
+                      <span>💬</span>
+                      <p className="sl-warmup-hint">
+                        <SlideRichText text={card.hint} />
+                      </p>
+                    </div>
                   )}
                 </div>
               ))}
@@ -774,6 +783,9 @@ export function SlideCanvas({
             {renderHeader()}
             <div className="sl-reading-split">
               <article className="sl-passage-card">
+                <span className="sl-card-watermark" aria-hidden="true">
+                  {slide.hero_emoji || '📖'}
+                </span>
                 {slide.passage_label && (
                   <div className="sl-passage-badge">{slide.passage_label}</div>
                 )}
@@ -807,6 +819,9 @@ export function SlideCanvas({
             {renderHeader()}
             <div className="sl-comp-split">
               <article className="sl-passage-card sl-passage-compact">
+                <span className="sl-card-watermark" aria-hidden="true">
+                  {slide.hero_emoji || '📖'}
+                </span>
                 {slide.passage_label && (
                   <div className="sl-passage-badge">{slide.passage_label}</div>
                 )}
@@ -896,6 +911,9 @@ export function SlideCanvas({
               {renderHeader()}
               <div className="sl-drill-hero-split">
                 <article className="sl-passage-card sl-drill-passage-hero">
+                  <span className="sl-card-watermark" aria-hidden="true">
+                    {slide.hero_emoji || '✍️'}
+                  </span>
                   {slide.passage_label && (
                     <div className="sl-passage-badge">{slide.passage_label}</div>
                   )}

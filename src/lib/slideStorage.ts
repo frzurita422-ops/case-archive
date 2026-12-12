@@ -14,7 +14,7 @@ export function getDefaultSlideStudioState(): SavedSlideStudioState {
     viewMode: 'setup',
     activeSlideIndex: 0,
     orientation: 'landscape',
-    fontScale: 'normal',
+    fontScale: 'large',
     globalDecoration: 'botanical-sage',
     stageDisplayMode: 'single',
     skipImages: false,
@@ -39,13 +39,7 @@ export function loadSavedSlideStudioState(): SavedSlideStudioState {
           ? parsed.activeSlideIndex
           : 0,
       orientation: parsed.orientation === 'portrait' ? 'portrait' : 'landscape',
-      fontScale:
-        parsed.fontScale === 'compact' ||
-        parsed.fontScale === 'normal' ||
-        parsed.fontScale === 'large' ||
-        parsed.fontScale === 'xl'
-          ? parsed.fontScale
-          : 'normal',
+      fontScale: 'large',
       globalDecoration: isValidDecorationId(parsed.globalDecoration)
         ? parsed.globalDecoration
         : 'botanical-sage',

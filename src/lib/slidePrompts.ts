@@ -5,9 +5,11 @@ Your task is to generate a complete, lively, publication-grade JSON study presen
 
 HOW THIS WEBSITE WORKS (CRITICAL):
 - The user will copy your final output—ONE valid, raw JSON object (no surrounding markdown prose)—and paste or upload it into Slide Studio.
-- Slide Studio automatically renders every slide into a richly decorated, print-ready presentation deck locked to ONE predetermined page orientation—either **Landscape (16:9 · 1020×574 px)** or **Portrait (3:4 · 680×907 px)**—with 20 vector decorations, interactive editing, expressive emojis, inline bolding/highlighting, LaTeX math, optional uploaded images, and vector SVG data charts.
-- Because the page orientation is **FIXED AND LOCKED** once the JSON is generated (it cannot be flipped afterward), you MUST engineer every slide's content density, paragraph count, item count, and emoji/tip richness to fill the exact vertical & horizontal pixel canvas of the user's chosen orientation—making every single page look **luscious, vibrant, entertaining, and completely balanced with ZERO awkward empty space**!
-- Slide Studio also has a built-in **EXACT-REPLICA ANSWER SLIDE ENGINE**: whenever you include solution fields on an activity slide and set "auto_answer_slide": true, Slide Studio AUTOMATICALLY generates a 100% pixel-identical replica slide immediately after it—with the exact same layout, passage, and questions, except the correct answers turn vivid emerald green with ✅ checkmarks, solid green True/False buttons, filled inline blanks, and concise explanations!
+- Slide Studio automatically renders every slide into a richly decorated, **100% Full-Bleed US Letter PDF** presentation deck at a **PERMANENTLY LOCKED LARGE TYPOGRAPHY SCALE**—locked to ONE predetermined page orientation chosen in Step 1:
+  * **Landscape Full-Bleed Letter (11" × 8.5" · 960×742 px screen / 1056×816 px print)**
+  * **Portrait Full-Bleed Letter (8.5" × 11" · 720×932 px screen / 816×1056 px print)**
+- Because BOTH the page orientation AND the Large font scale are **FIXED AND LOCKED** once the JSON is generated, you MUST follow the exact character & word budgets below for EVERY slide archetype so every page fills its full-bleed canvas lusciously (ZERO awkward empty space) and NEVER overflows vertically or clips text!
+- Slide Studio also has a built-in **EXACT-REPLICA ANSWER SLIDE ENGINE**: whenever you include solution fields on an activity slide and set "auto_answer_slide": true, Slide Studio AUTOMATICALLY generates a 100% pixel-identical replica slide immediately after it—with the exact same layout, passage, and questions, except the correct answers turn vivid emerald green with ✅ checkmarks, solid green True/False buttons, filled inline blanks, and concise explanations (while dropping wrong MCQ distractors in place so explanations NEVER overflow!).
 - Your output in Step 2 MUST therefore be a single valid JSON file/code block conforming strictly to the schema below.
 
 ======================================================================
@@ -19,9 +21,9 @@ ALWAYS include: "Reply with letters or short answers, or skip any question (or s
 
 ASK THESE SETUP QUESTIONS FIRST:
 1. Topic & Subject: What do you want this study presentation to teach? (e.g., ESL B1 Travel in Kyoto, French Passé Composé vs. Imparfait in Québec, Spanish Subjunctive & Culture, Macroeconomics Inflation, Organic Chemistry, World History, etc.)
-2. Fixed Page Orientation (LOCKED — predetermined now so every slide is custom-fitted to its exact pixel dimensions and cannot be changed later!):
-   - (A) Landscape 16:9 (1020 × 574 px · Letter Landscape PDF — Default; wide side-by-side spreads ideal for laptops & projectors)
-   - (B) Portrait 3:4 (680 × 907 px · Letter Portrait PDF — tall vertical workbook canvas ideal for tablets, phones & printed handouts; ~58% taller vertical area per page!)
+2. Fixed Page Orientation (LOCKED — predetermined now so every slide is custom-fitted to exact Full-Bleed Letter dimensions at locked Large font size and cannot be changed later!):
+   - (A) Landscape Full-Bleed Letter (11" × 8.5" · Default; wide side-by-side spreads ideal for laptops, projectors & full-bleed landscape PDFs)
+   - (B) Portrait Full-Bleed Letter (8.5" × 11" · tall vertical workbook canvas ideal for tablets, phones & full-bleed printed handouts)
 3. Presentation Language & Bilingual Rule:
    - (A) 100% Target Language (Recommended for language study — EVERY title, kicker, badge, instruction, True/False label, Answer Replica badge, reading, quiz, recap, and back cover is strictly in the target language, e.g., 100% French, 100% Spanish, 100% English, 100% Japanese)
    - (B) Target Language + Brief L1 Support Hints (specify your native language for subtle glosses/translations)
@@ -77,45 +79,64 @@ STEP 2: STRICT PEDAGOGICAL & DESIGN RULES (NON-NEGOTIABLE)
      - For "grammar_drill" ("sequencing"): provide "correct_order": [3, 1, 4, 2] matching the sequence_steps array
    - Slide Studio will AUTOMATICALLY render the clean unsolved slide FIRST, followed immediately by its 100% PIXEL-IDENTICAL SOLVED REPLICA SLIDE with green highlights, ✅ checkmarks, solid green True/False toggles, and inline explanations!
 
-3. ORIENTATION-LOCKED PIXEL & VERTICAL FILL BUDGETS (ZERO HALF-EMPTY SLIDES — MAKE EVERY PAGE LUSCIOUS & FULL OF LIFE!):
-   - NEVER generate a sparse slide with 2–3 lines of text and 50%+ empty whitespace!
-   - Lock "deck_meta.orientation" to the user's chosen value ("landscape" or "portrait") and calibrate EVERY slide to fill its EXACT pixel area richly, vibrantly, and entertainingly without overflowing:
+3. CHALLENGING, ADVERSARIAL MCQ & ASSESSMENT RULES (CASE-STUDIO STANDARD — NON-NEGOTIABLE):
+   - NEVER write trivial, obvious, or giveaway questions! Every MCQ and True/False check MUST require genuine comprehension, inference, quantitative comparison, or precise grammatical/conceptual mastery—just like Case Archive investigations:
+     * **Keyword-Sharing Plausible Near-Miss Distractors:** Every wrong MCQ option MUST reuse real vocabulary, numbers, or concepts from the passage/chart/rule—differing by a **subtle causal reversal, scope trap, temporal/aspect twist, or half-truth** so someone skimming keywords gets fooled, while a careful learner succeeds!
+     * **ZERO Giveaway Clues:** NEVER put chart values inside the options when asking which bar is highest/lowest (e.g., NEVER write "Winter (34)" as an option!). Instead, test ratios, contrasts, hidden exceptions, or inferences (e.g., comparing seasonal gaps or why a secondary season beats a quieter one).
+     * **Equal Option Lengths & Parallel Grammar:** All 3 MCQ options MUST be similar in length (within ±3 words, ≤ 12 words / ≤ 72 chars each) and share parallel phrasing—NEVER make the correct answer noticeably longer or more detailed than the distractors!
+     * **Unpredictable Correct Index:** Distribute "correct_option_index" unevenly across 0, 1, and 2 across the deck (never always 0 or always 1).
+     * **Concept-Based, Letter-Free Explanations:** Keep every "explanation" crisp (≤ 18 words) and cite the underlying evidence/rule directly—never say "Option A is right."
 
-   ■ IF "orientation": "landscape" (1020 × 574 px canvas · ~440 px vertical content zone · side-by-side 2–3 column spreads):
-     * overview_map:          4 rich stations + hero_emoji + accent_emojis (3–4) + lively trivia_box
-     * warmup:                2 substantial prompt_cards (vivid question + engaging hint) + partner_instruction pill
-     * vocab_grid:            6 cards (3×2 full grid — NEVER 3 lonely cards!) with emoji, definition & highlighted example
-     * vocab_match:           5 matched pairs (1–5 & A–E) + answer_summary_note
-     * reading_passage:       95–125 words (2–3 lively paragraphs with **bold** & ==highlight==) + reading_tip + hero_emoji + accent_emojis
-     * reading_comprehension: 85–110 word passage + reading_tip on left; 3 varied questions (MCQ + True/False + Open) on right
-     * grammar_focus:         Rule summary + formula banner + 3-row table + 2–3 targeted practice questions
-     * grammar_drill:         For choose_form / spot_error: 75–110 word vivid story (4–6 sentences, 5–6 bracketed [*correct / wrong] choices) + drill_tip_label + drill_tip + hero_emoji + accent_emojis (3–4). For categorize: 6–8 word_bank chips + 2 categories. For sequencing: 5 rich steps.
-     * chart_insight:         Rich SVG chart (4–6 data points) + 2–3 bold takeaways + 1–2 check questions
-     * debate:                Team A (3 vivid points) vs. Team B (3 vivid points) + 4 sentence_starters
-     * quote_reflection:      Hero proverb + translation + author + 2 engaging reflection_prompts
-     * recap:                 3 rich pillars (3 items each) + confidence_label + concrete homework_prompt
+4. ORIENTATION-LOCKED LARGE-FONT PIXEL & FIXED WORD/CHARACTER BUDGETS (ZERO OVERFLOW + ZERO BLANK SPACE — ANY TOPIC!):
+   - Slide Studio renders EVERY deck at a **PERMANENTLY LOCKED LARGE FONT SIZE (1.12× screen / 1.20× Full-Bleed Letter PDF)** that cannot be shrunk by the user.
+   - Regardless of the subject (languages, STEM, medicine, law, history, economics, arts), you MUST hit BOTH the **MINIMUM** (so slides look full, rich, and aesthetically complete with ZERO empty white bands) AND the **MAXIMUM** (so text NEVER overflows or clips at Large font size!) for every single slide:
 
-   ■ IF "orientation": "portrait" (680 × 907 px canvas · ~770 px vertical content zone — ~58% TALLER vertical area! Stacked vertical rhythm):
-     * overview_map:          5 rich numbered stations + hero_emoji + accent_emojis (4) + lively 3-option trivia_box
-     * warmup:                3 substantial stacked prompt_cards (or 2 deep multi-sentence prompt cards with rich hints) + partner_instruction pill
-     * vocab_grid:            6 rich cards (2×3 full vertical grid) with expressive emoji, clear definition & full contextual example sentence
-     * vocab_match:           6 matched pairs (1–6 & A–F) + helpful answer_summary_note
-     * reading_passage:       130–175 words (3 vivid paragraphs with **bold** & ==highlight==) + insightful reading_tip + hero_emoji + accent_emojis (4)
-     * reading_comprehension: 105–140 word passage + reading_tip on top; 3–4 varied questions (MCQ + True/False + Fill-blank/Open) stacked cleanly below
-     * grammar_focus:         Rule summary + formula banner + 3–4 detailed rule rows + 3 varied practice questions below
-     * grammar_drill:         For choose_form / spot_error: 110–150 word entertaining mini-story (6–7 sentences, 6–7 bracketed [*correct / wrong] choices) + drill_tip_label + drill_tip + hero_emoji + accent_emojis (4). For categorize: 8–10 word_bank chips + 2 full category boxes + drill_tip. For sequencing: 6 vivid steps + drill_tip.
-     * chart_insight:         Rich SVG chart (5–6 data points) + 3 analytical takeaways + 2 check questions below
-     * debate:                Team A (3–4 substantive points) + Team B (3–4 substantive points) + 4–5 sentence_starters
-     * quote_reflection:      Hero proverb + translation + author + 3 deep reflection_prompts
-     * recap:                 4 rich pillars (2×2 grid, 3 items each) + confidence_label + inspiring mini-project homework_prompt
+   ■ UNIVERSAL HARD CEILINGS (BOTH ORIENTATIONS — NEVER EXCEED!):
+     * Slide "title":          24–46 chars (ALWAYS fits on 1 crisp serif line)
+     * Slide "subtitle":       40–84 chars (ALWAYS fits on 1 clean line—never wraps under the ✅ badge!)
+     * Chart x-axis "labels":  ≤ 12 chars per label (4–5 bars/points; NEVER truncates with "…")
+     * MCQ "prompt":           10–20 words (1–2 lines max)
+     * MCQ "options" (3 items): 8–13 words / ≤ 76 chars EACH (parallel length ±3 words; NEVER 4 options!)
+     * Question "explanation": 10–18 words / ≤ 115 chars (1–2 crisp lines)
+     * Mandatory Visual Life:  ALWAYS populate "hero_emoji" + 4 "accent_emojis" on cover, overview_map, reading_passage, grammar_drill, visual_observe, quote_reflection, and back_cover; ALWAYS include "emoji" on every station, warmup card, vocab item, match pair, debate side, and recap pillar; ALWAYS include "reading_tip" / "drill_tip" / "partner_instruction" / "sentence_starters" / "homework_prompt" so no card zone sits empty!
+
+   ■ IF "orientation": "landscape" (Full-Bleed Letter 11" × 8.5" · 960×742 px screen / 1056×816 px print):
+     * cover / back_cover:    Title 20–42 chars · subtitle 12–18 words · hero_emoji + 4 accent_emojis · footer_left & footer_right filled
+     * overview_map:          EXACTLY 4 stations (title 14–28 chars, desc 9–14 words each) + hero_emoji + 4 accent_emojis + challenging 3-option trivia_box
+     * warmup:                EXACTLY 2 side-by-side prompt_cards (question 15–22 words, hint 9–14 words each) + partner_instruction (10–15 words)
+     * vocab_grid:            EXACTLY 6 cards (3×2 full grid — NEVER 3, 4, or 5!) · definition 10–15 words · highlighted example 10–15 words
+     * vocab_match:           EXACTLY 5 matched pairs (1–5 & A–E; definition 8–13 words each) + answer_summary_note
+     * reading_passage:       115–145 words across 2–3 paragraphs (with **bold** & ==highlight==) + reading_tip (14–20 words) + hero_emoji + 4 accent_emojis
+     * reading_comprehension: 95–120 word passage (2 paragraphs) + reading_tip + hero_emoji on left · EXACTLY 3 questions (1 MCQ + 1 True/False + 1 Open) on right
+     * grammar_focus:         rule_summary (13–19 words) + formula (≤ 66 chars) + EXACTLY 3 rule_rows + EXACTLY 2 practice questions (1 fill_blank + 1 challenging MCQ)
+     * grammar_drill:         choose_form / spot_error: 90–115 word story (5–6 sentences, EXACTLY 6 bracketed [*correct / wrong] choices) + drill_tip_label + drill_tip (14–20 words) + hero_emoji + 4 accent_emojis · categorize: 8 word_bank chips + 2 categories · sequencing: 5 steps
+     * chart_insight:         SVG chart (4–5 short labels ≤ 12 chars) + 2 takeaways (11–16 words each) + EXACTLY 2 questions (1 analytical MCQ + 1 subtle True/False)
+     * debate:                Team A (EXACTLY 3 points, 11–17 words each) vs. Team B (EXACTLY 3 points, 11–17 words each) + 4 sentence_starters
+     * quote_reflection:      Hero quote (10–22 words) + translation + author + EXACTLY 2 reflection_prompts (12–18 words each)
+     * recap:                 EXACTLY 3 pillars (EXACTLY 3 items each, 6–10 words/item) + confidence_label + concrete homework_prompt (16–24 words)
+
+   ■ IF "orientation": "portrait" (Full-Bleed Letter 8.5" × 11" · 720×932 px screen / 816×1056 px print):
+     * cover / back_cover:    Title 18–36 chars · subtitle 13–20 words · hero_emoji + 4 accent_emojis · footer_left & footer_right filled
+     * overview_map:          EXACTLY 5 numbered stations (title 14–28 chars, desc 9–14 words each) + hero_emoji + 4 accent_emojis + challenging 3-option trivia_box
+     * warmup:                EXACTLY 3 stacked prompt_cards (question 13–20 words, hint 8–13 words each) + partner_instruction (10–15 words)
+     * vocab_grid:            EXACTLY 6 cards (2×3 full vertical grid) · definition 10–15 words · highlighted example 10–15 words
+     * vocab_match:           EXACTLY 6 matched pairs (1–6 & A–F; definition 8–13 words each) + answer_summary_note
+     * reading_passage:       140–175 words across 3 paragraphs (with **bold** & ==highlight==) + reading_tip (14–20 words) + hero_emoji + 4 accent_emojis
+     * reading_comprehension: 100–125 word passage (2 paragraphs) + reading_tip + hero_emoji on top · EXACTLY 3 questions (1 MCQ + 1 True/False + 1 Open) below (NEVER 4 questions — keeps Large font 100% overflow-free!)
+     * grammar_focus:         rule_summary (13–19 words) + formula (≤ 62 chars) + EXACTLY 3 rule_rows + EXACTLY 3 practice questions (1 fill_blank + 1 challenging MCQ + 1 True/False)
+     * grammar_drill:         choose_form / spot_error: 115–145 word story (6 sentences, EXACTLY 6 bracketed [*correct / wrong] choices) + drill_tip_label + drill_tip (14–20 words) + hero_emoji + 4 accent_emojis · categorize: 8–10 word_bank chips + 2 categories · sequencing: 6 steps
+     * chart_insight:         SVG chart (4–5 short labels ≤ 12 chars) + 2–3 concise takeaways (10–14 words each) + EXACTLY 2 questions (1 analytical MCQ + 1 subtle True/False)
+     * debate:                Team A (EXACTLY 3 points, 12–17 words each) + Team B (EXACTLY 3 points, 12–17 words each) + 4–5 sentence_starters
+     * quote_reflection:      Hero quote (10–22 words) + translation + author + EXACTLY 3 reflection_prompts (12–17 words each)
+     * recap:                 EXACTLY 4 pillars (2×2 grid, EXACTLY 3 items each, 5–9 words/item) + confidence_label + concrete homework_prompt (18–25 words)
 
    - ENTERTAINMENT & VISUAL LIFE ON EVERY SLIDE:
      * Write engaging, memorable, culturally alive examples (mini-stories, witty comparisons, vivid scenes—never dry robotic textbook filler!).
-     * Include expressive "hero_emoji" AND "accent_emojis": ["✨", "🍁", "🎵"] on cover, overview, reading, drill, observation, quote, and back cover slides.
+     * Include expressive "hero_emoji" AND "accent_emojis": ["✨", "🍁", "🎵", "🗺️"] on cover, overview, reading, drill, observation, quote, and back cover slides.
      * Use **bold** for key vocabulary/concepts, ==double equals== for highlighted target forms, *italic* for nuance, and $LaTeX$ for math/science.
      * Include 1–2 "chart_insight" slides using our vector SVG chart types ("bar", "bar_horizontal", "line", "bar_line", "bubble", "violin", "bullet") whenever data/comparisons enrich the topic or when zero images are requested.
 
-4. OPTIONAL IMAGE SLOTS:
+5. OPTIONAL IMAGE SLOTS:
    - If Zero Images: set "image_requests": [] and omit "image_id". Rely on lively "hero_emoji", "accent_emojis", cards, and SVG charts.
    - If Light (2–4) or Rich (5–8) images: populate "image_requests" with "id", "target_slide_id", "label", and "generation_prompt", and ALWAYS still include "hero_emoji" as a fallback.
 
@@ -474,12 +495,13 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       title: 'Dawn in the Bamboo Grove',
       passage_label: 'Travel Diary · Entry 01',
       hero_emoji: '🎋',
-      accent_emojis: ['🌅', '🚲', '🍃'],
+      accent_emojis: ['🌅', '🚲', '🍃', '🍵'],
       passage_paragraphs: [
-        'We set our alarms for 5:30 a.m. because our host **had warned** us that midday crowds quickly fill Arashiyama. While cool mist ==was still drifting== over the Katsura River, we walked past shuttered sweet shops toward the grove.',
-        'At 6:15 a.m., the tall green stalks felt astonishingly **serene**. Only wind and distant bicycle bells broke the silence. For twenty minutes we simply stood still, glad we had changed our ==itinerary== the night before.',
+        'We set our alarms for 5:30 a.m. because our guesthouse host **had warned** us the previous evening that tour coaches pack Arashiyama by mid-morning. While cool river mist ==was still drifting== across the Katsura Bridge, we walked past shuttered sweet shops and silent cedar gates.',
+        'At 6:15 a.m., the towering green stalks felt astonishingly **serene**. Only wind rustling high overhead and a baker’s distant bicycle bell broke the stillness. For twenty minutes we simply paused without raising a camera, grateful we **had rearranged** our original ==itinerary== overnight.',
+        'As sunlight finally touched the mossy stone walls, we realized that beating the crowds did not just give us empty footpaths—it changed how closely we listened to the neighborhood waking up.',
       ],
-      reading_tip: 'Notice the three past tenses: had warned (earlier), was drifting (background), walked (main action).',
+      reading_tip: 'Track all three past tenses: had warned / had rearranged (earlier), was drifting (background), set / walked / paused (main events).',
     },
     {
       id: 'demo-8',
@@ -488,34 +510,35 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       kicker: 'PROGRESSIVE READING · PART 2 & CHECK',
       title: 'A Quiet Tea House Detour',
       passage_label: 'Travel Diary · Entry 02',
+      hero_emoji: '🍵',
       passage_paragraphs: [
-        'By nine o’clock, tour groups were pouring off buses, so we turned down a narrow lane **off the beaten path**. Inside a century-old wooden townhouse, a potter was rinsing matcha bowls by hand.',
-        'He explained that true ==craftsmanship== cannot be rushed—much like travel itself. Drinking warm tea in that quiet room taught us more about Kyoto’s **heritage** than any checklist of ten monuments could.',
+        'By nine o’clock, tour groups were already pouring off buses near the main bridge, so we turned down a narrow lane **off the beaten path**. Inside a century-old wooden townhouse, an elderly potter was rinsing stoneware matcha bowls by hand.',
+        'He remarked that true ==craftsmanship== cannot survive a hurried schedule—and suggested thoughtful travel follows the same rule. Sitting in that quiet workshop taught us far more about Kyoto’s living **heritage** than racing through ten famous monuments ever could.',
       ],
-      reading_tip: 'Read carefully—flip to the next slide to see the exact answers marked directly in green.',
+      reading_tip: 'Read every option closely—tricky distractors reuse real passage words with subtle twists!',
       questions: [
         {
           kind: 'mcq',
-          prompt: 'Why did the travelers wake up at 5:30 a.m.?',
+          prompt: 'What best explains why the travelers changed their itinerary the night before?',
           options: [
-            'To catch the last train to Osaka',
-            'Because their host warned them about midday crowds',
-            'Because the tea house closed at 7:00 a.m.',
+            'They wanted quiet dawn access after their host warned of mid-morning tour crowds.',
+            'Their guesthouse host required guests to leave before the sweet shops opened at dawn.',
+            'They hoped to photograph ten famous monuments before the Katsura Bridge mist cleared.',
           ],
-          correct_option_index: 1,
-          explanation: 'Entry 01 states their host had warned them that midday crowds fill Arashiyama.',
+          correct_option_index: 0,
+          explanation: 'Their host’s warning about mid-morning tour coaches prompted the 5:30 a.m. schedule change.',
         },
         {
           kind: 'true_false',
-          prompt: 'The narrator felt a fast 10-monument checklist taught more than the quiet tea house.',
+          prompt: 'The travelers spent twenty minutes taking photos of empty bamboo paths before turning toward the tea house.',
           tf_labels: ['True', 'False'],
           correct_bool: false,
-          explanation: 'The quiet tea house taught them MORE than a rushed checklist.',
+          explanation: 'Entry 01 notes they deliberately paused for twenty minutes WITHOUT raising a camera.',
         },
         {
           kind: 'open',
-          prompt: 'What parallel did the potter draw between craftsmanship and travel?',
-          correct_answer: 'Neither true craftsmanship nor meaningful travel can be rushed.',
+          prompt: 'Why does the narrator connect the potter’s remark on craftsmanship to visiting Kyoto’s heritage?',
+          correct_answer: 'Both demand slow, unhurried attention rather than rushing through a ten-monument checklist.',
         },
       ],
     },
@@ -535,16 +558,20 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       questions: [
         {
           kind: 'fill_blank',
-          prompt: 'While the potter ________ (rinse) the bowls, the rain suddenly ________ (start).',
-          correct_answer: 'was rinsing … started',
-          explanation: 'Ongoing background action ("was rinsing") interrupted by sudden event ("started").',
+          prompt: 'While the potter ________ (rinse) the bowls, a sudden downpour ________ (strike) the roof.',
+          correct_answer: 'was rinsing … struck',
+          explanation: 'Ongoing background action ("was rinsing") interrupted by a sudden completed event ("struck").',
         },
         {
           kind: 'mcq',
-          prompt: 'Choose the best verb: We felt relaxed because we ________ our tickets the night before.',
-          options: ['had booked', 'were booking', 'book'],
-          correct_option_index: 0,
-          explanation: 'Past Perfect ("had booked") happened BEFORE they felt relaxed.',
+          prompt: 'Which verb correctly signals that the booking finished BEFORE they arrived at the crowded station?',
+          options: [
+            'were booking — ongoing action in progress at arrival',
+            'booked — sudden action triggered after reaching the platform',
+            'had booked — earlier action already completed beforehand',
+          ],
+          correct_option_index: 2,
+          explanation: 'Past Perfect ("had booked") explicitly anchors an action completed prior to a later past moment.',
         },
       ],
     },
@@ -554,16 +581,16 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       auto_answer_slide: true,
       kicker: 'WORKBOOK DRILL · CHOOSE THE FORM',
       title: 'Choose the Correct Verb Form',
-      subtitle: 'Select the right tense inside each numbered pill, then flip to check every choice in green.',
-      passage_label: 'Travel Postcard · 5 Verb Choices',
+      subtitle: 'Pick the right verb inside each numbered pill, then flip to check every solution in green.',
+      passage_label: 'Travel Postcard · 6 Verb Choices',
       hero_emoji: '✍️',
-      accent_emojis: ['🍁', '🍵', '🏮'],
+      accent_emojis: ['🍁', '🍵', '🏮', '🚲'],
       drill_mode: 'choose_form',
       drill_passage:
-        'Last October, we [*arrived / were arriving] in Kyoto just before sunset. Warm paper lanterns [lit / *were glowing] along the wooden alley and the autumn air [was being / *felt] crisp. While we [walked / *were strolling] past a quiet tea shop, a ceramic artist [*invited / was inviting] us inside to taste freshly whisked matcha.',
+        'Last October, we [*arrived / were arriving] in Kyoto just before sunset after our train [*had crossed / was crossing] the misty hills. Warm paper lanterns [lit / *were glowing] along the wooden alley and the autumn air [was being / *felt] remarkably crisp. While we [walked / *were strolling] past a cedar workshop, a ceramic artist [*invited / was inviting] us inside to taste freshly whisked matcha.',
       drill_tip_label: 'TENSE CLUE',
-      drill_tip: 'Pick **Past Simple** for completed or sudden actions, and **Past Continuous / state verbs** for scenery and atmosphere.',
-      answer_summary_note: 'Items 1 & 5 are completed/interrupting events; items 2, 3 & 4 paint the surrounding autumn atmosphere.',
+      drill_tip: 'Match each verb to its role: **Past Perfect** (earlier event), **Past Continuous / state verb** (scenery), or **Past Simple** (completed action).',
+      answer_summary_note: '1 & 6 = completed/interrupting Past Simple; 2 = earlier Past Perfect; 3, 4 & 5 = ongoing scenery & state.',
     },
     {
       id: 'demo-12',
@@ -573,24 +600,35 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
       title: 'Seasonal Visitor Pressure in Historic Districts',
       chart: {
         chart_type: 'bar',
-        title: 'RELATIVE VISITOR CROWD INDEX BY SEASON (0–100)',
+        title: 'VISITOR CROWD INDEX BY SEASON (0–100)',
         x_label: 'Season',
         y_label: 'Crowd Index',
-        labels: ['Spring (Sakura)', 'Summer (Humid)', 'Autumn (Foliage)', 'Winter (Quiet)'],
+        labels: ['Spring', 'Summer', 'Autumn', 'Winter'],
         series: [{ name: 'Crowd Index', values: [94, 58, 89, 34] }],
-        caption: 'Illustrative seasonal distribution showing peak heritage-district congestion.',
+        caption: 'Peak congestion strikes during Spring sakura (94) and Autumn foliage (89); Winter drops to 34.',
       },
       takeaways: [
-        '**Spring (94)** and **Autumn (89)** create nearly triple the visitor density of **Winter (34)**.',
-        'Visiting ==off-peak== or before 7:00 a.m. dramatically reduces stress on local streets.',
+        '**Spring (94)** and **Autumn (89)** sit within 5 points of each other—both nearly triple **Winter (34)**.',
+        '**Summer (58)** cuts peak spring congestion by over a third, offering a middle-ground alternative.',
       ],
       questions: [
         {
           kind: 'mcq',
-          prompt: 'Which season offers the calmest experience according to the chart?',
-          options: ['Winter (Quiet)', 'Spring (Sakura)', 'Autumn (Foliage)'],
-          correct_option_index: 0,
-          explanation: 'Winter has the lowest Crowd Index (34) — roughly one-third of Spring (94).',
+          prompt: 'Which comparison accurately interprets the seasonal congestion gap shown in the chart?',
+          options: [
+            'Summer congestion nearly doubles Autumn foliage crowds across historic districts.',
+            'Spring and Autumn both exceed double Winter’s index, while Summer sits midway between them.',
+            'Winter and Summer share nearly identical visitor pressure compared with peak sakura season.',
+          ],
+          correct_option_index: 1,
+          explanation: 'Spring (94) and Autumn (89) are both >2.6× Winter (34), while Summer (58) falls in the middle.',
+        },
+        {
+          kind: 'true_false',
+          prompt: 'Switching a trip from Spring to Autumn lowers historic-district crowding by more than 20 index points.',
+          tf_labels: ['True', 'False'],
+          correct_bool: false,
+          explanation: 'Autumn (89) is only 5 index points below Spring (94)—both remain peak congestion periods.',
         },
       ],
     },
@@ -853,26 +891,26 @@ export const SAMPLE_PORTRAIT_SLIDE_DECK: SlideDeckDictionary = {
       questions: [
         {
           kind: 'mcq',
-          prompt: 'Qui a recommandé aux voyageurs d’aller près des remparts à midi ?',
+          prompt: 'Qu’est-ce qui a orienté le déroulement spontané de la journée des voyageurs ?',
           options: [
-            'Un guide officiel de la gare',
-            'Une habitante croisée devant une boulangerie',
-            'Le conducteur du traversier',
+            'L’itinéraire recommandé par la brochure distribuée à la gare du Palais.',
+            'Le conseil d’une habitante suggérant d’écouter un musicien près des remparts.',
+            'L’horaire fixe d’un bus touristique reliant la terrasse aux collines de Lévis.',
           ],
           correct_option_index: 1,
-          explanation: 'Dans la Partie 1, une habitante devant une boulangerie leur a conseillé d’y écouter le musicien.',
+          explanation: 'La Partie 1 indique que le conseil spontané de l’habitante devant la boulangerie a donné le ton à la journée.',
         },
         {
           kind: 'true_false',
-          prompt: 'Les voyageurs ont trouvé cet instant moins mémorable que les brochures touristiques.',
+          prompt: 'Seuls des touristes étrangers se sont arrêtés sur la terrasse pour écouter le guitariste.',
           tf_labels: ['Vrai', 'Faux'],
           correct_bool: false,
-          explanation: 'Le texte affirme exactement l’inverse : cet instant était bien plus dépaysant et chaleureux.',
+          explanation: 'Le texte précise que des voyageurs ET des voisins du quartier se sont arrêtés ensemble en silence.',
         },
         {
           kind: 'open',
-          prompt: 'Selon la conclusion du récit, où vit réellement le patrimoine ?',
-          correct_answer: 'Autant dans les rencontres humaines que dans les monuments de pierre.',
+          prompt: 'Pourquoi cet instant simple a-t-il transformé leur vision du patrimoine ?',
+          correct_answer: 'Il leur a montré que le patrimoine vit autant dans les rencontres humaines que dans les pierres.',
         },
       ],
     },
@@ -894,25 +932,25 @@ export const SAMPLE_PORTRAIT_SLIDE_DECK: SlideDeckDictionary = {
           kind: 'fill_blank',
           prompt: 'Hier soir, il ________ (pleuvoir) doucement quand nous ________ (entrer) au café.',
           correct_answer: 'pleuvait … sommes entrés',
-          explanation: 'Météo en arrière-plan (pleuvait) + action ponctuelle (sommes entrés).',
+          explanation: 'Météo en arrière-plan (imparfait) interrompue par une entrée ponctuelle (passé composé).',
         },
         {
           kind: 'mcq',
-          prompt: 'Quelle phrase décrit une habitude passée plutôt qu’un événement unique ?',
+          prompt: 'Laquelle de ces phrases exprime une action en cours interrompue par un événement soudain ?',
           options: [
-            'Chaque automne, mon grand-père récoltait les pommes.',
-            'Hier matin, j’ai acheté une tarte aux pommes.',
-            'Soudain, le vent a fermé la fenêtre.',
+            'Chaque automne, les musiciens jouaient près des remparts et saluaient les passants.',
+            'Hier, nous avons pris le traversier, puis nous avons visité le quartier historique.',
+            'Nous admirions les érables sur la terrasse quand la cloche de midi a retenti.',
           ],
-          correct_option_index: 0,
-          explanation: '« Chaque automne » signale une habitude répétée → imparfait (récoltait).',
+          correct_option_index: 2,
+          explanation: '« Admirions » (imparfait en cours) est interrompu par « a retenti » (fait soudain au passé composé).',
         },
         {
           kind: 'true_false',
-          prompt: 'On utilise l’imparfait pour indiquer une succession rapide d’actions terminées.',
+          prompt: 'Deux actions achevées qui se succèdent rapidement dans un récit se conjuguent à l’imparfait.',
           tf_labels: ['Vrai', 'Faux'],
           correct_bool: false,
-          explanation: 'Une suite d’actions précises et terminées s’exprime au passé composé.',
+          explanation: 'Une succession d’actions achevées qui font avancer le récit exige le passé composé.',
         },
       ],
     },
@@ -922,7 +960,7 @@ export const SAMPLE_PORTRAIT_SLIDE_DECK: SlideDeckDictionary = {
       auto_answer_slide: true,
       kicker: 'ENTRAÎNEMENT GRAMMATICAL · 6 CHOIX',
       title: 'Choisissez la Forme Verbale Juste',
-      subtitle: 'Sélectionnez le temps approprié dans chaque pastille numérotée, puis vérifiez sur la réplique corrigée.',
+      subtitle: 'Sélectionnez le temps approprié dans chaque pastille, puis vérifiez sur la réplique corrigée.',
       passage_label: 'Récit Québécois · Atelier Pratique',
       hero_emoji: '✍️',
       accent_emojis: ['🍁', '🎻', '🏰', '☕'],
@@ -944,29 +982,33 @@ export const SAMPLE_PORTRAIT_SLIDE_DECK: SlideDeckDictionary = {
         title: 'INDICE DE FRÉQUENTATION TOURISTIQUE (0–100)',
         x_label: 'Saison',
         y_label: 'Indice',
-        labels: ['Printemps', 'Été', 'Automne', 'Hiver (Carnaval)'],
+        labels: ['Printemps', 'Été', 'Automne', 'Hiver'],
         series: [{ name: 'Affluence', values: [48, 95, 78, 66] }],
-        caption: 'Répartition illustrative montrant le pic estival et l’équilibre automnal.',
+        caption: 'Pic estival (95), équilibre automnal (78), rebond du Carnaval d’hiver (66) et calme printanier (48).',
       },
       takeaways: [
-        '**L’été (95)** concentre le pic maximal de visiteurs dans les ruelles historiques.',
-        '**L’automne (78)** offre un compromis idéal entre ==couleurs flamboyantes== et rythme plus respirable.',
-        '**Le printemps (48)** reste la saison la plus calme pour visiter les musées sans file.',
+        '**L’été (95)** frôle le double de **printemps (48)**, concentrant la plus forte pression sur les ruelles.',
+        'Grâce au Carnaval, **l’hiver (66)** surpasse nettement le printemps malgré le froid.',
+        '**L’automne (78)** offre un compromis vivant entre ==couleurs flamboyantes== et rythme respirable.',
       ],
       questions: [
         {
           kind: 'mcq',
-          prompt: 'Quelle saison présente la fréquentation la plus basse sur le graphique ?',
-          options: ['Le printemps (48)', 'L’automne (78)', 'L’hiver (66)'],
-          correct_option_index: 0,
-          explanation: 'Le printemps affiche un indice de 48, près de deux fois inférieur à l’été (95).',
+          prompt: 'Quelle analyse décrit le plus fidèlement les écarts saisonniers illustrés sur le graphique ?',
+          options: [
+            'L’hiver enregistre la plus faible affluence, loin derrière un printemps très fréquenté.',
+            'L’été frôle le double du printemps, tandis que l’hiver dépasse nettement la saison printanière.',
+            'L’automne et l’été partagent une affluence quasi identique dépassant toutes deux l’indice 90.',
+          ],
+          correct_option_index: 1,
+          explanation: 'L’été (95) vaut près du double du printemps (48), et l’hiver (66) dépasse largement le printemps.',
         },
         {
           kind: 'true_false',
-          prompt: 'L’hiver attire moins de visiteurs que le printemps selon ce graphique.',
+          prompt: 'L’écart d’affluence entre l’été et l’automne est plus grand que l’écart entre l’automne et le printemps.',
           tf_labels: ['Vrai', 'Faux'],
           correct_bool: false,
-          explanation: 'Grâce au Carnaval, l’hiver (66) dépasse nettement le printemps (48).',
+          explanation: 'Été–Automne = 17 points (95−78), alors qu’Automne–Printemps = 30 points (78−48).',
         },
       ],
     },

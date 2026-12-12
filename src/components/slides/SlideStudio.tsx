@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import '@/components/slides/slides.css';
 import type { ThemeId } from '@/types/case';
 import type {
@@ -64,13 +63,15 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
+const LOCKED_FONT_SCALE: SlideFontScale = 'large';
+
 export function SlideStudio() {
   const [deck, setDeck] = useState<SlideDeckDictionary | null>(null);
   const [rawJson, setRawJson] = useState('');
   const [viewMode, setViewMode] = useState<SlideStudioViewMode>('setup');
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [orientation, setOrientation] = useState<SlideOrientation>('landscape');
-  const [fontScale, setFontScale] = useState<SlideFontScale>('normal');
+  const fontScale: SlideFontScale = LOCKED_FONT_SCALE;
   const [globalDecoration, setGlobalDecoration] = useState<SlideDecorationId>('botanical-sage');
   const [stageDisplayMode, setStageDisplayMode] = useState<'single' | 'grid'>('single');
   const [skipImages, setSkipImages] = useState(false);
@@ -123,7 +124,6 @@ export function SlideStudio() {
             normalized.deck_meta.default_orientation ||
             'landscape'
         );
-        setFontScale(saved.fontScale);
         setGlobalDecoration(saved.globalDecoration);
         setStageDisplayMode(saved.stageDisplayMode);
         setSkipImages(saved.skipImages);
@@ -168,7 +168,7 @@ export function SlideStudio() {
     theme,
   ]);
 
-  // Keep dynamic @page orientation rule synced for Print-to-PDF
+  // Keep dynamic @page full-bleed orientation rule synced for Print-to-PDF (0mm margins edge-to-edge)
   useEffect(() => {
     const styleId = 'slide-studio-dynamic-page-rule';
     let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
@@ -177,7 +177,8 @@ export function SlideStudio() {
       styleEl.id = styleId;
       document.head.appendChild(styleEl);
     }
-    styleEl.textContent = `@media print { @page { size: letter ${orientation}; margin: 6mm; } }`;
+    const pageSize = orientation === 'portrait' ? '8.5in 11in' : '11in 8.5in';
+    styleEl.textContent = `@page { size: ${pageSize}; margin: 0 !important; }`;
     return () => {
       const existing = document.getElementById(styleId);
       if (existing) existing.remove();
@@ -589,18 +590,15 @@ export function SlideStudio() {
                 className="btn btn-secondary btn-sm"
                 onClick={() => setViewMode('setup')}
               >
-                Setup &amp; Prompt
+                ← Back to Slide Studio
               </button>
-              <Link href="/" className="btn btn-secondary btn-sm">
-                ← Case Studio
-              </Link>
             </div>
           </header>
 
           {/* Studio Workspace: Left Control Sidebar + Right Preview Stage */}
           <div className="slides-workspace no-print">
             <aside className="slides-sidebar">
-              {/* Locked Deck Format & Font Scale Controls */}
+              {/* Locked Deck Format Banner (Font Scale permanently locked to Large) */}
               <div className="slides-sb-block">
                 <div className="micro-label" style={{ marginBottom: '6px' }}>
                   FIXED DECK FORMAT (LOCKED)
@@ -615,29 +613,11 @@ export function SlideStudio() {
                     fontSize: '11px',
                     fontWeight: 700,
                     color: 'var(--accent-green)',
-                    marginBottom: '12px',
                   }}
                 >
                   {orientation === 'portrait'
-                    ? '🔒 ▮ PORTRAIT 3:4 · 680 × 907 PX'
-                    : '🔒 ▬ LANDSCAPE 16:9 · 1020 × 574 PX'}
-                </div>
-
-                <div className="micro-label" style={{ marginBottom: '6px' }}>
-                  FONT SCALE
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '5px' }}>
-                  {(['compact', 'normal', 'large', 'xl'] as SlideFontScale[]).map((sc) => (
-                    <button
-                      key={sc}
-                      type="button"
-                      className={`btn btn-sm ${fontScale === sc ? 'btn-primary' : 'btn-paper'}`}
-                      style={{ padding: '5px 4px', fontSize: '11px', textTransform: 'capitalize' }}
-                      onClick={() => setFontScale(sc)}
-                    >
-                      {sc === 'xl' ? 'XL' : sc}
-                    </button>
-                  ))}
+                    ? '🔒 ▮ PORTRAIT · FULL-BLEED LETTER'
+                    : '🔒 ▬ LANDSCAPE · FULL-BLEED LETTER'}
                 </div>
               </div>
 

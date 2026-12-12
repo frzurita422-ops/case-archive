@@ -122,10 +122,10 @@ export function SlideSetupView({
         </p>
         <div style={{ marginBottom: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={onLoadLandscapeSample}>
-            ▬ Load Landscape Demo (16:9)
+            ▬ Load Landscape Demo (Full-Bleed)
           </button>
           <button type="button" className="btn btn-primary btn-sm" onClick={onLoadPortraitSample}>
-            ▮ Load Portrait Demo (3:4)
+            ▮ Load Portrait Demo (Full-Bleed)
           </button>
           <button type="button" className="btn btn-paper btn-sm" onClick={onOpenPromptPreview}>
             Preview Generator Prompt
@@ -136,7 +136,7 @@ export function SlideSetupView({
           <span>·</span>
           <span>20 print-safe decorations</span>
           <span>·</span>
-          <span>Landscape 16:9 &amp; Portrait 3:4</span>
+          <span>Landscape &amp; Portrait Full-Bleed PDF</span>
           <span>·</span>
           <span>Paired self-study Answer Keys</span>
         </div>
