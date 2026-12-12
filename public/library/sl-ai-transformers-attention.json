@@ -238,11 +238,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"Self-Attention & Transformer Intuition\" from the common beginner trap?",
           "options": [
+            "Ignoring $O(N^2)$ context cost completely so qualitative impressions decide outcomes.",
             "Relying on assuming self-attention inherently knows word order without positional encoding whenever surface indicators appear momentarily stable.",
-            "Tracing parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization across coupled terms like Query / Key / Value and $\\sqrt{d_k}$ scaling.",
-            "Ignoring $O(N^2)$ context cost completely so qualitative impressions decide outcomes."
+            "Tracing parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization across coupled terms like Query / Key / Value and $\\sqrt{d_k}$ scaling."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "Expert reasoning tracks parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization rather than falling for assuming self-attention inherently knows word order without positional encoding."
         },
         {
@@ -302,8 +302,8 @@
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
             "Query / Key / Value — Learned projections asking what to look for ($Q$), what I offer ($K$), and what I pass ($V$).",
-            "Query / Key / Value — Running parallel attention heads so syntax, coreference, and tone track simultaneously.",
-            "dot-product attention — Injecting token order (RoPE/sinusoids) since pure attention is permutation-invariant."
+            "dot-product attention — Injecting token order (RoPE/sinusoids) since pure attention is permutation-invariant.",
+            "Query / Key / Value — Running parallel attention heads so syntax, coreference, and tone track simultaneously."
           ],
           "correct_option_index": 0,
           "explanation": "Query / Key / Value is defined precisely as: Learned projections asking what to look for ($Q$), what I offer ($K$), and what I pass ($V$)."
@@ -326,7 +326,7 @@
         "📊"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*Query / Key / Value / random guesses] rather than defaulting to [assuming self-attention inherently knows word order without positional encoding / *parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization]. Next, they verify how [*dot-product attention / surface noise] couples with [*$\\sqrt{d_k}$ scaling / unverified myths]. Finally, balancing [*multi-head attention / blind shortcuts] against [*positional encoding / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*Query / Key / Value / random guesses] rather than defaulting to [assuming self-attention inherently knows word order without positional encoding / *parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization]. Next, they verify how [*dot-product attention / surface noise] couples with [*$\\sqrt{d_k}$ scaling / unverified myths]. Finally, balancing [blind shortcuts / *multi-head attention] against [guesswork / *positional encoding] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **Query / Key / Value**, **dot-product attention**, and ==parallel all-to-all token routing with $\\sqrt{d_k}$ gradient stabilization== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."

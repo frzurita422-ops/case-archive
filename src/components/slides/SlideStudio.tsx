@@ -125,7 +125,7 @@ export function SlideStudio() {
               setFeedback({ kind: 'error', title: parsed.error });
               return;
             }
-            const normalized = normalizeSlideDeck(parsed.data);
+            const normalized = normalizeSlideDeck(parsed.data, { shuffleChoices: true });
             const check = validateSlideDeck(normalized);
             if (!check.valid) {
               setFeedback({
@@ -278,7 +278,7 @@ export function SlideStudio() {
       setFeedback({ kind: 'error', title: parsed.error });
       return;
     }
-    const normalized = normalizeSlideDeck(parsed.data);
+    const normalized = normalizeSlideDeck(parsed.data, { shuffleChoices: true });
     const check = validateSlideDeck(normalized);
     if (!check.valid) {
       setFeedback({
@@ -309,7 +309,9 @@ export function SlideStudio() {
   };
 
   const handleLoadSampleDeck = (sample: SlideDeckDictionary, label: string) => {
-    const normalized = normalizeSlideDeck(JSON.parse(JSON.stringify(sample)));
+    const normalized = normalizeSlideDeck(JSON.parse(JSON.stringify(sample)), {
+      shuffleChoices: true,
+    });
     const jsonStr = JSON.stringify(normalized, null, 2);
     setDeck(normalized);
     setRawJson(jsonStr);

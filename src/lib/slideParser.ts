@@ -423,12 +423,124 @@ export function sanitizeAndParseSlideJson(raw: string): {
 }
 
 /**
- * Normalizes loosely formatted AI output into a strict SlideDeckDictionary,
- * AND automatically expands any activity slide carrying embedded answers
- * (when auto_answer_slide !== false and not already followed by an answer slide)
- * into a 100% pixel-identical Exact-Replica Answer Slide right after it!
+ * Fisher-Yates shuffles an option array while tracking the winning index cleanly.
  */
-export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
+function shuffleOptionsWithAnswer(
+  options: string[],
+  correctIndex?: number,
+  correctAnswerText?: string
+): { options: string[]; correctIndex?: number } {
+  if (!Array.isArray(options) || options.length < 2) {
+    return { options, correctIndex };
+  }
+  const tagged = options.map((text, idx) => ({
+    text,
+    isCorrect:
+      correctIndex === idx ||
+      (correctIndex === undefined &&
+        typeof correctAnswerText === 'string' &&
+        text.trim().toLowerCase() === correctAnswerText.trim().toLowerCase()),
+  }));
+
+  for (let i = tagged.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+  }
+
+  const nextIdx = tagged.findIndex((item) => item.isCorrect);
+  return {
+    options: tagged.map((item) => item.text),
+    correctIndex: nextIdx !== -1 ? nextIdx : correctIndex,
+  };
+}
+
+/**
+ * Randomly shuffles every `[optA / optB]` bracket pair inside a `choose_form` drill
+ * passage while preserving `*` on the correct choice AND guaranteeing a balanced
+ * left/right mix (never all-first or all-second when >= 2 brackets exist).
+ */
+function shuffleDrillBrackets(passage: string): string {
+  const regex = /\[([^\]]+?\/[^\]]+?)\]/g;
+  const matches = [...passage.matchAll(regex)];
+  if (matches.length === 0) return passage;
+
+  // Plan balanced random target slots (0 or 1) so multi-choice drills never lean 100% left or right
+  const targetSlots: number[] = [];
+  for (let i = 0; i < matches.length; i++) {
+    targetSlots.push(i % 2);
+  }
+  for (let i = targetSlots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [targetSlots[i], targetSlots[j]] = [targetSlots[j], targetSlots[i]];
+  }
+
+  let bracketIdx = 0;
+  return passage.replace(regex, (_full, inner: string) => {
+    const parts = inner
+      .split('/')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const slot = targetSlots[bracketIdx++] ?? Math.floor(Math.random() * parts.length);
+    if (parts.length < 2) return `[${inner}]`;
+
+    const starIdx = parts.findIndex((p) => p.startsWith('*'));
+    if (parts.length === 2 && starIdx !== -1) {
+      const winner = parts[starIdx];
+      const loser = parts[starIdx === 0 ? 1 : 0];
+      return slot === 0 ? `[${winner} / ${loser}]` : `[${loser} / ${winner}]`;
+    }
+
+    // 3+ options inside a bracket: full Fisher-Yates shuffle
+    const copy = [...parts];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return `[${copy.join(' / ')}]`;
+  });
+}
+
+function shuffleSlideChoicesInPlace(slide: SlideItem): void {
+  if (slide.trivia_box && Array.isArray(slide.trivia_box.options) && slide.trivia_box.options.length >= 2) {
+    const shuffled = shuffleOptionsWithAnswer(
+      slide.trivia_box.options,
+      slide.trivia_box.correct_option_index,
+      slide.trivia_box.correct_answer
+    );
+    slide.trivia_box = {
+      ...slide.trivia_box,
+      options: shuffled.options,
+      correct_option_index: shuffled.correctIndex,
+    };
+  }
+
+  if (Array.isArray(slide.questions) && slide.questions.length > 0) {
+    slide.questions = slide.questions.map((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return q;
+      const shuffled = shuffleOptionsWithAnswer(q.options, q.correct_option_index, q.correct_answer);
+      return {
+        ...q,
+        options: shuffled.options,
+        correct_option_index: shuffled.correctIndex,
+      };
+    });
+  }
+
+  if (typeof slide.drill_passage === 'string' && /\[[^\]]+?\/[^\]]+?\]/.test(slide.drill_passage)) {
+    slide.drill_passage = shuffleDrillBrackets(slide.drill_passage);
+  }
+}
+
+/**
+ * Normalizes loosely formatted AI output into a strict SlideDeckDictionary,
+ * optionally shuffles MCQ options & `[optA / optB]` workbook drill choices so answers
+ * are never stuck in Option A / Position 1, AND automatically expands any activity slide
+ * carrying embedded answers into a 100% pixel-identical Exact-Replica Answer Slide!
+ */
+export function normalizeSlideDeck(
+  raw: unknown,
+  opts?: { shuffleChoices?: boolean }
+): SlideDeckDictionary {
   const obj = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawMeta = (obj.deck_meta && typeof obj.deck_meta === 'object'
     ? obj.deck_meta
@@ -498,17 +610,24 @@ export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
     });
 
   // Expand auto exact-replica answer slides safely (never double-expand already-saved decks)
+  const shouldShuffle = Boolean(opts?.shuffleChoices);
   const slides: SlideItem[] = [];
   for (let i = 0; i < parsedSlides.length; i++) {
     const current = parsedSlides[i];
     const next = parsedSlides[i + 1];
-    slides.push(current);
 
     const alreadyFollowedByAnswer =
       next &&
       (next.is_answer_slide === true ||
         next.layout === 'answer_key' ||
         next.id === `${current.id}-answers`);
+
+    // Shuffle freshly loaded decks BEFORE cloning the Exact-Replica Answer Slide so both stay 100% identical!
+    if (shouldShuffle && !current.is_answer_slide && !alreadyFollowedByAnswer) {
+      shuffleSlideChoicesInPlace(current);
+    }
+
+    slides.push(current);
 
     const shouldAutoClone =
       !alreadyFollowedByAnswer &&

@@ -80,11 +80,11 @@
         "title": "CONCEPT PULSE",
         "question": "Which core principle best anchors \"Bayes’ Theorem Made Visual\"?",
         "options": [
+          "Ignoring quantitative trade-offs completely",
           "Focusing on equating test accuracy P(+|D) directly with posterior P(D|+)",
-          "Understanding combining base-rate priors with likelihood ratios",
-          "Ignoring quantitative trade-offs completely"
+          "Understanding combining base-rate priors with likelihood ratios"
         ],
-        "correct_option_index": 1
+        "correct_option_index": 2
       }
     },
     {
@@ -257,11 +257,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"Bayes’ Theorem Made Visual\" from the common beginner trap?",
           "options": [
-            "Relying on equating test accuracy P(+|D) directly with posterior P(D|+) whenever surface indicators appear momentarily stable.",
             "Tracing combining base-rate priors with likelihood ratios across coupled terms like prior $P(H)$ and posterior $P(H|E)$.",
+            "Relying on equating test accuracy P(+|D) directly with posterior P(D|+) whenever surface indicators appear momentarily stable.",
             "Ignoring natural frequencies completely so qualitative impressions decide outcomes."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 0,
           "explanation": "Expert reasoning tracks combining base-rate priors with likelihood ratios rather than falling for equating test accuracy P(+|D) directly with posterior P(D|+)."
         },
         {
@@ -320,11 +320,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
+            "likelihood $P(E|H)$ — Alarm firing when the underlying condition is actually absent.",
             "prior $P(H)$ — Initial probability of a hypothesis BEFORE inspecting new evidence.",
-            "prior $P(H)$ — Mistaking $P(E|H)$ for $P(H|E)$ while ignoring how rare $H$ is.",
-            "likelihood $P(E|H)$ — Alarm firing when the underlying condition is actually absent."
+            "prior $P(H)$ — Mistaking $P(E|H)$ for $P(H|E)$ while ignoring how rare $H$ is."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 1,
           "explanation": "prior $P(H)$ is defined precisely as: Initial probability of a hypothesis BEFORE inspecting new evidence."
         },
         {
@@ -355,7 +355,7 @@
         "🔍"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*prior $P(H)$ / random guesses] rather than defaulting to [equating test accuracy P(+|D) directly with posterior P(D|+) / *combining base-rate priors with likelihood ratios]. Next, they verify how [*likelihood $P(E|H)$ / surface noise] couples with [*posterior $P(H|E)$ / unverified myths]. Finally, balancing [*base-rate neglect / blind shortcuts] against [*false positive / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [random guesses / *prior $P(H)$] rather than defaulting to [equating test accuracy P(+|D) directly with posterior P(D|+) / *combining base-rate priors with likelihood ratios]. Next, they verify how [*likelihood $P(E|H)$ / surface noise] couples with [unverified myths / *posterior $P(H|E)$]. Finally, balancing [*base-rate neglect / blind shortcuts] against [*false positive / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **prior $P(H)$**, **likelihood $P(E|H)$**, and ==combining base-rate priors with likelihood ratios== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -399,11 +399,11 @@
           "kind": "mcq",
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Posterior Certainty by Base Rate (95% Accurate Test)\"?",
           "options": [
-            "0.5% exceeds 30% across every measured benchmark.",
             "30% reaches roughly 9.9× the level of 0.5% across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "All four categories remain flat within 2 units of each other.",
+            "0.5% exceeds 30% across every measured benchmark."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 0,
           "explanation": "30% (89) vs. 0.5% (9) yields a 9.9× ratio."
         },
         {

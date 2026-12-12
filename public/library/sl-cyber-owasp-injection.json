@@ -74,9 +74,9 @@
         "title": "CONCEPT PULSE",
         "question": "Which core principle best anchors \"SQL Injection & Parameterized Defense\"?",
         "options": [
-          "Focusing on filtering keywords like OR and SELECT with a regex blocklist",
+          "Ignoring quantitative trade-offs completely",
           "Understanding strict separation of compiled SQL grammar from bound data parameters",
-          "Ignoring quantitative trade-offs completely"
+          "Focusing on filtering keywords like OR and SELECT with a regex blocklist"
         ],
         "correct_option_index": 1
       }
@@ -238,11 +238,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"SQL Injection & Parameterized Defense\" from the common beginner trap?",
           "options": [
-            "Relying on filtering keywords like OR and SELECT with a regex blocklist whenever surface indicators appear momentarily stable.",
             "Tracing strict separation of compiled SQL grammar from bound data parameters across coupled terms like SQL injection and prepared statement.",
+            "Relying on filtering keywords like OR and SELECT with a regex blocklist whenever surface indicators appear momentarily stable.",
             "Ignoring blocklist fragility completely so qualitative impressions decide outcomes."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 0,
           "explanation": "Expert reasoning tracks strict separation of compiled SQL grammar from bound data parameters rather than falling for filtering keywords like OR and SELECT with a regex blocklist."
         },
         {
@@ -301,11 +301,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
-            "SQL injection — Vulnerability where untrusted input alters the syntax tree of a database query.",
             "SQL injection — Input like `' OR 1=1 --` commenting out password checks in naive login SQL.",
-            "code/data mixing — Restricting web DB accounts from DROP TABLE, file reads, or admin tables."
+            "code/data mixing — Restricting web DB accounts from DROP TABLE, file reads, or admin tables.",
+            "SQL injection — Vulnerability where untrusted input alters the syntax tree of a database query."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 2,
           "explanation": "SQL injection is defined precisely as: Vulnerability where untrusted input alters the syntax tree of a database query."
         }
       ]
@@ -326,7 +326,7 @@
         "⚡"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*SQL injection / random guesses] rather than defaulting to [filtering keywords like OR and SELECT with a regex blocklist / *strict separation of compiled SQL grammar from bound data parameters]. Next, they verify how [*code/data mixing / surface noise] couples with [*prepared statement / unverified myths]. Finally, balancing [*auth bypass payload / blind shortcuts] against [*least privilege DB role / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*SQL injection / random guesses] rather than defaulting to [filtering keywords like OR and SELECT with a regex blocklist / *strict separation of compiled SQL grammar from bound data parameters]. Next, they verify how [*code/data mixing / surface noise] couples with [unverified myths / *prepared statement]. Finally, balancing [blind shortcuts / *auth bypass payload] against [*least privilege DB role / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **SQL injection**, **code/data mixing**, and ==strict separation of compiled SQL grammar from bound data parameters== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -371,10 +371,10 @@
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Vulnerability Escape Rate by Defense Layer (%)\"?",
           "options": [
             "Param SQL exceeds No Filter across every measured benchmark.",
-            "No Filter reaches roughly 98.0× the level of Param SQL across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "All four categories remain flat within 2 units of each other.",
+            "No Filter reaches roughly 98.0× the level of Param SQL across the chart."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "No Filter (98) vs. Param SQL (0) yields a 98.0× ratio."
         },
         {

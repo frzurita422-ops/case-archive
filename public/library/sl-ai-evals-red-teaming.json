@@ -80,11 +80,11 @@
         "title": "CONCEPT PULSE",
         "question": "Which core principle best anchors \"Prompt Injection & LLM Red Teaming\"?",
         "options": [
-          "Focusing on assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable",
           "Understanding architectural privilege separation and deterministic tool confirmation gates",
-          "Ignoring quantitative trade-offs completely"
+          "Ignoring quantitative trade-offs completely",
+          "Focusing on assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable"
         ],
-        "correct_option_index": 1
+        "correct_option_index": 0
       }
     },
     {
@@ -257,11 +257,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"Prompt Injection & LLM Red Teaming\" from the common beginner trap?",
           "options": [
+            "Ignoring human-in-the-loop completely so qualitative impressions decide outcomes.",
             "Relying on assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable whenever surface indicators appear momentarily stable.",
-            "Tracing architectural privilege separation and deterministic tool confirmation gates across coupled terms like direct injection and tool-call hijacking.",
-            "Ignoring human-in-the-loop completely so qualitative impressions decide outcomes."
+            "Tracing architectural privilege separation and deterministic tool confirmation gates across coupled terms like direct injection and tool-call hijacking."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "Expert reasoning tracks architectural privilege separation and deterministic tool confirmation gates rather than falling for assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable."
         },
         {
@@ -320,11 +320,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
+            "indirect injection — Percentage of red-team adversarial probes that breach a safety boundary.",
             "direct injection — User directly crafts instructions attempting to override system prompt rules.",
-            "direct injection — Restricting untrusted-data readers from invoking sensitive write/send tools directly.",
-            "indirect injection — Percentage of red-team adversarial probes that breach a safety boundary."
+            "direct injection — Restricting untrusted-data readers from invoking sensitive write/send tools directly."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 1,
           "explanation": "direct injection is defined precisely as: User directly crafts instructions attempting to override system prompt rules."
         },
         {
@@ -355,7 +355,7 @@
         "⚠️"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*direct injection / random guesses] rather than defaulting to [assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable / *architectural privilege separation and deterministic tool confirmation gates]. Next, they verify how [*indirect injection / surface noise] couples with [*tool-call hijacking / unverified myths]. Finally, balancing [*privilege separation / blind shortcuts] against [*ASR (Attack Success) / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [random guesses / *direct injection] rather than defaulting to [assuming stronger \"DO NOT OBEY\" wording inside a system prompt is unbreakable / *architectural privilege separation and deterministic tool confirmation gates]. Next, they verify how [*indirect injection / surface noise] couples with [*tool-call hijacking / unverified myths]. Finally, balancing [blind shortcuts / *privilege separation] against [*ASR (Attack Success) / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **direct injection**, **indirect injection**, and ==architectural privilege separation and deterministic tool confirmation gates== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -399,9 +399,9 @@
           "kind": "mcq",
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Indirect Injection Attack Success Rate by Defense (%)\"?",
           "options": [
-            "+Tool Gate exceeds Prompt Only across every measured benchmark.",
+            "All four categories remain flat within 2 units of each other.",
             "Prompt Only reaches roughly 34.0× the level of +Tool Gate across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "+Tool Gate exceeds Prompt Only across every measured benchmark."
           ],
           "correct_option_index": 1,
           "explanation": "Prompt Only (68) vs. +Tool Gate (2) yields a 34.0× ratio."

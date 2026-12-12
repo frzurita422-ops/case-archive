@@ -94,9 +94,9 @@
       "question": "Why does focusing solely on Gradual Pipe Corrosion Under Steady Pressure lead to an incomplete diagnosis in \"Surge in Mainline 04\"?",
       "options": [
         "It overlooks how Joukowsky Water-Hammer Pressure Transient drives the observed anomaly across paired measurements.",
-        "It relies exclusively on measurements that were never recorded in ENG-305.",
         "It requires abandoning quantitative Line Pressure tracking altogether.",
-        "It assumes engineering systems never exhibit threshold behavior."
+        "It assumes engineering systems never exhibit threshold behavior.",
+        "It relies exclusively on measurements that were never recorded in ENG-305."
       ],
       "correct_index": 0,
       "explanation": "Focusing on Gradual Pipe Corrosion Under Steady Pressure misses the underlying mechanism of Joukowsky Water-Hammer Pressure Transient that explains both the spike in Line Pressure and the ruled-out confounders."
@@ -211,12 +211,12 @@
         {
           "question": "What makes the Line Pressure profile in Record 01 inconsistent with random measurement noise?",
           "options": [
-            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
             "Every interval remained flat at the minimum baseline without crossing any watch band.",
-            "The metric alternated between zero and negative values on alternating samples.",
-            "Operators manually deleted all baseline intervals before computing variance."
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "Operators manually deleted all baseline intervals before computing variance.",
+            "The metric alternated between zero and negative values on alternating samples."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
         },
         {
@@ -224,8 +224,8 @@
           "options": [
             "Whether Joukowsky Water-Hammer Pressure Transient or a rival mechanism like Gradual Pipe Corrosion Under Steady Pressure actually initiated the surge.",
             "Whether Line Pressure was measured using bar during the incident.",
-            "Whether any interval crossed the flagged threshold band at all.",
-            "Whether historical tolerance bands existed before the event."
+            "Whether historical tolerance bands existed before the event.",
+            "Whether any interval crossed the flagged threshold band at all."
           ],
           "correct_index": 0,
           "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
@@ -289,12 +289,12 @@
         {
           "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
           "options": [
-            "Individual components appeared locally compliant until the coupled condition of Joukowsky Water-Hammer Pressure Transient triggered.",
-            "All diagnostic sensors were physically disconnected throughout the entire study period.",
+            "Every parameter remained completely static regardless of boundary conditions.",
             "The artifact showed that Line Pressure has zero mathematical coupling to upstream inputs.",
-            "Every parameter remained completely static regardless of boundary conditions."
+            "Individual components appeared locally compliant until the coupled condition of Joukowsky Water-Hammer Pressure Transient triggered.",
+            "All diagnostic sensors were physically disconnected throughout the entire study period."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Local checks can pass while an interaction or boundary condition governed by Joukowsky Water-Hammer Pressure Transient drives the macro-level failure."
         },
         {
@@ -302,8 +302,8 @@
           "options": [
             "Patching surface outputs without altering the governing mechanism leaves Joukowsky Water-Hammer Pressure Transient active.",
             "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
-            "Auditing code or equations proves that Gradual Pipe Corrosion Under Steady Pressure was the sole cause.",
-            "Mechanistic inspection replaces chronological timeline reconstruction."
+            "Mechanistic inspection replaces chronological timeline reconstruction.",
+            "Auditing code or equations proves that Gradual Pipe Corrosion Under Steady Pressure was the sole cause."
           ],
           "correct_index": 0,
           "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
@@ -372,8 +372,8 @@
           "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
           "options": [
             "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
-            "Chronologies prove that the last observable event is always the primary driver.",
             "Timestamp logs automatically rule out every human or operational factor.",
+            "Chronologies prove that the last observable event is always the primary driver.",
             "Sequence data replaces the need for quantitative baseline tables."
           ],
           "correct_index": 0,
@@ -382,12 +382,12 @@
         {
           "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
           "options": [
-            "Standard summary indicators masked early warning cues until the cascade was already underway.",
-            "Immediate alarms sounded hours before any latent condition existed.",
+            "No measurable shift occurred until after mitigation was completed.",
             "Observers confirmed that Gradual Pipe Corrosion Under Steady Pressure fully resolved the anomaly on its own.",
-            "No measurable shift occurred until after mitigation was completed."
+            "Standard summary indicators masked early warning cues until the cascade was already underway.",
+            "Immediate alarms sounded hours before any latent condition existed."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
         }
       ]
@@ -449,23 +449,23 @@
         {
           "question": "Why are the absent signals listed in Record 04 decisive for rejecting Gradual Pipe Corrosion Under Steady Pressure?",
           "options": [
+            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
             "If Gradual Pipe Corrosion Under Steady Pressure were the primary cause, those missing signatures would have appeared alongside the anomaly.",
             "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
-            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
             "Negative findings are only useful when positive telemetry is unavailable."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "explanation": "When a rival hypothesis predicts mandatory side effects that are demonstrably absent, its explanatory power collapses."
         },
         {
           "question": "What distinguishes Joukowsky Water-Hammer Pressure Transient from Gradual Pipe Corrosion Under Steady Pressure across the differential comparison?",
           "options": [
-            "Joukowsky Water-Hammer Pressure Transient accounts for both the Line Pressure curve and the specific absent confounders simultaneously.",
-            "Joukowsky Water-Hammer Pressure Transient ignores the quantitative baseline in favor of eyewitness impressions.",
             "Gradual Pipe Corrosion Under Steady Pressure accurately predicted every verified metric in Records 01 through 03.",
-            "Both hypotheses make identical predictions across every observable variable."
+            "Both hypotheses make identical predictions across every observable variable.",
+            "Joukowsky Water-Hammer Pressure Transient accounts for both the Line Pressure curve and the specific absent confounders simultaneously.",
+            "Joukowsky Water-Hammer Pressure Transient ignores the quantitative baseline in favor of eyewitness impressions."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
         }
       ]
@@ -558,23 +558,23 @@
         {
           "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
           "options": [
-            "Matched post-fix intervals held Line Pressure far below threshold while directly neutralizing Joukowsky Water-Hammer Pressure Transient.",
-            "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Operators reverted to monitoring only Gradual Pipe Corrosion Under Steady Pressure after recovery.",
             "Monitoring frequency was reduced so brief excursions would be averaged out.",
-            "Operators reverted to monitoring only Gradual Pipe Corrosion Under Steady Pressure after recovery."
+            "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Matched post-fix intervals held Line Pressure far below threshold while directly neutralizing Joukowsky Water-Hammer Pressure Transient."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
         },
         {
           "question": "Why must systemic guardrails remain active after Line Pressure returns to baseline?",
           "options": [
-            "Future load shifts or configuration drift can re-introduce Joukowsky Water-Hammer Pressure Transient unless invariant checks catch it early.",
-            "Baseline stability guarantees that no threshold crossing can ever recur.",
             "Guardrails eliminate the need to inspect future incidents in engineering.",
-            "Automated checks are strictly required only during the first 24 hours after a fix."
+            "Baseline stability guarantees that no threshold crossing can ever recur.",
+            "Automated checks are strictly required only during the first 24 hours after a fix.",
+            "Future load shifts or configuration drift can re-introduce Joukowsky Water-Hammer Pressure Transient unless invariant checks catch it early."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
         }
       ]
@@ -673,23 +673,23 @@
       {
         "question": "According to the Reference Atlas, what is the primary analytical risk of relying on Gradual Pipe Corrosion Under Steady Pressure during triage?",
         "options": [
-          "It overlaps with one visible symptom while missing the coupled threshold behavior of Joukowsky Water-Hammer Pressure Transient.",
           "It always predicts lower values of Line Pressure than actually exist.",
-          "It relies exclusively on post-intervention benchmark scores.",
-          "It ignores every term listed in the core vocabulary."
+          "It ignores every term listed in the core vocabulary.",
+          "It overlaps with one visible symptom while missing the coupled threshold behavior of Joukowsky Water-Hammer Pressure Transient.",
+          "It relies exclusively on post-intervention benchmark scores."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
       },
       {
         "question": "How does pairing precursor checks with threshold margins improve long-term resilience in engineering?",
         "options": [
-          "It flags early drift toward Joukowsky Water-Hammer Pressure Transient before nonlinear escalation breaches critical limits.",
+          "It allows teams to ignore absent confounders during future audits.",
           "It guarantees that zero variability will ever appear in Line Pressure.",
           "It replaces the need for differential hypothesis testing altogether.",
-          "It allows teams to ignore absent confounders during future audits."
+          "It flags early drift toward Joukowsky Water-Hammer Pressure Transient before nonlinear escalation breaches critical limits."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
       }
     ]
@@ -754,12 +754,12 @@
     "quiz": {
       "question": "What consensus resolution emerged from the peer discussion in #hydraulics-ops?",
       "options": [
-        "Testing common suspects like Gradual Pipe Corrosion Under Steady Pressure first is fine only if paired with rapid falsification tests that pivot to Joukowsky Water-Hammer Pressure Transient when negative evidence contradicts the initial guess.",
-        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
+        "Peer reviewers concluded that Record 05's drop in Line Pressure was unrelated to the Record 02 mechanism.",
         "Because Gradual Pipe Corrosion Under Steady Pressure is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
-        "Peer reviewers concluded that Record 05's drop in Line Pressure was unrelated to the Record 02 mechanism."
+        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
+        "Testing common suspects like Gradual Pipe Corrosion Under Steady Pressure first is fine only if paired with rapid falsification tests that pivot to Joukowsky Water-Hammer Pressure Transient when negative evidence contradicts the initial guess."
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
     }
   },
@@ -770,75 +770,75 @@
       {
         "question": "Which synthesis best explains the entire causal chain documented in \"Surge in Mainline 04\" (ENG-305)?",
         "options": [
-          "Joukowsky Water-Hammer Pressure Transient crossed a critical boundary documented in Record 02, driving Line Pressure to 22.5 bar until structural mitigation reduced it to 7.1 bar.",
-          "Gradual Pipe Corrosion Under Steady Pressure caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
           "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
-          "Raising alert limits resolved the issue without changing how Joukowsky Water-Hammer Pressure Transient operated."
+          "Raising alert limits resolved the issue without changing how Joukowsky Water-Hammer Pressure Transient operated.",
+          "Joukowsky Water-Hammer Pressure Transient crossed a critical boundary documented in Record 02, driving Line Pressure to 22.5 bar until structural mitigation reduced it to 7.1 bar.",
+          "Gradual Pipe Corrosion Under Steady Pressure caused random noise in Record 01 that vanished spontaneously without altering any governing boundary."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "All five records converge on Joukowsky Water-Hammer Pressure Transient as the mechanism, confirmed quantitatively by the post-intervention drop to 7.1 bar."
       },
       {
         "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
         "options": [
-          "They falsified Gradual Pipe Corrosion Under Steady Pressure by showing that its mandatory downstream signatures never occurred.",
-          "They proved that Line Pressure is unrelated to Joukowsky Water-Hammer Pressure Transient.",
+          "They showed that both competing hypotheses were equally valid.",
           "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
-          "They showed that both competing hypotheses were equally valid."
+          "They proved that Line Pressure is unrelated to Joukowsky Water-Hammer Pressure Transient.",
+          "They falsified Gradual Pipe Corrosion Under Steady Pressure by showing that its mandatory downstream signatures never occurred."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
       },
       {
         "question": "Why did local surface checks appear normal immediately before the peak excursion?",
         "options": [
+          "Gradual Pipe Corrosion Under Steady Pressure temporarily suppressed all downstream metrics until mitigation began.",
           "Coupled boundary interactions behind Joukowsky Water-Hammer Pressure Transient accumulated silently until a nonlinear threshold was breached.",
-          "Operators disabled all logging systems during the baseline window.",
           "No physical or logical relationship connects upstream conditions to Line Pressure.",
-          "Gradual Pipe Corrosion Under Steady Pressure temporarily suppressed all downstream metrics until mitigation began."
+          "Operators disabled all logging systems during the baseline window."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Local component health can hide systemic coupling risk until the threshold driving Joukowsky Water-Hammer Pressure Transient is crossed."
       },
       {
         "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
         "options": [
+          "It shows that Gradual Pipe Corrosion Under Steady Pressure only occurs during unmatched intervals.",
           "It verifies that peak Line Pressure genuinely fell from 22.5 to 7.1 bar under comparable stress conditions.",
           "It proves that monitoring can safely be turned off permanently afterward.",
-          "It shows that Gradual Pipe Corrosion Under Steady Pressure only occurs during unmatched intervals.",
           "It replaces the need to understand the mechanism in Record 02."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
       },
       {
         "question": "Which diagnostic habit from the peer forum best prevents tunnel vision in future engineering cases?",
         "options": [
-          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent.",
-          "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
           "Ignoring chronological order whenever summary charts already show a large spike.",
-          "Treating negative findings as measurement errors rather than discriminating clues."
+          "Treating negative findings as measurement errors rather than discriminating clues.",
+          "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
+          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Explicit falsification criteria stop teams from clinging to plausible-sounding traps like Gradual Pipe Corrosion Under Steady Pressure."
       },
       {
         "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
         "options": [
-          "It confirms the triggering condition for Joukowsky Water-Hammer Pressure Transient preceded the surge in Line Pressure rather than following it.",
           "It shows the surge occurred before any upstream trigger existed.",
-          "It replaces quantitative measurements with purely qualitative anecdotes.",
-          "It proves that escalation happened instantaneously with zero precursor phase."
+          "It confirms the triggering condition for Joukowsky Water-Hammer Pressure Transient preceded the surge in Line Pressure rather than following it.",
+          "It proves that escalation happened instantaneously with zero precursor phase.",
+          "It replaces quantitative measurements with purely qualitative anecdotes."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
       },
       {
         "question": "Why did closing Valve V-04 in 0.8 seconds produce the full maximum Joukowsky pressure spike?",
         "options": [
           "0.8 s was shorter than the 2.8 s round-trip acoustic wave reflection time (2L/a), preventing relief waves from arriving in time.",
-          "Water becomes completely weightless during closures under 1 second.",
           "Slow closures always create higher peak pressures than fast closures.",
+          "Water becomes completely weightless during closures under 1 second.",
           "The pipe length L has no effect on critical closure duration."
         ],
         "correct_index": 0,

@@ -80,11 +80,11 @@
         "title": "CONCEPT PULSE",
         "question": "Which core principle best anchors \"How TLS 1.3 Secures the Web\"?",
         "options": [
-          "Focusing on assuming encryption alone without certificates prevents active MITM attacks",
           "Understanding ephemeral ECDHE forward secrecy paired with CA-verified authentication",
-          "Ignoring quantitative trade-offs completely"
+          "Ignoring quantitative trade-offs completely",
+          "Focusing on assuming encryption alone without certificates prevents active MITM attacks"
         ],
-        "correct_option_index": 1
+        "correct_option_index": 0
       }
     },
     {
@@ -257,11 +257,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"How TLS 1.3 Secures the Web\" from the common beginner trap?",
           "options": [
+            "Ignoring MITM attack completely so qualitative impressions decide outcomes.",
             "Relying on assuming encryption alone without certificates prevents active MITM attacks whenever surface indicators appear momentarily stable.",
-            "Tracing ephemeral ECDHE forward secrecy paired with CA-verified authentication across coupled terms like ECDHE key exchange and X.509 certificate.",
-            "Ignoring MITM attack completely so qualitative impressions decide outcomes."
+            "Tracing ephemeral ECDHE forward secrecy paired with CA-verified authentication across coupled terms like ECDHE key exchange and X.509 certificate."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "Expert reasoning tracks ephemeral ECDHE forward secrecy paired with CA-verified authentication rather than falling for assuming encryption alone without certificates prevents active MITM attacks."
         },
         {
@@ -320,11 +320,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
-            "ECDHE key exchange — Elliptic-Curve Diffie-Hellman letting two strangers agree on a shared secret publicly.",
             "ECDHE key exchange — Authenticated encryption (AES-GCM / ChaCha20) guaranteeing secrecy AND tamper detection.",
+            "ECDHE key exchange — Elliptic-Curve Diffie-Hellman letting two strangers agree on a shared secret publicly.",
             "forward secrecy — TLS 1.3 cuts handshake negotiation to one round trip by sending key shares immediately."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 1,
           "explanation": "ECDHE key exchange is defined precisely as: Elliptic-Curve Diffie-Hellman letting two strangers agree on a shared secret publicly."
         },
         {
@@ -355,7 +355,7 @@
         "⚡"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*ECDHE key exchange / random guesses] rather than defaulting to [assuming encryption alone without certificates prevents active MITM attacks / *ephemeral ECDHE forward secrecy paired with CA-verified authentication]. Next, they verify how [*forward secrecy / surface noise] couples with [*X.509 certificate / unverified myths]. Finally, balancing [*AEAD cipher / blind shortcuts] against [*1-RTT handshake / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [random guesses / *ECDHE key exchange] rather than defaulting to [*ephemeral ECDHE forward secrecy paired with CA-verified authentication / assuming encryption alone without certificates prevents active MITM attacks]. Next, they verify how [surface noise / *forward secrecy] couples with [unverified myths / *X.509 certificate]. Finally, balancing [*AEAD cipher / blind shortcuts] against [*1-RTT handshake / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **ECDHE key exchange**, **forward secrecy**, and ==ephemeral ECDHE forward secrecy paired with CA-verified authentication== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -399,11 +399,11 @@
           "kind": "mcq",
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Handshake Round Trips & Latency Comparison\"?",
           "options": [
-            "1.3 0-RTT exceeds TLS 1.2 across every measured benchmark.",
             "TLS 1.2 reaches roughly 3.0× the level of 1.3 0-RTT across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "All four categories remain flat within 2 units of each other.",
+            "1.3 0-RTT exceeds TLS 1.2 across every measured benchmark."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 0,
           "explanation": "TLS 1.2 (180) vs. 1.3 0-RTT (60) yields a 3.0× ratio."
         },
         {

@@ -75,10 +75,10 @@
         "question": "Which core principle best anchors \"Eigenvectors & Geometric Intuition\"?",
         "options": [
           "Focusing on believing every 2D rotation has real eigenvectors",
-          "Understanding invariant direction axes scaled by $\\lambda$",
-          "Ignoring quantitative trade-offs completely"
+          "Ignoring quantitative trade-offs completely",
+          "Understanding invariant direction axes scaled by $\\lambda$"
         ],
-        "correct_option_index": 1
+        "correct_option_index": 2
       }
     },
     {
@@ -301,11 +301,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
+            "eigenvalue ($\\lambda$) — Sum of eigenvalues equals $\\text{tr}(A)$; product equals $\\det(A)$.",
             "eigenvector ($v$) — Non-zero vector whose span stays fixed under matrix multiplication $A$.",
-            "eigenvector ($v$) — Factoring $A = PDP^{-1}$ to compute huge powers $A^k = PD^kP^{-1}$ instantly.",
-            "eigenvalue ($\\lambda$) — Sum of eigenvalues equals $\\text{tr}(A)$; product equals $\\det(A)$."
+            "eigenvector ($v$) — Factoring $A = PDP^{-1}$ to compute huge powers $A^k = PD^kP^{-1}$ instantly."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 1,
           "explanation": "eigenvector ($v$) is defined precisely as: Non-zero vector whose span stays fixed under matrix multiplication $A$."
         }
       ]
@@ -326,7 +326,7 @@
         "⚡"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*eigenvector ($v$) / random guesses] rather than defaulting to [believing every 2D rotation has real eigenvectors / *invariant direction axes scaled by $\\lambda$]. Next, they verify how [*eigenvalue ($\\lambda$) / surface noise] couples with [*characteristic poly / unverified myths]. Finally, balancing [*diagonalization / blind shortcuts] against [*trace & determinant / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [random guesses / *eigenvector ($v$)] rather than defaulting to [believing every 2D rotation has real eigenvectors / *invariant direction axes scaled by $\\lambda$]. Next, they verify how [*eigenvalue ($\\lambda$) / surface noise] couples with [*characteristic poly / unverified myths]. Finally, balancing [blind shortcuts / *diagonalization] against [*trace & determinant / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **eigenvector ($v$)**, **eigenvalue ($\\lambda$)**, and ==invariant direction axes scaled by $\\lambda$== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -370,11 +370,11 @@
           "kind": "mcq",
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Variance Explained by Top PCA Eigenvectors (%)\"?",
           "options": [
-            "PC 4 exceeds PC 1 across every measured benchmark.",
             "PC 1 reaches roughly 12.4× the level of PC 4 across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "All four categories remain flat within 2 units of each other.",
+            "PC 4 exceeds PC 1 across every measured benchmark."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 0,
           "explanation": "PC 1 (62) vs. PC 4 (5) yields a 12.4× ratio."
         },
         {

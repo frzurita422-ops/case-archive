@@ -84,8 +84,11 @@ STEP 2: STRICT PEDAGOGICAL & DESIGN RULES (NON-NEGOTIABLE)
      * **Keyword-Sharing Plausible Near-Miss Distractors:** Every wrong MCQ option MUST reuse real vocabulary, numbers, or concepts from the passage/chart/rule—differing by a **subtle causal reversal, scope trap, temporal/aspect twist, or half-truth** so someone skimming keywords gets fooled, while a careful learner succeeds!
      * **ZERO Giveaway Clues:** NEVER put chart values inside the options when asking which bar is highest/lowest (e.g., NEVER write "Winter (34)" as an option!). Instead, test ratios, contrasts, hidden exceptions, or inferences (e.g., comparing seasonal gaps or why a secondary season beats a quieter one).
      * **Equal Option Lengths & Parallel Grammar:** All 3 MCQ options MUST be similar in length (within ±3 words, ≤ 12 words / ≤ 72 chars each) and share parallel phrasing—NEVER make the correct answer noticeably longer or more detailed than the distractors!
-     * **Unpredictable Correct Index:** Distribute "correct_option_index" unevenly across 0, 1, and 2 across the deck (never always 0 or always 1).
-     * **Concept-Based, Letter-Free Explanations:** Keep every "explanation" crisp (≤ 18 words) and cite the underlying evidence/rule directly—never say "Option A is right."
+     * **MANDATORY ANSWER-POSITION RANDOMIZATION (NEVER ALL OPTION A / FIRST SLOT!):**
+       - **MCQs & Trivia Boxes:** Spread "correct_option_index" evenly and unpredictably across 0 (A), 1 (B), 2 (C) — and 3 (D) if 4 options are used! NEVER place most or all correct answers at index 0!
+       - **Choose-the-Form Bracket Drills ([optA / optB]):** NEVER put the "*correct" choice in the first position of every bracket! Alternate and mix "[*correct / wrong]" and "[wrong / *correct]" roughly 50/50 across every drill passage (e.g., in a 6-choice drill, 3 brackets MUST have "*correct" first and 3 brackets MUST have "*correct" second!).
+       - **True / False Questions:** Mix "correct_bool": true and "correct_bool": false roughly 50/50 across the deck (never all True or all False!).
+     * **Concept-Based, Letter-Free Explanations (Shuffle-Safe!):** Slide Studio automatically shuffles MCQ options and drill brackets at runtime so every practice session stays fair—therefore NEVER write "Option A is right" or "the first choice is correct" inside any "explanation" or "answer_summary_note"! Cite the exact concept, word, or evidence directly (≤ 18 words).
 
 4. ORIENTATION-LOCKED LARGE-FONT PIXEL & FIXED WORD/CHARACTER BUDGETS (ZERO OVERFLOW + ZERO BLANK SPACE — ANY TOPIC!):
    - Slide Studio renders EVERY deck at a **PERMANENTLY LOCKED LARGE FONT SIZE (1.12× screen / 1.20× Full-Bleed Letter PDF)** that cannot be shrunk by the user.
@@ -275,8 +278,8 @@ EXACT JSON SCHEMA (OUTPUT ONE RAW JSON OBJECT IN STEP 2)
         {
           "kind": "mcq",
           "prompt": "Why did the narrator arrive at 6:30 a.m.?",
-          "options": ["To avoid midday crowds", "To catch a bus", "To meet a guide"],
-          "correct_option_index": 0,
+          "options": ["To catch a coastal tour bus", "To beat midday crowd congestion", "To meet an official guide"],
+          "correct_option_index": 1,
           "explanation": "The diary notes their host warned them about midday tour buses."
         },
         {
@@ -328,7 +331,7 @@ EXACT JSON SCHEMA (OUTPUT ONE RAW JSON OBJECT IN STEP 2)
       "hero_emoji": "✍️",
       "accent_emojis": ["🍁", "🎻", "🏙️"],
       "drill_mode": "choose_form",
-      "drill_passage": "Last October, I [*traveled / was traveling] to Québec for the first time. The autumn maples [had / *were glowing] bright crimson and the air [was being / *felt] crisp. One afternoon, while I [walked / *was strolling] through Old Québec, a street violinist [*began / was beginning] to play a folk melody.",
+      "drill_passage": "Last October, I [was traveling / *traveled] to Québec for the first time. The autumn maples [*were glowing / had] bright crimson and the air [was being / *felt] crisp. One afternoon, while I [*was strolling / walked] through Old Québec, a street violinist [was beginning / *began] to play a folk melody.",
       "drill_tip_label": "GRAMMAR CUE",
       "drill_tip": "Use **Past Simple** for completed or sudden events and **Past Continuous / Description** for ongoing scenery.",
       "answer_summary_note": "Items 1 & 5 are completed/interrupting actions; items 2, 3 & 4 set the background atmosphere."

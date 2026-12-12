@@ -94,9 +94,9 @@
       "question": "Why does focusing solely on Simple Periodic Gust Forced Resonance lead to an incomplete diagnosis in \"Harmonics Over the Narrows\"?",
       "options": [
         "It overlooks how Self-Excited Aeroelastic Torsional Flutter drives the observed anomaly across paired measurements.",
-        "It relies exclusively on measurements that were never recorded in ENG-112.",
+        "It assumes engineering systems never exhibit threshold behavior.",
         "It requires abandoning quantitative Torsional Twist Amplitude tracking altogether.",
-        "It assumes engineering systems never exhibit threshold behavior."
+        "It relies exclusively on measurements that were never recorded in ENG-112."
       ],
       "correct_index": 0,
       "explanation": "Focusing on Simple Periodic Gust Forced Resonance misses the underlying mechanism of Self-Excited Aeroelastic Torsional Flutter that explains both the spike in Torsional Twist Amplitude and the ruled-out confounders."
@@ -212,21 +212,21 @@
         {
           "question": "What makes the Torsional Twist Amplitude profile in Record 01 inconsistent with random measurement noise?",
           "options": [
-            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
             "Every interval remained flat at the minimum baseline without crossing any watch band.",
-            "The metric alternated between zero and negative values on alternating samples.",
-            "Operators manually deleted all baseline intervals before computing variance."
+            "Operators manually deleted all baseline intervals before computing variance.",
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "The metric alternated between zero and negative values on alternating samples."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
         },
         {
           "question": "Based on Record 01 alone, what remains unproven until further technical artifacts are inspected?",
           "options": [
             "Whether Self-Excited Aeroelastic Torsional Flutter or a rival mechanism like Simple Periodic Gust Forced Resonance actually initiated the surge.",
+            "Whether historical tolerance bands existed before the event.",
             "Whether Torsional Twist Amplitude was measured using degrees during the incident.",
-            "Whether any interval crossed the flagged threshold band at all.",
-            "Whether historical tolerance bands existed before the event."
+            "Whether any interval crossed the flagged threshold band at all."
           ],
           "correct_index": 0,
           "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
@@ -291,9 +291,9 @@
           "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
           "options": [
             "Individual components appeared locally compliant until the coupled condition of Self-Excited Aeroelastic Torsional Flutter triggered.",
+            "Every parameter remained completely static regardless of boundary conditions.",
             "All diagnostic sensors were physically disconnected throughout the entire study period.",
-            "The artifact showed that Torsional Twist Amplitude has zero mathematical coupling to upstream inputs.",
-            "Every parameter remained completely static regardless of boundary conditions."
+            "The artifact showed that Torsional Twist Amplitude has zero mathematical coupling to upstream inputs."
           ],
           "correct_index": 0,
           "explanation": "Local checks can pass while an interaction or boundary condition governed by Self-Excited Aeroelastic Torsional Flutter drives the macro-level failure."
@@ -301,12 +301,12 @@
         {
           "question": "Why is auditing the formal mechanism in Record 02 essential before proposing a fix?",
           "options": [
-            "Patching surface outputs without altering the governing mechanism leaves Self-Excited Aeroelastic Torsional Flutter active.",
             "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
             "Auditing code or equations proves that Simple Periodic Gust Forced Resonance was the sole cause.",
-            "Mechanistic inspection replaces chronological timeline reconstruction."
+            "Mechanistic inspection replaces chronological timeline reconstruction.",
+            "Patching surface outputs without altering the governing mechanism leaves Self-Excited Aeroelastic Torsional Flutter active."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
         }
       ]
@@ -372,23 +372,23 @@
         {
           "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
           "options": [
+            "Timestamp logs automatically rule out every human or operational factor.",
             "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
             "Chronologies prove that the last observable event is always the primary driver.",
-            "Timestamp logs automatically rule out every human or operational factor.",
             "Sequence data replaces the need for quantitative baseline tables."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "explanation": "Causal precedence separates triggering drivers from cascading downstream reactions that only appeared after failure began."
         },
         {
           "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
           "options": [
-            "Standard summary indicators masked early warning cues until the cascade was already underway.",
             "Immediate alarms sounded hours before any latent condition existed.",
             "Observers confirmed that Simple Periodic Gust Forced Resonance fully resolved the anomaly on its own.",
+            "Standard summary indicators masked early warning cues until the cascade was already underway.",
             "No measurable shift occurred until after mitigation was completed."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
         }
       ]
@@ -451,8 +451,8 @@
           "question": "Why are the absent signals listed in Record 04 decisive for rejecting Simple Periodic Gust Forced Resonance?",
           "options": [
             "If Simple Periodic Gust Forced Resonance were the primary cause, those missing signatures would have appeared alongside the anomaly.",
-            "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
             "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
+            "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
             "Negative findings are only useful when positive telemetry is unavailable."
           ],
           "correct_index": 0,
@@ -461,12 +461,12 @@
         {
           "question": "What distinguishes Self-Excited Aeroelastic Torsional Flutter from Simple Periodic Gust Forced Resonance across the differential comparison?",
           "options": [
-            "Self-Excited Aeroelastic Torsional Flutter accounts for both the Torsional Twist Amplitude curve and the specific absent confounders simultaneously.",
+            "Both hypotheses make identical predictions across every observable variable.",
             "Self-Excited Aeroelastic Torsional Flutter ignores the quantitative baseline in favor of eyewitness impressions.",
             "Simple Periodic Gust Forced Resonance accurately predicted every verified metric in Records 01 through 03.",
-            "Both hypotheses make identical predictions across every observable variable."
+            "Self-Excited Aeroelastic Torsional Flutter accounts for both the Torsional Twist Amplitude curve and the specific absent confounders simultaneously."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
         }
       ]
@@ -559,23 +559,23 @@
         {
           "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
           "options": [
-            "Matched post-fix intervals held Torsional Twist Amplitude far below threshold while directly neutralizing Self-Excited Aeroelastic Torsional Flutter.",
             "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Matched post-fix intervals held Torsional Twist Amplitude far below threshold while directly neutralizing Self-Excited Aeroelastic Torsional Flutter.",
             "Monitoring frequency was reduced so brief excursions would be averaged out.",
             "Operators reverted to monitoring only Simple Periodic Gust Forced Resonance after recovery."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
         },
         {
           "question": "Why must systemic guardrails remain active after Torsional Twist Amplitude returns to baseline?",
           "options": [
-            "Future load shifts or configuration drift can re-introduce Self-Excited Aeroelastic Torsional Flutter unless invariant checks catch it early.",
-            "Baseline stability guarantees that no threshold crossing can ever recur.",
             "Guardrails eliminate the need to inspect future incidents in engineering.",
-            "Automated checks are strictly required only during the first 24 hours after a fix."
+            "Automated checks are strictly required only during the first 24 hours after a fix.",
+            "Future load shifts or configuration drift can re-introduce Self-Excited Aeroelastic Torsional Flutter unless invariant checks catch it early.",
+            "Baseline stability guarantees that no threshold crossing can ever recur."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
         }
       ]
@@ -674,23 +674,23 @@
       {
         "question": "According to the Reference Atlas, what is the primary analytical risk of relying on Simple Periodic Gust Forced Resonance during triage?",
         "options": [
-          "It overlaps with one visible symptom while missing the coupled threshold behavior of Self-Excited Aeroelastic Torsional Flutter.",
-          "It always predicts lower values of Torsional Twist Amplitude than actually exist.",
           "It relies exclusively on post-intervention benchmark scores.",
-          "It ignores every term listed in the core vocabulary."
+          "It ignores every term listed in the core vocabulary.",
+          "It overlaps with one visible symptom while missing the coupled threshold behavior of Self-Excited Aeroelastic Torsional Flutter.",
+          "It always predicts lower values of Torsional Twist Amplitude than actually exist."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
       },
       {
         "question": "How does pairing precursor checks with threshold margins improve long-term resilience in engineering?",
         "options": [
-          "It flags early drift toward Self-Excited Aeroelastic Torsional Flutter before nonlinear escalation breaches critical limits.",
-          "It guarantees that zero variability will ever appear in Torsional Twist Amplitude.",
           "It replaces the need for differential hypothesis testing altogether.",
-          "It allows teams to ignore absent confounders during future audits."
+          "It allows teams to ignore absent confounders during future audits.",
+          "It flags early drift toward Self-Excited Aeroelastic Torsional Flutter before nonlinear escalation breaches critical limits.",
+          "It guarantees that zero variability will ever appear in Torsional Twist Amplitude."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
       }
     ]
@@ -755,12 +755,12 @@
     "quiz": {
       "question": "What consensus resolution emerged from the peer discussion in #structural-dynamics?",
       "options": [
+        "Peer reviewers concluded that Record 05's drop in Torsional Twist Amplitude was unrelated to the Record 02 mechanism.",
         "Testing common suspects like Simple Periodic Gust Forced Resonance first is fine only if paired with rapid falsification tests that pivot to Self-Excited Aeroelastic Torsional Flutter when negative evidence contradicts the initial guess.",
-        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
         "Because Simple Periodic Gust Forced Resonance is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
-        "Peer reviewers concluded that Record 05's drop in Torsional Twist Amplitude was unrelated to the Record 02 mechanism."
+        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data."
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
     }
   },
@@ -771,65 +771,65 @@
       {
         "question": "Which synthesis best explains the entire causal chain documented in \"Harmonics Over the Narrows\" (ENG-112)?",
         "options": [
+          "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
           "Self-Excited Aeroelastic Torsional Flutter crossed a critical boundary documented in Record 02, driving Torsional Twist Amplitude to 35 degrees until structural mitigation reduced it to 2 degrees.",
           "Simple Periodic Gust Forced Resonance caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
-          "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
           "Raising alert limits resolved the issue without changing how Self-Excited Aeroelastic Torsional Flutter operated."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "All five records converge on Self-Excited Aeroelastic Torsional Flutter as the mechanism, confirmed quantitatively by the post-intervention drop to 2 degrees."
       },
       {
         "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
         "options": [
-          "They falsified Simple Periodic Gust Forced Resonance by showing that its mandatory downstream signatures never occurred.",
           "They proved that Torsional Twist Amplitude is unrelated to Self-Excited Aeroelastic Torsional Flutter.",
+          "They showed that both competing hypotheses were equally valid.",
           "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
-          "They showed that both competing hypotheses were equally valid."
+          "They falsified Simple Periodic Gust Forced Resonance by showing that its mandatory downstream signatures never occurred."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
       },
       {
         "question": "Why did local surface checks appear normal immediately before the peak excursion?",
         "options": [
-          "Coupled boundary interactions behind Self-Excited Aeroelastic Torsional Flutter accumulated silently until a nonlinear threshold was breached.",
           "Operators disabled all logging systems during the baseline window.",
+          "Simple Periodic Gust Forced Resonance temporarily suppressed all downstream metrics until mitigation began.",
           "No physical or logical relationship connects upstream conditions to Torsional Twist Amplitude.",
-          "Simple Periodic Gust Forced Resonance temporarily suppressed all downstream metrics until mitigation began."
+          "Coupled boundary interactions behind Self-Excited Aeroelastic Torsional Flutter accumulated silently until a nonlinear threshold was breached."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Local component health can hide systemic coupling risk until the threshold driving Self-Excited Aeroelastic Torsional Flutter is crossed."
       },
       {
         "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
         "options": [
-          "It verifies that peak Torsional Twist Amplitude genuinely fell from 35 to 2 degrees under comparable stress conditions.",
           "It proves that monitoring can safely be turned off permanently afterward.",
-          "It shows that Simple Periodic Gust Forced Resonance only occurs during unmatched intervals.",
-          "It replaces the need to understand the mechanism in Record 02."
+          "It verifies that peak Torsional Twist Amplitude genuinely fell from 35 to 2 degrees under comparable stress conditions.",
+          "It replaces the need to understand the mechanism in Record 02.",
+          "It shows that Simple Periodic Gust Forced Resonance only occurs during unmatched intervals."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
       },
       {
         "question": "Which diagnostic habit from the peer forum best prevents tunnel vision in future engineering cases?",
         "options": [
-          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent.",
+          "Treating negative findings as measurement errors rather than discriminating clues.",
           "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
           "Ignoring chronological order whenever summary charts already show a large spike.",
-          "Treating negative findings as measurement errors rather than discriminating clues."
+          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Explicit falsification criteria stop teams from clinging to plausible-sounding traps like Simple Periodic Gust Forced Resonance."
       },
       {
         "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
         "options": [
           "It confirms the triggering condition for Self-Excited Aeroelastic Torsional Flutter preceded the surge in Torsional Twist Amplitude rather than following it.",
+          "It proves that escalation happened instantaneously with zero precursor phase.",
           "It shows the surge occurred before any upstream trigger existed.",
-          "It replaces quantitative measurements with purely qualitative anecdotes.",
-          "It proves that escalation happened instantaneously with zero precursor phase."
+          "It replaces quantitative measurements with purely qualitative anecdotes."
         ],
         "correct_index": 0,
         "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
@@ -837,23 +837,23 @@
       {
         "question": "What measured mismatch directly disproves simple Karman vortex forced resonance as the sole explanation?",
         "options": [
-          "The vortex shedding frequency (~1 Hz) did not match the bridge’s destructive 0.2 Hz torsional twist frequency.",
           "The wind speed exceeded the 120 mph design hurricane rating by threefold.",
-          "The bridge deck never exhibited any torsional twisting motion.",
-          "Solid plate girders cannot interact with steady airflow."
+          "The vortex shedding frequency (~1 Hz) did not match the bridge’s destructive 0.2 Hz torsional twist frequency.",
+          "Solid plate girders cannot interact with steady airflow.",
+          "The bridge deck never exhibited any torsional twisting motion."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "A ~5× frequency mismatch shows the deck was not merely resonating with natural vortex shedding; it entered self-excited flutter."
       },
       {
         "question": "How did open stiffening trusses and deck vents prevent recurrence on the rebuilt span?",
         "options": [
-          "They let crosswinds bleed through the deck and raised torsional stiffness, keeping effective damping positive.",
-          "They reduced bridge mass so the deck could twist more freely.",
           "They blocked wind completely with taller solid steel side plates.",
-          "They relied on active fans to cancel 5-second wind gusts."
+          "They relied on active fans to cancel 5-second wind gusts.",
+          "They let crosswinds bleed through the deck and raised torsional stiffness, keeping effective damping positive.",
+          "They reduced bridge mass so the deck could twist more freely."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "Permeable trusses disrupt organized lift vortices and dramatically increase torsional rigidity."
       }
     ]

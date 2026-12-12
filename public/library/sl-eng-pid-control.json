@@ -74,11 +74,11 @@
         "title": "CONCEPT PULSE",
         "question": "Which core principle best anchors \"PID Control Loops & Overshoot\"?",
         "options": [
-          "Focusing on cranking Kp higher to solve steady-state droop",
           "Understanding balancing P speed, I zero-offset, and D damping",
-          "Ignoring quantitative trade-offs completely"
+          "Ignoring quantitative trade-offs completely",
+          "Focusing on cranking Kp higher to solve steady-state droop"
         ],
-        "correct_option_index": 1
+        "correct_option_index": 0
       }
     },
     {
@@ -238,11 +238,11 @@
           "kind": "mcq",
           "prompt": "What distinguishes an expert model of \"PID Control Loops & Overshoot\" from the common beginner trap?",
           "options": [
+            "Ignoring integral windup completely so qualitative impressions decide outcomes.",
             "Relying on cranking Kp higher to solve steady-state droop whenever surface indicators appear momentarily stable.",
-            "Tracing balancing P speed, I zero-offset, and D damping across coupled terms like error $e(t)$ and Integral ($K_i$).",
-            "Ignoring integral windup completely so qualitative impressions decide outcomes."
+            "Tracing balancing P speed, I zero-offset, and D damping across coupled terms like error $e(t)$ and Integral ($K_i$)."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "Expert reasoning tracks balancing P speed, I zero-offset, and D damping rather than falling for cranking Kp higher to solve steady-state droop."
         },
         {
@@ -301,11 +301,11 @@
           "kind": "mcq",
           "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
           "options": [
+            "Proportional ($K_p$) — Peak excursion past the target setpoint before settling down.",
             "error $e(t)$ — Gap between desired setpoint and live sensor reading ($r - y$).",
-            "error $e(t)$ — Predicts future error from rate of change, acting as virtual damping brake.",
-            "Proportional ($K_p$) — Peak excursion past the target setpoint before settling down."
+            "error $e(t)$ — Predicts future error from rate of change, acting as virtual damping brake."
           ],
-          "correct_option_index": 0,
+          "correct_option_index": 1,
           "explanation": "error $e(t)$ is defined precisely as: Gap between desired setpoint and live sensor reading ($r - y$)."
         }
       ]
@@ -326,7 +326,7 @@
         "⚡"
       ],
       "drill_mode": "choose_form",
-      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*error $e(t)$ / random guesses] rather than defaulting to [cranking Kp higher to solve steady-state droop / *balancing P speed, I zero-offset, and D damping]. Next, they verify how [*Proportional ($K_p$) / surface noise] couples with [*Integral ($K_i$) / unverified myths]. Finally, balancing [*Derivative ($K_d$) / blind shortcuts] against [*overshoot / guesswork] delivers reliable insight.",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [random guesses / *error $e(t)$] rather than defaulting to [cranking Kp higher to solve steady-state droop / *balancing P speed, I zero-offset, and D damping]. Next, they verify how [*Proportional ($K_p$) / surface noise] couples with [*Integral ($K_i$) / unverified myths]. Finally, balancing [blind shortcuts / *Derivative ($K_d$)] against [*overshoot / guesswork] delivers reliable insight.",
       "drill_tip_label": "MODEL CUE",
       "drill_tip": "Focus on how **error $e(t)$**, **Proportional ($K_p$)**, and ==balancing P speed, I zero-offset, and D damping== interlock cleanly.",
       "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
@@ -371,10 +371,10 @@
           "prompt": "Which quantitative contrast accurately interprets the data shown in \"Peak Overshoot by Tuning Strategy (%)\"?",
           "options": [
             "Tuned PID exceeds High-Kp across every measured benchmark.",
-            "High-Kp reaches roughly 9.5× the level of Tuned PID across the chart.",
-            "All four categories remain flat within 2 units of each other."
+            "All four categories remain flat within 2 units of each other.",
+            "High-Kp reaches roughly 9.5× the level of Tuned PID across the chart."
           ],
-          "correct_option_index": 1,
+          "correct_option_index": 2,
           "explanation": "High-Kp (38) vs. Tuned PID (4) yields a 9.5× ratio."
         },
         {

@@ -94,9 +94,9 @@
       "question": "Why does focusing solely on PCR Amplification Sequencing Artifact lead to an incomplete diagnosis in \"The Unintended Cut at Locus 7\"?",
       "options": [
         "It overlooks how PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 drives the observed anomaly across paired measurements.",
-        "It relies exclusively on measurements that were never recorded in SCI-224.",
         "It requires abandoning quantitative Off-Target Indel Rate tracking altogether.",
-        "It assumes science systems never exhibit threshold behavior."
+        "It assumes science systems never exhibit threshold behavior.",
+        "It relies exclusively on measurements that were never recorded in SCI-224."
       ],
       "correct_index": 0,
       "explanation": "Focusing on PCR Amplification Sequencing Artifact misses the underlying mechanism of PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 that explains both the spike in Off-Target Indel Rate and the ruled-out confounders."
@@ -211,23 +211,23 @@
         {
           "question": "What makes the Off-Target Indel Rate profile in Record 01 inconsistent with random measurement noise?",
           "options": [
-            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
-            "Every interval remained flat at the minimum baseline without crossing any watch band.",
+            "Operators manually deleted all baseline intervals before computing variance.",
             "The metric alternated between zero and negative values on alternating samples.",
-            "Operators manually deleted all baseline intervals before computing variance."
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "Every interval remained flat at the minimum baseline without crossing any watch band."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
         },
         {
           "question": "Based on Record 01 alone, what remains unproven until further technical artifacts are inspected?",
           "options": [
-            "Whether PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 or a rival mechanism like PCR Amplification Sequencing Artifact actually initiated the surge.",
-            "Whether Off-Target Indel Rate was measured using % reads during the incident.",
+            "Whether historical tolerance bands existed before the event.",
             "Whether any interval crossed the flagged threshold band at all.",
-            "Whether historical tolerance bands existed before the event."
+            "Whether Off-Target Indel Rate was measured using % reads during the incident.",
+            "Whether PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 or a rival mechanism like PCR Amplification Sequencing Artifact actually initiated the surge."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
         }
       ]
@@ -275,23 +275,23 @@
         {
           "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
           "options": [
-            "Individual components appeared locally compliant until the coupled condition of PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 triggered.",
             "All diagnostic sensors were physically disconnected throughout the entire study period.",
             "The artifact showed that Off-Target Indel Rate has zero mathematical coupling to upstream inputs.",
-            "Every parameter remained completely static regardless of boundary conditions."
+            "Every parameter remained completely static regardless of boundary conditions.",
+            "Individual components appeared locally compliant until the coupled condition of PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 triggered."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Local checks can pass while an interaction or boundary condition governed by PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 drives the macro-level failure."
         },
         {
           "question": "Why is auditing the formal mechanism in Record 02 essential before proposing a fix?",
           "options": [
-            "Patching surface outputs without altering the governing mechanism leaves PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 active.",
-            "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
             "Auditing code or equations proves that PCR Amplification Sequencing Artifact was the sole cause.",
+            "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
+            "Patching surface outputs without altering the governing mechanism leaves PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 active.",
             "Mechanistic inspection replaces chronological timeline reconstruction."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
         }
       ]
@@ -357,21 +357,21 @@
         {
           "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
           "options": [
-            "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
-            "Chronologies prove that the last observable event is always the primary driver.",
             "Timestamp logs automatically rule out every human or operational factor.",
-            "Sequence data replaces the need for quantitative baseline tables."
+            "Chronologies prove that the last observable event is always the primary driver.",
+            "Sequence data replaces the need for quantitative baseline tables.",
+            "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Causal precedence separates triggering drivers from cascading downstream reactions that only appeared after failure began."
         },
         {
           "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
           "options": [
             "Standard summary indicators masked early warning cues until the cascade was already underway.",
-            "Immediate alarms sounded hours before any latent condition existed.",
+            "No measurable shift occurred until after mitigation was completed.",
             "Observers confirmed that PCR Amplification Sequencing Artifact fully resolved the anomaly on its own.",
-            "No measurable shift occurred until after mitigation was completed."
+            "Immediate alarms sounded hours before any latent condition existed."
           ],
           "correct_index": 0,
           "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
@@ -435,23 +435,23 @@
         {
           "question": "Why are the absent signals listed in Record 04 decisive for rejecting PCR Amplification Sequencing Artifact?",
           "options": [
-            "If PCR Amplification Sequencing Artifact were the primary cause, those missing signatures would have appeared alongside the anomaly.",
             "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
-            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
-            "Negative findings are only useful when positive telemetry is unavailable."
+            "If PCR Amplification Sequencing Artifact were the primary cause, those missing signatures would have appeared alongside the anomaly.",
+            "Negative findings are only useful when positive telemetry is unavailable.",
+            "Missing indicators prove that all measurements in Records 01–03 were corrupted."
           ],
-          "correct_index": 0,
+          "correct_index": 1,
           "explanation": "When a rival hypothesis predicts mandatory side effects that are demonstrably absent, its explanatory power collapses."
         },
         {
           "question": "What distinguishes PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 from PCR Amplification Sequencing Artifact across the differential comparison?",
           "options": [
-            "PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 accounts for both the Off-Target Indel Rate curve and the specific absent confounders simultaneously.",
             "PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 ignores the quantitative baseline in favor of eyewitness impressions.",
             "PCR Amplification Sequencing Artifact accurately predicted every verified metric in Records 01 through 03.",
+            "PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 accounts for both the Off-Target Indel Rate curve and the specific absent confounders simultaneously.",
             "Both hypotheses make identical predictions across every observable variable."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
         }
       ]
@@ -544,23 +544,23 @@
         {
           "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
           "options": [
-            "Matched post-fix intervals held Off-Target Indel Rate far below threshold while directly neutralizing PAM-Distal Mismatch Tolerance in Wild-Type SpCas9.",
             "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Operators reverted to monitoring only PCR Amplification Sequencing Artifact after recovery.",
             "Monitoring frequency was reduced so brief excursions would be averaged out.",
-            "Operators reverted to monitoring only PCR Amplification Sequencing Artifact after recovery."
+            "Matched post-fix intervals held Off-Target Indel Rate far below threshold while directly neutralizing PAM-Distal Mismatch Tolerance in Wild-Type SpCas9."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
         },
         {
           "question": "Why must systemic guardrails remain active after Off-Target Indel Rate returns to baseline?",
           "options": [
-            "Future load shifts or configuration drift can re-introduce PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 unless invariant checks catch it early.",
-            "Baseline stability guarantees that no threshold crossing can ever recur.",
             "Guardrails eliminate the need to inspect future incidents in science.",
-            "Automated checks are strictly required only during the first 24 hours after a fix."
+            "Automated checks are strictly required only during the first 24 hours after a fix.",
+            "Baseline stability guarantees that no threshold crossing can ever recur.",
+            "Future load shifts or configuration drift can re-introduce PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 unless invariant checks catch it early."
           ],
-          "correct_index": 0,
+          "correct_index": 3,
           "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
         }
       ]
@@ -660,9 +660,9 @@
         "question": "According to the Reference Atlas, what is the primary analytical risk of relying on PCR Amplification Sequencing Artifact during triage?",
         "options": [
           "It overlaps with one visible symptom while missing the coupled threshold behavior of PAM-Distal Mismatch Tolerance in Wild-Type SpCas9.",
-          "It always predicts lower values of Off-Target Indel Rate than actually exist.",
           "It relies exclusively on post-intervention benchmark scores.",
-          "It ignores every term listed in the core vocabulary."
+          "It ignores every term listed in the core vocabulary.",
+          "It always predicts lower values of Off-Target Indel Rate than actually exist."
         ],
         "correct_index": 0,
         "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
@@ -670,12 +670,12 @@
       {
         "question": "How does pairing precursor checks with threshold margins improve long-term resilience in science?",
         "options": [
-          "It flags early drift toward PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 before nonlinear escalation breaches critical limits.",
           "It guarantees that zero variability will ever appear in Off-Target Indel Rate.",
+          "It flags early drift toward PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 before nonlinear escalation breaches critical limits.",
           "It replaces the need for differential hypothesis testing altogether.",
           "It allows teams to ignore absent confounders during future audits."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
       }
     ]
@@ -740,12 +740,12 @@
     "quiz": {
       "question": "What consensus resolution emerged from the peer discussion in #crispr-design?",
       "options": [
+        "Peer reviewers concluded that Record 05's drop in Off-Target Indel Rate was unrelated to the Record 02 mechanism.",
         "Testing common suspects like PCR Amplification Sequencing Artifact first is fine only if paired with rapid falsification tests that pivot to PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 when negative evidence contradicts the initial guess.",
         "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
-        "Because PCR Amplification Sequencing Artifact is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
-        "Peer reviewers concluded that Record 05's drop in Off-Target Indel Rate was unrelated to the Record 02 mechanism."
+        "Because PCR Amplification Sequencing Artifact is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts."
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
     }
   },
@@ -757,9 +757,9 @@
         "question": "Which synthesis best explains the entire causal chain documented in \"The Unintended Cut at Locus 7\" (SCI-224)?",
         "options": [
           "PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 crossed a critical boundary documented in Record 02, driving Off-Target Indel Rate to 84.5 % reads until structural mitigation reduced it to 81.2 % reads.",
-          "PCR Amplification Sequencing Artifact caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
           "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
-          "Raising alert limits resolved the issue without changing how PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 operated."
+          "Raising alert limits resolved the issue without changing how PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 operated.",
+          "PCR Amplification Sequencing Artifact caused random noise in Record 01 that vanished spontaneously without altering any governing boundary."
         ],
         "correct_index": 0,
         "explanation": "All five records converge on PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 as the mechanism, confirmed quantitatively by the post-intervention drop to 81.2 % reads."
@@ -767,34 +767,34 @@
       {
         "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
         "options": [
-          "They falsified PCR Amplification Sequencing Artifact by showing that its mandatory downstream signatures never occurred.",
-          "They proved that Off-Target Indel Rate is unrelated to PAM-Distal Mismatch Tolerance in Wild-Type SpCas9.",
           "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
-          "They showed that both competing hypotheses were equally valid."
+          "They falsified PCR Amplification Sequencing Artifact by showing that its mandatory downstream signatures never occurred.",
+          "They showed that both competing hypotheses were equally valid.",
+          "They proved that Off-Target Indel Rate is unrelated to PAM-Distal Mismatch Tolerance in Wild-Type SpCas9."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
       },
       {
         "question": "Why did local surface checks appear normal immediately before the peak excursion?",
         "options": [
-          "Coupled boundary interactions behind PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 accumulated silently until a nonlinear threshold was breached.",
-          "Operators disabled all logging systems during the baseline window.",
           "No physical or logical relationship connects upstream conditions to Off-Target Indel Rate.",
-          "PCR Amplification Sequencing Artifact temporarily suppressed all downstream metrics until mitigation began."
+          "PCR Amplification Sequencing Artifact temporarily suppressed all downstream metrics until mitigation began.",
+          "Operators disabled all logging systems during the baseline window.",
+          "Coupled boundary interactions behind PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 accumulated silently until a nonlinear threshold was breached."
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "explanation": "Local component health can hide systemic coupling risk until the threshold driving PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 is crossed."
       },
       {
         "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
         "options": [
-          "It verifies that peak Off-Target Indel Rate genuinely fell from 84.5 to 81.2 % reads under comparable stress conditions.",
-          "It proves that monitoring can safely be turned off permanently afterward.",
           "It shows that PCR Amplification Sequencing Artifact only occurs during unmatched intervals.",
-          "It replaces the need to understand the mechanism in Record 02."
+          "It replaces the need to understand the mechanism in Record 02.",
+          "It verifies that peak Off-Target Indel Rate genuinely fell from 84.5 to 81.2 % reads under comparable stress conditions.",
+          "It proves that monitoring can safely be turned off permanently afterward."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
       },
       {
@@ -811,32 +811,32 @@
       {
         "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
         "options": [
-          "It confirms the triggering condition for PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 preceded the surge in Off-Target Indel Rate rather than following it.",
-          "It shows the surge occurred before any upstream trigger existed.",
           "It replaces quantitative measurements with purely qualitative anecdotes.",
-          "It proves that escalation happened instantaneously with zero precursor phase."
+          "It confirms the triggering condition for PAM-Distal Mismatch Tolerance in Wild-Type SpCas9 preceded the surge in Off-Target Indel Rate rather than following it.",
+          "It proves that escalation happened instantaneously with zero precursor phase.",
+          "It shows the surge occurred before any upstream trigger existed."
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
       },
       {
         "question": "Why did the two mismatches at positions 18–19 fail to prevent Cas9 cleavage at Locus 7?",
         "options": [
-          "They sat at the PAM-distal 5′ end, leaving the critical PAM-proximal seed region and NGG motif 100% intact.",
           "Cas9 ignores all mismatches anywhere along the 20-nt guide.",
-          "Chromosome 7 lacks DNA repair enzymes.",
-          "Only mismatches inside the plasmid promoter affect binding."
+          "Only mismatches inside the plasmid promoter affect binding.",
+          "They sat at the PAM-distal 5′ end, leaving the critical PAM-proximal seed region and NGG motif 100% intact.",
+          "Chromosome 7 lacks DNA repair enzymes."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "explanation": "R-loop initiation starts at the PAM and seed region, making PAM-distal mismatches far more tolerated."
       },
       {
         "question": "What sequencing hallmark proved the Locus 7 mutations were real Cas9 cuts rather than PCR noise?",
         "options": [
           "Indels clustered precisely 3 bp upstream of the TGG PAM and were absent in untreated control cells.",
+          "Read coverage dropped to zero on Chromosome 1.",
           "Random point substitutions appeared uniformly across the entire amplicon.",
-          "Untreated mock cells displayed the exact same 19.2% indel rate.",
-          "Read coverage dropped to zero on Chromosome 1."
+          "Untreated mock cells displayed the exact same 19.2% indel rate."
         ],
         "correct_index": 0,
         "explanation": "SpCas9 cleaves canonically 3 bp upstream of PAM, creating unmistakable NHEJ indel scars absent in mock controls."
