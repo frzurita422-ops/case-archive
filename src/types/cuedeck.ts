@@ -49,6 +49,26 @@ export type CueDeckMotion =
   | 'pan-right'
   | 'static';
 
+export type CueDeckTransition =
+  | 'none'
+  | 'fade'
+  | 'fade-black'
+  | 'fade-white'
+  | 'slide-left'
+  | 'slide-right'
+  | 'slide-up'
+  | 'slide-down'
+  | 'page-turn'
+  | 'flip-3d'
+  | 'zoom-in'
+  | 'zoom-out'
+  | 'blur-dissolve'
+  | 'wipe-left'
+  | 'iris-circle'
+  | 'curtain-split';
+
+export type CueDeckTransitionSpeed = 'fast' | 'normal' | 'slow';
+
 export type CueDeckAnnotTool = 'pen' | 'highlighter' | 'arrow' | 'box' | 'circle';
 
 export type CueDeckMemeFilter = 'all' | 'classic' | 'sketch';
@@ -75,6 +95,7 @@ export interface CueDeckSlideVisual {
   hideOverlays: boolean;
   filter: CueDeckImageFilter;
   vignette: boolean;
+  transition?: CueDeckTransition;
 }
 
 export interface CueDeckSlideStat {
@@ -168,6 +189,7 @@ export interface CueDeckPersistedSession {
   theme: CueDeckThemeId;
   orientation: CueDeckOrientation;
   wpm: number;
+  transitionSpeed?: CueDeckTransitionSpeed;
 }
 
 export interface CueDeckAnnotState {
@@ -190,6 +212,7 @@ export interface CueDeckState {
   theme: CueDeckThemeId;
   orientation: CueDeckOrientation;
   wpm: number;
+  transitionSpeed: CueDeckTransitionSpeed;
   tpFontSize: number;
   recGuide: boolean;
   zenMode: boolean;

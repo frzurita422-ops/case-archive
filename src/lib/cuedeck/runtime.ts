@@ -10,6 +10,8 @@ import type {
   CueDeckSlideMode,
   CueDeckState,
   CueDeckThemeId,
+  CueDeckTransition,
+  CueDeckTransitionSpeed,
   CueDeckView,
 } from '@/types/cuedeck';
 import {
@@ -61,6 +63,7 @@ function createInitialCueDeckState(): CueDeckState {
     theme: initialTheme,
     orientation: 'landscape',
     wpm: 150,
+    transitionSpeed: 'normal',
     tpFontSize: 19,
     recGuide: false,
     zenMode: false,
@@ -93,6 +96,94 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
   const { signal } = ac;
   const state = createInitialCueDeckState();
   let toastTimer: ReturnType<typeof setTimeout> | null = null;
+  let transitionTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const TRANSITION_SPEED_MS: Record<CueDeckTransitionSpeed, number> = {
+    fast: 350,
+    normal: 560,
+    slow: 850,
+  };
+
+  const ALL_TRANSITION_CLASSES = [
+    'cd-tr-fade',
+    'cd-tr-fade-black',
+    'cd-tr-fade-white',
+    'cd-tr-slide-left',
+    'cd-tr-slide-right',
+    'cd-tr-slide-up',
+    'cd-tr-slide-down',
+    'cd-tr-page-turn',
+    'cd-tr-flip-3d',
+    'cd-tr-zoom-in',
+    'cd-tr-zoom-out',
+    'cd-tr-blur-dissolve',
+    'cd-tr-wipe-left',
+    'cd-tr-iris-circle',
+    'cd-tr-curtain-split',
+  ] as const;
+
+  const CURATED_TRANSITION_MIX: readonly CueDeckTransition[] = [
+    'fade',
+    'slide-left',
+    'zoom-in',
+    'page-turn',
+    'fade-black',
+    'flip-3d',
+    'blur-dissolve',
+    'wipe-left',
+    'slide-up',
+    'iris-circle',
+    'curtain-split',
+    'zoom-out',
+  ];
+
+  const clearActiveTransition = () => {
+    if (transitionTimer) {
+      clearTimeout(transitionTimer);
+      transitionTimer = null;
+    }
+    const frame = $('cd-stageFrame');
+    if (frame) {
+      frame.classList.remove(...ALL_TRANSITION_CLASSES);
+    }
+    const outgoing = $('cd-stageOutgoing');
+    if (outgoing) {
+      outgoing.classList.remove('active', 'light-slide-bg', 'force-paper-ink');
+      outgoing.innerHTML = '';
+    }
+  };
+
+  const playSlideTransition = (
+    transition: CueDeckTransition,
+    outgoingHtml: string,
+    outgoingLight: boolean,
+    outgoingForcePaper: boolean
+  ): number => {
+    clearActiveTransition();
+    if (!transition || transition === 'none' || !outgoingHtml) return 0;
+
+    const frame = $('cd-stageFrame');
+    const outgoing = $('cd-stageOutgoing');
+    if (!frame || !outgoing) return 0;
+
+    const durMs = TRANSITION_SPEED_MS[state.transitionSpeed] || 560;
+    frame.style.setProperty('--cd-tr-dur', `${durMs}ms`);
+
+    outgoing.innerHTML = outgoingHtml;
+    outgoing.classList.toggle('light-slide-bg', outgoingLight);
+    outgoing.classList.toggle('force-paper-ink', outgoingForcePaper);
+    outgoing.classList.add('active');
+
+    // Force synchronous reflow so CSS keyframe starts cleanly from frame 0
+    void frame.offsetWidth;
+    frame.classList.add(`cd-tr-${transition}`);
+
+    transitionTimer = setTimeout(() => {
+      clearActiveTransition();
+    }, durMs + 40);
+
+    return durMs;
+  };
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string): T | null =>
     root.querySelector<T>(`#${id}`);
@@ -115,6 +206,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       theme: state.theme,
       orientation: state.orientation,
       wpm: state.wpm,
+      transitionSpeed: state.transitionSpeed,
     });
   };
 
@@ -189,6 +281,10 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     if (filterEl) filterEl.value = v.filter || 'none';
     const motionEl = $<HTMLSelectElement>('cd-slideMotionSelect');
     if (motionEl) motionEl.value = v.motion || 'zoom-in';
+    const transEl = $<HTMLSelectElement>('cd-slideTransitionSelect');
+    if (transEl) transEl.value = v.transition || 'fade';
+    const speedEl = $<HTMLSelectElement>('cd-transitionSpeedSelect');
+    if (speedEl) speedEl.value = state.transitionSpeed;
     $('cd-btnVignetteToggle')?.classList.toggle('btn-active', Boolean(v.vignette));
 
     const frame = $('cd-stageFrame');
@@ -878,7 +974,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       ${badgeField}`;
   };
 
-  const scheduleRemainingReveals = (stepMs: number) => {
+  const scheduleRemainingReveals = (stepMs: number, initialDelayMs = 0) => {
     state.revealTimers.forEach((t) => clearTimeout(t));
     state.revealTimers = [];
     const startCursor = state.revealCursor;
@@ -887,12 +983,12 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
         if (state.revealPaused) return;
         if (state.revealElements[i]) state.revealElements[i].classList.add('revealed');
         state.revealCursor = i + 1;
-      }, (i - startCursor) * stepMs);
+      }, initialDelayMs + (i - startCursor) * stepMs);
       state.revealTimers.push(t);
     }
   };
 
-  const startRevealEngine = (slide: CueDeckSlide, words: number) => {
+  const startRevealEngine = (slide: CueDeckSlide, words: number, initialDelayMs = 0) => {
     const items = Array.from(
       root.querySelectorAll<HTMLElement>('#cd-stageInner .reveal-token, #cd-stageInner .reveal-line')
     );
@@ -900,17 +996,15 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     state.revealCursor = 0;
 
     const totalMs = Math.max(1200, (words / state.wpm) * 60 * 1000);
-    state.progressStart = performance.now();
+    state.progressStart = performance.now() + initialDelayMs;
     state.progressDuration = totalMs;
 
     const fill = $('cd-tpProgressFill');
     if (fill) fill.style.width = '0%';
     state.progressInterval = setInterval(() => {
       if (state.revealPaused) return;
-      const pct = Math.min(
-        100,
-        ((performance.now() - state.progressStart) / state.progressDuration) * 100
-      );
+      const elapsed = Math.max(0, performance.now() - state.progressStart);
+      const pct = Math.min(100, (elapsed / state.progressDuration) * 100);
       if (fill) fill.style.width = `${pct}%`;
       if (pct >= 100 && state.progressInterval) {
         clearInterval(state.progressInterval);
@@ -926,10 +1020,15 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     }
 
     const effectiveSpan = items.length > 6 ? totalMs * 0.88 : totalMs * 0.65;
-    scheduleRemainingReveals(Math.max(90, effectiveSpan / items.length));
+    scheduleRemainingReveals(Math.max(90, effectiveSpan / items.length), initialDelayMs);
   };
 
-  const renderCurrentSlide = () => {
+  const renderCurrentSlide = (opts?: {
+    animateTransition?: boolean;
+    outgoingHtml?: string;
+    outgoingLight?: boolean;
+    outgoingForcePaper?: boolean;
+  }) => {
     if (!state.data) return;
     clearRevealTimers();
     const slide = state.data.slides[state.currentIndex];
@@ -957,6 +1056,22 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     }
     syncFxControls(slide);
     renderModeEditor(slide);
+
+    let revealDelayMs = 0;
+    if (opts?.animateTransition && opts.outgoingHtml) {
+      const tr: CueDeckTransition = slide.visual.transition || 'fade';
+      const durMs = playSlideTransition(
+        tr,
+        opts.outgoingHtml,
+        Boolean(opts.outgoingLight),
+        Boolean(opts.outgoingForcePaper)
+      );
+      if (durMs > 0) {
+        revealDelayMs = Math.round(durMs * 0.35);
+      }
+    } else {
+      clearActiveTransition();
+    }
 
     const words = countWords(slide.script);
     const estSec = Math.max(2, Math.round((words / state.wpm) * 60));
@@ -992,7 +1107,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
 
     annotCtrl.resizeAnnotCanvas();
     annotCtrl.redrawAnnotations();
-    startRevealEngine(slide, words);
+    startRevealEngine(slide, words, revealDelayMs);
   };
 
   const renderStudioAll = () => {
@@ -1011,9 +1126,23 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
 
   const goToSlide = (idx: number) => {
     if (!state.data) return;
-    state.currentIndex = Math.max(0, Math.min(state.data.slides.length - 1, idx));
+    const clamped = Math.max(0, Math.min(state.data.slides.length - 1, idx));
+    if (clamped === state.currentIndex) return;
+
+    const stageInner = $('cd-stageInner');
+    const frame = $('cd-stageFrame');
+    const outgoingHtml = stageInner ? stageInner.innerHTML : '';
+    const outgoingLight = Boolean(frame?.classList.contains('light-slide-bg'));
+    const outgoingForcePaper = Boolean(frame?.classList.contains('force-paper-ink'));
+
+    state.currentIndex = clamped;
     saveSession();
-    renderCurrentSlide();
+    renderCurrentSlide({
+      animateTransition: true,
+      outgoingHtml,
+      outgoingLight,
+      outgoingForcePaper,
+    });
   };
 
   const nextSlide = () => goToSlide(state.currentIndex + 1);
@@ -1429,6 +1558,51 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
           renderCurrentSlide();
           break;
         }
+        case 'preview-transition': {
+          if (!state.data) break;
+          const prevIdx =
+            state.currentIndex > 0 ? state.currentIndex - 1 : state.data.slides.length - 1;
+          const prevSlide = state.data.slides[prevIdx];
+          const curSlide = state.data.slides[state.currentIndex];
+          const tr: CueDeckTransition = curSlide.visual.transition || 'fade';
+          const outHtml = prevSlide
+            ? buildStageHtml(prevSlide, state.slideImages[prevSlide.id])
+            : '';
+          const outLight = isLightBgSlide(prevSlide, state.theme);
+          const outPaper =
+            prevSlide?.visual.bgPreset === 'paper' || prevSlide?.visual.bgPreset === 'grid-paper';
+          renderCurrentSlide({
+            animateTransition: true,
+            outgoingHtml: outHtml,
+            outgoingLight: outLight,
+            outgoingForcePaper: outPaper,
+          });
+          showToast(
+            tr === 'none' ? 'Hard Cut (instant).' : `Previewing transition: ${tr}`
+          );
+          break;
+        }
+        case 'apply-transition-all': {
+          if (!state.data) break;
+          const tr: CueDeckTransition =
+            state.data.slides[state.currentIndex].visual.transition || 'fade';
+          state.data.slides.forEach((s) => {
+            s.visual.transition = tr;
+          });
+          saveSession();
+          showToast(`Applied "${tr}" transition to all ${state.data.slides.length} slides.`);
+          break;
+        }
+        case 'randomize-transitions': {
+          if (!state.data) break;
+          state.data.slides.forEach((s, i) => {
+            s.visual.transition = CURATED_TRANSITION_MIX[i % CURATED_TRANSITION_MIX.length];
+          });
+          saveSession();
+          syncFxControls(state.data.slides[state.currentIndex]);
+          showToast('Applied curated cinematic transition mix across all slides.');
+          break;
+        }
         case 'toggle-annot':
           annotCtrl.toggleAnnotMode();
           break;
@@ -1629,6 +1803,40 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
         .value as CueDeckMotion;
       saveSession();
       renderCurrentSlide();
+    },
+    { signal }
+  );
+
+  $<HTMLSelectElement>('cd-slideTransitionSelect')?.addEventListener(
+    'change',
+    (e) => {
+      if (!state.data) return;
+      const tr = (e.target as HTMLSelectElement).value as CueDeckTransition;
+      state.data.slides[state.currentIndex].visual.transition = tr;
+      saveSession();
+      const prevIdx =
+        state.currentIndex > 0 ? state.currentIndex - 1 : state.data.slides.length - 1;
+      const prevSlide = state.data.slides[prevIdx];
+      const outHtml = prevSlide ? buildStageHtml(prevSlide, state.slideImages[prevSlide.id]) : '';
+      renderCurrentSlide({
+        animateTransition: tr !== 'none',
+        outgoingHtml: outHtml,
+        outgoingLight: isLightBgSlide(prevSlide, state.theme),
+        outgoingForcePaper:
+          prevSlide?.visual.bgPreset === 'paper' || prevSlide?.visual.bgPreset === 'grid-paper',
+      });
+      showToast(`Slide transition set to: ${tr}`);
+    },
+    { signal }
+  );
+
+  $<HTMLSelectElement>('cd-transitionSpeedSelect')?.addEventListener(
+    'change',
+    (e) => {
+      const spd = (e.target as HTMLSelectElement).value as CueDeckTransitionSpeed;
+      state.transitionSpeed = spd === 'fast' || spd === 'slow' ? spd : 'normal';
+      saveSession();
+      showToast(`Transition speed: ${state.transitionSpeed}`);
     },
     { signal }
   );
@@ -1844,6 +2052,15 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       if (slider) slider.value = String(state.wpm);
       if (lbl) lbl.textContent = `${state.wpm} wpm`;
     }
+    if (
+      saved?.transitionSpeed === 'fast' ||
+      saved?.transitionSpeed === 'normal' ||
+      saved?.transitionSpeed === 'slow'
+    ) {
+      state.transitionSpeed = saved.transitionSpeed;
+      const speedSel = $<HTMLSelectElement>('cd-transitionSpeedSelect');
+      if (speedSel) speedSel.value = state.transitionSpeed;
+    }
     if (saved?.annotations) state.annotations = saved.annotations;
     if (saved?.data && saved.data.slides?.length) {
       state.data = saved.data;
@@ -1867,6 +2084,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
   return () => {
     ac.abort();
     clearRevealTimers();
+    clearActiveTransition();
     if (state.recTimerInterval) {
       clearInterval(state.recTimerInterval);
       state.recTimerInterval = null;

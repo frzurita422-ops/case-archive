@@ -12,6 +12,7 @@ import type {
   CueDeckSlideVisual,
   CueDeckStroke,
   CueDeckThemeId,
+  CueDeckTransition,
 } from '@/types/cuedeck';
 import { CUEDECK_THEMES } from '@/lib/cuedeck/promptsAndSample';
 
@@ -61,6 +62,25 @@ const VALID_BG_PRESETS: readonly CueDeckBgPreset[] = [
   'spotlight',
   'paper',
   'custom',
+];
+
+const VALID_TRANSITIONS: readonly CueDeckTransition[] = [
+  'none',
+  'fade',
+  'fade-black',
+  'fade-white',
+  'slide-left',
+  'slide-right',
+  'slide-up',
+  'slide-down',
+  'page-turn',
+  'flip-3d',
+  'zoom-in',
+  'zoom-out',
+  'blur-dissolve',
+  'wipe-left',
+  'iris-circle',
+  'curtain-split',
 ];
 
 export function escapeHtml(str: unknown): string {
@@ -275,6 +295,7 @@ export function sanitizeAndParseCueDeckJson(
       : 'theme-paper';
     const motionRaw = String(rv.motion || 'zoom-in') as CueDeckMotion;
     const filterRaw = String(rv.filter || 'none') as CueDeckImageFilter;
+    const transRaw = String(rv.transition || 'fade') as CueDeckTransition;
 
     const visual: CueDeckSlideVisual = {
       description: String(rv.description || ''),
@@ -291,6 +312,7 @@ export function sanitizeAndParseCueDeckJson(
       hideOverlays: Boolean(rv.hideOverlays),
       filter: VALID_FILTERS.includes(filterRaw) ? filterRaw : 'none',
       vignette: Boolean(rv.vignette),
+      transition: VALID_TRANSITIONS.includes(transRaw) ? transRaw : 'fade',
     };
 
     const rawStat = (s.stat as RawRecord | undefined) || {};

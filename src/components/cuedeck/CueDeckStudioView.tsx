@@ -473,6 +473,80 @@ export function CueDeckStudioView() {
                   <option value="static">Motion: Static</option>
                 </select>
               </div>
+
+              <div
+                style={{
+                  paddingTop: '8px',
+                  borderTop: '1px solid var(--border-hairline)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '7px',
+                }}
+              >
+                <span className="micro-label">SLIDE-TO-SLIDE TRANSITION (16 EFFECTS)</span>
+                <div className="sb-ctrl-grid">
+                  <select
+                    className="select-pill"
+                    id="cd-slideTransitionSelect"
+                    title="Transition into this slide"
+                    defaultValue="fade"
+                  >
+                    <option value="none">Cut: Hard Cut (Instant)</option>
+                    <option value="fade">Fade: Crossfade</option>
+                    <option value="fade-black">Dark: Dip to Black</option>
+                    <option value="fade-white">Flash: Dip to White</option>
+                    <option value="slide-left">Slide: Push Left</option>
+                    <option value="slide-right">Slide: Push Right</option>
+                    <option value="slide-up">Slide: Swipe Up (Shorts)</option>
+                    <option value="slide-down">Slide: Swipe Down</option>
+                    <option value="page-turn">3D: Page Turn</option>
+                    <option value="flip-3d">3D: Card Flip</option>
+                    <option value="zoom-in">Zoom: Punch In</option>
+                    <option value="zoom-out">Zoom: Pull Out</option>
+                    <option value="blur-dissolve">Film: Blur Dissolve</option>
+                    <option value="wipe-left">Wipe: Linear Editorial</option>
+                    <option value="iris-circle">Iris: Circle Reveal</option>
+                    <option value="curtain-split">Stage: Curtain Split</option>
+                  </select>
+
+                  <select
+                    className="select-pill"
+                    id="cd-transitionSpeedSelect"
+                    title="Transition animation speed"
+                    defaultValue="normal"
+                  >
+                    <option value="fast">Speed: Fast (0.35s)</option>
+                    <option value="normal">Speed: Normal (0.56s)</option>
+                    <option value="slow">Speed: Dramatic (0.85s)</option>
+                  </select>
+                </div>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-paper"
+                    data-cd-action="preview-transition"
+                    title="Preview this slide's transition effect right now"
+                  >
+                    Preview Transition
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-paper"
+                    data-cd-action="apply-transition-all"
+                    title="Apply this transition to every slide in the deck"
+                  >
+                    Apply All
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    data-cd-action="randomize-transitions"
+                    title="Assign a curated variety of smooth transitions across all slides"
+                  >
+                    Auto-Mix All
+                  </button>
+                </div>
+              </div>
             </div>
           </details>
 
@@ -681,6 +755,7 @@ export function CueDeckStudioView() {
           </button>
           <div className="stage-center">
             <div className="stage-frame orient-landscape" id="cd-stageFrame">
+              <div id="cd-stageOutgoing" className="stage-outgoing-layer" aria-hidden="true" />
               <div
                 id="cd-stageInner"
                 style={{
@@ -691,6 +766,7 @@ export function CueDeckStudioView() {
                   justifyContent: 'center',
                 }}
               />
+              <div id="cd-stageDipOverlay" className="stage-dip-overlay" aria-hidden="true" />
               <canvas className="annot-canvas" id="cd-annotCanvas" />
             </div>
           </div>

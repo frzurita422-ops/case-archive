@@ -68,6 +68,9 @@ Wait for the user's answers and source links/transcripts. Once provided, review 
   \`"theme-paper"\`, \`"ocean"\`, \`"emerald"\`, \`"blueprint"\`, \`"grid-sage"\`, \`"grid-slate"\`, \`"grid-paper"\`, \`"spotlight"\`, \`"paper"\`
 - **Image Filters (\`visual.filter\`):**
   \`"none"\`, \`"cinematic"\`, \`"noir"\`, \`"vintage"\`, \`"vibrant"\`, \`"blur"\`, \`"cyber"\`
+- **Slide-to-Slide Video Transitions (\`visual.transition\` — 16 GPU Effects!):**
+  Choose intentional transitions per beat so the recording feels like an edited video:
+  \`"none"\` (hard cut), \`"fade"\` (crossfade), \`"fade-black"\` (dip to black/dark), \`"fade-white"\` (flash dissolve), \`"slide-left"\`, \`"slide-right"\`, \`"slide-up"\` (Shorts swipe), \`"slide-down"\`, \`"page-turn"\` (3D book turn), \`"flip-3d"\` (3D card flip), \`"zoom-in"\` (punch in), \`"zoom-out"\` (pull out), \`"blur-dissolve"\`, \`"wipe-left"\`, \`"iris-circle"\`, \`"curtain-split"\`.
 
 ---
 
@@ -104,6 +107,7 @@ Deliver the complete storyboard as **ONE strictly valid JSON object**—provided
         "topText": "OPTIONAL TOP MEME TEXT",
         "bottomText": "OPTIONAL BOTTOM MEME TEXT",
         "motion": "zoom-in",
+        "transition": "fade",
         "bgPreset": "theme-paper",
         "filter": "none",
         "vignette": false,
@@ -153,6 +157,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         imagePrompt:
           'Cinematic 16:9 shot of a tired creator at a dark desk illuminated by a glowing complex video timeline, dramatic moody lighting',
         motion: 'zoom-in',
+        transition: 'fade',
         bgPreset: 'emerald',
         vignette: true,
         badge: 'THE PROBLEM',
@@ -172,7 +177,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         label: 'Monthly Software Cost',
         sublabel: 'Works for 16:9 YouTube & 9:16 Shorts',
       },
-      visual: { bgPreset: 'theme-paper', badge: 'THE SHIFT' },
+      visual: { bgPreset: 'theme-paper', badge: 'THE SHIFT', transition: 'zoom-in' },
     },
     {
       id: 's3',
@@ -189,6 +194,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         bottomText: 'MY CHANNEL WITH 14 VIEWS',
         description: 'This is fine meme about paying for too many tools early',
         badge: 'REALITY CHECK',
+        transition: 'slide-left',
       },
     },
     {
@@ -206,6 +212,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
           'Clean minimalist dark-mode flowchart showing Idea flowing into Storyboard into Play Button, 16:9',
         bgPreset: 'blueprint',
         badge: '3-STEP SYSTEM',
+        transition: 'page-turn',
       },
     },
     {
@@ -221,6 +228,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         description: 'Retention graph staying flat and high',
         bgPreset: 'paper',
         badge: 'RETENTION SECRET',
+        transition: 'fade-black',
       },
     },
     {
@@ -246,7 +254,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
           'Record in 15 minutes flat',
         ],
       },
-      visual: { bgPreset: 'spotlight', badge: 'COMPARISON' },
+      visual: { bgPreset: 'spotlight', badge: 'COMPARISON', transition: 'flip-3d' },
     },
     {
       id: 's7',
@@ -261,7 +269,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         text: 'Done and published beats perfect and stuck in your drafts folder every single week.',
         author: 'The Consistency Rule',
       },
-      visual: { bgPreset: 'theme-paper', badge: 'CREATOR MINDSET' },
+      visual: { bgPreset: 'theme-paper', badge: 'CREATOR MINDSET', transition: 'blur-dissolve' },
     },
     {
       id: 's8',
@@ -278,6 +286,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         bottomText: 'CHANNEL RETENTION STONKS',
         description: 'Stonks meme with rising green chart',
         badge: 'MOMENTUM',
+        transition: 'wipe-left',
       },
     },
     {
@@ -296,6 +305,7 @@ export const CUEDECK_SAMPLE_VIDEO = {
         bgPreset: 'emerald',
         description: 'Rocket launching into dark starry sky',
         badge: 'YOUR TURN',
+        transition: 'iris-circle',
       },
     },
   ],

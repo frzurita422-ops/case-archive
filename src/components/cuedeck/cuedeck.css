@@ -1106,3 +1106,300 @@ html[data-theme="midnight-archive"] .cuedeck-root .stage-frame.light-slide-bg.fo
   font-size: 11px;
   color: var(--ink-primary);
 }
+
+/* ==========================================================================
+   SLIDE-TO-SLIDE VIDEO TRANSITIONS (16 Dual-Layer GPU Effects)
+   ========================================================================== */
+
+.cuedeck-root .stage-frame {
+  perspective: 1400px;
+  --cd-tr-dur: 560ms;
+}
+
+.cuedeck-root .stage-outgoing-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.cuedeck-root .stage-outgoing-layer.active {
+  display: flex;
+}
+
+.cuedeck-root .stage-outgoing-layer.light-slide-bg {
+  --stage-text: var(--ink-primary);
+  --stage-muted: var(--ink-muted);
+  --stage-accent: var(--accent-green);
+  --stage-accent-glow: rgba(45, 98, 77, 0.16);
+}
+
+.cuedeck-root #cd-stageInner {
+  z-index: 6;
+  backface-visibility: hidden;
+}
+
+.cuedeck-root .stage-dip-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* 1. Crossfade */
+.cuedeck-root .stage-frame.cd-tr-fade .stage-outgoing-layer.active {
+  animation: cdTrFadeOut var(--cd-tr-dur) ease-in-out forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-fade #cd-stageInner {
+  animation: cdTrFadeIn var(--cd-tr-dur) ease-in-out forwards;
+}
+@keyframes cdTrFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes cdTrFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 2. Dip to Black (Fade Out Dark -> Fade In) */
+.cuedeck-root .stage-frame.cd-tr-fade-black .stage-dip-overlay {
+  background: #060809;
+  animation: cdTrDipOverlay var(--cd-tr-dur) ease-in-out forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-fade-black .stage-outgoing-layer.active {
+  animation: cdTrDipOut var(--cd-tr-dur) linear forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-fade-black #cd-stageInner {
+  animation: cdTrDipIn var(--cd-tr-dur) linear forwards;
+}
+
+/* 3. Flash / Dip to White */
+.cuedeck-root .stage-frame.cd-tr-fade-white .stage-dip-overlay {
+  background: #ffffff;
+  animation: cdTrDipOverlay var(--cd-tr-dur) ease-in-out forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-fade-white .stage-outgoing-layer.active {
+  animation: cdTrDipOut var(--cd-tr-dur) linear forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-fade-white #cd-stageInner {
+  animation: cdTrDipIn var(--cd-tr-dur) linear forwards;
+}
+
+@keyframes cdTrDipOverlay {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cdTrDipOut {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes cdTrDipIn {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+/* 4. Slide Left */
+.cuedeck-root .stage-frame.cd-tr-slide-left .stage-outgoing-layer.active {
+  animation: cdTrSlideOutLeft var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-slide-left #cd-stageInner {
+  animation: cdTrSlideInLeft var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrSlideOutLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0.7; }
+}
+@keyframes cdTrSlideInLeft {
+  from { transform: translateX(100%); opacity: 0.85; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* 5. Slide Right */
+.cuedeck-root .stage-frame.cd-tr-slide-right .stage-outgoing-layer.active {
+  animation: cdTrSlideOutRight var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-slide-right #cd-stageInner {
+  animation: cdTrSlideInRight var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrSlideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0.7; }
+}
+@keyframes cdTrSlideInRight {
+  from { transform: translateX(-100%); opacity: 0.85; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* 6. Slide Up (Shorts / Reels Swipe) */
+.cuedeck-root .stage-frame.cd-tr-slide-up .stage-outgoing-layer.active {
+  animation: cdTrSlideOutUp var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-slide-up #cd-stageInner {
+  animation: cdTrSlideInUp var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrSlideOutUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100%); opacity: 0.7; }
+}
+@keyframes cdTrSlideInUp {
+  from { transform: translateY(100%); opacity: 0.85; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 7. Slide Down */
+.cuedeck-root .stage-frame.cd-tr-slide-down .stage-outgoing-layer.active {
+  animation: cdTrSlideOutDown var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-slide-down #cd-stageInner {
+  animation: cdTrSlideInDown var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrSlideOutDown {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100%); opacity: 0.7; }
+}
+@keyframes cdTrSlideInDown {
+  from { transform: translateY(-100%); opacity: 0.85; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 8. 3D Page Turn (Book Spine Swing) */
+.cuedeck-root .stage-frame.cd-tr-page-turn .stage-outgoing-layer.active {
+  transform-origin: left center;
+  box-shadow: 18px 0 38px rgba(0, 0, 0, 0.35);
+  animation: cdTrPageTurnOut var(--cd-tr-dur) cubic-bezier(0.42, 0, 0.25, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-page-turn #cd-stageInner {
+  animation: cdTrPageTurnIn var(--cd-tr-dur) ease-out forwards;
+}
+@keyframes cdTrPageTurnOut {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  75% { opacity: 0.92; }
+  100% { transform: rotateY(-102deg); opacity: 0; }
+}
+@keyframes cdTrPageTurnIn {
+  from { transform: scale(0.97); filter: brightness(0.82); }
+  to { transform: scale(1); filter: brightness(1); }
+}
+
+/* 9. 3D Card Flip (Horizontal Spin) */
+.cuedeck-root .stage-frame.cd-tr-flip-3d .stage-outgoing-layer.active {
+  transform-origin: center center;
+  animation: cdTrFlipOut var(--cd-tr-dur) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-flip-3d #cd-stageInner {
+  transform-origin: center center;
+  animation: cdTrFlipIn var(--cd-tr-dur) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+@keyframes cdTrFlipOut {
+  0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+  49% { transform: rotateY(90deg) scale(0.92); opacity: 0.9; }
+  50%, 100% { transform: rotateY(90deg) scale(0.92); opacity: 0; }
+}
+@keyframes cdTrFlipIn {
+  0%, 49% { transform: rotateY(-90deg) scale(0.92); opacity: 0; }
+  50% { transform: rotateY(-90deg) scale(0.92); opacity: 0.9; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+/* 10. Zoom In Punch */
+.cuedeck-root .stage-frame.cd-tr-zoom-in .stage-outgoing-layer.active {
+  animation: cdTrZoomOutThrough var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-zoom-in #cd-stageInner {
+  animation: cdTrZoomInEnter var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrZoomOutThrough {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.22); opacity: 0; }
+}
+@keyframes cdTrZoomInEnter {
+  from { transform: scale(0.82); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 11. Zoom Out Pull */
+.cuedeck-root .stage-frame.cd-tr-zoom-out .stage-outgoing-layer.active {
+  animation: cdTrZoomShrinkOut var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-zoom-out #cd-stageInner {
+  animation: cdTrZoomPullIn var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrZoomShrinkOut {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.78); opacity: 0; }
+}
+@keyframes cdTrZoomPullIn {
+  from { transform: scale(1.18); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 12. Gaussian Blur Dissolve */
+.cuedeck-root .stage-frame.cd-tr-blur-dissolve .stage-outgoing-layer.active {
+  animation: cdTrBlurOut var(--cd-tr-dur) ease-in-out forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-blur-dissolve #cd-stageInner {
+  animation: cdTrBlurIn var(--cd-tr-dur) ease-in-out forwards;
+}
+@keyframes cdTrBlurOut {
+  from { filter: blur(0px); opacity: 1; transform: scale(1); }
+  to { filter: blur(18px); opacity: 0; transform: scale(1.04); }
+}
+@keyframes cdTrBlurIn {
+  from { filter: blur(18px); opacity: 0; transform: scale(0.97); }
+  to { filter: blur(0px); opacity: 1; transform: scale(1); }
+}
+
+/* 13. Linear Wipe (Editorial Right-to-Left) */
+.cuedeck-root .stage-frame.cd-tr-wipe-left .stage-outgoing-layer.active {
+  z-index: 5;
+  animation: cdTrKeepBehind var(--cd-tr-dur) linear forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-wipe-left #cd-stageInner {
+  z-index: 9;
+  animation: cdTrWipeLeftIn var(--cd-tr-dur) cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+@keyframes cdTrKeepBehind {
+  0%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cdTrWipeLeftIn {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* 14. Iris Circle Reveal */
+.cuedeck-root .stage-frame.cd-tr-iris-circle .stage-outgoing-layer.active {
+  z-index: 5;
+  animation: cdTrKeepBehind var(--cd-tr-dur) linear forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-iris-circle #cd-stageInner {
+  z-index: 9;
+  animation: cdTrIrisIn var(--cd-tr-dur) cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+@keyframes cdTrIrisIn {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(85% at 50% 50%); }
+}
+
+/* 15. Cinematic Curtain Split (Center Outward Reveal) */
+.cuedeck-root .stage-frame.cd-tr-curtain-split .stage-outgoing-layer.active {
+  z-index: 5;
+  animation: cdTrKeepBehind var(--cd-tr-dur) linear forwards;
+}
+.cuedeck-root .stage-frame.cd-tr-curtain-split #cd-stageInner {
+  z-index: 9;
+  animation: cdTrCurtainIn var(--cd-tr-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cdTrCurtainIn {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
