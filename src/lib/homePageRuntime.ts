@@ -2,6 +2,7 @@ import type { CaseDictionary, ThemeId } from '@/types/case';
 import type { AppState } from '@/lib/stateStore';
 import { applyTheme, renderThemePicker } from '@/lib/themeManager';
 import { loadGlobalTheme } from '@/lib/globalTheme';
+import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
 import { clearSavedSession, restoreSessionIntoState, saveSession } from '@/lib/sessionStorage';
 import type { ImageSlotContext } from '@/lib/imageSlots';
 import type { DictionaryLoaderContext } from '@/lib/dictionaryLoader';
@@ -463,7 +464,25 @@ export function createHomePageRuntime(
         }
       }
 
-      return bindAppEvents(eventBindingsCtx);
+      const cleanup = bindAppEvents(eventBindingsCtx);
+
+      // Auto-load & validate if navigated from 📚 Demo Library (?library=<slug>)
+      void consumeLibraryQueryParam('case-study')
+        .then((loaded) => {
+          if (!loaded) return;
+          showScreen('home');
+          const textarea = getElementById('json-input') as HTMLTextAreaElement | null;
+          if (textarea) textarea.value = loaded.rawJson;
+          handleParseDictionary(dictionaryLoaderCtx);
+          showToast(`Loaded "${loaded.item.title}" from Library — ready to launch!`);
+          const fb = getElementById('parse-feedback');
+          fb?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(() => {
+          showToast('Could not load demo file from Library.');
+        });
+
+      return cleanup;
     },
   };
 }

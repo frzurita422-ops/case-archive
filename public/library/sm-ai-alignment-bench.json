@@ -1,0 +1,149 @@
+{
+  "feed_meta": {
+    "platform_name": "ModelPulse",
+    "feed_title": "AI Research Feed: Benchmark Saturation Wars",
+    "topic": "AI · Evals, Scaling & Reasoning",
+    "subtitle": "ML scientists, open-weights hackers, and eval engineers debating contamination, test-time compute, and real utility.",
+    "volume_tier": "normal",
+    "tone": "Sharp Technical Community",
+    "emoji_level": "light",
+    "trending_tags": [
+      "#AIEvals",
+      "#TestTimeCompute",
+      "#OpenWeights",
+      "#MLResearch"
+    ]
+  },
+  "posts": [
+    {
+      "id": "p1",
+      "author_name": "Dr. Clara Sato",
+      "handle": "@csato_evals",
+      "role": "Evaluation Lead",
+      "verified": true,
+      "timestamp": "2h",
+      "pinned": true,
+      "body": "Unpopular truth: celebrating 96.4% on a static 2021 benchmark tells you almost nothing once the test questions leaked onto GitHub three years ago. Show me fresh, private, contamination-audited tasks with real error bars! #AIEvals",
+      "hashtags": [
+        "#AIEvals"
+      ],
+      "likes": 1840,
+      "retweets": 520,
+      "views": "64K",
+      "meme": {
+        "meme_id": "distracted-choice",
+        "top_text": "TEAMS CHASING PUBLIC LEADERBOARD SCORES",
+        "bottom_text": "CLEAN PRIVATE EVALS WAITING IN THE CORNER",
+        "caption": "Goodhart’s Law hits benchmarks faster every year."
+      },
+      "comments": [
+        {
+          "id": "c1",
+          "author_name": "Devon Brooks",
+          "handle": "@dbrooks_ml",
+          "role": "Applied AI Eng",
+          "timestamp": "1h",
+          "body": "Preach. Our internal 120-ticket eval caught a 19% regression on tool-calling that two famous public leaderboards completely missed.",
+          "likes": 412,
+          "replies": [
+            {
+              "id": "c1r1",
+              "author_name": "Dr. Clara Sato",
+              "handle": "@csato_evals",
+              "role": "Evaluation Lead",
+              "verified": true,
+              "timestamp": "42m",
+              "body": "Every production team needs its own small, ruthless domain eval set—even 80 verified edge cases beat a giant noisy leaderboard.",
+              "likes": 298,
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "author_name": "Matteo Conti",
+      "handle": "@mconti_gpu",
+      "role": "Systems Researcher",
+      "verified": true,
+      "timestamp": "3h",
+      "body": "Test-time compute is changing the game: letting a smaller 8B model verify its own code and math steps beats a giant one-shot model at HALF the inference dollar cost on verifiable tasks. ⚡ #TestTimeCompute",
+      "hashtags": [
+        "#TestTimeCompute",
+        "#MLResearch"
+      ],
+      "likes": 1120,
+      "retweets": 340,
+      "views": "38K",
+      "svg_caption": "Verifiable accuracy vs. inference budget: One-shot giant model vs. Verified 8B reasoning loop.",
+      "svg_graphic": "<svg viewBox=\"0 0 640 230\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"230\" fill=\"#f5f8f6\"/><text x=\"24\" y=\"32\" font-family=\"Georgia,serif\" font-size=\"17\" font-weight=\"700\" fill=\"#14261f\">Test-Time Verification Scaling (Verifiable Tasks)</text><line x1=\"65\" y1=\"185\" x2=\"585\" y2=\"185\" stroke=\"#94a89f\" stroke-width=\"2\"/><line x1=\"65\" y1=\"55\" x2=\"65\" y2=\"185\" stroke=\"#94a89f\" stroke-width=\"2\"/><polyline points=\"85,155 215,125 365,96 545,72\" fill=\"none\" stroke=\"#25644a\" stroke-width=\"4\"/><polyline points=\"85,122 215,116 365,112 545,109\" fill=\"none\" stroke=\"#a73e2c\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"395\" y=\"68\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#25644a\">8B + Verifier Loop (88%)</text><text x=\"395\" y=\"130\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#a73e2c\">Large 1-Shot Baseline (69%)</text></svg>",
+      "comments": [
+        {
+          "id": "c2",
+          "author_name": "Nadia Osei",
+          "handle": "@nosei_nlp",
+          "role": "Research Scientist",
+          "timestamp": "2h",
+          "body": "Key qualifier: \"on VERIFIABLE tasks\"! Works brilliantly for code, math, and proofs where a compiler or solver checks you; far trickier for open-ended prose.",
+          "likes": 388,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "author_name": "LocalLLM Builder",
+      "handle": "@gguf_hacker",
+      "role": "Open-Weights Maintainer",
+      "verified": false,
+      "timestamp": "4h",
+      "body": "Running a 4-bit quantized 14B model completely offline on a single consumer laptop at 38 tokens/sec still feels like sci-fi. Privacy + zero API bill + reproducible weights = massive win for education. #OpenWeights",
+      "hashtags": [
+        "#OpenWeights"
+      ],
+      "likes": 960,
+      "retweets": 275,
+      "views": "29K",
+      "comments": [
+        {
+          "id": "c3",
+          "author_name": "Prof. H. Park",
+          "handle": "@hpark_edu",
+          "role": "CS Professor",
+          "timestamp": "3h",
+          "body": "Students can inspect real attention maps and logits locally without burning cloud credits. Open weights democratized AI research.",
+          "likes": 215,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "author_name": "Priya Nair",
+      "handle": "@pnair_sec",
+      "role": "AI Red Teamer",
+      "verified": true,
+      "timestamp": "5h",
+      "body": "Friendly reminder before giving your coding agent blanket email + shell access: an attacker does NOT need your password if a single GitHub issue comment contains hidden indirect prompt-injection text. Put deterministic confirmation gates in code! 🛡️ #AIEvals",
+      "hashtags": [
+        "#AIEvals"
+      ],
+      "likes": 1510,
+      "retweets": 604,
+      "views": "47K",
+      "comments": [
+        {
+          "id": "c4",
+          "author_name": "Samir Patel",
+          "handle": "@spatel_sec",
+          "role": "AppSec Lead",
+          "timestamp": "4h",
+          "body": "Principle of least privilege never gets old—treat retrieved text as untrusted data, NEVER executable authority.",
+          "likes": 330,
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

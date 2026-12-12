@@ -43,6 +43,7 @@ import {
 import { buildStageHtml, isLightBgSlide, MODE_LABELS } from '@/lib/cuedeck/stageRenderer';
 import { createCueDeckAnnotationController } from '@/lib/cuedeck/annotationEngine';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
 
 function createInitialCueDeckState(): CueDeckState {
   const docTheme =
@@ -2062,6 +2063,23 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       if (speedSel) speedSel.value = state.transitionSpeed;
     }
     if (saved?.annotations) state.annotations = saved.annotations;
+
+    // Auto-load & validate if navigated from 📚 Demo Library (?library=<slug>)
+    try {
+      const libLoaded = await consumeLibraryQueryParam('cuedeck');
+      if (signal.aborted) return;
+      if (libLoaded) {
+        const inp = $<HTMLTextAreaElement>('cd-jsonInput');
+        if (inp) inp.value = libLoaded.rawJson;
+        await parseAndLoadJson();
+        switchView('setup', false);
+        showToast(`Loaded "${libLoaded.item.title}" from Library — ready to enter Studio!`);
+        return;
+      }
+    } catch {
+      if (!signal.aborted) showToast('Could not load CueDeck demo from Library.');
+    }
+
     if (saved?.data && saved.data.slides?.length) {
       state.data = saved.data;
       state.currentIndex = Math.min(saved.currentIndex || 0, state.data.slides.length - 1);

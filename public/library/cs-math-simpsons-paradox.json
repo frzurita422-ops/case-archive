@@ -1,0 +1,861 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MATH INVESTIGATION",
+    "domain": "Math",
+    "subject_type": "Statistical Inference",
+    "rotation_label": "Math Dossier",
+    "case_code": "MTH-108",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "MATH CASE FILE · MTH-108",
+    "title": "The Admission Rate Mirage",
+    "subtitle": "Unmasking Simpson’s Paradox when pooled averages reverse every single department’s trend",
+    "vignette": "Aggregate university admissions showed Cohort A accepted at 44% versus Cohort B at 35%—yet inside EVERY individual graduate department, Cohort B had an equal or higher acceptance rate.",
+    "objective": "Reconcile conflicting aggregate and stratified proportions via weighted conditional probabilities and causal confounding diagrams.",
+    "why_this_matters": "Pooling heterogeneous subgroups with unequal sample sizes routinely reverses true effects in medicine, A/B testing, and policy.",
+    "tags": [
+      "Math",
+      "Statistics",
+      "Probability",
+      "Data Science"
+    ],
+    "plate_title": "AGGREGATE ≠ STRATIFIED TRUTH",
+    "plate_subtitle": "Confounding group weights can flip every subgroup ratio backward",
+    "plate_caption": "Five-slide conceptual briefing for The Admission Rate Mirage."
+  },
+  "clipboard": {
+    "header": "MATH SUMMARY CLIPBOARD",
+    "subheader": "Key operational parameters for MTH-108",
+    "rows": [
+      {
+        "label": "Pooled Rate (Cohort A)",
+        "value": "44.0% (440 / 1000)"
+      },
+      {
+        "label": "Pooled Rate (Cohort B)",
+        "value": "35.0% (350 / 1000)"
+      },
+      {
+        "label": "Dept X (High-Accept)",
+        "value": "A: 60% vs. B: 65%"
+      },
+      {
+        "label": "Dept Y (Selective)",
+        "value": "A: 20% vs. B: 25%"
+      }
+    ],
+    "footer_note": "Inspect every baseline value before interpreting anomaly charts in Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "AGGREGATE ≠ STRATIFIED TRUTH",
+    "slides": [
+      {
+        "kicker": "SLIDE 1 OF 5 · MATH",
+        "headline": "AGGREGATE ≠ STRATIFIED TRUTH",
+        "subtitle": "Confounding group weights can flip every subgroup ratio backward",
+        "body": "Aggregate university admissions showed Cohort A accepted at 44% versus Cohort B at 35%—yet inside EVERY individual graduate department, Cohort B had an equal or higher acceptance rate. Rather than treating the headline symptom in isolation, investigators must trace how Simpson’s Paradox via Confounded Department Weights interacts with system boundaries.",
+        "takeaway": "Primary lens: distinguish Simpson’s Paradox via Confounded Department Weights from surface-level noise."
+      },
+      {
+        "kicker": "SLIDE 2 OF 5 · MATH",
+        "headline": "Why Department-Level Bias Against Cohort B Misleads Analysts",
+        "subtitle": "The most common diagnostic shortcut",
+        "body": "First-pass reviews often attribute this anomaly to Department-Level Bias Against Cohort B. While superficially plausible, Department-Level Bias Against Cohort B fails to account for the timing, magnitude, and spatial distribution observed in the primary measurements.",
+        "takeaway": "Rule out Department-Level Bias Against Cohort B using quantitative thresholds, not intuition."
+      },
+      {
+        "kicker": "SLIDE 3 OF 5 · MATH",
+        "headline": "Anatomy of Simpson’s Paradox via Confounded Department Weights",
+        "subtitle": "Core governing mechanism",
+        "body": "In math, Simpson’s Paradox via Confounded Department Weights emerges when feedback loops or boundary conditions cross a critical threshold. Once triggered, small upstream shifts amplify nonlinearly across downstream observables.",
+        "takeaway": "Look for threshold crossings and coupling effects across records."
+      },
+      {
+        "kicker": "SLIDE 4 OF 5 · MATH",
+        "headline": "Reading Discriminating Evidence",
+        "subtitle": "Separating root cause from side effects",
+        "body": "True root-cause identification requires paired measurements: what changed sharply (Acceptance Rate) versus what stayed unexpectedly normal. Absent signals are just as informative as positive alerts.",
+        "takeaway": "Cross-reference positive spikes against ruled-out confounders in Record 04."
+      },
+      {
+        "kicker": "SLIDE 5 OF 5 · MATH",
+        "headline": "From Diagnosis to Durable Mitigation",
+        "subtitle": "Designing safeguards that hold under stress",
+        "body": "Effective interventions target the structural driver behind Simpson’s Paradox via Confounded Department Weights rather than patching downstream outputs. Verification demands measurable recovery across Acceptance Rate (%).",
+        "takeaway": "Advance to the Final Check below to unlock full workspace tracking."
+      }
+    ],
+    "quiz": {
+      "question": "Why does focusing solely on Department-Level Bias Against Cohort B lead to an incomplete diagnosis in \"The Admission Rate Mirage\"?",
+      "options": [
+        "It overlooks how Simpson’s Paradox via Confounded Department Weights drives the observed anomaly across paired measurements.",
+        "It relies exclusively on measurements that were never recorded in MTH-108.",
+        "It requires abandoning quantitative Acceptance Rate tracking altogether.",
+        "It assumes math systems never exhibit threshold behavior."
+      ],
+      "correct_index": 0,
+      "explanation": "Focusing on Department-Level Bias Against Cohort B misses the underlying mechanism of Simpson’s Paradox via Confounded Department Weights that explains both the spike in Acceptance Rate and the ruled-out confounders."
+    }
+  },
+  "records": [
+    {
+      "id": "rec_1",
+      "number": "01",
+      "title": "Primary Telemetry & Acceptance Rate Profile",
+      "category": "Quantitative Baseline",
+      "source_tag": "Record 01 · MTH-108",
+      "headline": "Acceptance Rate surged beyond operational thresholds across consecutive intervals",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Primary Observation & Context",
+          "paragraphs": [
+            "Initial logging in The Admission Rate Mirage captured a sharp divergence in Acceptance Rate (%). Early intervals stayed within historical tolerance, giving operators no obvious warning before the inflection point.",
+            "When analysts plotted the full interval sequence side by side, the abrupt transition pointed directly toward Simpson’s Paradox via Confounded Department Weights rather than gradual drift or sensor noise."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Acceptance Rate Measurement Log (%)",
+          "columns": [
+            "Interval",
+            "Acceptance Rate (%)",
+            "Status"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Dept X (A)",
+                "60",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            },
+            {
+              "cells": [
+                "Dept X (B)",
+                "65",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            },
+            {
+              "cells": [
+                "Dept Y (A)",
+                "20",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Dept Y (B)",
+                "25",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Pooled (A-B)",
+                "9",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "Acceptance Rate Across Observed Intervals",
+          "x_label": "Interval",
+          "y_label": "%",
+          "labels": [
+            "Dept X (A)",
+            "Dept X (B)",
+            "Dept Y (A)",
+            "Dept Y (B)",
+            "Pooled (A-B)"
+          ],
+          "series": [
+            {
+              "name": "Acceptance Rate",
+              "values": [
+                60,
+                65,
+                20,
+                25,
+                9
+              ]
+            }
+          ],
+          "caption": "Measured Acceptance Rate (%) highlighting the peak excursion linked to Simpson’s Paradox via Confounded Department Weights."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 01",
+          "why_it_matters": "Establishes the quantitative baseline and exact inflection point of Acceptance Rate.",
+          "establishes": "Confirms a real, sustained shift in Acceptance Rate exceeding normal variance.",
+          "does_not_establish": "Does not by itself prove whether Simpson’s Paradox via Confounded Department Weights or Department-Level Bias Against Cohort B initiated the shift.",
+          "next_question": "Inspect Record 02 to examine the exact technical mechanism producing this curve."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What makes the Acceptance Rate profile in Record 01 inconsistent with random measurement noise?",
+          "options": [
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "Every interval remained flat at the minimum baseline without crossing any watch band.",
+            "The metric alternated between zero and negative values on alternating samples.",
+            "Operators manually deleted all baseline intervals before computing variance."
+          ],
+          "correct_index": 0,
+          "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
+        },
+        {
+          "question": "Based on Record 01 alone, what remains unproven until further technical artifacts are inspected?",
+          "options": [
+            "Whether Simpson’s Paradox via Confounded Department Weights or a rival mechanism like Department-Level Bias Against Cohort B actually initiated the surge.",
+            "Whether Acceptance Rate was measured using % during the incident.",
+            "Whether any interval crossed the flagged threshold band at all.",
+            "Whether historical tolerance bands existed before the event."
+          ],
+          "correct_index": 0,
+          "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
+        }
+      ]
+    },
+    {
+      "id": "rec_2",
+      "number": "02",
+      "title": "Technical Mechanism & Forensic Artifact",
+      "category": "Deep Artifact Audit",
+      "source_tag": "Record 02 · Technical Audit",
+      "headline": "Direct inspection reveals the structural signature of Simpson’s Paradox via Confounded Department Weights",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Mechanism & Technical Artifact",
+          "paragraphs": [
+            "Drilling beneath aggregate dashboards, investigators audited the underlying specification and behavior governing The Admission Rate Mirage. The artifact below captures the exact point where assumptions broke down.",
+            "Crucially, this mechanism explains why local checks appeared healthy even while Simpson’s Paradox via Confounded Department Weights silently accumulated risk across the wider system."
+          ]
+        },
+        {
+          "type": "math_proof",
+          "title": "Weighted Average Reversal Proof",
+          "mode": "proof",
+          "steps": [
+            {
+              "label": "Cohort A Allocation",
+              "explanation": "600 apply to Dept X (60% accept = 360) and 400 to Dept Y (20% = 80).",
+              "formula": "P(\\text{Admit} \\mid A) = 0.6(0.60) + 0.4(0.20) = 0.44 \\;(44\\%)"
+            },
+            {
+              "label": "Cohort B Allocation",
+              "explanation": "250 apply to Dept X (65% = 162.5) and 750 to Dept Y (25% = 187.5).",
+              "formula": "P(\\text{Admit} \\mid B) = 0.25(0.65) + 0.75(0.25) = 0.35 \\;(35\\%)"
+            },
+            {
+              "label": "Standardized Comparison",
+              "explanation": "Applying identical 50/50 department weights restores the true +5% Cohort B edge.",
+              "formula": "\\Delta_{\\text{std}} = [0.5(0.65)+0.5(0.25)] - [0.5(0.60)+0.5(0.20)] = +5.0\\%"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "Specialist Observation",
+          "body": "Watch how the formal relationship in this artifact couples upstream inputs directly to the Acceptance Rate surge seen in Record 01."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 02",
+          "why_it_matters": "Translates high-level symptoms into the concrete rule, equation, or code path responsible.",
+          "establishes": "Demonstrates an explicit causal pathway for Simpson’s Paradox via Confounded Department Weights.",
+          "does_not_establish": "Does not yet map the chronological sequence of operator or environmental triggers.",
+          "next_question": "Check Record 03 to trace how the timeline unfolded step by step."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
+          "options": [
+            "Individual components appeared locally compliant until the coupled condition of Simpson’s Paradox via Confounded Department Weights triggered.",
+            "All diagnostic sensors were physically disconnected throughout the entire study period.",
+            "The artifact showed that Acceptance Rate has zero mathematical coupling to upstream inputs.",
+            "Every parameter remained completely static regardless of boundary conditions."
+          ],
+          "correct_index": 0,
+          "explanation": "Local checks can pass while an interaction or boundary condition governed by Simpson’s Paradox via Confounded Department Weights drives the macro-level failure."
+        },
+        {
+          "question": "Why is auditing the formal mechanism in Record 02 essential before proposing a fix?",
+          "options": [
+            "Patching surface outputs without altering the governing mechanism leaves Simpson’s Paradox via Confounded Department Weights active.",
+            "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
+            "Auditing code or equations proves that Department-Level Bias Against Cohort B was the sole cause.",
+            "Mechanistic inspection replaces chronological timeline reconstruction."
+          ],
+          "correct_index": 0,
+          "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
+        }
+      ]
+    },
+    {
+      "id": "rec_3",
+      "number": "03",
+      "title": "Chronology & Escalation Sequence",
+      "category": "Event Reconstruction",
+      "source_tag": "Record 03 · Timeline",
+      "headline": "Four sequential milestones trace how small latent faults escalated",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Chronology & Causal Escalation",
+          "paragraphs": [
+            "Reconstructing exact timestamps separated primary triggers from secondary consequences. Events that looked simultaneous in summary reports actually occurred in a strict causal order.",
+            "First-hand testimony paired with timestamped checkpoints clarifies why delayed detection amplified the impact of Simpson’s Paradox via Confounded Department Weights."
+          ]
+        },
+        {
+          "type": "sequence",
+          "title": "The Admission Rate Mirage — Causal Timeline",
+          "mode": "timeline",
+          "items": [
+            {
+              "time": "Audit 01",
+              "event": "Executive summary reports -9% pooled gap for Cohort B",
+              "significance": "Triggers formal investigation into committee bias."
+            },
+            {
+              "time": "Audit 02",
+              "event": "Statisticians disaggregate data by Dept X and Dept Y",
+              "significance": "Cohort B outperforms Cohort A by +5% in BOTH departments."
+            },
+            {
+              "time": "Audit 03",
+              "event": "Application volume matrix exposes severe weighting skew",
+              "significance": "75% of Cohort B applied to ultra-selective Dept Y vs. 40% of A."
+            },
+            {
+              "time": "Audit 04",
+              "event": "Standardized reporting adopted alongside causal DAG review",
+              "significance": "Shifts policy focus from committee bias to Dept Y capacity & pipeline."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "Lead Biostatistician",
+          "quote": "Every committee favored Cohort B by five percentage points—yet the grand total pointed nine points the opposite way."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 03",
+          "why_it_matters": "Temporal order eliminates hypotheses whose effects appear before their supposed causes.",
+          "establishes": "Pins down the trigger window and propagation delay leading to peak Acceptance Rate.",
+          "does_not_establish": "Does not yet explicitly weigh competing diagnostic hypotheses side by side.",
+          "next_question": "Proceed to Record 04 to test Simpson’s Paradox via Confounded Department Weights against Department-Level Bias Against Cohort B."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
+          "options": [
+            "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
+            "Chronologies prove that the last observable event is always the primary driver.",
+            "Timestamp logs automatically rule out every human or operational factor.",
+            "Sequence data replaces the need for quantitative baseline tables."
+          ],
+          "correct_index": 0,
+          "explanation": "Causal precedence separates triggering drivers from cascading downstream reactions that only appeared after failure began."
+        },
+        {
+          "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
+          "options": [
+            "Standard summary indicators masked early warning cues until the cascade was already underway.",
+            "Immediate alarms sounded hours before any latent condition existed.",
+            "Observers confirmed that Department-Level Bias Against Cohort B fully resolved the anomaly on its own.",
+            "No measurable shift occurred until after mitigation was completed."
+          ],
+          "correct_index": 0,
+          "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
+        }
+      ]
+    },
+    {
+      "id": "rec_4",
+      "number": "04",
+      "title": "Differential Analysis & Ruled-Out Confounders",
+      "category": "Hypothesis Discrimination",
+      "source_tag": "Record 04 · Differential",
+      "headline": "Weighing Simpson’s Paradox via Confounded Department Weights against Department-Level Bias Against Cohort B using negative findings",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Competing Explanations & Discriminating Evidence",
+          "paragraphs": [
+            "A rigorous investigation never stops at the first story that fits one chart. Here, analysts pitted the leading explanation (Simpson’s Paradox via Confounded Department Weights) directly against the strongest rival hypothesis (Department-Level Bias Against Cohort B).",
+            "Crucially, several expected signatures of Department-Level Bias Against Cohort B were completely absent—providing decisive discriminating evidence."
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "Competing Hypotheses Side by Side",
+          "left_title": "Leading Hypothesis: Simpson’s Paradox via Confounded Department Weights",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Cohort B leads Cohort A by +5% inside Dept X (65% vs 60%) AND Dept Y (25% vs 20%).",
+            "75% of Cohort B concentrated in selective Dept Y (20–25% cap), dragging down its pooled average.",
+            "Direct standardization restores the exact +5% stratified advantage."
+          ],
+          "right_title": "Rival Hypothesis: Department-Level Bias Against Cohort B",
+          "right_badge": "REFUTED",
+          "right_points": [
+            "Committee bias against Cohort B would reduce Cohort B’s acceptance rate within at least one department.",
+            "Neither Dept X nor Dept Y admitted Cohort A at a higher rate.",
+            "Audited rubric scores showed no scoring penalty against Cohort B."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Ruled-Out Confounders & Absent Signals",
+          "tone": "absent",
+          "items": [
+            "No department in which Cohort B had a lower acceptance rate than Cohort A.",
+            "No arithmetic or transcription errors in the raw applicant counts.",
+            "No hidden third department with negative admission numbers."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 04",
+          "why_it_matters": "Prevents confirmation bias by forcing both hypotheses to explain both positive and negative evidence.",
+          "establishes": "Demonstrates why Department-Level Bias Against Cohort B contradicts key absent signals while Simpson’s Paradox via Confounded Department Weights predicts them.",
+          "does_not_establish": "Does not yet verify whether targeted corrective actions restore baseline stability.",
+          "next_question": "Inspect Record 05 to evaluate intervention performance and systemic safeguards."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why are the absent signals listed in Record 04 decisive for rejecting Department-Level Bias Against Cohort B?",
+          "options": [
+            "If Department-Level Bias Against Cohort B were the primary cause, those missing signatures would have appeared alongside the anomaly.",
+            "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
+            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
+            "Negative findings are only useful when positive telemetry is unavailable."
+          ],
+          "correct_index": 0,
+          "explanation": "When a rival hypothesis predicts mandatory side effects that are demonstrably absent, its explanatory power collapses."
+        },
+        {
+          "question": "What distinguishes Simpson’s Paradox via Confounded Department Weights from Department-Level Bias Against Cohort B across the differential comparison?",
+          "options": [
+            "Simpson’s Paradox via Confounded Department Weights accounts for both the Acceptance Rate curve and the specific absent confounders simultaneously.",
+            "Simpson’s Paradox via Confounded Department Weights ignores the quantitative baseline in favor of eyewitness impressions.",
+            "Department-Level Bias Against Cohort B accurately predicted every verified metric in Records 01 through 03.",
+            "Both hypotheses make identical predictions across every observable variable."
+          ],
+          "correct_index": 0,
+          "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
+        }
+      ]
+    },
+    {
+      "id": "rec_5",
+      "number": "05",
+      "title": "Mitigation, Recovery & Systemic Safeguards",
+      "category": "Resolution & Controls",
+      "source_tag": "Record 05 · Verification",
+      "headline": "Targeted structural intervention restores Acceptance Rate within safe bounds",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Intervention, Verification & Systemic Safeguards",
+          "paragraphs": [
+            "Instead of applying a cosmetic patch aimed at Department-Level Bias Against Cohort B, the response team re-engineered the control boundary governing Simpson’s Paradox via Confounded Department Weights. Monitoring across equivalent load intervals confirmed an immediate drop in Acceptance Rate.",
+            "Permanent guardrails—automated invariant checks, early-warning thresholds, and periodic stress audits—were instituted so recurrence is caught before escalation."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "Before vs. After Intervention (Acceptance Rate)",
+          "x_label": "Interval",
+          "y_label": "%",
+          "labels": [
+            "Dept X (A)",
+            "Dept X (B)",
+            "Dept Y (A)",
+            "Dept Y (B)",
+            "Pooled (A-B)"
+          ],
+          "series": [
+            {
+              "name": "Pre-Fix Peak",
+              "type": "bar",
+              "values": [
+                60,
+                65,
+                20,
+                25,
+                9
+              ]
+            },
+            {
+              "name": "Post-Fix Verified",
+              "type": "line",
+              "values": [
+                60,
+                65,
+                20,
+                25,
+                -5
+              ]
+            }
+          ],
+          "caption": "Post-intervention Acceptance Rate stays well below alert thresholds across all matched intervals."
+        },
+        {
+          "type": "key_values",
+          "title": "Verified Resolution Metrics",
+          "items": [
+            {
+              "label": "Root Driver Confirmed",
+              "value": "Simpson’s Paradox via Confounded Department Weights"
+            },
+            {
+              "label": "Rival Hypothesis Ruled Out",
+              "value": "Department-Level Bias Against Cohort B"
+            },
+            {
+              "label": "Peak Acceptance Rate (Before)",
+              "value": "65 %"
+            },
+            {
+              "label": "Peak Acceptance Rate (After)",
+              "value": "65 %"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "why_matters",
+          "title": "Transferable Principle",
+          "body": "Across math, durable fixes dismantle the structural amplifier behind Simpson’s Paradox via Confounded Department Weights and verify recovery quantitatively against matched controls."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
+          "options": [
+            "Matched post-fix intervals held Acceptance Rate far below threshold while directly neutralizing Simpson’s Paradox via Confounded Department Weights.",
+            "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Monitoring frequency was reduced so brief excursions would be averaged out.",
+            "Operators reverted to monitoring only Department-Level Bias Against Cohort B after recovery."
+          ],
+          "correct_index": 0,
+          "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
+        },
+        {
+          "question": "Why must systemic guardrails remain active after Acceptance Rate returns to baseline?",
+          "options": [
+            "Future load shifts or configuration drift can re-introduce Simpson’s Paradox via Confounded Department Weights unless invariant checks catch it early.",
+            "Baseline stability guarantees that no threshold crossing can ever recur.",
+            "Guardrails eliminate the need to inspect future incidents in math.",
+            "Automated checks are strictly required only during the first 24 hours after a fix."
+          ],
+          "correct_index": 0,
+          "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MATH REFERENCE ATLAS",
+    "title": "Math Field Atlas: Simpson’s Paradox via Confounded Department Weights",
+    "orientation": "This reference atlas synthesizes the governing principles of Simpson’s Paradox via Confounded Department Weights in math, clarifying how to distinguish primary structural drivers from common confounders like Department-Level Bias Against Cohort B.",
+    "systems_and_structures": [
+      {
+        "title": "Governing Mechanism: Simpson’s Paradox via Confounded Department Weights",
+        "summary": "Explains how coupled variables cross critical thresholds and produce disproportionate shifts in Acceptance Rate.",
+        "key_points": [
+          "Tracks early precursor signals before headline Acceptance Rate peaks.",
+          "Links microscopic rules (Record 02) to macro-scale outcomes (Record 01)."
+        ]
+      },
+      {
+        "title": "Diagnostic Trap: Department-Level Bias Against Cohort B",
+        "summary": "Why plausible surface narratives mislead teams when negative findings are ignored.",
+        "key_points": [
+          "Frequently overlaps superficially with one symptom while failing chronological checks.",
+          "Must be tested against ruled-out confounders before committing resources."
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Simpson’s Paradox via Confounded Department Weights",
+        "summary": "Accounts for threshold timing, mechanism artifact, absent confounders, and verified post-fix drop."
+      },
+      {
+        "title": "Department-Level Bias Against Cohort B",
+        "summary": "Fails to predict the technical artifact and is contradicted by absent signature signals in Record 04."
+      }
+    ],
+    "charts": [
+      {
+        "chart_type": "bullet",
+        "title": "Diagnostic Strength Across Control Benchmarks",
+        "items": [
+          {
+            "name": "Signal Specificity",
+            "subtitle": "Post-fix vs target",
+            "actual": 92,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          },
+          {
+            "name": "Threshold Margin",
+            "subtitle": "Safety headroom",
+            "actual": 88,
+            "target": 80,
+            "ranges": [
+              45,
+              70,
+              100
+            ]
+          },
+          {
+            "name": "Early Detection",
+            "subtitle": "Precursor catch rate",
+            "actual": 94,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          }
+        ],
+        "caption": "Benchmark scores comparing verified control performance against domain target thresholds."
+      }
+    ],
+    "core_vocabulary": [
+      {
+        "term": "Simpson’s Paradox",
+        "definition": "Reversal of an observed association when data are aggregated across groups with unequal weights."
+      },
+      {
+        "term": "Confounder",
+        "definition": "Third variable (here, department selectivity) influencing both group membership and outcome."
+      },
+      {
+        "term": "Direct Standardization",
+        "definition": "Re-weighting subgroup rates to a common reference distribution for fair comparison."
+      }
+    ],
+    "case_application": "In \"The Admission Rate Mirage\", applying this atlas connects the Acceptance Rate surge directly to Simpson’s Paradox via Confounded Department Weights, avoids wasting effort on Department-Level Bias Against Cohort B, and justifies the structural safeguard verified in Record 05.",
+    "quiz": [
+      {
+        "question": "According to the Reference Atlas, what is the primary analytical risk of relying on Department-Level Bias Against Cohort B during triage?",
+        "options": [
+          "It overlaps with one visible symptom while missing the coupled threshold behavior of Simpson’s Paradox via Confounded Department Weights.",
+          "It always predicts lower values of Acceptance Rate than actually exist.",
+          "It relies exclusively on post-intervention benchmark scores.",
+          "It ignores every term listed in the core vocabulary."
+        ],
+        "correct_index": 0,
+        "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
+      },
+      {
+        "question": "How does pairing precursor checks with threshold margins improve long-term resilience in math?",
+        "options": [
+          "It flags early drift toward Simpson’s Paradox via Confounded Department Weights before nonlinear escalation breaches critical limits.",
+          "It guarantees that zero variability will ever appear in Acceptance Rate.",
+          "It replaces the need for differential hypothesis testing altogether.",
+          "It allows teams to ignore absent confounders during future audits."
+        ],
+        "correct_index": 0,
+        "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "How do Records 01–04 work together to prove Simpson’s Paradox via Confounded Department Weights over Department-Level Bias Against Cohort B, and what measurable verification in Record 05 confirms the fix?",
+    "application_and_learning": "Synthesize the exact metric shift (Acceptance Rate), the technical artifact, the chronological trigger, and the ruled-out confounders into one crisp causal chain.",
+    "nudges": [
+      "Compare the peak Acceptance Rate (65 %) in Record 01 with the post-fix curve (65 %) in Record 05.",
+      "Check Record 04's absent signals: why would Department-Level Bias Against Cohort B have produced different side effects?",
+      "Notice how the artifact in Record 02 explains why local checks looked healthy right before escalation."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DEBATE THREAD",
+    "title": "Peer Debrief: Was Simpson’s Paradox via Confounded Department Weights Preventable Earlier?",
+    "subtitle": "Practitioners debate early warning signals, trade-offs, and diagnostic pitfalls in MTH-108.",
+    "channel": "#causal-stats",
+    "op_post": {
+      "author": "Dr. Clara Lindqvist",
+      "handle": "@clindqvist_stat",
+      "role": "Statistician",
+      "timestamp": "3h ago",
+      "headline": "Why did initial reviews blame Department-Level Bias Against Cohort B before checking the Record 02 mechanism?",
+      "body": "Looking back at MTH-108, the Acceptance Rate jump to 65 % looked textbook at first glance. Yet the first response focused almost entirely on Department-Level Bias Against Cohort B. Should teams mandate negative-evidence checklists before locking in an intervention?",
+      "upvotes": 42
+    },
+    "comments": [
+      {
+        "id": "fc1",
+        "author": "Benny Okafor",
+        "handle": "@bokafor_ds",
+        "role": "Data Scientist",
+        "timestamp": "2h ago",
+        "stance": "challenges",
+        "upvotes": 29,
+        "body": "Under time pressure, Department-Level Bias Against Cohort B is the cheapest hypothesis to check first. The real mistake wasn't considering it—it was failing to abandon it once Record 04's expected signatures didn't materialize.",
+        "replies": [
+          {
+            "id": "fc1_r1",
+            "author": "Prof. S. Mehta",
+            "handle": "@smehta_causal",
+            "role": "Causal Inference",
+            "timestamp": "1h ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Exactly right. Fast triage should test the common suspect first, BUT pair it immediately with one falsification test for Simpson’s Paradox via Confounded Department Weights. Once the Record 02 mechanism and timeline align, pivot decisively to structural mitigation."
+          }
+        ]
+      },
+      {
+        "id": "fc2",
+        "author": "Jules Martin",
+        "handle": "@jmartin_policy",
+        "role": "Policy Analyst",
+        "timestamp": "48m ago",
+        "stance": "supports",
+        "upvotes": 24,
+        "body": "Record 05 clinches the debate: fixing the boundary condition behind Simpson’s Paradox via Confounded Department Weights cut peak Acceptance Rate from 65 down to 65 %. Cosmetic patches aimed at Department-Level Bias Against Cohort B never would have moved the needle."
+      }
+    ],
+    "quiz": {
+      "question": "What consensus resolution emerged from the peer discussion in #causal-stats?",
+      "options": [
+        "Testing common suspects like Department-Level Bias Against Cohort B first is fine only if paired with rapid falsification tests that pivot to Simpson’s Paradox via Confounded Department Weights when negative evidence contradicts the initial guess.",
+        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
+        "Because Department-Level Bias Against Cohort B is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
+        "Peer reviewers concluded that Record 05's drop in Acceptance Rate was unrelated to the Record 02 mechanism."
+      ],
+      "correct_index": 0,
+      "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
+    }
+  },
+  "final_quiz": {
+    "title": "The Admission Rate Mirage — Final Synthesis Assessment",
+    "subtitle": "Synthesize evidence across all 5 records, the concept briefing, reference atlas, and peer thread.",
+    "questions": [
+      {
+        "question": "Which synthesis best explains the entire causal chain documented in \"The Admission Rate Mirage\" (MTH-108)?",
+        "options": [
+          "Simpson’s Paradox via Confounded Department Weights crossed a critical boundary documented in Record 02, driving Acceptance Rate to 65 % until structural mitigation reduced it to 65 %.",
+          "Department-Level Bias Against Cohort B caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
+          "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
+          "Raising alert limits resolved the issue without changing how Simpson’s Paradox via Confounded Department Weights operated."
+        ],
+        "correct_index": 0,
+        "explanation": "All five records converge on Simpson’s Paradox via Confounded Department Weights as the mechanism, confirmed quantitatively by the post-intervention drop to 65 %."
+      },
+      {
+        "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
+        "options": [
+          "They falsified Department-Level Bias Against Cohort B by showing that its mandatory downstream signatures never occurred.",
+          "They proved that Acceptance Rate is unrelated to Simpson’s Paradox via Confounded Department Weights.",
+          "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
+          "They showed that both competing hypotheses were equally valid."
+        ],
+        "correct_index": 0,
+        "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
+      },
+      {
+        "question": "Why did local surface checks appear normal immediately before the peak excursion?",
+        "options": [
+          "Coupled boundary interactions behind Simpson’s Paradox via Confounded Department Weights accumulated silently until a nonlinear threshold was breached.",
+          "Operators disabled all logging systems during the baseline window.",
+          "No physical or logical relationship connects upstream conditions to Acceptance Rate.",
+          "Department-Level Bias Against Cohort B temporarily suppressed all downstream metrics until mitigation began."
+        ],
+        "correct_index": 0,
+        "explanation": "Local component health can hide systemic coupling risk until the threshold driving Simpson’s Paradox via Confounded Department Weights is crossed."
+      },
+      {
+        "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
+        "options": [
+          "It verifies that peak Acceptance Rate genuinely fell from 65 to 65 % under comparable stress conditions.",
+          "It proves that monitoring can safely be turned off permanently afterward.",
+          "It shows that Department-Level Bias Against Cohort B only occurs during unmatched intervals.",
+          "It replaces the need to understand the mechanism in Record 02."
+        ],
+        "correct_index": 0,
+        "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
+      },
+      {
+        "question": "Which diagnostic habit from the peer forum best prevents tunnel vision in future math cases?",
+        "options": [
+          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent.",
+          "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
+          "Ignoring chronological order whenever summary charts already show a large spike.",
+          "Treating negative findings as measurement errors rather than discriminating clues."
+        ],
+        "correct_index": 0,
+        "explanation": "Explicit falsification criteria stop teams from clinging to plausible-sounding traps like Department-Level Bias Against Cohort B."
+      },
+      {
+        "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
+        "options": [
+          "It confirms the triggering condition for Simpson’s Paradox via Confounded Department Weights preceded the surge in Acceptance Rate rather than following it.",
+          "It shows the surge occurred before any upstream trigger existed.",
+          "It replaces quantitative measurements with purely qualitative anecdotes.",
+          "It proves that escalation happened instantaneously with zero precursor phase."
+        ],
+        "correct_index": 0,
+        "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
+      },
+      {
+        "question": "Mathematically, what single condition allows Cohort B to win in both departments yet lose in the pooled total?",
+        "options": [
+          "Cohort B sent a far larger share of its applicants to the much more selective department (Dept Y).",
+          "Cohort B had fewer total applicants than Cohort A.",
+          "Acceptance percentages do not obey weighted averages.",
+          "Dept X and Dept Y had identical overall acceptance rates."
+        ],
+        "correct_index": 0,
+        "explanation": "Heavily weighting a lower-rate subgroup pulls the aggregate average down below a rival weighted toward the higher-rate subgroup."
+      },
+      {
+        "question": "In causal analysis, why should you draw a causal diagram before deciding whether to condition on a subgroup?",
+        "options": [
+          "Conditioning removes bias for confounders, whereas conditioning on a collider or mediator can distort the causal estimate.",
+          "Stratifying always guarantees the right answer regardless of causal direction.",
+          "Aggregated totals are always mathematically invalid.",
+          "Causal diagrams replace sample size calculations."
+        ],
+        "correct_index": 0,
+        "explanation": "Simpson’s Paradox is resolved causally—not mechanically—by distinguishing confounders from mediators and colliders."
+      }
+    ]
+  }
+}

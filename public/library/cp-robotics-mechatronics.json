@@ -1,0 +1,480 @@
+{
+  "path_meta": {
+    "guide_type": "career_path",
+    "title": "Robotics & Control Systems Engineering",
+    "subtitle": "Unite mechanical statics, embedded C++, PID/Kalman control theory, and autonomous SLAM navigation.",
+    "field": "Engineering",
+    "scope_tier": "professional_track",
+    "scope_label": "Career Path · 1-Year Trimester Program (4 Trimesters · 16 Courses)",
+    "target_goal": "Design, model, and control electromechanical robots from physical equations to autonomous code.",
+    "starting_level": "Basic physics & programming",
+    "target_outcome_level": "Robotics / Controls Engineer",
+    "estimated_total_hours": "480–560 hours",
+    "estimated_duration": "12 Months (4 Trimesters)",
+    "weekly_pace": "10–12 hours/week",
+    "study_style": "Balanced Theory + Applied Case Archive Investigations",
+    "generated_date": "2026-12-12"
+  },
+  "strategy": {
+    "executive_summary": "A 4-trimester multidisciplinary engineering roadmap integrating rigid-body mechanics, embedded microcontrollers, feedback control loops, and probabilistic robot localization.",
+    "prerequisites": [
+      "Introductory calculus & vectors",
+      "Basic C/C++ or Python coding"
+    ],
+    "how_to_use_with_case_archive": "Each course includes a ready-to-paste Course Guideline Prompt. Copy any course prompt into an AI alongside the Career Path Generator Prompt to expand that course into a topic-by-topic syllabus, then investigate each topic inside Case Studio.",
+    "study_habits": [
+      "Complete 1 course module per week with written post-mortem summaries.",
+      "Build a public portfolio artifact at the end of every trimester.",
+      "Pair theoretical derivations with hands-on Case Studio investigations."
+    ],
+    "recommended_tools": [
+      "Python & NumPy/SciPy",
+      "C++ / Embedded Sim",
+      "ROS 2 / Gazebo",
+      "Case Archive Studio"
+    ]
+  },
+  "phases": [
+    {
+      "id": "trim_1",
+      "number": "T01",
+      "title": "Trimester 1: Mechanics, Circuits & Embedded Core",
+      "subtitle": "Physical foundations of forces, power, and deterministic firmware",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Model rigid-body loads, motor drivers, and real-time microcontroller interrupts.",
+      "milestone": "Simulate a 2-DOF robotic arm torque budget and motor loop.",
+      "topics": [
+        {
+          "id": "t1_c1",
+          "code": "ROB-101",
+          "title": "Statics, Trusses & Stress Analysis",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Lightweight robot links must survive dynamic payloads without buckling.",
+          "learning_objectives": [
+            "Compute free-body equilibrium & bending",
+            "Analyze safety factors in trusses"
+          ],
+          "key_concepts": [
+            "Equilibrium",
+            "Torque",
+            "Buckling",
+            "Beam Bending"
+          ],
+          "prerequisites": [
+            "None (Entry Course)"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Arm link structural sizing spreadsheet",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Statics, Trusses & Stress Analysis\" (ROB-101) within the \"Robotics & Control Systems Engineering\" track. Focus on Equilibrium, Torque, Buckling, Beam Bending. Include 4 sequential modules ending with the deliverable: Arm link structural sizing spreadsheet."
+        },
+        {
+          "id": "t1_c2",
+          "code": "ROB-102",
+          "title": "Rigid-Body Dynamics & Kinematics",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Forward and inverse kinematics map joint angles directly to end-effector poses.",
+          "learning_objectives": [
+            "Build 2D/3D transformation matrices",
+            "Solve inverse kinematics cleanly"
+          ],
+          "key_concepts": [
+            "Homogeneous Matrices",
+            "Jacobian",
+            "Lagrangian",
+            "Inertia"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Interactive Python 3-link arm simulator",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Rigid-Body Dynamics & Kinematics\" (ROB-102) within the \"Robotics & Control Systems Engineering\" track. Focus on Homogeneous Matrices, Jacobian, Lagrangian, Inertia. Include 4 sequential modules ending with the deliverable: Interactive Python 3-link arm simulator."
+        },
+        {
+          "id": "t1_c3",
+          "code": "ROB-103",
+          "title": "Actuators, H-Bridges & Power Electronics",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Motors draw stall-current spikes that fry naive circuits without proper drivers.",
+          "learning_objectives": [
+            "Size DC/BLDC motors & gearboxes",
+            "Design PWM H-bridge drive protection"
+          ],
+          "key_concepts": [
+            "PWM",
+            "Back-EMF",
+            "Gear Ratio",
+            "Flyback Diodes"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Motor-sizing & power-budget dossier",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Actuators, H-Bridges & Power Electronics\" (ROB-103) within the \"Robotics & Control Systems Engineering\" track. Focus on PWM, Back-EMF, Gear Ratio, Flyback Diodes. Include 4 sequential modules ending with the deliverable: Motor-sizing & power-budget dossier."
+        },
+        {
+          "id": "t1_c4",
+          "code": "ROB-104",
+          "title": "Embedded C++ & Real-Time Interrupts",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Control loops fail if jittery timing delays sensor sampling unpredictably.",
+          "learning_objectives": [
+            "Write fixed-rate timer ISRs",
+            "Interface I2C/SPI encoders cleanly"
+          ],
+          "key_concepts": [
+            "RTOS",
+            "Interrupts",
+            "SPI/I2C",
+            "Fixed-Point"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Deterministic 1 kHz encoder reader module",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Embedded C++ & Real-Time Interrupts\" (ROB-104) within the \"Robotics & Control Systems Engineering\" track. Focus on RTOS, Interrupts, SPI/I2C, Fixed-Point. Include 4 sequential modules ending with the deliverable: Deterministic 1 kHz encoder reader module."
+        }
+      ]
+    },
+    {
+      "id": "trim_2",
+      "number": "T02",
+      "title": "Trimester 2: Signals, Classical Control & PID",
+      "subtitle": "Taming overshoot, resonance, and sensor noise mathematically",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Design stable closed-loop controllers verified in both time and frequency domains.",
+      "milestone": "Stabilize a simulated inverted pendulum with zero steady-state error.",
+      "topics": [
+        {
+          "id": "t2_c1",
+          "code": "ROB-201",
+          "title": "Signals, Sampling & Anti-Aliasing",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Unfiltered vibration folds into phantom frequencies and ruins feedback loops.",
+          "learning_objectives": [
+            "Apply Nyquist sampling bounds",
+            "Design low-pass Butterworth filters"
+          ],
+          "key_concepts": [
+            "Fourier Transform",
+            "Aliasing",
+            "Bode Plots",
+            "Low-Pass"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Sensor noise & anti-aliasing filter lab",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Signals, Sampling & Anti-Aliasing\" (ROB-201) within the \"Robotics & Control Systems Engineering\" track. Focus on Fourier Transform, Aliasing, Bode Plots, Low-Pass. Include 4 sequential modules ending with the deliverable: Sensor noise & anti-aliasing filter lab."
+        },
+        {
+          "id": "t2_c2",
+          "code": "ROB-202",
+          "title": "Laplace Modeling & Transfer Functions",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Poles and zeros reveal instability before you ever power up hardware.",
+          "learning_objectives": [
+            "Derive mass-spring-damper models",
+            "Analyze damping ratio & natural frequency"
+          ],
+          "key_concepts": [
+            "Laplace",
+            "Poles/Zeros",
+            "Damping Ratio",
+            "Stability"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Transfer-function step-response suite",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Laplace Modeling & Transfer Functions\" (ROB-202) within the \"Robotics & Control Systems Engineering\" track. Focus on Laplace, Poles/Zeros, Damping Ratio, Stability. Include 4 sequential modules ending with the deliverable: Transfer-function step-response suite."
+        },
+        {
+          "id": "t2_c3",
+          "code": "ROB-203",
+          "title": "PID Tuning & Anti-Windup Design",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "PID powers over 90% of industrial and aerial control loops worldwide.",
+          "learning_objectives": [
+            "Tune Kp, Ki, Kd systematically",
+            "Implement derivative filtering & clamping"
+          ],
+          "key_concepts": [
+            "PID Control",
+            "Overshoot",
+            "Integral Windup",
+            "Feedforward"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Tuned quadrotor altitude controller",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"PID Tuning & Anti-Windup Design\" (ROB-203) within the \"Robotics & Control Systems Engineering\" track. Focus on PID Control, Overshoot, Integral Windup, Feedforward. Include 4 sequential modules ending with the deliverable: Tuned quadrotor altitude controller."
+        },
+        {
+          "id": "t2_c4",
+          "code": "ROB-204",
+          "title": "Frequency Domain & Robustness Margins",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Gain and phase margins keep robots stable even when payloads change.",
+          "learning_objectives": [
+            "Read Bode gain/phase margins",
+            "Design lead-lag compensators"
+          ],
+          "key_concepts": [
+            "Gain Margin",
+            "Phase Margin",
+            "Nyquist Plot",
+            "Resonance"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Payload-robustness Bode audit report",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Frequency Domain & Robustness Margins\" (ROB-204) within the \"Robotics & Control Systems Engineering\" track. Focus on Gain Margin, Phase Margin, Nyquist Plot, Resonance. Include 4 sequential modules ending with the deliverable: Payload-robustness Bode audit report."
+        }
+      ]
+    },
+    {
+      "id": "trim_3",
+      "number": "T03",
+      "title": "Trimester 3: State Estimation & Modern State-Space",
+      "subtitle": "Fusing noisy IMUs and wheel encoders into accurate live state estimates",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Implement Kalman filters and optimal LQR controllers for multi-variable robots.",
+      "milestone": "Fuse noisy GPS + IMU tracks into a smooth trajectory estimator.",
+      "topics": [
+        {
+          "id": "t3_c1",
+          "code": "ROB-301",
+          "title": "State-Space Modeling & Controllability",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Multi-input robots exceed single-loop transfer functions cleanly.",
+          "learning_objectives": [
+            "Write linear state-space matrices (A,B,C,D)",
+            "Verify controllability & observability"
+          ],
+          "key_concepts": [
+            "State-Space",
+            "Eigenvalues",
+            "Controllability",
+            "Linearization"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Cart-pole linearized state-space model",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"State-Space Modeling & Controllability\" (ROB-301) within the \"Robotics & Control Systems Engineering\" track. Focus on State-Space, Eigenvalues, Controllability, Linearization. Include 4 sequential modules ending with the deliverable: Cart-pole linearized state-space model."
+        },
+        {
+          "id": "t3_c2",
+          "code": "ROB-302",
+          "title": "Optimal Control (LQR & MPC)",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "LQR balances tracking accuracy against actuator energy constraints systematically.",
+          "learning_objectives": [
+            "Tune Q and R cost weights",
+            "Contrast LQR with receding-horizon MPC"
+          ],
+          "key_concepts": [
+            "LQR",
+            "Riccati Equation",
+            "MPC",
+            "Constraints"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "LQR vs. PID energy-efficiency benchmark",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Optimal Control (LQR & MPC)\" (ROB-302) within the \"Robotics & Control Systems Engineering\" track. Focus on LQR, Riccati Equation, MPC, Constraints. Include 4 sequential modules ending with the deliverable: LQR vs. PID energy-efficiency benchmark."
+        },
+        {
+          "id": "t3_c3",
+          "code": "ROB-303",
+          "title": "Kalman & Extended Kalman Filters",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Sensors drift and jitter; optimal Bayesian fusion extracts true pose.",
+          "learning_objectives": [
+            "Implement 1D/2D Kalman predict-update",
+            "Linearize nonlinear dynamics in EKF"
+          ],
+          "key_concepts": [
+            "Kalman Gain",
+            "Covariance",
+            "IMU Drift",
+            "EKF"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Sensor-fusion trajectory notebook",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Kalman & Extended Kalman Filters\" (ROB-303) within the \"Robotics & Control Systems Engineering\" track. Focus on Kalman Gain, Covariance, IMU Drift, EKF. Include 4 sequential modules ending with the deliverable: Sensor-fusion trajectory notebook."
+        },
+        {
+          "id": "t3_c4",
+          "code": "ROB-304",
+          "title": "Computer Vision for Robotics",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Cameras unlock lane, fiducial, and obstacle perception at low hardware cost.",
+          "learning_objectives": [
+            "Calibrate camera intrinsics",
+            "Track AprilTags and optical flow"
+          ],
+          "key_concepts": [
+            "Pinhole Model",
+            "Homography",
+            "Optical Flow",
+            "Stereo Depth"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Pose-estimating camera calibration tool",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Computer Vision for Robotics\" (ROB-304) within the \"Robotics & Control Systems Engineering\" track. Focus on Pinhole Model, Homography, Optical Flow, Stereo Depth. Include 4 sequential modules ending with the deliverable: Pose-estimating camera calibration tool."
+        }
+      ]
+    },
+    {
+      "id": "trim_4",
+      "number": "T04",
+      "title": "Trimester 4: Motion Planning, SLAM & Autonomy",
+      "subtitle": "Navigating unknown environments safely from A* to full ROS 2 stacks",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Combine localization, obstacle-free path planning, and trajectory tracking.",
+      "milestone": "Run a full autonomous mobile robot simulation in an unknown map.",
+      "topics": [
+        {
+          "id": "t4_c1",
+          "code": "ROB-401",
+          "title": "Graph Search & Sampling Planners (A*, RRT*)",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Robots need collision-free paths through cluttered spaces in milliseconds.",
+          "learning_objectives": [
+            "Implement A* on occupancy grids",
+            "Compare RRT vs. RRT* optimality"
+          ],
+          "key_concepts": [
+            "A* Heuristic",
+            "RRT*",
+            "Configuration Space",
+            "Smoothing"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Interactive 2D obstacle path-planner",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Graph Search & Sampling Planners (A*, RRT*)\" (ROB-401) within the \"Robotics & Control Systems Engineering\" track. Focus on A* Heuristic, RRT*, Configuration Space, Smoothing. Include 4 sequential modules ending with the deliverable: Interactive 2D obstacle path-planner."
+        },
+        {
+          "id": "t4_c2",
+          "code": "ROB-402",
+          "title": "Occupancy Grids & 2D SLAM",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Autonomous robots must map unfamiliar rooms while localizing inside them.",
+          "learning_objectives": [
+            "Update log-odds occupancy grids",
+            "Understand loop closure & pose graphs"
+          ],
+          "key_concepts": [
+            "Occupancy Grid",
+            "LiDAR Scan Match",
+            "Loop Closure",
+            "Graph SLAM"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Simulated room-mapping SLAM demo",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Occupancy Grids & 2D SLAM\" (ROB-402) within the \"Robotics & Control Systems Engineering\" track. Focus on Occupancy Grid, LiDAR Scan Match, Loop Closure, Graph SLAM. Include 4 sequential modules ending with the deliverable: Simulated room-mapping SLAM demo."
+        },
+        {
+          "id": "t4_c3",
+          "code": "ROB-403",
+          "title": "ROS 2 Architecture & Simulation",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Modular pub/sub nodes decouple sensors, planners, and safety monitors.",
+          "learning_objectives": [
+            "Design typed ROS 2 topics & TF trees",
+            "Simulate full stacks in Gazebo"
+          ],
+          "key_concepts": [
+            "ROS 2 Nodes",
+            "TF2 Frames",
+            "QoS Policies",
+            "URDF"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Packaged autonomous nav stack",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"ROS 2 Architecture & Simulation\" (ROB-403) within the \"Robotics & Control Systems Engineering\" track. Focus on ROS 2 Nodes, TF2 Frames, QoS Policies, URDF. Include 4 sequential modules ending with the deliverable: Packaged autonomous nav stack."
+        },
+        {
+          "id": "t4_c4",
+          "code": "ROB-404",
+          "title": "Safety Verification & Failure Modes",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Physical machines require watchdogs, e-stops, and graceful degradation.",
+          "learning_objectives": [
+            "Design heartbeat watchdogs & limits",
+            "Conduct FMEA failure analysis"
+          ],
+          "key_concepts": [
+            "FMEA",
+            "Watchdog Timers",
+            "Fail-Safe States",
+            "Envelope Limits"
+          ],
+          "prerequisites": [
+            "Prior module in ROB"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Autonomous robot safety verification dossier",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Safety Verification & Failure Modes\" (ROB-404) within the \"Robotics & Control Systems Engineering\" track. Focus on FMEA, Watchdog Timers, Fail-Safe States, Envelope Limits. Include 4 sequential modules ending with the deliverable: Autonomous robot safety verification dossier."
+        }
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Simulated Autonomous Delivery Rover (EKF + A* + PID)",
+    "description": "Integrate noisy wheel/IMU sensor fusion (EKF), occupancy-grid mapping, A* obstacle planning, and tuned PID/LQR path tracking inside a complete reproducible simulation.",
+    "deliverables": [
+      "Modular Python/C++ simulation repo",
+      "Control stability & tracking error plots",
+      "FMEA safety failure-mode dossier"
+    ],
+    "career_next_steps": [
+      "Build a low-cost physical differential-drive rover to validate sim-to-real transfer",
+      "Target Controls, Mechatronics, or Robotics Software roles"
+    ]
+  }
+}

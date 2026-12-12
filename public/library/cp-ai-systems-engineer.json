@@ -1,0 +1,480 @@
+{
+  "path_meta": {
+    "guide_type": "career_path",
+    "title": "AI Systems & Agent Engineering Track",
+    "subtitle": "From linear algebra and PyTorch fundamentals to RAG pipelines, evals, and LLM red-teaming.",
+    "field": "Artificial Intelligence",
+    "scope_tier": "professional_track",
+    "scope_label": "Career Path · 1-Year Trimester Program (4 Trimesters · 16 Courses)",
+    "target_goal": "Build, evaluate, and harden production AI & agentic systems from first principles.",
+    "starting_level": "Basic Python familiarity",
+    "target_outcome_level": "Production AI Systems Engineer",
+    "estimated_total_hours": "480–560 hours",
+    "estimated_duration": "12 Months (4 Trimesters)",
+    "weekly_pace": "10–12 hours/week",
+    "study_style": "Balanced Theory + Applied Case Archive Investigations",
+    "generated_date": "2026-12-12"
+  },
+  "strategy": {
+    "executive_summary": "A 4-trimester, 16-course engineering roadmap bridging mathematical ML foundations, modern Transformer internals, retrieval/agent architectures, and rigorous automated evaluation & security.",
+    "prerequisites": [
+      "Python basics (functions, loops, NumPy)",
+      "High-school algebra & derivatives"
+    ],
+    "how_to_use_with_case_archive": "Each course includes a ready-to-paste Course Guideline Prompt. Copy any course prompt into an AI alongside the Career Path Generator Prompt to expand that course into a topic-by-topic syllabus, then investigate each topic inside Case Studio.",
+    "study_habits": [
+      "Complete 1 course module per week with written post-mortem summaries.",
+      "Build a public portfolio artifact at the end of every trimester.",
+      "Pair theoretical derivations with hands-on Case Studio investigations."
+    ],
+    "recommended_tools": [
+      "Python & PyTorch",
+      "Local Ollama / Hugging Face",
+      "Jupyter & Git",
+      "Case Archive Studio"
+    ]
+  },
+  "phases": [
+    {
+      "id": "trim_1",
+      "number": "T01",
+      "title": "Trimester 1: Mathematical & Deep Learning Core",
+      "subtitle": "Foundations of vectors, gradients, and neural training",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Build backprop and core neural layers from scratch before leaning on high-level libraries.",
+      "milestone": "Implement a tiny autograd engine and train an MLP/CNN cleanly on real data.",
+      "topics": [
+        {
+          "id": "t1_c1",
+          "code": "AIS-101",
+          "title": "Linear Algebra & Probability for ML",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Matrix geometry and Bayes rules power every neural layer and loss function.",
+          "learning_objectives": [
+            "Compute dot products, projections, and SVD",
+            "Model cross-entropy & KL divergence"
+          ],
+          "key_concepts": [
+            "Eigenvalues",
+            "SVD",
+            "Cross-Entropy",
+            "Bayes Rule"
+          ],
+          "prerequisites": [
+            "None (Entry Course)"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Interactive NumPy matrix & loss notebook",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Linear Algebra & Probability for ML\" (AIS-101) within the \"AI Systems & Agent Engineering Track\" track. Focus on Eigenvalues, SVD, Cross-Entropy, Bayes Rule. Include 4 sequential modules ending with the deliverable: Interactive NumPy matrix & loss notebook."
+        },
+        {
+          "id": "t1_c2",
+          "code": "AIS-102",
+          "title": "Calculus, Autograd & Optimization",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Understanding gradients explains vanishing activations and Adam stability.",
+          "learning_objectives": [
+            "Build scalar autograd from scratch",
+            "Compare SGD, Momentum, and AdamW"
+          ],
+          "key_concepts": [
+            "Backpropagation",
+            "Jacobian",
+            "AdamW",
+            "LR Schedules"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Micro-autograd engine in 120 lines of Python",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Calculus, Autograd & Optimization\" (AIS-102) within the \"AI Systems & Agent Engineering Track\" track. Focus on Backpropagation, Jacobian, AdamW, LR Schedules. Include 4 sequential modules ending with the deliverable: Micro-autograd engine in 120 lines of Python."
+        },
+        {
+          "id": "t1_c3",
+          "code": "AIS-103",
+          "title": "PyTorch Engineering & Data Pipelines",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Clean tensor batching and reproducibility prevent subtle silent training bugs.",
+          "learning_objectives": [
+            "Write modular Dataset/DataLoader loops",
+            "Debug GPU memory and mixed precision"
+          ],
+          "key_concepts": [
+            "Tensors",
+            "AMP bf16",
+            "Checkpointing",
+            "Profiling"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Reproducible PyTorch image/text classifier",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"PyTorch Engineering & Data Pipelines\" (AIS-103) within the \"AI Systems & Agent Engineering Track\" track. Focus on Tensors, AMP bf16, Checkpointing, Profiling. Include 4 sequential modules ending with the deliverable: Reproducible PyTorch image/text classifier."
+        },
+        {
+          "id": "t1_c4",
+          "code": "AIS-104",
+          "title": "Classical ML & Bias-Variance Diagnostics",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Foundational",
+          "why_it_matters": "Tree baselines and error analysis beat blind deep learning on tabular problems.",
+          "learning_objectives": [
+            "Diagnose overfitting via learning curves",
+            "Benchmark XGBoost vs. neural nets"
+          ],
+          "key_concepts": [
+            "Regularization",
+            "Cross-Validation",
+            "Calibration",
+            "Feature Leakage"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Leak-free benchmark comparison report",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Classical ML & Bias-Variance Diagnostics\" (AIS-104) within the \"AI Systems & Agent Engineering Track\" track. Focus on Regularization, Cross-Validation, Calibration, Feature Leakage. Include 4 sequential modules ending with the deliverable: Leak-free benchmark comparison report."
+        }
+      ]
+    },
+    {
+      "id": "trim_2",
+      "number": "T02",
+      "title": "Trimester 2: Transformers, Fine-Tuning & Representations",
+      "subtitle": "Inside modern LLMs, tokenization, and parameter-efficient adaptation",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Implement GPT-style self-attention and fine-tune open-weights models cleanly.",
+      "milestone": "Train a mini decoder-only Transformer and adapt a 7B model via LoRA.",
+      "topics": [
+        {
+          "id": "t2_c1",
+          "code": "AIS-201",
+          "title": "Tokenization & Transformer Internals",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Attention mechanics and RoPE explain context limits and KV-cache latency.",
+          "learning_objectives": [
+            "Implement multi-head causal attention",
+            "Analyze BPE tokenizer edge cases"
+          ],
+          "key_concepts": [
+            "BPE",
+            "Self-Attention",
+            "RoPE",
+            "KV Cache"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "From-scratch mini-GPT text generator",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Tokenization & Transformer Internals\" (AIS-201) within the \"AI Systems & Agent Engineering Track\" track. Focus on BPE, Self-Attention, RoPE, KV Cache. Include 4 sequential modules ending with the deliverable: From-scratch mini-GPT text generator."
+        },
+        {
+          "id": "t2_c2",
+          "code": "AIS-202",
+          "title": "Embeddings & Hybrid Vector Search",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Dense + BM25 hybrid retrieval solves the recall blindspots of naive vector search.",
+          "learning_objectives": [
+            "Compare cosine embeddings vs. BM25",
+            "Add cross-encoder reranking"
+          ],
+          "key_concepts": [
+            "Bi-Encoders",
+            "HNSW",
+            "Reciprocal Rank Fusion",
+            "Rerankers"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Benchmarked hybrid search micro-engine",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Embeddings & Hybrid Vector Search\" (AIS-202) within the \"AI Systems & Agent Engineering Track\" track. Focus on Bi-Encoders, HNSW, Reciprocal Rank Fusion, Rerankers. Include 4 sequential modules ending with the deliverable: Benchmarked hybrid search micro-engine."
+        },
+        {
+          "id": "t2_c3",
+          "code": "AIS-203",
+          "title": "Parameter-Efficient Fine-Tuning (LoRA)",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "LoRA adapts specialized models on a single consumer GPU with low drift.",
+          "learning_objectives": [
+            "Configure LoRA rank & target modules",
+            "Audit catastrophic forgetting"
+          ],
+          "key_concepts": [
+            "LoRA",
+            "QLoRA",
+            "SFT Datasets",
+            "Perplexity"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Domain-tuned open model + eval card",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Parameter-Efficient Fine-Tuning (LoRA)\" (AIS-203) within the \"AI Systems & Agent Engineering Track\" track. Focus on LoRA, QLoRA, SFT Datasets, Perplexity. Include 4 sequential modules ending with the deliverable: Domain-tuned open model + eval card."
+        },
+        {
+          "id": "t2_c4",
+          "code": "AIS-204",
+          "title": "Preference Optimization (RLHF & DPO)",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Post-training aligns raw next-token predictors with helpfulness and truthfulness.",
+          "learning_objectives": [
+            "Contrast PPO vs. DPO objectives",
+            "Detect sycophancy & reward hacking"
+          ],
+          "key_concepts": [
+            "DPO",
+            "KL Penalty",
+            "Reward Modeling",
+            "Sycophancy"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Normal",
+          "deliverable": "Preference-tuned checkpoint ablation study",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Preference Optimization (RLHF & DPO)\" (AIS-204) within the \"AI Systems & Agent Engineering Track\" track. Focus on DPO, KL Penalty, Reward Modeling, Sycophancy. Include 4 sequential modules ending with the deliverable: Preference-tuned checkpoint ablation study."
+        }
+      ]
+    },
+    {
+      "id": "trim_3",
+      "number": "T03",
+      "title": "Trimester 3: RAG, Tool-Use & Agentic Architectures",
+      "subtitle": "Building reliable multi-step workflows that ground claims and call tools safely",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Move from fragile single prompts to verifiable, observable agent pipelines.",
+      "milestone": "Ship a cited RAG + tool-using research assistant with strict JSON schemas.",
+      "topics": [
+        {
+          "id": "t3_c1",
+          "code": "AIS-301",
+          "title": "Structure-Aware RAG & Faithfulness",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Smart chunking and citation checks eliminate ghost clauses and context collision.",
+          "learning_objectives": [
+            "Build heading-aware chunkers",
+            "Score claim-level faithfulness"
+          ],
+          "key_concepts": [
+            "Semantic Chunking",
+            "Attribution",
+            "Recall@K",
+            "Hallucination"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Citation-verified technical Q&A pipeline",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Structure-Aware RAG & Faithfulness\" (AIS-301) within the \"AI Systems & Agent Engineering Track\" track. Focus on Semantic Chunking, Attribution, Recall@K, Hallucination. Include 4 sequential modules ending with the deliverable: Citation-verified technical Q&A pipeline."
+        },
+        {
+          "id": "t3_c2",
+          "code": "AIS-302",
+          "title": "Structured Outputs & Function Calling",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Deterministic JSON contracts bridge probabilistic LLMs with production APIs.",
+          "learning_objectives": [
+            "Design strict tool schemas",
+            "Handle retries and validation errors"
+          ],
+          "key_concepts": [
+            "JSON Schema",
+            "Tool Routing",
+            "Constrained Decoding",
+            "Idempotency"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Multi-tool validated CLI assistant",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Structured Outputs & Function Calling\" (AIS-302) within the \"AI Systems & Agent Engineering Track\" track. Focus on JSON Schema, Tool Routing, Constrained Decoding, Idempotency. Include 4 sequential modules ending with the deliverable: Multi-tool validated CLI assistant."
+        },
+        {
+          "id": "t3_c3",
+          "code": "AIS-303",
+          "title": "Multi-Step Agent Loops & Memory",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Long-horizon tasks require bounded loops, state compaction, and failure recovery.",
+          "learning_objectives": [
+            "Implement plan-execute-verify loops",
+            "Design episodic vs. working memory"
+          ],
+          "key_concepts": [
+            "ReAct",
+            "Context Compaction",
+            "Checkpointing",
+            "Guardrails"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Recoverable multi-step research agent",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Multi-Step Agent Loops & Memory\" (AIS-303) within the \"AI Systems & Agent Engineering Track\" track. Focus on ReAct, Context Compaction, Checkpointing, Guardrails. Include 4 sequential modules ending with the deliverable: Recoverable multi-step research agent."
+        },
+        {
+          "id": "t3_c4",
+          "code": "AIS-304",
+          "title": "Inference Optimization & Quantization",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Intermediate",
+          "why_it_matters": "Latency and token cost determine whether AI products actually scale.",
+          "learning_objectives": [
+            "Measure TTFT and tokens/sec",
+            "Compare FP16, INT8, and GGUF Q4"
+          ],
+          "key_concepts": [
+            "Quantization",
+            "Speculative Decoding",
+            "Batching",
+            "vLLM"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Latency/cost Pareto benchmark chart",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Inference Optimization & Quantization\" (AIS-304) within the \"AI Systems & Agent Engineering Track\" track. Focus on Quantization, Speculative Decoding, Batching, vLLM. Include 4 sequential modules ending with the deliverable: Latency/cost Pareto benchmark chart."
+        }
+      ]
+    },
+    {
+      "id": "trim_4",
+      "number": "T04",
+      "title": "Trimester 4: Evaluations, Red-Teaming & Production Ops",
+      "subtitle": "Measuring quality rigorously and defending against adversarial misuse",
+      "estimated_duration": "12 Weeks (3 Months)",
+      "phase_goal": "Treat evals like unit tests and harden agents against indirect prompt injection.",
+      "milestone": "Deploy an automated eval harness + red-team audit suite.",
+      "topics": [
+        {
+          "id": "t4_c1",
+          "code": "AIS-401",
+          "title": "Automated LLM Evaluation Harnesses",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Vibe-checking breaks the moment prompts or model versions change.",
+          "learning_objectives": [
+            "Build golden eval datasets",
+            "Calibrate LLM-as-a-Judge rubrics"
+          ],
+          "key_concepts": [
+            "Golden Sets",
+            "Judge Bias",
+            "Pass@k",
+            "Regression Gates"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "CI-integrated eval suite with scorecards",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Automated LLM Evaluation Harnesses\" (AIS-401) within the \"AI Systems & Agent Engineering Track\" track. Focus on Golden Sets, Judge Bias, Pass@k, Regression Gates. Include 4 sequential modules ending with the deliverable: CI-integrated eval suite with scorecards."
+        },
+        {
+          "id": "t4_c2",
+          "code": "AIS-402",
+          "title": "Prompt Injection & Agent Red-Teaming",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Untrusted web/PDF data can hijack privileged agent tools silently.",
+          "learning_objectives": [
+            "Execute direct & indirect injections",
+            "Enforce deterministic tool gates"
+          ],
+          "key_concepts": [
+            "Indirect Injection",
+            "ASR Metrics",
+            "Privilege Separation",
+            "Sandboxing"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Red-team vulnerability & mitigation report",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"Prompt Injection & Agent Red-Teaming\" (AIS-402) within the \"AI Systems & Agent Engineering Track\" track. Focus on Indirect Injection, ASR Metrics, Privilege Separation, Sandboxing. Include 4 sequential modules ending with the deliverable: Red-team vulnerability & mitigation report."
+        },
+        {
+          "id": "t4_c3",
+          "code": "AIS-403",
+          "title": "AI Observability & Telemetry Tracing",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Trace trees expose which retrieval chunk or tool call caused a bad answer.",
+          "learning_objectives": [
+            "Instrument span-level token logs",
+            "Cluster production failure modes"
+          ],
+          "key_concepts": [
+            "OpenTelemetry",
+            "Span Trees",
+            "Drift Detection",
+            "Error Taxonomy"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Live agent trace dashboard & audit log",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"AI Observability & Telemetry Tracing\" (AIS-403) within the \"AI Systems & Agent Engineering Track\" track. Focus on OpenTelemetry, Span Trees, Drift Detection, Error Taxonomy. Include 4 sequential modules ending with the deliverable: Live agent trace dashboard & audit log."
+        },
+        {
+          "id": "t4_c4",
+          "code": "AIS-404",
+          "title": "AI Governance, Safety & Compliance",
+          "estimated_hours": "30–35 hrs",
+          "difficulty": "Advanced",
+          "why_it_matters": "Documenting data lineage and failure limits builds enterprise trust.",
+          "learning_objectives": [
+            "Author publication-grade model cards",
+            "Design human-in-the-loop escalation"
+          ],
+          "key_concepts": [
+            "Model Cards",
+            "PII Redaction",
+            "Audit Trails",
+            "Risk Tiers"
+          ],
+          "prerequisites": [
+            "Prior module in AIS"
+          ],
+          "recommended_case_length": "Very Long",
+          "deliverable": "Production launch readiness dossier",
+          "case_study_prompt": "Generate a Course Curricular Guideline JSON for \"AI Governance, Safety & Compliance\" (AIS-404) within the \"AI Systems & Agent Engineering Track\" track. Focus on Model Cards, PII Redaction, Audit Trails, Risk Tiers. Include 4 sequential modules ending with the deliverable: Production launch readiness dossier."
+        }
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Audited, Red-Teamed Domain Research Agent",
+    "description": "Architect an end-to-end hybrid-RAG & tool-using AI assistant backed by an automated 200-case evaluation suite, latency budget, and documented prompt-injection defense report.",
+    "deliverables": [
+      "Open-source GitHub repository with reproducible eval CI",
+      "Red-team ASR before/after security scorecard",
+      "Architecture post-mortem & live demo"
+    ],
+    "career_next_steps": [
+      "Publish technical write-ups on eval failures you solved",
+      "Apply for AI Engineer / Applied ML roles with verified portfolio benchmarks"
+    ]
+  }
+}

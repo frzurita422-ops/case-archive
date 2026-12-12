@@ -1,0 +1,861 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SCIENCE INVESTIGATION",
+    "domain": "Science",
+    "subject_type": "Observational Astrophysics",
+    "rotation_label": "Science Dossier",
+    "case_code": "SCI-311",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "SCIENCE CASE FILE · SCI-311",
+    "title": "Dip in the Light Curve",
+    "subtitle": "Separating a genuine exoplanet transit from a blended eclipsing-binary impostor",
+    "vignette": "Space photometry flagged a crisp 1.4% periodic brightness dip every 3.8 days around a Sun-like star—yet high-resolution follow-up exposed a subtle V-shaped profile and centroid shift.",
+    "objective": "Distinguish planetary U-shaped transits from background eclipsing binaries using odd/even depths, secondary eclipses, and astrometric centroids.",
+    "why_this_matters": "Over half of raw transit candidates in wide-field sky surveys are astrophysical false positives mimicking giant planets.",
+    "tags": [
+      "Science",
+      "Astrophysics",
+      "Exoplanets",
+      "Photometry"
+    ],
+    "plate_title": "PERIODIC DIP ≠ CONFIRMED PLANET",
+    "plate_subtitle": "V-shaped eclipses and centroid shifts unmask stellar impostors",
+    "plate_caption": "Five-slide conceptual briefing for Dip in the Light Curve."
+  },
+  "clipboard": {
+    "header": "SCIENCE SUMMARY CLIPBOARD",
+    "subheader": "Key operational parameters for SCI-311",
+    "rows": [
+      {
+        "label": "Candidate ID",
+        "value": "TOI-4918.01 (Period 3.82 d)"
+      },
+      {
+        "label": "Primary Dip Depth",
+        "value": "1.42% (V-shaped ingress)"
+      },
+      {
+        "label": "Secondary Eclipse (φ=0.5)",
+        "value": "0.28% dip detected!"
+      },
+      {
+        "label": "Astrometric Centroid",
+        "value": "1.8 arcsec shift during dip"
+      }
+    ],
+    "footer_note": "Inspect every baseline value before interpreting anomaly charts in Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "PERIODIC DIP ≠ CONFIRMED PLANET",
+    "slides": [
+      {
+        "kicker": "SLIDE 1 OF 5 · SCIENCE",
+        "headline": "PERIODIC DIP ≠ CONFIRMED PLANET",
+        "subtitle": "V-shaped eclipses and centroid shifts unmask stellar impostors",
+        "body": "Space photometry flagged a crisp 1.4% periodic brightness dip every 3.8 days around a Sun-like star—yet high-resolution follow-up exposed a subtle V-shaped profile and centroid shift. Rather than treating the headline symptom in isolation, investigators must trace how Background Eclipsing Binary (BEB) Blended False Positive interacts with system boundaries.",
+        "takeaway": "Primary lens: distinguish Background Eclipsing Binary (BEB) Blended False Positive from surface-level noise."
+      },
+      {
+        "kicker": "SLIDE 2 OF 5 · SCIENCE",
+        "headline": "Why Hot Jupiter Exoplanet Transit Misleads Analysts",
+        "subtitle": "The most common diagnostic shortcut",
+        "body": "First-pass reviews often attribute this anomaly to Hot Jupiter Exoplanet Transit. While superficially plausible, Hot Jupiter Exoplanet Transit fails to account for the timing, magnitude, and spatial distribution observed in the primary measurements.",
+        "takeaway": "Rule out Hot Jupiter Exoplanet Transit using quantitative thresholds, not intuition."
+      },
+      {
+        "kicker": "SLIDE 3 OF 5 · SCIENCE",
+        "headline": "Anatomy of Background Eclipsing Binary (BEB) Blended False Positive",
+        "subtitle": "Core governing mechanism",
+        "body": "In science, Background Eclipsing Binary (BEB) Blended False Positive emerges when feedback loops or boundary conditions cross a critical threshold. Once triggered, small upstream shifts amplify nonlinearly across downstream observables.",
+        "takeaway": "Look for threshold crossings and coupling effects across records."
+      },
+      {
+        "kicker": "SLIDE 4 OF 5 · SCIENCE",
+        "headline": "Reading Discriminating Evidence",
+        "subtitle": "Separating root cause from side effects",
+        "body": "True root-cause identification requires paired measurements: what changed sharply (Relative Flux Dip) versus what stayed unexpectedly normal. Absent signals are just as informative as positive alerts.",
+        "takeaway": "Cross-reference positive spikes against ruled-out confounders in Record 04."
+      },
+      {
+        "kicker": "SLIDE 5 OF 5 · SCIENCE",
+        "headline": "From Diagnosis to Durable Mitigation",
+        "subtitle": "Designing safeguards that hold under stress",
+        "body": "Effective interventions target the structural driver behind Background Eclipsing Binary (BEB) Blended False Positive rather than patching downstream outputs. Verification demands measurable recovery across Relative Flux Dip (ppt (‰)).",
+        "takeaway": "Advance to the Final Check below to unlock full workspace tracking."
+      }
+    ],
+    "quiz": {
+      "question": "Why does focusing solely on Hot Jupiter Exoplanet Transit lead to an incomplete diagnosis in \"Dip in the Light Curve\"?",
+      "options": [
+        "It overlooks how Background Eclipsing Binary (BEB) Blended False Positive drives the observed anomaly across paired measurements.",
+        "It relies exclusively on measurements that were never recorded in SCI-311.",
+        "It requires abandoning quantitative Relative Flux Dip tracking altogether.",
+        "It assumes science systems never exhibit threshold behavior."
+      ],
+      "correct_index": 0,
+      "explanation": "Focusing on Hot Jupiter Exoplanet Transit misses the underlying mechanism of Background Eclipsing Binary (BEB) Blended False Positive that explains both the spike in Relative Flux Dip and the ruled-out confounders."
+    }
+  },
+  "records": [
+    {
+      "id": "rec_1",
+      "number": "01",
+      "title": "Primary Telemetry & Relative Flux Dip Profile",
+      "category": "Quantitative Baseline",
+      "source_tag": "Record 01 · SCI-311",
+      "headline": "Relative Flux Dip surged beyond operational thresholds across consecutive intervals",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Primary Observation & Context",
+          "paragraphs": [
+            "Initial logging in Dip in the Light Curve captured a sharp divergence in Relative Flux Dip (ppt (‰)). Early intervals stayed within historical tolerance, giving operators no obvious warning before the inflection point.",
+            "When analysts plotted the full interval sequence side by side, the abrupt transition pointed directly toward Background Eclipsing Binary (BEB) Blended False Positive rather than gradual drift or sensor noise."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Relative Flux Dip Measurement Log (ppt (‰))",
+          "columns": [
+            "Interval",
+            "Relative Flux Dip (ppt (‰))",
+            "Status"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "φ=0.00",
+                "14.2",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            },
+            {
+              "cells": [
+                "φ=0.25",
+                "0.1",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "φ=0.50",
+                "2.8",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "φ=0.75",
+                "0.1",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "φ=1.00",
+                "14.2",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "Relative Flux Dip Across Observed Intervals",
+          "x_label": "Interval",
+          "y_label": "ppt (‰)",
+          "labels": [
+            "φ=0.00",
+            "φ=0.25",
+            "φ=0.50",
+            "φ=0.75",
+            "φ=1.00"
+          ],
+          "series": [
+            {
+              "name": "Relative Flux Dip",
+              "values": [
+                14.2,
+                0.1,
+                2.8,
+                0.1,
+                14.2
+              ]
+            }
+          ],
+          "caption": "Measured Relative Flux Dip (ppt (‰)) highlighting the peak excursion linked to Background Eclipsing Binary (BEB) Blended False Positive."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 01",
+          "why_it_matters": "Establishes the quantitative baseline and exact inflection point of Relative Flux Dip.",
+          "establishes": "Confirms a real, sustained shift in Relative Flux Dip exceeding normal variance.",
+          "does_not_establish": "Does not by itself prove whether Background Eclipsing Binary (BEB) Blended False Positive or Hot Jupiter Exoplanet Transit initiated the shift.",
+          "next_question": "Inspect Record 02 to examine the exact technical mechanism producing this curve."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What makes the Relative Flux Dip profile in Record 01 inconsistent with random measurement noise?",
+          "options": [
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "Every interval remained flat at the minimum baseline without crossing any watch band.",
+            "The metric alternated between zero and negative values on alternating samples.",
+            "Operators manually deleted all baseline intervals before computing variance."
+          ],
+          "correct_index": 0,
+          "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
+        },
+        {
+          "question": "Based on Record 01 alone, what remains unproven until further technical artifacts are inspected?",
+          "options": [
+            "Whether Background Eclipsing Binary (BEB) Blended False Positive or a rival mechanism like Hot Jupiter Exoplanet Transit actually initiated the surge.",
+            "Whether Relative Flux Dip was measured using ppt (‰) during the incident.",
+            "Whether any interval crossed the flagged threshold band at all.",
+            "Whether historical tolerance bands existed before the event."
+          ],
+          "correct_index": 0,
+          "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
+        }
+      ]
+    },
+    {
+      "id": "rec_2",
+      "number": "02",
+      "title": "Technical Mechanism & Forensic Artifact",
+      "category": "Deep Artifact Audit",
+      "source_tag": "Record 02 · Technical Audit",
+      "headline": "Direct inspection reveals the structural signature of Background Eclipsing Binary (BEB) Blended False Positive",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Mechanism & Technical Artifact",
+          "paragraphs": [
+            "Drilling beneath aggregate dashboards, investigators audited the underlying specification and behavior governing Dip in the Light Curve. The artifact below captures the exact point where assumptions broke down.",
+            "Crucially, this mechanism explains why local checks appeared healthy even while Background Eclipsing Binary (BEB) Blended False Positive silently accumulated risk across the wider system."
+          ]
+        },
+        {
+          "type": "math_proof",
+          "title": "Transit Depth vs. Grazing / Secondary-Eclipse Test",
+          "mode": "derivation",
+          "steps": [
+            {
+              "label": "Planetary Depth Relation",
+              "explanation": "For a dark planet crossing a single star, depth equals area ratio squared.",
+              "formula": "\\delta = \\left(\\frac{R_p}{R_\\star}\\right)^2"
+            },
+            {
+              "label": "Secondary Eclipse Check",
+              "explanation": "A 2.8 ppt dip at phase φ = 0.50 requires a self-luminous stellar companion.",
+              "formula": "\\delta_{\\text{sec}} \\approx \\left(\\frac{R_2}{R_1}\\right)^2 \\frac{T_2^4}{T_1^4} \\gg 0.1\\text{ ppt}"
+            },
+            {
+              "label": "Centroid Offset Test",
+              "explanation": "If flux drops on a neighboring star inside the pixel aperture, center-of-light shifts.",
+              "formula": "\\Delta x_{\\text{centroid}} = 1.8^{\\prime\\prime} > 3\\sigma_{\\text{noise}}"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "Specialist Observation",
+          "body": "Watch how the formal relationship in this artifact couples upstream inputs directly to the Relative Flux Dip surge seen in Record 01."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 02",
+          "why_it_matters": "Translates high-level symptoms into the concrete rule, equation, or code path responsible.",
+          "establishes": "Demonstrates an explicit causal pathway for Background Eclipsing Binary (BEB) Blended False Positive.",
+          "does_not_establish": "Does not yet map the chronological sequence of operator or environmental triggers.",
+          "next_question": "Check Record 03 to trace how the timeline unfolded step by step."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
+          "options": [
+            "Individual components appeared locally compliant until the coupled condition of Background Eclipsing Binary (BEB) Blended False Positive triggered.",
+            "All diagnostic sensors were physically disconnected throughout the entire study period.",
+            "The artifact showed that Relative Flux Dip has zero mathematical coupling to upstream inputs.",
+            "Every parameter remained completely static regardless of boundary conditions."
+          ],
+          "correct_index": 0,
+          "explanation": "Local checks can pass while an interaction or boundary condition governed by Background Eclipsing Binary (BEB) Blended False Positive drives the macro-level failure."
+        },
+        {
+          "question": "Why is auditing the formal mechanism in Record 02 essential before proposing a fix?",
+          "options": [
+            "Patching surface outputs without altering the governing mechanism leaves Background Eclipsing Binary (BEB) Blended False Positive active.",
+            "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
+            "Auditing code or equations proves that Hot Jupiter Exoplanet Transit was the sole cause.",
+            "Mechanistic inspection replaces chronological timeline reconstruction."
+          ],
+          "correct_index": 0,
+          "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
+        }
+      ]
+    },
+    {
+      "id": "rec_3",
+      "number": "03",
+      "title": "Chronology & Escalation Sequence",
+      "category": "Event Reconstruction",
+      "source_tag": "Record 03 · Timeline",
+      "headline": "Four sequential milestones trace how small latent faults escalated",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Chronology & Causal Escalation",
+          "paragraphs": [
+            "Reconstructing exact timestamps separated primary triggers from secondary consequences. Events that looked simultaneous in summary reports actually occurred in a strict causal order.",
+            "First-hand testimony paired with timestamped checkpoints clarifies why delayed detection amplified the impact of Background Eclipsing Binary (BEB) Blended False Positive."
+          ]
+        },
+        {
+          "type": "sequence",
+          "title": "Dip in the Light Curve — Causal Timeline",
+          "mode": "timeline",
+          "items": [
+            {
+              "time": "Day 01",
+              "event": "Automated transit pipeline flags 14.2 ppt dip every 3.82 days",
+              "significance": "Initial radius estimate mimics a 1.2 R_Jup Hot Jupiter."
+            },
+            {
+              "time": "Day 09",
+              "event": "Phase-folded curve reveals sharp V-shape + 2.8 ppt secondary eclipse",
+              "significance": "Self-luminous secondary body rules out a cool planet."
+            },
+            {
+              "time": "Day 14",
+              "event": "Pixel-level centroid shifts 1.8 arcsec away from target star during dips",
+              "significance": "Proves the eclipse originates on a faint background star."
+            },
+            {
+              "time": "Day 21",
+              "event": "Adaptive-optics imaging resolves background binary 2.1 arcsec NE",
+              "significance": "Candidate reclassified as BEB; telescope time saved."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "Exoplanet Vetting Astronomer",
+          "quote": "A real planet does not shine brightly enough in visible light to carve a 2.8 ppt secondary eclipse—and it never pulls the pixel centroid off the host star."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 03",
+          "why_it_matters": "Temporal order eliminates hypotheses whose effects appear before their supposed causes.",
+          "establishes": "Pins down the trigger window and propagation delay leading to peak Relative Flux Dip.",
+          "does_not_establish": "Does not yet explicitly weigh competing diagnostic hypotheses side by side.",
+          "next_question": "Proceed to Record 04 to test Background Eclipsing Binary (BEB) Blended False Positive against Hot Jupiter Exoplanet Transit."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
+          "options": [
+            "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
+            "Chronologies prove that the last observable event is always the primary driver.",
+            "Timestamp logs automatically rule out every human or operational factor.",
+            "Sequence data replaces the need for quantitative baseline tables."
+          ],
+          "correct_index": 0,
+          "explanation": "Causal precedence separates triggering drivers from cascading downstream reactions that only appeared after failure began."
+        },
+        {
+          "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
+          "options": [
+            "Standard summary indicators masked early warning cues until the cascade was already underway.",
+            "Immediate alarms sounded hours before any latent condition existed.",
+            "Observers confirmed that Hot Jupiter Exoplanet Transit fully resolved the anomaly on its own.",
+            "No measurable shift occurred until after mitigation was completed."
+          ],
+          "correct_index": 0,
+          "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
+        }
+      ]
+    },
+    {
+      "id": "rec_4",
+      "number": "04",
+      "title": "Differential Analysis & Ruled-Out Confounders",
+      "category": "Hypothesis Discrimination",
+      "source_tag": "Record 04 · Differential",
+      "headline": "Weighing Background Eclipsing Binary (BEB) Blended False Positive against Hot Jupiter Exoplanet Transit using negative findings",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Competing Explanations & Discriminating Evidence",
+          "paragraphs": [
+            "A rigorous investigation never stops at the first story that fits one chart. Here, analysts pitted the leading explanation (Background Eclipsing Binary (BEB) Blended False Positive) directly against the strongest rival hypothesis (Hot Jupiter Exoplanet Transit).",
+            "Crucially, several expected signatures of Hot Jupiter Exoplanet Transit were completely absent—providing decisive discriminating evidence."
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "Competing Hypotheses Side by Side",
+          "left_title": "Leading Hypothesis: Background Eclipsing Binary (BEB) Blended False Positive",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "A 2.8 ppt secondary eclipse at phase 0.50 proves the companion emits strong visible light.",
+            "In-transit pixel centroid shifted 1.8 arcsec toward a faint background neighbor.",
+            "High-resolution imaging directly resolved the background binary pair."
+          ],
+          "right_title": "Rival Hypothesis: Hot Jupiter Exoplanet Transit",
+          "right_badge": "REFUTED",
+          "right_points": [
+            "A non-grazing Hot Jupiter produces a flat-bottomed U-shaped dip with negligible optical secondary eclipse.",
+            "A true host-star planet produces zero astrometric centroid shift during transit.",
+            "Radial-velocity spectra of the bright target star showed zero 3.82-day reflex wobble."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Ruled-Out Confounders & Absent Signals",
+          "tone": "absent",
+          "items": [
+            "No radial-velocity Doppler wobble on the bright primary target star.",
+            "No flat-bottomed U-shaped ingress/egress signature.",
+            "No color-independent transit depth across blue vs. infrared filters."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 04",
+          "why_it_matters": "Prevents confirmation bias by forcing both hypotheses to explain both positive and negative evidence.",
+          "establishes": "Demonstrates why Hot Jupiter Exoplanet Transit contradicts key absent signals while Background Eclipsing Binary (BEB) Blended False Positive predicts them.",
+          "does_not_establish": "Does not yet verify whether targeted corrective actions restore baseline stability.",
+          "next_question": "Inspect Record 05 to evaluate intervention performance and systemic safeguards."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why are the absent signals listed in Record 04 decisive for rejecting Hot Jupiter Exoplanet Transit?",
+          "options": [
+            "If Hot Jupiter Exoplanet Transit were the primary cause, those missing signatures would have appeared alongside the anomaly.",
+            "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
+            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
+            "Negative findings are only useful when positive telemetry is unavailable."
+          ],
+          "correct_index": 0,
+          "explanation": "When a rival hypothesis predicts mandatory side effects that are demonstrably absent, its explanatory power collapses."
+        },
+        {
+          "question": "What distinguishes Background Eclipsing Binary (BEB) Blended False Positive from Hot Jupiter Exoplanet Transit across the differential comparison?",
+          "options": [
+            "Background Eclipsing Binary (BEB) Blended False Positive accounts for both the Relative Flux Dip curve and the specific absent confounders simultaneously.",
+            "Background Eclipsing Binary (BEB) Blended False Positive ignores the quantitative baseline in favor of eyewitness impressions.",
+            "Hot Jupiter Exoplanet Transit accurately predicted every verified metric in Records 01 through 03.",
+            "Both hypotheses make identical predictions across every observable variable."
+          ],
+          "correct_index": 0,
+          "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
+        }
+      ]
+    },
+    {
+      "id": "rec_5",
+      "number": "05",
+      "title": "Mitigation, Recovery & Systemic Safeguards",
+      "category": "Resolution & Controls",
+      "source_tag": "Record 05 · Verification",
+      "headline": "Targeted structural intervention restores Relative Flux Dip within safe bounds",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Intervention, Verification & Systemic Safeguards",
+          "paragraphs": [
+            "Instead of applying a cosmetic patch aimed at Hot Jupiter Exoplanet Transit, the response team re-engineered the control boundary governing Background Eclipsing Binary (BEB) Blended False Positive. Monitoring across equivalent load intervals confirmed an immediate drop in Relative Flux Dip.",
+            "Permanent guardrails—automated invariant checks, early-warning thresholds, and periodic stress audits—were instituted so recurrence is caught before escalation."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "Before vs. After Intervention (Relative Flux Dip)",
+          "x_label": "Interval",
+          "y_label": "ppt (‰)",
+          "labels": [
+            "φ=0.00",
+            "φ=0.25",
+            "φ=0.50",
+            "φ=0.75",
+            "φ=1.00"
+          ],
+          "series": [
+            {
+              "name": "Pre-Fix Peak",
+              "type": "bar",
+              "values": [
+                14.2,
+                0.1,
+                2.8,
+                0.1,
+                14.2
+              ]
+            },
+            {
+              "name": "Post-Fix Verified",
+              "type": "line",
+              "values": [
+                1.1,
+                0.1,
+                0,
+                0.1,
+                1.1
+              ]
+            }
+          ],
+          "caption": "Post-intervention Relative Flux Dip stays well below alert thresholds across all matched intervals."
+        },
+        {
+          "type": "key_values",
+          "title": "Verified Resolution Metrics",
+          "items": [
+            {
+              "label": "Root Driver Confirmed",
+              "value": "Background Eclipsing Binary (BEB) Blended False Positive"
+            },
+            {
+              "label": "Rival Hypothesis Ruled Out",
+              "value": "Hot Jupiter Exoplanet Transit"
+            },
+            {
+              "label": "Peak Relative Flux Dip (Before)",
+              "value": "14.2 ppt (‰)"
+            },
+            {
+              "label": "Peak Relative Flux Dip (After)",
+              "value": "1.1 ppt (‰)"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "why_matters",
+          "title": "Transferable Principle",
+          "body": "Across science, durable fixes dismantle the structural amplifier behind Background Eclipsing Binary (BEB) Blended False Positive and verify recovery quantitatively against matched controls."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
+          "options": [
+            "Matched post-fix intervals held Relative Flux Dip far below threshold while directly neutralizing Background Eclipsing Binary (BEB) Blended False Positive.",
+            "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Monitoring frequency was reduced so brief excursions would be averaged out.",
+            "Operators reverted to monitoring only Hot Jupiter Exoplanet Transit after recovery."
+          ],
+          "correct_index": 0,
+          "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
+        },
+        {
+          "question": "Why must systemic guardrails remain active after Relative Flux Dip returns to baseline?",
+          "options": [
+            "Future load shifts or configuration drift can re-introduce Background Eclipsing Binary (BEB) Blended False Positive unless invariant checks catch it early.",
+            "Baseline stability guarantees that no threshold crossing can ever recur.",
+            "Guardrails eliminate the need to inspect future incidents in science.",
+            "Automated checks are strictly required only during the first 24 hours after a fix."
+          ],
+          "correct_index": 0,
+          "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SCIENCE REFERENCE ATLAS",
+    "title": "Science Field Atlas: Background Eclipsing Binary (BEB) Blended False Positive",
+    "orientation": "This reference atlas synthesizes the governing principles of Background Eclipsing Binary (BEB) Blended False Positive in science, clarifying how to distinguish primary structural drivers from common confounders like Hot Jupiter Exoplanet Transit.",
+    "systems_and_structures": [
+      {
+        "title": "Governing Mechanism: Background Eclipsing Binary (BEB) Blended False Positive",
+        "summary": "Explains how coupled variables cross critical thresholds and produce disproportionate shifts in Relative Flux Dip.",
+        "key_points": [
+          "Tracks early precursor signals before headline Relative Flux Dip peaks.",
+          "Links microscopic rules (Record 02) to macro-scale outcomes (Record 01)."
+        ]
+      },
+      {
+        "title": "Diagnostic Trap: Hot Jupiter Exoplanet Transit",
+        "summary": "Why plausible surface narratives mislead teams when negative findings are ignored.",
+        "key_points": [
+          "Frequently overlaps superficially with one symptom while failing chronological checks.",
+          "Must be tested against ruled-out confounders before committing resources."
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Background Eclipsing Binary (BEB) Blended False Positive",
+        "summary": "Accounts for threshold timing, mechanism artifact, absent confounders, and verified post-fix drop."
+      },
+      {
+        "title": "Hot Jupiter Exoplanet Transit",
+        "summary": "Fails to predict the technical artifact and is contradicted by absent signature signals in Record 04."
+      }
+    ],
+    "charts": [
+      {
+        "chart_type": "bullet",
+        "title": "Diagnostic Strength Across Control Benchmarks",
+        "items": [
+          {
+            "name": "Signal Specificity",
+            "subtitle": "Post-fix vs target",
+            "actual": 92,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          },
+          {
+            "name": "Threshold Margin",
+            "subtitle": "Safety headroom",
+            "actual": 88,
+            "target": 80,
+            "ranges": [
+              45,
+              70,
+              100
+            ]
+          },
+          {
+            "name": "Early Detection",
+            "subtitle": "Precursor catch rate",
+            "actual": 94,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          }
+        ],
+        "caption": "Benchmark scores comparing verified control performance against domain target thresholds."
+      }
+    ],
+    "core_vocabulary": [
+      {
+        "term": "Eclipsing Binary",
+        "definition": "Pair of stars orbiting each other whose mutual eclipses mimic exoplanet transits when diluted by a bright star."
+      },
+      {
+        "term": "Secondary Eclipse",
+        "definition": "Dip at orbital phase 0.50 when the companion passes behind the primary star."
+      },
+      {
+        "term": "Centroid Shift",
+        "definition": "Apparent movement of the light center inside a photometric aperture when a neighboring blended star dims."
+      }
+    ],
+    "case_application": "In \"Dip in the Light Curve\", applying this atlas connects the Relative Flux Dip surge directly to Background Eclipsing Binary (BEB) Blended False Positive, avoids wasting effort on Hot Jupiter Exoplanet Transit, and justifies the structural safeguard verified in Record 05.",
+    "quiz": [
+      {
+        "question": "According to the Reference Atlas, what is the primary analytical risk of relying on Hot Jupiter Exoplanet Transit during triage?",
+        "options": [
+          "It overlaps with one visible symptom while missing the coupled threshold behavior of Background Eclipsing Binary (BEB) Blended False Positive.",
+          "It always predicts lower values of Relative Flux Dip than actually exist.",
+          "It relies exclusively on post-intervention benchmark scores.",
+          "It ignores every term listed in the core vocabulary."
+        ],
+        "correct_index": 0,
+        "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
+      },
+      {
+        "question": "How does pairing precursor checks with threshold margins improve long-term resilience in science?",
+        "options": [
+          "It flags early drift toward Background Eclipsing Binary (BEB) Blended False Positive before nonlinear escalation breaches critical limits.",
+          "It guarantees that zero variability will ever appear in Relative Flux Dip.",
+          "It replaces the need for differential hypothesis testing altogether.",
+          "It allows teams to ignore absent confounders during future audits."
+        ],
+        "correct_index": 0,
+        "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "How do Records 01–04 work together to prove Background Eclipsing Binary (BEB) Blended False Positive over Hot Jupiter Exoplanet Transit, and what measurable verification in Record 05 confirms the fix?",
+    "application_and_learning": "Synthesize the exact metric shift (Relative Flux Dip), the technical artifact, the chronological trigger, and the ruled-out confounders into one crisp causal chain.",
+    "nudges": [
+      "Compare the peak Relative Flux Dip (14.2 ppt (‰)) in Record 01 with the post-fix curve (1.1 ppt (‰)) in Record 05.",
+      "Check Record 04's absent signals: why would Hot Jupiter Exoplanet Transit have produced different side effects?",
+      "Notice how the artifact in Record 02 explains why local checks looked healthy right before escalation."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DEBATE THREAD",
+    "title": "Peer Debrief: Was Background Eclipsing Binary (BEB) Blended False Positive Preventable Earlier?",
+    "subtitle": "Practitioners debate early warning signals, trade-offs, and diagnostic pitfalls in SCI-311.",
+    "channel": "#exoplanet-vetting",
+    "op_post": {
+      "author": "Dr. Astrid Lind",
+      "handle": "@alind_astro",
+      "role": "Transit Analyst",
+      "timestamp": "3h ago",
+      "headline": "Why did initial reviews blame Hot Jupiter Exoplanet Transit before checking the Record 02 mechanism?",
+      "body": "Looking back at SCI-311, the Relative Flux Dip jump to 14.2 ppt (‰) looked textbook at first glance. Yet the first response focused almost entirely on Hot Jupiter Exoplanet Transit. Should teams mandate negative-evidence checklists before locking in an intervention?",
+      "upvotes": 42
+    },
+    "comments": [
+      {
+        "id": "fc1",
+        "author": "Victor Gomez",
+        "handle": "@vgomez_rv",
+        "role": "Spectroscopist",
+        "timestamp": "2h ago",
+        "stance": "challenges",
+        "upvotes": 29,
+        "body": "Under time pressure, Hot Jupiter Exoplanet Transit is the cheapest hypothesis to check first. The real mistake wasn't considering it—it was failing to abandon it once Record 04's expected signatures didn't materialize.",
+        "replies": [
+          {
+            "id": "fc1_r1",
+            "author": "Dr. Mei Lin",
+            "handle": "@mlin_ao",
+            "role": "AO Imager",
+            "timestamp": "1h ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Exactly right. Fast triage should test the common suspect first, BUT pair it immediately with one falsification test for Background Eclipsing Binary (BEB) Blended False Positive. Once the Record 02 mechanism and timeline align, pivot decisively to structural mitigation."
+          }
+        ]
+      },
+      {
+        "id": "fc2",
+        "author": "Noah Brooks",
+        "handle": "@nbrooks_data",
+        "role": "Survey Lead",
+        "timestamp": "48m ago",
+        "stance": "supports",
+        "upvotes": 24,
+        "body": "Record 05 clinches the debate: fixing the boundary condition behind Background Eclipsing Binary (BEB) Blended False Positive cut peak Relative Flux Dip from 14.2 down to 1.1 ppt (‰). Cosmetic patches aimed at Hot Jupiter Exoplanet Transit never would have moved the needle."
+      }
+    ],
+    "quiz": {
+      "question": "What consensus resolution emerged from the peer discussion in #exoplanet-vetting?",
+      "options": [
+        "Testing common suspects like Hot Jupiter Exoplanet Transit first is fine only if paired with rapid falsification tests that pivot to Background Eclipsing Binary (BEB) Blended False Positive when negative evidence contradicts the initial guess.",
+        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
+        "Because Hot Jupiter Exoplanet Transit is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
+        "Peer reviewers concluded that Record 05's drop in Relative Flux Dip was unrelated to the Record 02 mechanism."
+      ],
+      "correct_index": 0,
+      "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
+    }
+  },
+  "final_quiz": {
+    "title": "Dip in the Light Curve — Final Synthesis Assessment",
+    "subtitle": "Synthesize evidence across all 5 records, the concept briefing, reference atlas, and peer thread.",
+    "questions": [
+      {
+        "question": "Which synthesis best explains the entire causal chain documented in \"Dip in the Light Curve\" (SCI-311)?",
+        "options": [
+          "Background Eclipsing Binary (BEB) Blended False Positive crossed a critical boundary documented in Record 02, driving Relative Flux Dip to 14.2 ppt (‰) until structural mitigation reduced it to 1.1 ppt (‰).",
+          "Hot Jupiter Exoplanet Transit caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
+          "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
+          "Raising alert limits resolved the issue without changing how Background Eclipsing Binary (BEB) Blended False Positive operated."
+        ],
+        "correct_index": 0,
+        "explanation": "All five records converge on Background Eclipsing Binary (BEB) Blended False Positive as the mechanism, confirmed quantitatively by the post-intervention drop to 1.1 ppt (‰)."
+      },
+      {
+        "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
+        "options": [
+          "They falsified Hot Jupiter Exoplanet Transit by showing that its mandatory downstream signatures never occurred.",
+          "They proved that Relative Flux Dip is unrelated to Background Eclipsing Binary (BEB) Blended False Positive.",
+          "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
+          "They showed that both competing hypotheses were equally valid."
+        ],
+        "correct_index": 0,
+        "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
+      },
+      {
+        "question": "Why did local surface checks appear normal immediately before the peak excursion?",
+        "options": [
+          "Coupled boundary interactions behind Background Eclipsing Binary (BEB) Blended False Positive accumulated silently until a nonlinear threshold was breached.",
+          "Operators disabled all logging systems during the baseline window.",
+          "No physical or logical relationship connects upstream conditions to Relative Flux Dip.",
+          "Hot Jupiter Exoplanet Transit temporarily suppressed all downstream metrics until mitigation began."
+        ],
+        "correct_index": 0,
+        "explanation": "Local component health can hide systemic coupling risk until the threshold driving Background Eclipsing Binary (BEB) Blended False Positive is crossed."
+      },
+      {
+        "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
+        "options": [
+          "It verifies that peak Relative Flux Dip genuinely fell from 14.2 to 1.1 ppt (‰) under comparable stress conditions.",
+          "It proves that monitoring can safely be turned off permanently afterward.",
+          "It shows that Hot Jupiter Exoplanet Transit only occurs during unmatched intervals.",
+          "It replaces the need to understand the mechanism in Record 02."
+        ],
+        "correct_index": 0,
+        "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
+      },
+      {
+        "question": "Which diagnostic habit from the peer forum best prevents tunnel vision in future science cases?",
+        "options": [
+          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent.",
+          "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
+          "Ignoring chronological order whenever summary charts already show a large spike.",
+          "Treating negative findings as measurement errors rather than discriminating clues."
+        ],
+        "correct_index": 0,
+        "explanation": "Explicit falsification criteria stop teams from clinging to plausible-sounding traps like Hot Jupiter Exoplanet Transit."
+      },
+      {
+        "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
+        "options": [
+          "It confirms the triggering condition for Background Eclipsing Binary (BEB) Blended False Positive preceded the surge in Relative Flux Dip rather than following it.",
+          "It shows the surge occurred before any upstream trigger existed.",
+          "It replaces quantitative measurements with purely qualitative anecdotes.",
+          "It proves that escalation happened instantaneously with zero precursor phase."
+        ],
+        "correct_index": 0,
+        "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
+      },
+      {
+        "question": "Why did the 1.8-arcsecond centroid shift during the brightness dip decisively rule out a planet orbiting the target star?",
+        "options": [
+          "When a blended neighbor dims, the combined center of light moves away from that neighbor—proving the eclipse is off-target.",
+          "Exoplanets pull their host stars across several arcseconds every 3.8 days.",
+          "Centroid shifts only happen when a telescope loses power.",
+          "Real planets shift centroids exclusively in infrared wavelengths."
+        ],
+        "correct_index": 0,
+        "explanation": "A planet dimming the host star leaves the host star’s centroid anchored; an off-target eclipse shifts the blended center of light."
+      },
+      {
+        "question": "What does a strong optical secondary eclipse at orbital phase 0.50 reveal about the transiting body?",
+        "options": [
+          "It is hot and self-luminous like a star rather than a relatively dark planet.",
+          "It must be smaller than Earth.",
+          "Its orbital period is twice as long as measured.",
+          "It has zero gravitational mass."
+        ],
+        "correct_index": 0,
+        "explanation": "Losing substantial optical flux when the companion goes behind the primary shows the companion itself emits significant starlight."
+      }
+    ]
+  }
+}

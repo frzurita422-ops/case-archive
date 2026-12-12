@@ -1,0 +1,861 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MATH INVESTIGATION",
+    "domain": "Math",
+    "subject_type": "Digital Signal Processing",
+    "rotation_label": "Math Dossier",
+    "case_code": "MTH-214",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "MATH CASE FILE · MTH-214",
+    "title": "Phantom Frequencies at 400 Hz",
+    "subtitle": "Decoding Nyquist-Shannon spectral aliasing inside a rotating-turbine vibration sensor",
+    "vignette": "A turbine monitor sampling at 1,000 Hz flashed an urgent bearing-fault alarm at 400 Hz—even though physical teardown revealed pristine bearings and an untouched 1,400 Hz gear mesh.",
+    "objective": "Derive folded alias frequencies using the Nyquist criterion and verify analog anti-aliasing low-pass filtering.",
+    "why_this_matters": "Once high-frequency energy folds below the Nyquist limit during sampling, no digital filter afterward can tell the ghost apart from a real signal.",
+    "tags": [
+      "Math",
+      "Fourier",
+      "Signal Processing",
+      "Nyquist"
+    ],
+    "plate_title": "DIGITAL FILTERS CANNOT UN-ALIAS",
+    "plate_subtitle": "Frequencies above f_s / 2 fold irreversibly into lower bands",
+    "plate_caption": "Five-slide conceptual briefing for Phantom Frequencies at 400 Hz."
+  },
+  "clipboard": {
+    "header": "MATH SUMMARY CLIPBOARD",
+    "subheader": "Key operational parameters for MTH-214",
+    "rows": [
+      {
+        "label": "Sampling Rate (f_s)",
+        "value": "1,000 Hz (Nyquist = 500 Hz)"
+      },
+      {
+        "label": "Observed FFT Peak",
+        "value": "400 Hz (Bearing Fault Band!)"
+      },
+      {
+        "label": "True Gear Mesh Tone",
+        "value": "1,400 Hz (normal gearbox hum)"
+      },
+      {
+        "label": "Analog Pre-Filter",
+        "value": "Bypassed (jumper left open)"
+      }
+    ],
+    "footer_note": "Inspect every baseline value before interpreting anomaly charts in Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "DIGITAL FILTERS CANNOT UN-ALIAS",
+    "slides": [
+      {
+        "kicker": "SLIDE 1 OF 5 · MATH",
+        "headline": "DIGITAL FILTERS CANNOT UN-ALIAS",
+        "subtitle": "Frequencies above f_s / 2 fold irreversibly into lower bands",
+        "body": "A turbine monitor sampling at 1,000 Hz flashed an urgent bearing-fault alarm at 400 Hz—even though physical teardown revealed pristine bearings and an untouched 1,400 Hz gear mesh. Rather than treating the headline symptom in isolation, investigators must trace how Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) interacts with system boundaries.",
+        "takeaway": "Primary lens: distinguish Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) from surface-level noise."
+      },
+      {
+        "kicker": "SLIDE 2 OF 5 · MATH",
+        "headline": "Why Mechanical Bearing Race Spalling at 400 Hz Misleads Analysts",
+        "subtitle": "The most common diagnostic shortcut",
+        "body": "First-pass reviews often attribute this anomaly to Mechanical Bearing Race Spalling at 400 Hz. While superficially plausible, Mechanical Bearing Race Spalling at 400 Hz fails to account for the timing, magnitude, and spatial distribution observed in the primary measurements.",
+        "takeaway": "Rule out Mechanical Bearing Race Spalling at 400 Hz using quantitative thresholds, not intuition."
+      },
+      {
+        "kicker": "SLIDE 3 OF 5 · MATH",
+        "headline": "Anatomy of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+        "subtitle": "Core governing mechanism",
+        "body": "In math, Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) emerges when feedback loops or boundary conditions cross a critical threshold. Once triggered, small upstream shifts amplify nonlinearly across downstream observables.",
+        "takeaway": "Look for threshold crossings and coupling effects across records."
+      },
+      {
+        "kicker": "SLIDE 4 OF 5 · MATH",
+        "headline": "Reading Discriminating Evidence",
+        "subtitle": "Separating root cause from side effects",
+        "body": "True root-cause identification requires paired measurements: what changed sharply (400 Hz FFT Energy) versus what stayed unexpectedly normal. Absent signals are just as informative as positive alerts.",
+        "takeaway": "Cross-reference positive spikes against ruled-out confounders in Record 04."
+      },
+      {
+        "kicker": "SLIDE 5 OF 5 · MATH",
+        "headline": "From Diagnosis to Durable Mitigation",
+        "subtitle": "Designing safeguards that hold under stress",
+        "body": "Effective interventions target the structural driver behind Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) rather than patching downstream outputs. Verification demands measurable recovery across 400 Hz FFT Energy (dB rel).",
+        "takeaway": "Advance to the Final Check below to unlock full workspace tracking."
+      }
+    ],
+    "quiz": {
+      "question": "Why does focusing solely on Mechanical Bearing Race Spalling at 400 Hz lead to an incomplete diagnosis in \"Phantom Frequencies at 400 Hz\"?",
+      "options": [
+        "It overlooks how Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) drives the observed anomaly across paired measurements.",
+        "It relies exclusively on measurements that were never recorded in MTH-214.",
+        "It requires abandoning quantitative 400 Hz FFT Energy tracking altogether.",
+        "It assumes math systems never exhibit threshold behavior."
+      ],
+      "correct_index": 0,
+      "explanation": "Focusing on Mechanical Bearing Race Spalling at 400 Hz misses the underlying mechanism of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) that explains both the spike in 400 Hz FFT Energy and the ruled-out confounders."
+    }
+  },
+  "records": [
+    {
+      "id": "rec_1",
+      "number": "01",
+      "title": "Primary Telemetry & 400 Hz FFT Energy Profile",
+      "category": "Quantitative Baseline",
+      "source_tag": "Record 01 · MTH-214",
+      "headline": "400 Hz FFT Energy surged beyond operational thresholds across consecutive intervals",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Primary Observation & Context",
+          "paragraphs": [
+            "Initial logging in Phantom Frequencies at 400 Hz captured a sharp divergence in 400 Hz FFT Energy (dB rel). Early intervals stayed within historical tolerance, giving operators no obvious warning before the inflection point.",
+            "When analysts plotted the full interval sequence side by side, the abrupt transition pointed directly toward Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) rather than gradual drift or sensor noise."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "400 Hz FFT Energy Measurement Log (dB rel)",
+          "columns": [
+            "Interval",
+            "400 Hz FFT Energy (dB rel)",
+            "Status"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Idle",
+                "12",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "25% RPM",
+                "18",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "50% RPM",
+                "26",
+                "Within Watch Band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "75% RPM",
+                "48",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            },
+            {
+              "cells": [
+                "100% RPM",
+                "64",
+                "Threshold Exceeded"
+              ],
+              "flagged": true,
+              "flag_label": "ANOMALY"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "400 Hz FFT Energy Across Observed Intervals",
+          "x_label": "Interval",
+          "y_label": "dB rel",
+          "labels": [
+            "Idle",
+            "25% RPM",
+            "50% RPM",
+            "75% RPM",
+            "100% RPM"
+          ],
+          "series": [
+            {
+              "name": "400 Hz FFT Energy",
+              "values": [
+                12,
+                18,
+                26,
+                48,
+                64
+              ]
+            }
+          ],
+          "caption": "Measured 400 Hz FFT Energy (dB rel) highlighting the peak excursion linked to Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 01",
+          "why_it_matters": "Establishes the quantitative baseline and exact inflection point of 400 Hz FFT Energy.",
+          "establishes": "Confirms a real, sustained shift in 400 Hz FFT Energy exceeding normal variance.",
+          "does_not_establish": "Does not by itself prove whether Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) or Mechanical Bearing Race Spalling at 400 Hz initiated the shift.",
+          "next_question": "Inspect Record 02 to examine the exact technical mechanism producing this curve."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What makes the 400 Hz FFT Energy profile in Record 01 inconsistent with random measurement noise?",
+          "options": [
+            "A sustained directional excursion rises sharply across consecutive flagged intervals.",
+            "Every interval remained flat at the minimum baseline without crossing any watch band.",
+            "The metric alternated between zero and negative values on alternating samples.",
+            "Operators manually deleted all baseline intervals before computing variance."
+          ],
+          "correct_index": 0,
+          "explanation": "Random sensor noise fluctuates symmetrically around a mean, whereas Record 01 documents a coherent threshold-crossing surge."
+        },
+        {
+          "question": "Based on Record 01 alone, what remains unproven until further technical artifacts are inspected?",
+          "options": [
+            "Whether Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) or a rival mechanism like Mechanical Bearing Race Spalling at 400 Hz actually initiated the surge.",
+            "Whether 400 Hz FFT Energy was measured using dB rel during the incident.",
+            "Whether any interval crossed the flagged threshold band at all.",
+            "Whether historical tolerance bands existed before the event."
+          ],
+          "correct_index": 0,
+          "explanation": "Telemetry establishes the magnitude and timing of the anomaly, but mechanistic evidence is required to isolate the causal driver."
+        }
+      ]
+    },
+    {
+      "id": "rec_2",
+      "number": "02",
+      "title": "Technical Mechanism & Forensic Artifact",
+      "category": "Deep Artifact Audit",
+      "source_tag": "Record 02 · Technical Audit",
+      "headline": "Direct inspection reveals the structural signature of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Mechanism & Technical Artifact",
+          "paragraphs": [
+            "Drilling beneath aggregate dashboards, investigators audited the underlying specification and behavior governing Phantom Frequencies at 400 Hz. The artifact below captures the exact point where assumptions broke down.",
+            "Crucially, this mechanism explains why local checks appeared healthy even while Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) silently accumulated risk across the wider system."
+          ]
+        },
+        {
+          "type": "math_proof",
+          "title": "Nyquist Aliasing Fold Formula",
+          "mode": "derivation",
+          "steps": [
+            {
+              "label": "Nyquist Limit",
+              "explanation": "Maximum unaliased frequency is half the sampling rate f_s.",
+              "formula": "f_N = \\frac{f_s}{2} = \\frac{1000\\text{ Hz}}{2} = 500\\text{ Hz}"
+            },
+            {
+              "label": "Folded Alias Frequency",
+              "explanation": "A 1,400 Hz sinusoid sampled at 1,000 Hz folds to |f - k·f_s|.",
+              "formula": "f_{\\text{alias}} = |1400 - 1 \\cdot 1000| = 400\\text{ Hz}"
+            },
+            {
+              "label": "Anti-Aliasing Condition",
+              "explanation": "Either raise f_s > 2·f_max (>2800 Hz) or attenuate >450 Hz BEFORE the ADC.",
+              "formula": "f_s > 2 f_{\\max} \\quad \\text{or} \\quad H_{\\text{analog}}(f) \\ll 1 \\;\\forall f \\ge f_N"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "Specialist Observation",
+          "body": "Watch how the formal relationship in this artifact couples upstream inputs directly to the 400 Hz FFT Energy surge seen in Record 01."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 02",
+          "why_it_matters": "Translates high-level symptoms into the concrete rule, equation, or code path responsible.",
+          "establishes": "Demonstrates an explicit causal pathway for Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz).",
+          "does_not_establish": "Does not yet map the chronological sequence of operator or environmental triggers.",
+          "next_question": "Check Record 03 to trace how the timeline unfolded step by step."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does the technical artifact in Record 02 explain why early surface checks missed the hazard?",
+          "options": [
+            "Individual components appeared locally compliant until the coupled condition of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) triggered.",
+            "All diagnostic sensors were physically disconnected throughout the entire study period.",
+            "The artifact showed that 400 Hz FFT Energy has zero mathematical coupling to upstream inputs.",
+            "Every parameter remained completely static regardless of boundary conditions."
+          ],
+          "correct_index": 0,
+          "explanation": "Local checks can pass while an interaction or boundary condition governed by Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) drives the macro-level failure."
+        },
+        {
+          "question": "Why is auditing the formal mechanism in Record 02 essential before proposing a fix?",
+          "options": [
+            "Patching surface outputs without altering the governing mechanism leaves Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) active.",
+            "Formal artifacts eliminate the need to verify recovery metrics after deployment.",
+            "Auditing code or equations proves that Mechanical Bearing Race Spalling at 400 Hz was the sole cause.",
+            "Mechanistic inspection replaces chronological timeline reconstruction."
+          ],
+          "correct_index": 0,
+          "explanation": "Interventions succeed long-term only when they break the underlying causal mechanism rather than masking symptoms."
+        }
+      ]
+    },
+    {
+      "id": "rec_3",
+      "number": "03",
+      "title": "Chronology & Escalation Sequence",
+      "category": "Event Reconstruction",
+      "source_tag": "Record 03 · Timeline",
+      "headline": "Four sequential milestones trace how small latent faults escalated",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Chronology & Causal Escalation",
+          "paragraphs": [
+            "Reconstructing exact timestamps separated primary triggers from secondary consequences. Events that looked simultaneous in summary reports actually occurred in a strict causal order.",
+            "First-hand testimony paired with timestamped checkpoints clarifies why delayed detection amplified the impact of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)."
+          ]
+        },
+        {
+          "type": "sequence",
+          "title": "Phantom Frequencies at 400 Hz — Causal Timeline",
+          "mode": "timeline",
+          "items": [
+            {
+              "time": "Day 1",
+              "event": "Technician swaps DAQ card; analog low-pass jumper left bypassed",
+              "significance": "Unfiltered 1,400 Hz gear tone reaches ADC input directly."
+            },
+            {
+              "time": "Day 2",
+              "event": "Turbine ramps to 100% RPM; 400 Hz FFT alarm trips shutdown",
+              "significance": "|1400 - 1000| = 400 Hz lands squarely inside bearing-fault window."
+            },
+            {
+              "time": "Day 3",
+              "event": "Teardown shows spotless bearings; 4,000 Hz scope reveals 1,400 Hz peak only",
+              "significance": "Zero real 400 Hz acoustic energy exists on the shaft."
+            },
+            {
+              "time": "Day 4",
+              "event": "450 Hz analog anti-aliasing filter + 4 kHz sampling restored",
+              "significance": "Phantom 400 Hz energy vanishes from 64 dB down to 13 dB floor."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "Diagnostics Engineer",
+          "quote": "When we hooked up a 4 kHz portable analyzer, the 400 Hz peak disappeared completely and a textbook 1,400 Hz gear tone lit up."
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 03",
+          "why_it_matters": "Temporal order eliminates hypotheses whose effects appear before their supposed causes.",
+          "establishes": "Pins down the trigger window and propagation delay leading to peak 400 Hz FFT Energy.",
+          "does_not_establish": "Does not yet explicitly weigh competing diagnostic hypotheses side by side.",
+          "next_question": "Proceed to Record 04 to test Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) against Mechanical Bearing Race Spalling at 400 Hz."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why does strict chronological ordering in Record 03 narrow the field of viable explanations?",
+          "options": [
+            "A true root cause must precede the initial threshold crossing rather than emerge as a downstream consequence.",
+            "Chronologies prove that the last observable event is always the primary driver.",
+            "Timestamp logs automatically rule out every human or operational factor.",
+            "Sequence data replaces the need for quantitative baseline tables."
+          ],
+          "correct_index": 0,
+          "explanation": "Causal precedence separates triggering drivers from cascading downstream reactions that only appeared after failure began."
+        },
+        {
+          "question": "What operational lesson emerges from the eyewitness quote in Record 03?",
+          "options": [
+            "Standard summary indicators masked early warning cues until the cascade was already underway.",
+            "Immediate alarms sounded hours before any latent condition existed.",
+            "Observers confirmed that Mechanical Bearing Race Spalling at 400 Hz fully resolved the anomaly on its own.",
+            "No measurable shift occurred until after mitigation was completed."
+          ],
+          "correct_index": 0,
+          "explanation": "Delayed recognition happened because surface cues appeared benign while the underlying mechanism escalated."
+        }
+      ]
+    },
+    {
+      "id": "rec_4",
+      "number": "04",
+      "title": "Differential Analysis & Ruled-Out Confounders",
+      "category": "Hypothesis Discrimination",
+      "source_tag": "Record 04 · Differential",
+      "headline": "Weighing Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) against Mechanical Bearing Race Spalling at 400 Hz using negative findings",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Competing Explanations & Discriminating Evidence",
+          "paragraphs": [
+            "A rigorous investigation never stops at the first story that fits one chart. Here, analysts pitted the leading explanation (Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)) directly against the strongest rival hypothesis (Mechanical Bearing Race Spalling at 400 Hz).",
+            "Crucially, several expected signatures of Mechanical Bearing Race Spalling at 400 Hz were completely absent—providing decisive discriminating evidence."
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "Competing Hypotheses Side by Side",
+          "left_title": "Leading Hypothesis: Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Sampling 1,400 Hz at 1,000 Hz mathematically folds to |1400 - 1000| = 400 Hz.",
+            "Re-sampling at 4,000 Hz made the 400 Hz peak vanish and revealed 1,400 Hz.",
+            "Restoring the analog low-pass pre-filter dropped 400 Hz energy from 64 to 13 dB."
+          ],
+          "right_title": "Rival Hypothesis: Mechanical Bearing Race Spalling at 400 Hz",
+          "right_badge": "REFUTED",
+          "right_points": [
+            "A physical bearing defect at 400 Hz would remain visible at 400 Hz on a 4,000 Hz scope.",
+            "Physical bearing teardown revealed zero raceway spalling or metal debris.",
+            "Adding a digital low-pass filter after the 1,000 Hz ADC could not remove the 400 Hz peak."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Ruled-Out Confounders & Absent Signals",
+          "tone": "absent",
+          "items": [
+            "No 400 Hz peak present when measured at 4,000 Hz sampling rate.",
+            "No bearing spalling, lubrication debris, or elevated bearing oil temperature.",
+            "No shaft misalignment harmonics at 1× or 2× rotational speed."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "How to Read Record 04",
+          "why_it_matters": "Prevents confirmation bias by forcing both hypotheses to explain both positive and negative evidence.",
+          "establishes": "Demonstrates why Mechanical Bearing Race Spalling at 400 Hz contradicts key absent signals while Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) predicts them.",
+          "does_not_establish": "Does not yet verify whether targeted corrective actions restore baseline stability.",
+          "next_question": "Inspect Record 05 to evaluate intervention performance and systemic safeguards."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why are the absent signals listed in Record 04 decisive for rejecting Mechanical Bearing Race Spalling at 400 Hz?",
+          "options": [
+            "If Mechanical Bearing Race Spalling at 400 Hz were the primary cause, those missing signatures would have appeared alongside the anomaly.",
+            "Absent signals automatically confirm whichever hypothesis is simpler to describe.",
+            "Missing indicators prove that all measurements in Records 01–03 were corrupted.",
+            "Negative findings are only useful when positive telemetry is unavailable."
+          ],
+          "correct_index": 0,
+          "explanation": "When a rival hypothesis predicts mandatory side effects that are demonstrably absent, its explanatory power collapses."
+        },
+        {
+          "question": "What distinguishes Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) from Mechanical Bearing Race Spalling at 400 Hz across the differential comparison?",
+          "options": [
+            "Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) accounts for both the 400 Hz FFT Energy curve and the specific absent confounders simultaneously.",
+            "Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) ignores the quantitative baseline in favor of eyewitness impressions.",
+            "Mechanical Bearing Race Spalling at 400 Hz accurately predicted every verified metric in Records 01 through 03.",
+            "Both hypotheses make identical predictions across every observable variable."
+          ],
+          "correct_index": 0,
+          "explanation": "The winning explanation must unify the positive anomaly, the technical mechanism, and the ruled-out negative findings."
+        }
+      ]
+    },
+    {
+      "id": "rec_5",
+      "number": "05",
+      "title": "Mitigation, Recovery & Systemic Safeguards",
+      "category": "Resolution & Controls",
+      "source_tag": "Record 05 · Verification",
+      "headline": "Targeted structural intervention restores 400 Hz FFT Energy within safe bounds",
+      "blocks": [
+        {
+          "type": "prose",
+          "heading": "Intervention, Verification & Systemic Safeguards",
+          "paragraphs": [
+            "Instead of applying a cosmetic patch aimed at Mechanical Bearing Race Spalling at 400 Hz, the response team re-engineered the control boundary governing Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz). Monitoring across equivalent load intervals confirmed an immediate drop in 400 Hz FFT Energy.",
+            "Permanent guardrails—automated invariant checks, early-warning thresholds, and periodic stress audits—were instituted so recurrence is caught before escalation."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "Before vs. After Intervention (400 Hz FFT Energy)",
+          "x_label": "Interval",
+          "y_label": "dB rel",
+          "labels": [
+            "Idle",
+            "25% RPM",
+            "50% RPM",
+            "75% RPM",
+            "100% RPM"
+          ],
+          "series": [
+            {
+              "name": "Pre-Fix Peak",
+              "type": "bar",
+              "values": [
+                12,
+                18,
+                26,
+                48,
+                64
+              ]
+            },
+            {
+              "name": "Post-Fix Verified",
+              "type": "line",
+              "values": [
+                11,
+                12,
+                13,
+                14,
+                13
+              ]
+            }
+          ],
+          "caption": "Post-intervention 400 Hz FFT Energy stays well below alert thresholds across all matched intervals."
+        },
+        {
+          "type": "key_values",
+          "title": "Verified Resolution Metrics",
+          "items": [
+            {
+              "label": "Root Driver Confirmed",
+              "value": "Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)"
+            },
+            {
+              "label": "Rival Hypothesis Ruled Out",
+              "value": "Mechanical Bearing Race Spalling at 400 Hz"
+            },
+            {
+              "label": "Peak 400 Hz FFT Energy (Before)",
+              "value": "64 dB rel"
+            },
+            {
+              "label": "Peak 400 Hz FFT Energy (After)",
+              "value": "14 dB rel"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "why_matters",
+          "title": "Transferable Principle",
+          "body": "Across math, durable fixes dismantle the structural amplifier behind Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) and verify recovery quantitatively against matched controls."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What proves the Record 05 intervention addressed the true root cause rather than masking symptoms?",
+          "options": [
+            "Matched post-fix intervals held 400 Hz FFT Energy far below threshold while directly neutralizing Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz).",
+            "Alert thresholds were raised above the historical peak so warnings no longer fired.",
+            "Monitoring frequency was reduced so brief excursions would be averaged out.",
+            "Operators reverted to monitoring only Mechanical Bearing Race Spalling at 400 Hz after recovery."
+          ],
+          "correct_index": 0,
+          "explanation": "Genuine root-cause resolution lowers the underlying metric across matched stress intervals rather than hiding alerts."
+        },
+        {
+          "question": "Why must systemic guardrails remain active after 400 Hz FFT Energy returns to baseline?",
+          "options": [
+            "Future load shifts or configuration drift can re-introduce Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) unless invariant checks catch it early.",
+            "Baseline stability guarantees that no threshold crossing can ever recur.",
+            "Guardrails eliminate the need to inspect future incidents in math.",
+            "Automated checks are strictly required only during the first 24 hours after a fix."
+          ],
+          "correct_index": 0,
+          "explanation": "Continuous invariant monitoring prevents silent drift from rebuilding the exact conditions that caused the original failure."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MATH REFERENCE ATLAS",
+    "title": "Math Field Atlas: Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+    "orientation": "This reference atlas synthesizes the governing principles of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) in math, clarifying how to distinguish primary structural drivers from common confounders like Mechanical Bearing Race Spalling at 400 Hz.",
+    "systems_and_structures": [
+      {
+        "title": "Governing Mechanism: Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+        "summary": "Explains how coupled variables cross critical thresholds and produce disproportionate shifts in 400 Hz FFT Energy.",
+        "key_points": [
+          "Tracks early precursor signals before headline 400 Hz FFT Energy peaks.",
+          "Links microscopic rules (Record 02) to macro-scale outcomes (Record 01)."
+        ]
+      },
+      {
+        "title": "Diagnostic Trap: Mechanical Bearing Race Spalling at 400 Hz",
+        "summary": "Why plausible surface narratives mislead teams when negative findings are ignored.",
+        "key_points": [
+          "Frequently overlaps superficially with one symptom while failing chronological checks.",
+          "Must be tested against ruled-out confounders before committing resources."
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz)",
+        "summary": "Accounts for threshold timing, mechanism artifact, absent confounders, and verified post-fix drop."
+      },
+      {
+        "title": "Mechanical Bearing Race Spalling at 400 Hz",
+        "summary": "Fails to predict the technical artifact and is contradicted by absent signature signals in Record 04."
+      }
+    ],
+    "charts": [
+      {
+        "chart_type": "bullet",
+        "title": "Diagnostic Strength Across Control Benchmarks",
+        "items": [
+          {
+            "name": "Signal Specificity",
+            "subtitle": "Post-fix vs target",
+            "actual": 92,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          },
+          {
+            "name": "Threshold Margin",
+            "subtitle": "Safety headroom",
+            "actual": 88,
+            "target": 80,
+            "ranges": [
+              45,
+              70,
+              100
+            ]
+          },
+          {
+            "name": "Early Detection",
+            "subtitle": "Precursor catch rate",
+            "actual": 94,
+            "target": 85,
+            "ranges": [
+              50,
+              75,
+              100
+            ]
+          }
+        ],
+        "caption": "Benchmark scores comparing verified control performance against domain target thresholds."
+      }
+    ],
+    "core_vocabulary": [
+      {
+        "term": "Nyquist Rate",
+        "definition": "Minimum sampling rate (2 × highest signal frequency) needed to reconstruct a bandlimited signal without aliasing."
+      },
+      {
+        "term": "Spectral Aliasing",
+        "definition": "Illusion in which frequencies above f_s/2 masquerade as lower frequencies after discrete sampling."
+      },
+      {
+        "term": "Analog Anti-Aliasing Filter",
+        "definition": "Hardware low-pass filter placed BEFORE the ADC to strip above-Nyquist energy."
+      }
+    ],
+    "case_application": "In \"Phantom Frequencies at 400 Hz\", applying this atlas connects the 400 Hz FFT Energy surge directly to Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz), avoids wasting effort on Mechanical Bearing Race Spalling at 400 Hz, and justifies the structural safeguard verified in Record 05.",
+    "quiz": [
+      {
+        "question": "According to the Reference Atlas, what is the primary analytical risk of relying on Mechanical Bearing Race Spalling at 400 Hz during triage?",
+        "options": [
+          "It overlaps with one visible symptom while missing the coupled threshold behavior of Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz).",
+          "It always predicts lower values of 400 Hz FFT Energy than actually exist.",
+          "It relies exclusively on post-intervention benchmark scores.",
+          "It ignores every term listed in the core vocabulary."
+        ],
+        "correct_index": 0,
+        "explanation": "Diagnostic traps look convincing at first glance because of partial symptom overlap, but break down under mechanistic and negative-evidence scrutiny."
+      },
+      {
+        "question": "How does pairing precursor checks with threshold margins improve long-term resilience in math?",
+        "options": [
+          "It flags early drift toward Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) before nonlinear escalation breaches critical limits.",
+          "It guarantees that zero variability will ever appear in 400 Hz FFT Energy.",
+          "It replaces the need for differential hypothesis testing altogether.",
+          "It allows teams to ignore absent confounders during future audits."
+        ],
+        "correct_index": 0,
+        "explanation": "Catching upstream precursors while safety margins remain intact prevents sudden cascade failures."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "How do Records 01–04 work together to prove Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) over Mechanical Bearing Race Spalling at 400 Hz, and what measurable verification in Record 05 confirms the fix?",
+    "application_and_learning": "Synthesize the exact metric shift (400 Hz FFT Energy), the technical artifact, the chronological trigger, and the ruled-out confounders into one crisp causal chain.",
+    "nudges": [
+      "Compare the peak 400 Hz FFT Energy (64 dB rel) in Record 01 with the post-fix curve (14 dB rel) in Record 05.",
+      "Check Record 04's absent signals: why would Mechanical Bearing Race Spalling at 400 Hz have produced different side effects?",
+      "Notice how the artifact in Record 02 explains why local checks looked healthy right before escalation."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DEBATE THREAD",
+    "title": "Peer Debrief: Was Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) Preventable Earlier?",
+    "subtitle": "Practitioners debate early warning signals, trade-offs, and diagnostic pitfalls in MTH-214.",
+    "channel": "#dsp-diagnostics",
+    "op_post": {
+      "author": "Dr. Nina Volkov",
+      "handle": "@nvolkov_dsp",
+      "role": "Signal Theorist",
+      "timestamp": "3h ago",
+      "headline": "Why did initial reviews blame Mechanical Bearing Race Spalling at 400 Hz before checking the Record 02 mechanism?",
+      "body": "Looking back at MTH-214, the 400 Hz FFT Energy jump to 64 dB rel looked textbook at first glance. Yet the first response focused almost entirely on Mechanical Bearing Race Spalling at 400 Hz. Should teams mandate negative-evidence checklists before locking in an intervention?",
+      "upvotes": 42
+    },
+    "comments": [
+      {
+        "id": "fc1",
+        "author": "Samir Haddad",
+        "handle": "@shaddad_daq",
+        "role": "Test Engineer",
+        "timestamp": "2h ago",
+        "stance": "challenges",
+        "upvotes": 29,
+        "body": "Under time pressure, Mechanical Bearing Race Spalling at 400 Hz is the cheapest hypothesis to check first. The real mistake wasn't considering it—it was failing to abandon it once Record 04's expected signatures didn't materialize.",
+        "replies": [
+          {
+            "id": "fc1_r1",
+            "author": "Owen Blake",
+            "handle": "@oblake_turb",
+            "role": "Rotating Equip",
+            "timestamp": "1h ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Exactly right. Fast triage should test the common suspect first, BUT pair it immediately with one falsification test for Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz). Once the Record 02 mechanism and timeline align, pivot decisively to structural mitigation."
+          }
+        ]
+      },
+      {
+        "id": "fc2",
+        "author": "Yuki Ito",
+        "handle": "@yito_math",
+        "role": "Applied Math",
+        "timestamp": "48m ago",
+        "stance": "supports",
+        "upvotes": 24,
+        "body": "Record 05 clinches the debate: fixing the boundary condition behind Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) cut peak 400 Hz FFT Energy from 64 down to 14 dB rel. Cosmetic patches aimed at Mechanical Bearing Race Spalling at 400 Hz never would have moved the needle."
+      }
+    ],
+    "quiz": {
+      "question": "What consensus resolution emerged from the peer discussion in #dsp-diagnostics?",
+      "options": [
+        "Testing common suspects like Mechanical Bearing Race Spalling at 400 Hz first is fine only if paired with rapid falsification tests that pivot to Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) when negative evidence contradicts the initial guess.",
+        "Teams should never test common hypotheses during time-pressured incidents and should wait indefinitely for perfect data.",
+        "Because Mechanical Bearing Race Spalling at 400 Hz is cheap to inspect, teams should apply cosmetic patches before reading technical artifacts.",
+        "Peer reviewers concluded that Record 05's drop in 400 Hz FFT Energy was unrelated to the Record 02 mechanism."
+      ],
+      "correct_index": 0,
+      "explanation": "The thread synthesized speed and rigor: quick initial triage is valuable only when paired with explicit falsification criteria that trigger a fast pivot to the true mechanism."
+    }
+  },
+  "final_quiz": {
+    "title": "Phantom Frequencies at 400 Hz — Final Synthesis Assessment",
+    "subtitle": "Synthesize evidence across all 5 records, the concept briefing, reference atlas, and peer thread.",
+    "questions": [
+      {
+        "question": "Which synthesis best explains the entire causal chain documented in \"Phantom Frequencies at 400 Hz\" (MTH-214)?",
+        "options": [
+          "Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) crossed a critical boundary documented in Record 02, driving 400 Hz FFT Energy to 64 dB rel until structural mitigation reduced it to 14 dB rel.",
+          "Mechanical Bearing Race Spalling at 400 Hz caused random noise in Record 01 that vanished spontaneously without altering any governing boundary.",
+          "Faulty baseline sensors fabricated the excursion while all real system parameters remained flat.",
+          "Raising alert limits resolved the issue without changing how Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) operated."
+        ],
+        "correct_index": 0,
+        "explanation": "All five records converge on Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) as the mechanism, confirmed quantitatively by the post-intervention drop to 14 dB rel."
+      },
+      {
+        "question": "What role did Record 04's absent signals play in resolving the differential diagnosis?",
+        "options": [
+          "They falsified Mechanical Bearing Race Spalling at 400 Hz by showing that its mandatory downstream signatures never occurred.",
+          "They proved that 400 Hz FFT Energy is unrelated to Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz).",
+          "They demonstrated that eyewitness testimony in Record 03 was completely fabricated.",
+          "They showed that both competing hypotheses were equally valid."
+        ],
+        "correct_index": 0,
+        "explanation": "Negative evidence is powerful because it eliminates rival explanations whose required side effects fail to appear."
+      },
+      {
+        "question": "Why did local surface checks appear normal immediately before the peak excursion?",
+        "options": [
+          "Coupled boundary interactions behind Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) accumulated silently until a nonlinear threshold was breached.",
+          "Operators disabled all logging systems during the baseline window.",
+          "No physical or logical relationship connects upstream conditions to 400 Hz FFT Energy.",
+          "Mechanical Bearing Race Spalling at 400 Hz temporarily suppressed all downstream metrics until mitigation began."
+        ],
+        "correct_index": 0,
+        "explanation": "Local component health can hide systemic coupling risk until the threshold driving Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) is crossed."
+      },
+      {
+        "question": "In Record 05, why is comparing matched pre-fix and post-fix intervals critical?",
+        "options": [
+          "It verifies that peak 400 Hz FFT Energy genuinely fell from 64 to 14 dB rel under comparable stress conditions.",
+          "It proves that monitoring can safely be turned off permanently afterward.",
+          "It shows that Mechanical Bearing Race Spalling at 400 Hz only occurs during unmatched intervals.",
+          "It replaces the need to understand the mechanism in Record 02."
+        ],
+        "correct_index": 0,
+        "explanation": "Controlling for comparable load ensures the observed improvement comes from the structural fix rather than lighter demand."
+      },
+      {
+        "question": "Which diagnostic habit from the peer forum best prevents tunnel vision in future math cases?",
+        "options": [
+          "Pairing every initial suspect with an explicit falsification test and pivoting promptly when predicted signatures are absent.",
+          "Committing fully to the first plausible narrative until all mitigation budgets are spent.",
+          "Ignoring chronological order whenever summary charts already show a large spike.",
+          "Treating negative findings as measurement errors rather than discriminating clues."
+        ],
+        "correct_index": 0,
+        "explanation": "Explicit falsification criteria stop teams from clinging to plausible-sounding traps like Mechanical Bearing Race Spalling at 400 Hz."
+      },
+      {
+        "question": "How does Record 03's chronology strengthen the mechanistic proof in Record 02?",
+        "options": [
+          "It confirms the triggering condition for Nyquist-Shannon Spectral Aliasing (1400 Hz Folding to 400 Hz) preceded the surge in 400 Hz FFT Energy rather than following it.",
+          "It shows the surge occurred before any upstream trigger existed.",
+          "It replaces quantitative measurements with purely qualitative anecdotes.",
+          "It proves that escalation happened instantaneously with zero precursor phase."
+        ],
+        "correct_index": 0,
+        "explanation": "Establishing temporal precedence verifies that the proposed mechanism acted as the cause rather than a consequence."
+      },
+      {
+        "question": "Why couldn’t a sharp digital filter applied AFTER the 1,000 Hz ADC remove the phantom 400 Hz peak?",
+        "options": [
+          "Once sampled, the aliased 1,400 Hz wave produces the exact same discrete numbers as a genuine 400 Hz sinusoid.",
+          "Digital filters only operate on frequencies above 10 kHz.",
+          "The FFT algorithm ignores analog low-pass filters.",
+          "A 1,000 Hz ADC cannot record any signal below 500 Hz."
+        ],
+        "correct_index": 0,
+        "explanation": "Aliasing is mathematically irreversible post-sampling because distinct frequencies map to identical discrete sample sequences."
+      },
+      {
+        "question": "If a 1,400 Hz tone were sampled at 1,200 Hz without an anti-aliasing filter, where would its phantom peak appear?",
+        "options": [
+          "200 Hz, because |1400 - 1200| = 200 Hz lies below the 600 Hz Nyquist limit.",
+          "600 Hz, because every alias folds directly onto the Nyquist frequency.",
+          "1,400 Hz, because sampling above 1,000 Hz eliminates aliasing.",
+          "0 Hz, because 1,400 is an integer multiple of 1,200."
+        ],
+        "correct_index": 0,
+        "explanation": "Folding yields |f - k·f_s| = |1400 - 1200| = 200 Hz."
+      }
+    ]
+  }
+}

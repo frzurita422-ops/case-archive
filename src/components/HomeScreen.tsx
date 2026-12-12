@@ -22,6 +22,9 @@ export function HomeScreen() {
           <Link href="/slides" className="btn btn-paper btn-sm">
             📊 Slide Studio
           </Link>
+          <Link href="/library" className="btn btn-paper btn-sm">
+            📚 Library
+          </Link>
           <select
             id="home-theme-select"
             className="theme-select-compact"

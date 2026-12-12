@@ -42,6 +42,7 @@ import {
   saveSlideStudioState,
 } from '@/lib/slideStorage';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
 import { isValidThemeId, THEMES } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
 
@@ -111,6 +112,56 @@ export function SlideStudio() {
 
     const timer = window.setTimeout(() => {
       setTheme(initialTheme);
+      const hasLibParam =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('library');
+
+      if (hasLibParam) {
+        void consumeLibraryQueryParam('slide-studio')
+          .then((loaded) => {
+            if (cancelled || !loaded) return;
+            const parsed = sanitizeAndParseSlideJson(loaded.rawJson);
+            if (parsed.error) {
+              setFeedback({ kind: 'error', title: parsed.error });
+              return;
+            }
+            const normalized = normalizeSlideDeck(parsed.data);
+            const check = validateSlideDeck(normalized);
+            if (!check.valid) {
+              setFeedback({
+                kind: 'error',
+                title: 'Library presentation validation failed',
+                details: check.errors,
+              });
+              return;
+            }
+            setDeck(normalized);
+            setRawJson(JSON.stringify(normalized, null, 2));
+            setViewMode('setup');
+            setActiveSlideIndex(0);
+            if (normalized.deck_meta.default_decoration) {
+              setGlobalDecoration(normalized.deck_meta.default_decoration);
+            }
+            setOrientation(
+              normalized.deck_meta.orientation ||
+                normalized.deck_meta.default_orientation ||
+                'landscape'
+            );
+            setFeedback({
+              kind: 'success',
+              title: `Loaded "${normalized.deck_meta.title}" from Library — ${normalized.slides.length} slides validated and ready. Click "Enter Slide Studio →" to launch!`,
+            });
+            showToast(`Loaded "${loaded.item.title}" from Library`);
+          })
+          .catch(() => {
+            if (!cancelled) showToast('Could not load presentation demo from Library.');
+          })
+          .finally(() => {
+            if (!cancelled) setHydrated(true);
+          });
+        return;
+      }
+
       if (saved.deck) {
         const normalized = normalizeSlideDeck(saved.deck);
         setDeck(normalized);
@@ -137,7 +188,7 @@ export function SlideStudio() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [showToast]);
 
   // Persist session changes to localStorage
   useEffect(() => {

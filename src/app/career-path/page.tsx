@@ -7,6 +7,7 @@ import type { CareerPathDictionary } from '@/types/careerPath';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { CareerPathDocument } from '@/components/CareerPathDocument';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
 import { CAREER_PATH_GENERATOR_PROMPT } from '@/lib/careerPathPrompt';
 import {
   countCareerPathTopics,
@@ -68,6 +69,46 @@ export default function CareerPathPage() {
 
     const timer = window.setTimeout(() => {
       setTheme(initialTheme);
+      const hasLibParam =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('library');
+
+      if (hasLibParam) {
+        void consumeLibraryQueryParam('career-path')
+          .then((loaded) => {
+            if (!loaded) return;
+            const { parsed } = sanitizeAndParseCareerPathJson(loaded.rawJson);
+            const errors = validateCareerPath(parsed);
+            if (errors.length > 0) {
+              setFeedback({
+                kind: 'error',
+                title: 'Library Career Path validation failed:',
+                details: errors,
+              });
+              return;
+            }
+            const normalized = normalizeCareerPath(parsed);
+            setCareerPath(normalized);
+            setRawJson(loaded.rawJson);
+            setCompletedTopics(new Set());
+            setActiveSection('overview');
+            setViewMode('setup');
+            const totalTopics = countCareerPathTopics(normalized);
+            setFeedback({
+              kind: 'success',
+              title: `Loaded "${normalized.path_meta.title}" from Library — ${normalized.phases.length} phases, ${totalTopics} courses validated and ready. Click "Enter Career Path →" to launch.`,
+            });
+            showToast(`Loaded "${loaded.item.title}" from Library`);
+          })
+          .catch(() => {
+            showToast('Could not load Career Path demo from Library.');
+          })
+          .finally(() => {
+            setHydrated(true);
+          });
+        return;
+      }
+
       if (saved.careerPath) {
         const normalized = normalizeCareerPath(saved.careerPath);
         setCareerPath(normalized);
@@ -82,7 +123,7 @@ export default function CareerPathPage() {
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [showToast]);
 
   // Persist changes to localStorage after initial hydration
   useEffect(() => {

@@ -9,6 +9,7 @@ import { SocialFeedView } from '@/components/SocialFeedView';
 import { SocialMemeLibraryModal } from '@/components/SocialMemeLibraryModal';
 import { SOCIAL_MEDIA_GENERATOR_PROMPT } from '@/lib/socialMediaPrompt';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
 import {
   countAllFeedComments,
   countVisualSvgPosts,
@@ -72,6 +73,51 @@ export default function SocialMediaPage() {
 
     const timer = window.setTimeout(() => {
       setTheme(initialTheme);
+      const hasLibParam =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('library');
+
+      if (hasLibParam) {
+        void consumeLibraryQueryParam('social-media')
+          .then((loaded) => {
+            if (!loaded) return;
+            const { parsed } = sanitizeAndParseSocialJson(loaded.rawJson);
+            const errors = validateSocialFeed(parsed);
+            if (errors.length > 0) {
+              setFeedback({
+                kind: 'error',
+                title: 'Library Social Media feed validation failed:',
+                details: errors,
+              });
+              return;
+            }
+            const normalized = normalizeSocialFeed(parsed);
+            setFeed(normalized);
+            setRawJson(loaded.rawJson);
+            setSelectedPostId(null);
+            setLikedIds(new Set());
+            setRetweetedIds(new Set());
+            setBookmarkedIds(new Set());
+            setReadPostIds(new Set());
+            setUserRepliesByPost({});
+            setViewMode('setup');
+            const commentsCount = countAllFeedComments(normalized);
+            const svgCount = countVisualSvgPosts(normalized);
+            setFeedback({
+              kind: 'success',
+              title: `Loaded "${normalized.feed_meta.feed_title}" from Library — ${normalized.posts.length} posts, ${commentsCount} replies, ${svgCount} visuals validated and ready.`,
+            });
+            showToast(`Loaded "${loaded.item.title}" from Library`);
+          })
+          .catch(() => {
+            showToast('Could not load Social Media demo from Library.');
+          })
+          .finally(() => {
+            setHydrated(true);
+          });
+        return;
+      }
+
       if (saved.feed) {
         const normalized = normalizeSocialFeed(saved.feed);
         setFeed(normalized);
@@ -90,7 +136,7 @@ export default function SocialMediaPage() {
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     if (!hydrated) return;

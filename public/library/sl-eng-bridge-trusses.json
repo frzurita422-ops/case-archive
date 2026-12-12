@@ -1,0 +1,513 @@
+{
+  "deck_meta": {
+    "title": "Tension, Compression & Truss Geometry",
+    "subtitle": "Why triangles refuse to collapse while rectangles fold—and how bridges route loads cleanly.",
+    "topic": "Structural Engineering · Statics",
+    "language": "English",
+    "level": "Intermediate",
+    "estimated_minutes": "40 min",
+    "default_decoration": "origami-fold",
+    "orientation": "portrait",
+    "default_orientation": "portrait",
+    "bilingual_mode": "Target Language",
+    "answer_badge_label": "✅ ANSWER KEY"
+  },
+  "image_requests": [],
+  "slides": [
+    {
+      "id": "sl-eng-bridge-trusses-s1",
+      "layout": "cover",
+      "kicker": "STRUCTURAL ENGINEERING · STATICS",
+      "title": "Tension, Compression & Truss Geometry",
+      "subtitle": "Why triangles refuse to collapse while rectangles fold—and how bridges route loads cleanly.",
+      "badge": "Intermediate · Portrait · 40 min",
+      "hero_emoji": "🌉",
+      "accent_emojis": [
+        "🔺",
+        "🏗️",
+        "📐",
+        "⚖️"
+      ],
+      "footer_left": "Interactive Study Deck",
+      "footer_right": "Exact-Replica Green Answer Slides Included"
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s2",
+      "layout": "overview_map",
+      "kicker": "LESSON ROADMAP",
+      "title": "Your Roadmap: Tension, Compression & Truss Geometry",
+      "subtitle": "Core terms, worked reading, formal rule check, data chart, and structured debate.",
+      "hero_emoji": "🌉",
+      "accent_emojis": [
+        "🔺",
+        "🏗️",
+        "📐",
+        "⚖️"
+      ],
+      "stations": [
+        {
+          "number": "01",
+          "emoji": "↔️",
+          "title": "6 Core Concepts",
+          "description": "Master essential vocabulary powering Structural Engineering · Statics."
+        },
+        {
+          "number": "02",
+          "emoji": "📖",
+          "title": "Applied Reading & Check",
+          "description": "Analyze real-world scenarios with tricky MCQs."
+        },
+        {
+          "number": "03",
+          "emoji": "📐",
+          "title": "Governing Rule & Drill",
+          "description": "Lock in the core formula and 6-choice applied drill."
+        },
+        {
+          "number": "04",
+          "emoji": "📊",
+          "title": "Data Chart & Debate",
+          "description": "Interpret quantitative patterns and weigh trade-offs."
+        },
+        {
+          "number": "05",
+          "emoji": "🏁",
+          "title": "Synthesis & Recap",
+          "description": "Consolidate key takeaways into a self-check summary."
+        }
+      ],
+      "trivia_box": {
+        "title": "CONCEPT PULSE",
+        "question": "Which core principle best anchors \"Tension, Compression & Truss Geometry\"?",
+        "options": [
+          "Focusing on assuming heavier solid steel beams are always more efficient",
+          "Understanding routing bending into pure axial tension and short compression",
+          "Ignoring quantitative trade-offs completely"
+        ],
+        "correct_option_index": 1
+      }
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s3",
+      "layout": "warmup",
+      "kicker": "WARM-UP · THINK & SPEAK",
+      "title": "Activate Your Intuition",
+      "subtitle": "Connect everyday observations to Structural Engineering · Statics before diving into formal models.",
+      "prompt_cards": [
+        {
+          "emoji": "🌉",
+          "label": "Prompt 01",
+          "question": "Where have you noticed **tension** or **compression** operating in real life?",
+          "hint": "Describe one concrete example before checking the formal definition."
+        },
+        {
+          "emoji": "🔺",
+          "label": "Prompt 02",
+          "question": "Why do smart beginners often fall into the trap of ==assuming heavier solid steel beams are always more efficient==?",
+          "hint": "Identify what surface cue makes that shortcut feel convincing at first."
+        },
+        {
+          "emoji": "🏗️",
+          "label": "Prompt 03",
+          "question": "What measurable shift tells you **routing bending into pure axial tension and short compression** is actually driving a result?",
+          "hint": "Think about one number or contrast you would check first."
+        }
+      ],
+      "partner_instruction": "Take 45 seconds to predict an answer aloud before moving to the vocabulary grid."
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s4",
+      "layout": "vocab_grid",
+      "kicker": "CORE VOCABULARY & CONCEPTS",
+      "title": "Six Core Concepts in Structural Engineering",
+      "subtitle": "Notice how each ==highlighted concept== links directly to the worked scenario next.",
+      "vocab_items": [
+        {
+          "term": "tension",
+          "part_of_speech": "n.",
+          "emoji": "↔️",
+          "definition": "Internal pulling force that stretches a structural member cleanly.",
+          "example": "Steel cables excel under pure ==tension==."
+        },
+        {
+          "term": "compression",
+          "part_of_speech": "n.",
+          "emoji": "🗜️",
+          "definition": "Internal pushing force that squeezes a member and risks buckling.",
+          "example": "Stone arches carry heavy weight in **compression**."
+        },
+        {
+          "term": "buckling",
+          "part_of_speech": "n.",
+          "emoji": "⚠️",
+          "definition": "Sudden sideways bending failure of a slender member under compression.",
+          "example": "Shortening compression diagonals prevents ==buckling==."
+        },
+        {
+          "term": "triangulated truss",
+          "part_of_speech": "n.",
+          "emoji": "🔺",
+          "definition": "Rigid pin-jointed triangle lattice converting bending into pure axial forces.",
+          "example": "Every **triangulated truss** locks its angles geometrically."
+        },
+        {
+          "term": "Pratt truss",
+          "part_of_speech": "n.",
+          "emoji": "🌉",
+          "definition": "Classic truss design putting long diagonals in tension and short verticals in compression.",
+          "example": "Steel bridges favor the ==Pratt truss== to save weight."
+        },
+        {
+          "term": "load path",
+          "part_of_speech": "n.",
+          "emoji": "⬇️",
+          "definition": "Continuous chain carrying gravity loads from deck down into soil foundations.",
+          "example": "Engineers trace the complete **load path** to every pier."
+        }
+      ]
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s5",
+      "layout": "vocab_match",
+      "auto_answer_slide": true,
+      "kicker": "SELF-CHECK MATCH",
+      "title": "Concept-to-Definition Match",
+      "subtitle": "Match terms 1–5/6 with definitions A–E/F, then flip for the green key.",
+      "match_pairs": [
+        {
+          "term": "tension",
+          "emoji": "↔️",
+          "letter": "A",
+          "definition": "Sudden sideways bending failure of a slender member under compression.",
+          "match_letter": "E"
+        },
+        {
+          "term": "compression",
+          "emoji": "🗜️",
+          "letter": "B",
+          "definition": "Rigid pin-jointed triangle lattice converting bending into pure axial forces.",
+          "match_letter": "F"
+        },
+        {
+          "term": "buckling",
+          "emoji": "⚠️",
+          "letter": "C",
+          "definition": "Classic truss design putting long diagonals in tension and short verticals in compression.",
+          "match_letter": "A"
+        },
+        {
+          "term": "triangulated truss",
+          "emoji": "🔺",
+          "letter": "D",
+          "definition": "Continuous chain carrying gravity loads from deck down into soil foundations.",
+          "match_letter": "B"
+        },
+        {
+          "term": "Pratt truss",
+          "emoji": "🌉",
+          "letter": "E",
+          "definition": "Internal pulling force that stretches a structural member cleanly.",
+          "match_letter": "C"
+        },
+        {
+          "term": "load path",
+          "emoji": "⬇️",
+          "letter": "F",
+          "definition": "Internal pushing force that squeezes a member and risks buckling.",
+          "match_letter": "D"
+        }
+      ],
+      "answer_summary_note": "Verify every paired number and letter on the exact-replica green slide."
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s6",
+      "layout": "reading_passage",
+      "kicker": "STUDY READING · PART 1",
+      "title": "How tension Drives the Real System",
+      "passage_label": "Structural Engineering · Statics · Briefing 01",
+      "hero_emoji": "🌉",
+      "accent_emojis": [
+        "🔺",
+        "🏗️",
+        "📐",
+        "⚖️"
+      ],
+      "passage_paragraphs": [
+        "At first glance, newcomers to Structural Engineering · Statics often jump straight to assuming heavier solid steel beams are always more efficient. Yet closer analysis shows that real performance hinges on ==routing bending into pure axial tension and short compression==.",
+        "Consider how **tension** interacts directly with **compression** and **buckling**. When one boundary shifts, downstream behavior responds systematically rather than randomly.",
+        "Keeping **triangulated truss** and ==Pratt truss== in view turns messy surface observations into a clean, predictable mental model you can apply across unfamiliar problems."
+      ],
+      "reading_tip": "Distinguish routing bending into pure axial tension and short compression sharply from the common misconception of assuming heavier solid steel beams are always more efficient."
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s7",
+      "layout": "reading_comprehension",
+      "auto_answer_slide": true,
+      "kicker": "READING & COMPREHENSION",
+      "title": "Applied Scenario & Analytical Check",
+      "passage_label": "Structural Engineering · Statics · Applied Case",
+      "hero_emoji": "🔺",
+      "passage_paragraphs": [
+        "Suppose a practitioner relies strictly on **load path** while neglecting how ==tension== couples to **buckling**. Surface indicators may look stable momentarily—yet structural errors compound underneath.",
+        "By pairing formal rules with quantitative verification, analysts isolate **routing bending into pure axial tension and short compression** quickly and avoid costly misdiagnosis."
+      ],
+      "reading_tip": "Watch closely—wrong options reuse real terms from the passage with subtle twists!",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "What distinguishes an expert model of \"Tension, Compression & Truss Geometry\" from the common beginner trap?",
+          "options": [
+            "Relying on assuming heavier solid steel beams are always more efficient whenever surface indicators appear momentarily stable.",
+            "Tracing routing bending into pure axial tension and short compression across coupled terms like tension and buckling.",
+            "Ignoring load path completely so qualitative impressions decide outcomes."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Expert reasoning tracks routing bending into pure axial tension and short compression rather than falling for assuming heavier solid steel beams are always more efficient."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "The briefing confirms that assuming heavier solid steel beams are always more efficient reliably predicts long-term system behavior on its own.",
+          "correct_bool": false,
+          "explanation": "The text explicitly flags assuming heavier solid steel beams are always more efficient as an incomplete shortcut compared with routing bending into pure axial tension and short compression.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "kind": "open",
+          "prompt": "How does tension work together with compression in this model?",
+          "correct_answer": "tension couples with compression to govern routing bending into pure axial tension and short compression."
+        }
+      ]
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s8",
+      "layout": "grammar_focus",
+      "auto_answer_slide": true,
+      "kicker": "CORE MECHANISM & CHECK",
+      "title": "Why Triangles Lock & Pratt Trusses Save Steel",
+      "rule_summary": "A rectangle shears into a parallelogram effortlessly; adding **one diagonal** creates two rigid ==triangles== routing pure axial force.",
+      "rule_formula": "\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum M = 0 \\quad (m = 2j - 3)",
+      "rule_rows": [
+        {
+          "label": "Top Chord",
+          "form": "Compression",
+          "usage": "Squeezed together as span sags",
+          "example": "Needs stocky cross-section to resist **buckling**."
+        },
+        {
+          "label": "Bottom Chord",
+          "form": "Tension",
+          "usage": "Pulled tight along lower edge",
+          "example": "Slender high-strength steel handles ==tension== easily."
+        },
+        {
+          "label": "Pratt Geometry",
+          "form": "Long diag = Tension",
+          "usage": "Keeps compression struts short",
+          "example": "Short verticals resist buckling with less steel."
+        }
+      ],
+      "questions": [
+        {
+          "kind": "fill_blank",
+          "prompt": "Core principle: avoid ________ and anchor your reasoning on ________.",
+          "correct_answer": "assuming heavier solid steel beams are always more efficient … routing bending into pure axial tension and short compression",
+          "explanation": "Anchoring on routing bending into pure axial tension and short compression prevents the common misconception of assuming heavier solid steel beams are always more efficient."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Which pairing accurately matches a core concept from the table to its true operational role?",
+          "options": [
+            "tension — Internal pulling force that stretches a structural member cleanly.",
+            "tension — Rigid pin-jointed triangle lattice converting bending into pure axial forces.",
+            "compression — Classic truss design putting long diagonals in tension and short verticals in compression."
+          ],
+          "correct_option_index": 0,
+          "explanation": "tension is defined precisely as: Internal pulling force that stretches a structural member cleanly."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "In this framework, buckling plays no meaningful role alongside tension.",
+          "correct_bool": false,
+          "explanation": "buckling directly complements tension inside the governing model.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s9",
+      "layout": "grammar_drill",
+      "auto_answer_slide": true,
+      "kicker": "PRACTICE DRILL · CHOOSE THE FORM",
+      "title": "Choose the Accurate Concept in Context",
+      "subtitle": "Select the precise concept inside each numbered pill, then check the green key.",
+      "passage_label": "Applied Reasoning · 6 Choices",
+      "hero_emoji": "✍️",
+      "accent_emojis": [
+        "🔺",
+        "🏗️",
+        "📐",
+        "⚖️"
+      ],
+      "drill_mode": "choose_form",
+      "drill_passage": "When analyzing this domain, strong practitioners begin by tracking [*tension / random guesses] rather than defaulting to [assuming heavier solid steel beams are always more efficient / *routing bending into pure axial tension and short compression]. Next, they verify how [*compression / surface noise] couples with [*buckling / unverified myths]. Finally, balancing [*triangulated truss / blind shortcuts] against [*Pratt truss / guesswork] delivers reliable insight.",
+      "drill_tip_label": "MODEL CUE",
+      "drill_tip": "Focus on how **tension**, **compression**, and ==routing bending into pure axial tension and short compression== interlock cleanly.",
+      "answer_summary_note": "Every green pill selects the rigorous structural concept over surface shortcuts or guesswork."
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s10",
+      "layout": "chart_insight",
+      "auto_answer_slide": true,
+      "kicker": "VISUAL DATA INSIGHT",
+      "title": "Strength-to-Weight Efficiency by Span Design",
+      "chart": {
+        "chart_type": "bar",
+        "title": "RELATIVE LOAD CAPACITY PER TON OF STEEL",
+        "x_label": "Bridge Type",
+        "y_label": "Index",
+        "labels": [
+          "Solid Beam",
+          "Box Girder",
+          "Howe Truss",
+          "Pratt Truss"
+        ],
+        "series": [
+          {
+            "name": "Efficiency",
+            "values": [
+              35,
+              62,
+              79,
+              91
+            ]
+          }
+        ],
+        "caption": "Hollow triangulated Pratt trusses carry over 2.5× the load per ton of a solid beam."
+      },
+      "takeaways": [
+        "Peak metric (**Pratt Truss: 91**) contrasts sharply with the lowest baseline (**35**).",
+        "Quantitative contrast makes ==routing bending into pure axial tension and short compression== immediately visible at a glance."
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Which quantitative contrast accurately interprets the data shown in \"Strength-to-Weight Efficiency by Span Design\"?",
+          "options": [
+            "Solid Beam exceeds Pratt Truss across every measured benchmark.",
+            "Pratt Truss reaches roughly 2.6× the level of Solid Beam across the chart.",
+            "All four categories remain flat within 2 units of each other."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Pratt Truss (91) vs. Solid Beam (35) yields a 2.6× ratio."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "The second category (Box Girder) displays a strictly higher value than the peak category (Pratt Truss).",
+          "correct_bool": false,
+          "explanation": "Pratt Truss (91) is the highest value on the chart.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s11",
+      "layout": "debate",
+      "kicker": "STRUCTURED DEBATE",
+      "title": "Iconic Cable-Stayed Spans vs. Modular Steel Trusses?",
+      "debate_for": {
+        "title": "Perspective A · Core Model",
+        "emoji": "🌉",
+        "points": [
+          "Cable-stayed towers span wide rivers with minimal piers in shipping channels",
+          "Slender cables maximize steel tensile efficiency dramatically",
+          "Create recognizable civic landmarks with clean sightlines"
+        ]
+      },
+      "debate_against": {
+        "title": "Perspective B · Practical Counterweight",
+        "emoji": "🔺",
+        "points": [
+          "Modular trusses assemble quickly with lower maintenance and simpler inspection",
+          "Carry extreme heavy-freight rail loads with minimal vertical deflection",
+          "Easy to repair individual bolted members without shutting the whole span"
+        ]
+      },
+      "sentence_starters": [
+        "From a structural angle…",
+        "While that holds in theory…",
+        "The key trade-off is…",
+        "A practical synthesis combines…"
+      ]
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s12",
+      "layout": "recap",
+      "kicker": "LESSON RECAP",
+      "title": "What You Mastered: Tension, Compression & Truss Geometry",
+      "recap_pillars": [
+        {
+          "title": "Core Terms",
+          "emoji": "↔️",
+          "items": [
+            "tension",
+            "compression",
+            "buckling"
+          ]
+        },
+        {
+          "title": "Mechanisms",
+          "emoji": "📐",
+          "items": [
+            "triangulated truss",
+            "Pratt truss",
+            "load path"
+          ]
+        },
+        {
+          "title": "Pitfalls Avoided",
+          "emoji": "🛡️",
+          "items": [
+            "Spot assuming heavier solid steel beams are always more efficient",
+            "Verify routing bending into pure axial tension and short compression",
+            "Read chart ratios accurately"
+          ]
+        },
+        {
+          "title": "Application",
+          "emoji": "🚀",
+          "items": [
+            "Weigh both debate sides",
+            "Explain formula in 1 sentence",
+            "Review green answer slides"
+          ]
+        }
+      ],
+      "confidence_label": "Rate your mastery of this deck (1–5 stars)",
+      "homework_prompt": "Explain routing bending into pure axial tension and short compression in 5 concise sentences to a friend, incorporating at least 3 vocabulary terms and contrasting it with assuming heavier solid steel beams are always more efficient."
+    },
+    {
+      "id": "sl-eng-bridge-trusses-s13",
+      "layout": "back_cover",
+      "kicker": "STUDY DECK COMPLETE",
+      "title": "Deck Complete! · Great Work!",
+      "subtitle": "Revisit your highlighted concepts and exact-replica green Answer Slides tomorrow to lock in Structural Engineering · Statics.",
+      "hero_emoji": "🌉",
+      "accent_emojis": [
+        "🔺",
+        "🏗️",
+        "📐",
+        "⚖️"
+      ],
+      "footer_note": "Case Archive — Slide Studio Library"
+    }
+  ]
+}
