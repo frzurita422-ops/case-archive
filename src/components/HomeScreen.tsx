@@ -9,15 +9,18 @@ export function HomeScreen() {
     <main id="screen-home" className="home-shell">
       <header className="home-topbar">
         <BrandWordmark />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <Link href="/career-path" className="btn btn-paper btn-sm">
-            🧭 Career Path Builder
+            🧭 Career Path
           </Link>
           <Link href="/social-media" className="btn btn-paper btn-sm">
             💬 Social Media
           </Link>
           <Link href="/cuedeck" className="btn btn-paper btn-sm">
-            🎬 CueDeck Studio
+            🎬 CueDeck
+          </Link>
+          <Link href="/slides" className="btn btn-paper btn-sm">
+            📊 Slide Studio
           </Link>
           <select
             id="home-theme-select"

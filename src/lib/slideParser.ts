@@ -1,0 +1,459 @@
+import type {
+  SlideDeckDictionary,
+  SlideImageRequest,
+  SlideItem,
+  SlideLayoutType,
+} from '@/types/slides';
+import { isValidDecorationId } from '@/lib/slideDecorations';
+
+export interface SlideLayoutMeta {
+  type: SlideLayoutType;
+  label: string;
+  emoji: string;
+  category: 'Structure' | 'Vocabulary' | 'Reading' | 'Grammar & Drills' | 'Visual & Data' | 'Interactive';
+  description: string;
+}
+
+export const SLIDE_LAYOUTS: SlideLayoutMeta[] = [
+  { type: 'cover', label: 'Cover Page', emoji: '📘', category: 'Structure', description: 'Hero title, subtitle/level badge, central emblem or image, and dual footer callouts.' },
+  { type: 'overview_map', label: 'Discovery Map / Overview', emoji: '🗺️', category: 'Structure', description: '4–5 numbered stations/milestones with optional image/emoji & trivia check.' },
+  { type: 'warmup', label: 'Warm-Up / Talk Break', emoji: '☕', category: 'Interactive', description: '2 side-by-side discussion medallions/cards for icebreakers or mid-lesson breaks.' },
+  { type: 'vocab_grid', label: 'Vocabulary / Concepts Grid', emoji: '🗂️', category: 'Vocabulary', description: '4–6 structured cards with term, part of speech, emoji, definition & example.' },
+  { type: 'vocab_match', label: 'Vocabulary Match', emoji: '🔗', category: 'Vocabulary', description: 'Left column numbered terms paired with right column lettered definitions (A–E).' },
+  { type: 'vocab_memory', label: 'Memory Recall Grid', emoji: '🧠', category: 'Vocabulary', description: 'Numbered recall tiles (1–6) plus an active retrieval prompt.' },
+  { type: 'reading_passage', label: 'Reading Passage (Multi-Part)', emoji: '📖', category: 'Reading', description: 'Clean, spacious reading card (Part 1, Part 2) with **bold**, ==highlight== & side visual.' },
+  { type: 'reading_comprehension', label: 'Reading + Comprehension', emoji: '📝', category: 'Reading', description: 'Split layout: framed passage on left + 2–4 MCQ, True/False, or open questions on right.' },
+  { type: 'grammar_focus', label: 'Grammar / Concept + Check', emoji: '📐', category: 'Grammar & Drills', description: 'Clear rule box or reference table paired with 2–3 targeted practice challenges.' },
+  { type: 'grammar_drill', label: 'Practice Drill Pack', emoji: '🎯', category: 'Grammar & Drills', description: 'Spot-the-Error, Categorize Word Bank, Choose-the-Form, or 1–5 Sequencing drill.' },
+  { type: 'visual_observe', label: 'Visual Observation', emoji: '👀', category: 'Visual & Data', description: 'Large uploaded image or emoji scene + Word Box chips + guided description prompts.' },
+  { type: 'chart_insight', label: 'Data & Concept Chart', emoji: '📊', category: 'Visual & Data', description: 'Vector SVG chart (7 chart types) + key takeaways + optional check question.' },
+  { type: 'quote_reflection', label: 'Quote / Proverb Reflection', emoji: '💬', category: 'Interactive', description: 'Centered serif quote or cultural proverb with translation & reflection prompts.' },
+  { type: 'debate', label: 'Structured Debate', emoji: '⚖️', category: 'Interactive', description: 'Team A (For) vs. Team B (Against) cards + Sentence Starters footer bar.' },
+  { type: 'answer_key', label: 'Self-Study Answer Key', emoji: '✅', category: 'Structure', description: 'Numbered answers, highlighted corrections, and concise rationales after graded slides.' },
+  { type: 'recap', label: 'Lesson Recap & Confidence', emoji: '⭐', category: 'Structure', description: 'Key takeaway pillars + 1–5 star self-assessment + exit goal / homework box.' },
+  { type: 'back_cover', label: 'Back Cover', emoji: '🏁', category: 'Structure', description: 'Warm target-language closing slide, emblem/image, and final parting takeaway.' },
+];
+
+export const VALID_LAYOUT_SET = new Set<string>(SLIDE_LAYOUTS.map((l) => l.type));
+
+export function getLayoutMeta(layout: SlideLayoutType): SlideLayoutMeta {
+  return SLIDE_LAYOUTS.find((l) => l.type === layout) || SLIDE_LAYOUTS[0];
+}
+
+/**
+ * Creates a clean starter slide when the user clicks "+ Add Slide" in the studio.
+ */
+export function createBlankSlide(layout: SlideLayoutType, index: number): SlideItem {
+  const id = `slide-${Date.now().toString(36)}-${index + 1}`;
+  switch (layout) {
+    case 'cover':
+      return {
+        id,
+        layout,
+        kicker: 'STUDY DECK',
+        title: 'Untitled Presentation',
+        subtitle: 'Self-Study Guide & Interactive Practice',
+        badge: 'Level: Intermediate',
+        hero_emoji: '📚',
+        footer_left: 'Interactive Learning & Self-Check',
+        footer_right: 'Guided Concepts & Exercises',
+      };
+    case 'overview_map':
+      return {
+        id,
+        layout,
+        kicker: 'ROADMAP',
+        title: 'Lesson Discovery Map',
+        subtitle: 'What you will master step by step',
+        hero_emoji: '🗺️',
+        stations: [
+          { number: '01', emoji: '🌱', title: 'Foundations', description: 'Key terms and core mental model.' },
+          { number: '02', emoji: '📖', title: 'Guided Reading', description: 'Applied passage with highlighted cues.' },
+          { number: '03', emoji: '📐', title: 'Rules & Drills', description: 'Structured practice with instant answer keys.' },
+          { number: '04', emoji: '⭐', title: 'Synthesis', description: 'Debate, reflection, and confidence check.' },
+        ],
+      };
+    case 'warmup':
+      return {
+        id,
+        layout,
+        kicker: 'WARM-UP · CONVERSATION BREAK',
+        title: 'Pause & Reflect',
+        subtitle: 'Take two minutes to think aloud or jot quick notes.',
+        prompt_cards: [
+          { emoji: '💭', label: 'Prompt 01', question: 'What do you already know about this topic from daily life?', hint: 'List 2–3 quick associations.' },
+          { emoji: '🧭', label: 'Prompt 02', question: 'Which part of this subject feels most challenging right now?', hint: 'Keep it in mind as you read.' },
+        ],
+        partner_instruction: 'Speak aloud for 60 seconds or write 3 bullet notes before moving on.',
+      };
+    case 'vocab_grid':
+      return {
+        id,
+        layout,
+        kicker: 'CORE VOCABULARY',
+        title: 'Key Terms & Expressions',
+        vocab_items: [
+          { term: 'Term One', part_of_speech: 'n.', emoji: '🔑', definition: 'Clear, concise explanation of the concept.', example: 'Example using **Term One** in context.' },
+          { term: 'Term Two', part_of_speech: 'v.', emoji: '⚡', definition: 'Action or process linked to the topic.', example: 'You can ==apply Term Two== in everyday analysis.' },
+          { term: 'Term Three', part_of_speech: 'adj.', emoji: '✨', definition: 'Descriptive quality or distinction.', example: 'Notice how **Term Three** changes the tone.' },
+          { term: 'Term Four', part_of_speech: 'n.', emoji: '🎯', definition: 'Essential benchmark or outcome.', example: 'Review **Term Four** before the check.' },
+        ],
+      };
+    case 'vocab_match':
+      return {
+        id,
+        layout,
+        kicker: 'VOCABULARY MATCH',
+        title: 'Connect Each Term to Its Meaning',
+        subtitle: 'Match items 1–4 with definitions A–D, then check the next Answer Key slide.',
+        match_pairs: [
+          { term: 'Concept A', emoji: '🔹', letter: 'A', definition: 'Definition belonging to one of the terms.' },
+          { term: 'Concept B', emoji: '🔸', letter: 'B', definition: 'Another concise definition to pair.' },
+          { term: 'Concept C', emoji: '🌿', letter: 'C', definition: 'Third shuffled definition.' },
+          { term: 'Concept D', emoji: '🧭', letter: 'D', definition: 'Fourth shuffled definition.' },
+        ],
+      };
+    case 'vocab_memory':
+      return {
+        id,
+        layout,
+        kicker: 'ACTIVE RECALL',
+        title: 'Memory Grid Check',
+        memory_prompt: 'Without looking back, recall which numbered tile matches the target definition.',
+        memory_cards: [
+          { number: 1, emoji: '🌿', term: 'Card 1', clue: 'Key idea #1' },
+          { number: 2, emoji: '🔥', term: 'Card 2', clue: 'Key idea #2' },
+          { number: 3, emoji: '🌊', term: 'Card 3', clue: 'Key idea #3' },
+          { number: 4, emoji: '⛰️', term: 'Card 4', clue: 'Key idea #4' },
+        ],
+      };
+    case 'reading_passage':
+      return {
+        id,
+        layout,
+        kicker: 'GUIDED READING · PART 1',
+        title: 'Reading Passage',
+        passage_label: 'Field Journal · Entry 01',
+        hero_emoji: '📖',
+        passage_paragraphs: [
+          'Write a focused, **readable paragraph** (70–100 words) so the typography stays large and crisp in both Landscape and Portrait PDF exports.',
+          'Use ==double equals== to highlight key vocabulary or structures you want the learner to notice immediately.',
+        ],
+        reading_tip: 'Notice the highlighted phrases—you will test them on the comprehension slide next.',
+      };
+    case 'reading_comprehension':
+      return {
+        id,
+        layout,
+        kicker: 'READING & CHECK',
+        title: 'Read & Verify Understanding',
+        passage_label: 'Excerpt',
+        passage_paragraphs: [
+          'A concise passage sits cleanly on the left while targeted comprehension checks sit on the right. Keep each reading block crisp and scannable.',
+        ],
+        questions: [
+          { kind: 'mcq', prompt: 'What is the main takeaway of the excerpt?', options: ['Option 1', 'Option 2', 'Option 3'] },
+          { kind: 'true_false', prompt: 'True or False: The passage emphasizes brevity and clarity.' },
+        ],
+      };
+    case 'grammar_focus':
+      return {
+        id,
+        layout,
+        kicker: 'CONCEPT & STRUCTURE FOCUS',
+        title: 'Core Rule & Mini Challenge',
+        rule_summary: 'Summarize the core pattern clearly before testing it.',
+        rule_formula: 'Subject + Pattern + Key Complement',
+        rule_rows: [
+          { label: 'Pattern A', form: 'Base form', usage: 'Everyday routine or general truth', example: 'We **review** the notes daily.' },
+          { label: 'Pattern B', form: 'Expanded form', usage: 'Action currently unfolding', example: 'We ==are reviewing== the slides right now.' },
+        ],
+        questions: [
+          { kind: 'fill_blank', prompt: 'Complete the sentence: She ________ (study) every morning.' },
+          { kind: 'rewrite', prompt: 'Rewrite in the progressive form: They read the article.' },
+        ],
+      };
+    case 'grammar_drill':
+      return {
+        id,
+        layout,
+        kicker: 'PRACTICE DRILL',
+        title: 'Sort & Apply',
+        drill_mode: 'categorize',
+        word_bank: ['Item 1', 'Item 2', 'Item 3', 'Item 4'],
+        categories: [
+          { title: 'Category A', items: [] },
+          { title: 'Category B', items: [] },
+        ],
+      };
+    case 'visual_observe':
+      return {
+        id,
+        layout,
+        kicker: 'VISUAL OBSERVATION',
+        title: 'What Do You See?',
+        hero_emoji: '🏙️',
+        word_bank: ['foreground', 'contrast', 'atmosphere', 'detail'],
+        observation_prompts: [
+          'Describe two concrete details you notice first.',
+          'What might have happened right before this moment?',
+        ],
+      };
+    case 'chart_insight':
+      return {
+        id,
+        layout,
+        kicker: 'DATA & CONCEPT CHART',
+        title: 'Interpreting the Pattern',
+        chart: {
+          chart_type: 'bar',
+          title: 'COMPARISON OVERVIEW',
+          labels: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4'],
+          series: [{ name: 'Score', values: [35, 58, 76, 92] }],
+        },
+        takeaways: [
+          'Notice the steady climb from **Stage 1** to **Stage 4**.',
+          'Ask yourself which driver explains the ==steepest jump==.',
+        ],
+      };
+    case 'quote_reflection':
+      return {
+        id,
+        layout,
+        kicker: 'CULTURAL REFLECTION',
+        title: 'Pause for Perspective',
+        hero_emoji: '✨',
+        quote_text: 'Learning is not the filling of a pail, but the lighting of a fire.',
+        quote_author: 'Traditional Proverb',
+        reflection_prompts: [
+          'How does this quote connect to today’s lesson?',
+          'Share one real example from your own experience.',
+        ],
+      };
+    case 'debate':
+      return {
+        id,
+        layout,
+        kicker: 'STRUCTURED DEBATE',
+        title: 'Two Perspectives',
+        debate_for: {
+          title: 'Position A · For',
+          emoji: '👍',
+          points: ['Key supporting argument 1.', 'Evidence or practical benefit 2.'],
+        },
+        debate_against: {
+          title: 'Position B · Against',
+          emoji: '🤔',
+          points: ['Key counterargument 1.', 'Trade-off or risk to consider 2.'],
+        },
+        sentence_starters: ['In my view…', 'On the other hand…', 'A stronger point is…', 'Even though…'],
+      };
+    case 'answer_key':
+      return {
+        id,
+        layout,
+        kicker: 'SELF-STUDY ANSWER KEY',
+        title: 'Answers & Explanations',
+        answer_for_slide: 'Previous Activity Slide',
+        answers: [
+          { number: '1', answer: 'Correct answer #1', explanation: 'Brief rationale explaining why this is right.' },
+          { number: '2', answer: 'Correct answer #2', explanation: 'Key rule or clue from the passage.' },
+        ],
+      };
+    case 'recap':
+      return {
+        id,
+        layout,
+        kicker: 'LESSON RECAP & SELF-CHECK',
+        title: 'What You Mastered Today',
+        recap_pillars: [
+          { title: 'Vocabulary', emoji: '🗂️', items: ['Key term 1', 'Key term 2'] },
+          { title: 'Structure', emoji: '📐', items: ['Core pattern 1', 'Common pitfall avoided'] },
+          { title: 'Next Step', emoji: '🎯', items: ['Apply in 3 original sentences'] },
+        ],
+        confidence_label: 'Rate your confidence (1–5 stars)',
+        homework_prompt: 'Write a 4-sentence summary using at least 3 highlighted words from this deck.',
+      };
+    case 'back_cover':
+    default:
+      return {
+        id,
+        layout: 'back_cover',
+        kicker: 'END OF DECK',
+        title: 'Well Done!',
+        subtitle: 'Review your Answer Key slides anytime to reinforce long-term retention.',
+        hero_emoji: '🎉',
+        footer_note: 'Ready for the next study presentation.',
+      };
+  }
+}
+
+/**
+ * Tolerant AI JSON extractor and sanitizer (strips markdown fences,
+ * fixes smart quotes, removes trailing commas, isolates outermost JSON object).
+ */
+export function sanitizeAndParseSlideJson(raw: string): {
+  data: unknown;
+  error?: string;
+} {
+  let cleaned = (raw || '').trim();
+  if (!cleaned) {
+    return { data: null, error: 'The JSON input box is empty. Paste or upload a generated presentation JSON first.' };
+  }
+
+  // Strip BOM and markdown fences
+  cleaned = cleaned.replace(/^\uFEFF/, '');
+  const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch && fenceMatch[1]) {
+    cleaned = fenceMatch[1].trim();
+  }
+
+  // Extract outermost { ... }
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  }
+
+  // Normalize curly quotes inside structure if JSON.parse fails initially
+  const tryParse = (str: string) => {
+    try {
+      return { ok: true as const, value: JSON.parse(str) };
+    } catch (err) {
+      return { ok: false as const, message: err instanceof Error ? err.message : 'Invalid JSON syntax' };
+    }
+  };
+
+  let attempt = tryParse(cleaned);
+  if (attempt.ok) return { data: attempt.value };
+
+  // Repair pass: remove trailing commas before } or ] and convert smart quotes outside strings if needed
+  const repaired = cleaned
+    .replace(/,\s*([}\]])/g, '$1')
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'");
+
+  attempt = tryParse(repaired);
+  if (attempt.ok) return { data: attempt.value };
+
+  return {
+    data: null,
+    error: `JSON parsing failed: ${attempt.message}. Make sure the AI finished outputting the complete JSON object.`,
+  };
+}
+
+/**
+ * Normalizes loosely formatted AI output into a strict SlideDeckDictionary.
+ */
+export function normalizeSlideDeck(raw: unknown): SlideDeckDictionary {
+  const obj = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const rawMeta = (obj.deck_meta && typeof obj.deck_meta === 'object'
+    ? obj.deck_meta
+    : obj.meta && typeof obj.meta === 'object'
+      ? obj.meta
+      : {}) as Record<string, unknown>;
+
+  const rawSlides = Array.isArray(obj.slides) ? obj.slides : [];
+  const rawImages = Array.isArray(obj.image_requests) ? obj.image_requests : [];
+
+  const defaultDec = isValidDecorationId(rawMeta.default_decoration)
+    ? rawMeta.default_decoration
+    : 'botanical-sage';
+
+  const defaultOrientation =
+    rawMeta.default_orientation === 'portrait' ? 'portrait' : 'landscape';
+
+  const image_requests: SlideImageRequest[] = rawImages
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .map((item, idx) => ({
+      id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `img_${idx + 1}`,
+      order: typeof item.order === 'number' ? item.order : idx + 1,
+      label: typeof item.label === 'string' && item.label.trim() ? item.label.trim() : `Visual ${idx + 1}`,
+      target_slide_id: typeof item.target_slide_id === 'string' ? item.target_slide_id : undefined,
+      purpose: typeof item.purpose === 'string' ? item.purpose : undefined,
+      generation_prompt:
+        typeof item.generation_prompt === 'string'
+          ? item.generation_prompt
+          : typeof item.prompt === 'string'
+            ? item.prompt
+            : 'Clean editorial illustration matching the slide topic.',
+    }));
+
+  const slides: SlideItem[] = rawSlides
+    .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
+    .map((s, idx) => {
+      const rawLayout = typeof s.layout === 'string' ? s.layout.trim().toLowerCase() : 'reading_passage';
+      const layout: SlideLayoutType = VALID_LAYOUT_SET.has(rawLayout)
+        ? (rawLayout as SlideLayoutType)
+        : 'reading_passage';
+
+      const slide = {
+        ...s,
+        id: typeof s.id === 'string' && s.id.trim() ? s.id.trim() : `slide-${idx + 1}`,
+        layout,
+        decoration: isValidDecorationId(s.decoration) ? s.decoration : undefined,
+        title: typeof s.title === 'string' && s.title.trim() ? s.title.trim() : `Slide ${idx + 1}`,
+      } as SlideItem;
+
+      // Normalize string-only passage into passage_paragraphs array
+      const maybeBody = (s as Record<string, unknown>).body;
+      if (!slide.passage_paragraphs && typeof maybeBody === 'string' && maybeBody.trim()) {
+        slide.passage_paragraphs = maybeBody
+          .split(/\n{2,}/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+      }
+
+      return slide;
+    });
+
+  return {
+    deck_meta: {
+      title:
+        typeof rawMeta.title === 'string' && rawMeta.title.trim()
+          ? rawMeta.title.trim()
+          : slides[0]?.title || 'Untitled Study Presentation',
+      subtitle: typeof rawMeta.subtitle === 'string' ? rawMeta.subtitle : undefined,
+      topic: typeof rawMeta.topic === 'string' ? rawMeta.topic : undefined,
+      language: typeof rawMeta.language === 'string' ? rawMeta.language : 'English',
+      level: typeof rawMeta.level === 'string' ? rawMeta.level : undefined,
+      estimated_minutes: typeof rawMeta.estimated_minutes === 'string' ? rawMeta.estimated_minutes : undefined,
+      default_decoration: defaultDec,
+      default_orientation: defaultOrientation,
+      bilingual_mode: typeof rawMeta.bilingual_mode === 'string' ? rawMeta.bilingual_mode : undefined,
+      author_note: typeof rawMeta.author_note === 'string' ? rawMeta.author_note : undefined,
+    },
+    image_requests,
+    slides,
+  };
+}
+
+export function validateSlideDeck(deck: SlideDeckDictionary): {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+} {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (!deck.deck_meta?.title) {
+    errors.push('Missing deck_meta.title.');
+  }
+  if (!Array.isArray(deck.slides) || deck.slides.length === 0) {
+    errors.push('Deck must contain at least 1 slide in the "slides" array.');
+  } else {
+    const answerKeys = deck.slides.filter((s) => s.layout === 'answer_key').length;
+    const graded = deck.slides.filter((s) =>
+      ['vocab_match', 'vocab_memory', 'reading_comprehension', 'grammar_focus', 'grammar_drill'].includes(s.layout)
+    ).length;
+    if (graded > 0 && answerKeys === 0) {
+      warnings.push('No answer_key slides detected. You can add Answer Key slides directly inside the Studio editor.');
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
+}
