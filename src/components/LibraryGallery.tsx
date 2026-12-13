@@ -357,9 +357,9 @@ export function LibraryGallery() {
         </nav>
       )}
 
-      <footer className="app-footer">
-        <span>Case Archive · Demo Library · 60 Pre-Validated JSON Demos</span>
-        <span>Zero Server Persistence · Instant Local Validation</span>
+      <footer className="home-footer">
+        <span className="micro-label">CASE ARCHIVE · DEMO LIBRARY · 60 PRE-VALIDATED JSON DEMOS</span>
+        <span className="micro-label">ZERO SERVER PERSISTENCE · INSTANT LOCAL VALIDATION</span>
       </footer>
     </main>
   );
