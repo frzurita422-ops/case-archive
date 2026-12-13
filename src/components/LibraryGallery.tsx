@@ -25,9 +25,11 @@ const PAGE_SIZE = 12;
 const READ_STORAGE_KEY = 'case_archive_library_read_v1';
 const SORT_ORDER_STORAGE_KEY = 'case_archive_library_sort_order_v1';
 const SHUFFLE_SEED_STORAGE_KEY = 'case_archive_library_shuffle_seed_v1';
+const VIEW_MODE_STORAGE_KEY = 'case_archive_library_view_mode_v1';
 
 type ReadFilterMode = 'all' | 'unread' | 'read';
 type SortOrderMode = 'random' | 'normal';
+type DisplayViewMode = 'pagination' | 'feed';
 
 function generateRandomSeed(previousSeed?: number): number {
   let next = Math.floor(Math.random() * 0x7fffffff) + 1;
@@ -77,6 +79,26 @@ function saveShuffleSeed(seed: number) {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(SHUFFLE_SEED_STORAGE_KEY, String(seed));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+function loadViewMode(): DisplayViewMode {
+  if (typeof window === 'undefined') return 'pagination';
+  try {
+    const raw = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+    if (raw === 'feed' || raw === 'pagination') return raw;
+  } catch {
+    // Ignore storage read errors
+  }
+  return 'pagination';
+}
+
+function saveViewMode(mode: DisplayViewMode) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
   } catch {
     // Ignore storage write errors
   }
@@ -142,6 +164,8 @@ export function LibraryGallery() {
   const [readFilter, setReadFilter] = useState<ReadFilterMode>('all');
   const [sortOrder, setSortOrder] = useState<SortOrderMode>('random');
   const [shuffleSeed, setShuffleSeed] = useState<number>(0);
+  const [viewMode, setViewMode] = useState<DisplayViewMode>('pagination');
+  const [feedCount, setFeedCount] = useState<number>(PAGE_SIZE);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [readSlugs, setReadSlugs] = useState<Set<string>>(() => new Set());
@@ -162,12 +186,14 @@ export function LibraryGallery() {
     const savedRead = loadReadSlugs();
     const savedSortOrder = loadSortOrder();
     const savedSeed = loadOrCreateShuffleSeed();
+    const savedViewMode = loadViewMode();
     const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
     const t = window.setTimeout(() => {
       setTheme(saved);
       setReadSlugs(savedRead);
       setSortOrder(savedSortOrder);
       setShuffleSeed(savedSeed);
+      setViewMode(savedViewMode);
       setIsOnline(onlineNow);
     }, 0);
 
@@ -258,11 +284,16 @@ export function LibraryGallery() {
     });
   }, [orderedCatalog, studioFilter, topicFilter, readFilter, readSlugs, query]);
 
+  const resetPaging = () => {
+    setPage(1);
+    setFeedCount(PAGE_SIZE);
+  };
+
   const handleToggleSortOrder = () => {
     const nextMode: SortOrderMode = sortOrder === 'random' ? 'normal' : 'random';
     setSortOrder(nextMode);
     saveSortOrder(nextMode);
-    setPage(1);
+    resetPaging();
   };
 
   const handleRefreshRandomOrder = () => {
@@ -273,13 +304,24 @@ export function LibraryGallery() {
       setSortOrder('random');
       saveSortOrder('random');
     }
-    setPage(1);
+    resetPaging();
+  };
+
+  const handleToggleViewMode = () => {
+    const nextMode: DisplayViewMode = viewMode === 'pagination' ? 'feed' : 'pagination';
+    setViewMode(nextMode);
+    saveViewMode(nextMode);
+    resetPaging();
   };
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const startIdx = (safePage - 1) * PAGE_SIZE;
-  const pageItems = filteredItems.slice(startIdx, startIdx + PAGE_SIZE);
+  const displayedItems =
+    viewMode === 'feed'
+      ? filteredItems.slice(0, feedCount)
+      : filteredItems.slice(startIdx, startIdx + PAGE_SIZE);
+  const remainingFeedCount = Math.max(0, filteredItems.length - displayedItems.length);
 
   // Sliding 4-page window: Page 1 -> [1,2,3,4], Page 2 -> [2,3,4,5], clamped at the tail
   const PAGE_WINDOW = 4;
@@ -301,7 +343,7 @@ export function LibraryGallery() {
     setTopicFilter('All Topics');
     setReadFilter('all');
     setQuery('');
-    setPage(1);
+    resetPaging();
   };
 
   const hasActiveFilters =
@@ -419,7 +461,7 @@ export function LibraryGallery() {
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setPage(1);
+                resetPaging();
               }}
             />
           </div>
@@ -437,7 +479,7 @@ export function LibraryGallery() {
               className={`lib-studio-tab ${studioFilter === 'all' ? 'active' : ''}`}
               onClick={() => {
                 setStudioFilter('all');
-                setPage(1);
+                resetPaging();
               }}
             >
               <span>📚 All Studios</span>
@@ -452,7 +494,7 @@ export function LibraryGallery() {
                 className={`lib-studio-tab ${studioFilter === st.id ? 'active' : ''}`}
                 onClick={() => {
                   setStudioFilter(st.id);
-                  setPage(1);
+                  resetPaging();
                 }}
               >
                 <span>
@@ -488,7 +530,7 @@ export function LibraryGallery() {
                   className={`lib-topic-chip ${topicFilter === cat ? 'active' : ''}`}
                   onClick={() => {
                     setTopicFilter(cat);
-                    setPage(1);
+                    resetPaging();
                   }}
                 >
                   {cat}
@@ -499,17 +541,32 @@ export function LibraryGallery() {
         </div>
       </article>
 
-      {/* Results Count, Order Toggle & Read Filter */}
+      {/* Results Count, Display Mode, Order Toggle & Read Filter */}
       <div className="lib-results-bar">
         <span className="micro-label">
           {filteredItems.length === 0
             ? '0 DEMOS MATCHING FILTERS'
-            : `SHOWING ${startIdx + 1}–${Math.min(
-                startIdx + PAGE_SIZE,
-                filteredItems.length
-              )} OF ${filteredItems.length} DEMOS · PAGE ${safePage} OF ${totalPages}`}
+            : viewMode === 'feed'
+              ? `SHOWING 1–${displayedItems.length} OF ${filteredItems.length} DEMOS · FEED VIEW`
+              : `SHOWING ${startIdx + 1}–${Math.min(
+                  startIdx + PAGE_SIZE,
+                  filteredItems.length
+                )} OF ${filteredItems.length} DEMOS · PAGE ${safePage} OF ${totalPages}`}
         </span>
         <div className="lib-results-controls">
+          <button
+            type="button"
+            className={`lib-view-toggle ${viewMode === 'feed' ? 'is-feed' : ''}`}
+            aria-pressed={viewMode === 'feed'}
+            title={
+              viewMode === 'feed'
+                ? 'Feed view (Show More +12) — click to switch back to Pagination'
+                : 'Pagination view (12 per page) — click to switch to Feed view'
+            }
+            onClick={handleToggleViewMode}
+          >
+            {viewMode === 'feed' ? '📜 Feed' : '📄 Pages'}
+          </button>
           <div className="lib-order-group" role="group" aria-label="Display order controls">
             <button
               type="button"
@@ -542,7 +599,7 @@ export function LibraryGallery() {
               className={`lib-read-filter-btn ${readFilter === 'all' ? 'active' : ''}`}
               onClick={() => {
                 setReadFilter('all');
-                setPage(1);
+                resetPaging();
               }}
             >
               All
@@ -552,7 +609,7 @@ export function LibraryGallery() {
               className={`lib-read-filter-btn ${readFilter === 'unread' ? 'active' : ''}`}
               onClick={() => {
                 setReadFilter('unread');
-                setPage(1);
+                resetPaging();
               }}
             >
               Unread ({LIBRARY_CATALOG.length - readSlugs.size})
@@ -562,7 +619,7 @@ export function LibraryGallery() {
               className={`lib-read-filter-btn ${readFilter === 'read' ? 'active' : ''}`}
               onClick={() => {
                 setReadFilter('read');
-                setPage(1);
+                resetPaging();
               }}
             >
               ✓ Read ({readSlugs.size})
@@ -572,7 +629,7 @@ export function LibraryGallery() {
       </div>
 
       {/* Card Matrix Grid */}
-      {pageItems.length === 0 ? (
+      {displayedItems.length === 0 ? (
         <div className="lib-empty-state">
           <div style={{ fontSize: '36px', marginBottom: '8px' }}>🔎</div>
           <h3 className="serif-title" style={{ margin: '0 0 6px' }}>
@@ -587,7 +644,7 @@ export function LibraryGallery() {
         </div>
       ) : (
         <section className="lib-grid" aria-label="Demo library cards">
-          {pageItems.map((item) => {
+          {displayedItems.map((item) => {
             const studio = getLibraryStudioMeta(item.studio);
             const targetHref = `${studio.route}?library=${encodeURIComponent(item.slug)}`;
             const cardStyle = {
@@ -659,8 +716,8 @@ export function LibraryGallery() {
         </section>
       )}
 
-      {/* Pagination Controls */}
-      {totalPages > 1 && (
+      {/* Pagination Controls (default) OR Feed "Show More" Control */}
+      {viewMode === 'pagination' && totalPages > 1 && (
         <nav className="lib-pagination" aria-label="Library pagination">
           <button
             type="button"
@@ -693,6 +750,30 @@ export function LibraryGallery() {
             Page {safePage} of {totalPages}
           </span>
         </nav>
+      )}
+
+      {viewMode === 'feed' && displayedItems.length > 0 && (
+        <div className="lib-feed-more-bar">
+          {remainingFeedCount > 0 ? (
+            <>
+              <button
+                type="button"
+                className="lib-show-more-btn"
+                onClick={() => setFeedCount((prev) => prev + PAGE_SIZE)}
+              >
+                Show More (+{Math.min(PAGE_SIZE, remainingFeedCount)})
+              </button>
+              <span className="lib-page-meta">
+                Showing {displayedItems.length} of {filteredItems.length} · {remainingFeedCount}{' '}
+                remaining
+              </span>
+            </>
+          ) : (
+            <span className="lib-page-meta">
+              All {filteredItems.length} matching demos displayed
+            </span>
+          )}
+        </div>
       )}
 
       <footer className="home-footer">

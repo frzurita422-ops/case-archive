@@ -208,6 +208,33 @@
   flex-wrap: wrap;
 }
 
+.lib-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lib-view-toggle:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  background: var(--surface-paper-warm);
+}
+
+.lib-view-toggle.is-feed {
+  background: var(--surface-teal);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
 .lib-order-group {
   display: inline-flex;
   align-items: stretch;
@@ -574,6 +601,38 @@ html[data-theme='midnight-archive'] .lib-card-cta {
 .lib-page-btn:disabled {
   opacity: 0.42;
   cursor: not-allowed;
+}
+
+/* Feed "Show More" Footer Bar */
+.lib-feed-more-bar {
+  margin-top: 28px;
+  margin-bottom: 34px;
+  padding-top: 22px;
+  padding-bottom: 6px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lib-show-more-btn {
+  padding: 10px 24px;
+  border: 1px solid var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--surface-paper);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+}
+
+.lib-show-more-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
 }
 
 .lib-empty-state {
