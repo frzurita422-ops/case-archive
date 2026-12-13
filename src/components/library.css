@@ -208,6 +208,11 @@
   flex-wrap: wrap;
 }
 
+.lib-order-group {
+  display: inline-flex;
+  align-items: stretch;
+}
+
 .lib-order-toggle {
   display: inline-flex;
   align-items: center;
@@ -233,6 +238,28 @@
   background: var(--surface-teal);
   border-color: var(--accent-green);
   color: var(--accent-green);
+}
+
+.lib-order-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border: 1px solid var(--accent-green);
+  border-left: none;
+  background: var(--surface-paper);
+  color: var(--accent-green);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lib-order-refresh:hover {
+  background: var(--accent-green);
+  color: #ffffff;
 }
 
 .lib-read-filter-group {
