@@ -1,0 +1,513 @@
+{
+  "deck_meta": {
+    "title": "Orbital Mechanics: Why Orbit Means Falling & Missing",
+    "subtitle": "Understand Δv budgets, Hohmann transfer ellipses, and why slowing down actually makes you catch up in orbit.",
+    "topic": "Space & Robotics · Intermediate",
+    "language": "English",
+    "level": "Intermediate",
+    "estimated_minutes": "35 min",
+    "default_decoration": "blueprint-grid",
+    "orientation": "portrait",
+    "default_orientation": "portrait",
+    "bilingual_mode": "Single-Language Visual Study Deck",
+    "answer_badge_label": "✅ ANSWER KEY"
+  },
+  "image_requests": [],
+  "slides": [
+    {
+      "id": "sl-top-orbital-hohmann-s1",
+      "layout": "cover",
+      "kicker": "INTERMEDIATE · SPACE & ROBOTICS",
+      "title": "Orbital Mechanics: Why Orbit Means Falling & Missing",
+      "subtitle": "Understand Δv budgets, Hohmann transfer ellipses, and why slowing down actually makes you catch up in orbit.",
+      "badge": "Intermediate · Portrait · 35 min",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌍",
+        "🌕",
+        "📐"
+      ],
+      "footer_left": "Interactive Study Deck",
+      "footer_right": "Exact-Replica Green Answer Slides Included"
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s2",
+      "layout": "overview_map",
+      "kicker": "LESSON ROADMAP",
+      "title": "Your 5-Step Study Map",
+      "subtitle": "Understand Δv budgets, Hohmann transfer ellipses, and why slowing down actually makes you catch up in orbit.",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌍",
+        "🌕",
+        "📐"
+      ],
+      "stations": [
+        {
+          "number": "01",
+          "emoji": "🗂️",
+          "title": "6 Core Items",
+          "description": "High-leverage vocabulary with clear usage."
+        },
+        {
+          "number": "02",
+          "emoji": "🔗",
+          "title": "Quick Match",
+          "description": "Pair all 6 items before checking green keys."
+        },
+        {
+          "number": "03",
+          "emoji": "📖",
+          "title": "Why Going Straight Up Fails Immediately",
+          "description": "Applied reading scene + comprehension."
+        },
+        {
+          "number": "04",
+          "emoji": "📐",
+          "title": "The Orbital Rendezvous Paradox: ",
+          "description": "Core rule table + choose-the-form drill."
+        },
+        {
+          "number": "05",
+          "emoji": "📊",
+          "title": "Data & Synthesis",
+          "description": "Visual chart check, debate & recap."
+        }
+      ],
+      "trivia_box": {
+        "title": "QUICK CHECK",
+        "question": "Which item matches: \"~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.\"?",
+        "options": [
+          "Hohmann Transfer",
+          "Orbital Velocity",
+          "Delta-v (Δv)"
+        ],
+        "correct_option_index": 1
+      }
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s3",
+      "layout": "warmup",
+      "kicker": "WARM-UP · THINK & SPEAK",
+      "title": "Activate Your Intuition",
+      "subtitle": "Connect what you already know to today’s topic.",
+      "prompt_cards": [
+        {
+          "emoji": "🛰️",
+          "label": "Warm-Up 01",
+          "question": "Where might you encounter or use **Orbital Velocity** in real life?",
+          "hint": "Picture a vivid everyday moment."
+        },
+        {
+          "emoji": "🌍",
+          "label": "Warm-Up 02",
+          "question": "What common misconception surrounds ==The Orbital Rendezvous Paradox: Sl==?",
+          "hint": "Predict before checking the rule slide!"
+        },
+        {
+          "emoji": "🌕",
+          "label": "Warm-Up 03",
+          "question": "What aspect of **Why Going Straight Up Fails Immediately** are you most curious to master?",
+          "hint": "Say one short thought aloud."
+        }
+      ],
+      "partner_instruction": "Say each answer aloud or jot a quick note before advancing to the vocabulary grid."
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s4",
+      "layout": "vocab_grid",
+      "kicker": "CORE VOCABULARY & CONCEPTS",
+      "title": "Six Essential Building Blocks",
+      "subtitle": "Study each ==highlighted term== alongside its real-world example.",
+      "vocab_items": [
+        {
+          "term": "Orbital Velocity",
+          "part_of_speech": "speed",
+          "emoji": "💨",
+          "definition": "~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.",
+          "example": "Space isn’t high—space is **fast**!"
+        },
+        {
+          "term": "Delta-v (Δv)",
+          "part_of_speech": "budget",
+          "emoji": "⛽",
+          "definition": "Total velocity change a rocket can achieve (the currency of space).",
+          "example": "LEO takes ~9.4 km/s **Δv**."
+        },
+        {
+          "term": "Hohmann Transfer",
+          "part_of_speech": "path",
+          "emoji": "🪐",
+          "definition": "Fuel-optimal two-burn ellipse connecting two circular orbits.",
+          "example": "Standard Earth-to-Mars trajectory."
+        },
+        {
+          "term": "Perigee / Apogee",
+          "part_of_speech": "points",
+          "emoji": "📍",
+          "definition": "Lowest (fastest) and highest (slowest) points of an orbit.",
+          "example": "Burns are most efficient at **perigee**!"
+        },
+        {
+          "term": "Oberth Effect",
+          "part_of_speech": "boost",
+          "emoji": "🔥",
+          "definition": "Firing engines while already moving fast yields extra kinetic energy.",
+          "example": "Dive low, burn fast!"
+        },
+        {
+          "term": "Phasing Paradox",
+          "part_of_speech": "counter",
+          "emoji": "🔄",
+          "definition": "To catch a station ahead of you, brake to a lower FASTER orbit!",
+          "example": "Counterintuitive orbital rendezvous."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s5",
+      "layout": "vocab_match",
+      "auto_answer_slide": true,
+      "kicker": "SELF-CHECK MATCH",
+      "title": "Match Term to Meaning",
+      "subtitle": "Pair items 1–6 with definitions A–F, then flip for the green key.",
+      "match_pairs": [
+        {
+          "term": "Orbital Velocity",
+          "emoji": "💨",
+          "letter": "A",
+          "definition": "Fuel-optimal two-burn ellipse connecting two circular orbits.",
+          "match_letter": "C"
+        },
+        {
+          "term": "Delta-v (Δv)",
+          "emoji": "⛽",
+          "letter": "B",
+          "definition": "Firing engines while already moving fast yields extra kinetic energy.",
+          "match_letter": "E"
+        },
+        {
+          "term": "Hohmann Transfer",
+          "emoji": "🪐",
+          "letter": "C",
+          "definition": "~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.",
+          "match_letter": "A"
+        },
+        {
+          "term": "Perigee / Apogee",
+          "emoji": "📍",
+          "letter": "D",
+          "definition": "To catch a station ahead of you, brake to a lower FASTER orbit!",
+          "match_letter": "F"
+        },
+        {
+          "term": "Oberth Effect",
+          "emoji": "🔥",
+          "letter": "E",
+          "definition": "Total velocity change a rocket can achieve (the currency of space).",
+          "match_letter": "B"
+        },
+        {
+          "term": "Phasing Paradox",
+          "emoji": "🔄",
+          "letter": "F",
+          "definition": "Lowest (fastest) and highest (slowest) points of an orbit.",
+          "match_letter": "D"
+        }
+      ],
+      "answer_summary_note": "Each key item maps cleanly to one exact meaning."
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s6",
+      "layout": "reading_passage",
+      "kicker": "STUDY READING · PART 1",
+      "title": "Why Going Straight Up Fails Immediately",
+      "passage_label": "Intermediate · Space & Robotics",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌍",
+        "🌕",
+        "📐"
+      ],
+      "passage_paragraphs": [
+        "If you launch a rocket straight up 400 km to ISS altitude and cut engines, it falls straight back down—gravity there is still **89%** as strong as on your living-room floor!",
+        "Astronauts float because they are perpetually falling around Earth sideways at **28,000 km/h**."
+      ],
+      "reading_tip": "Notice how bolded keywords connect directly to the core rule: The Orbital Rendezvous Paradox: Slow Down to Catch Up!."
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s7",
+      "layout": "reading_comprehension",
+      "auto_answer_slide": true,
+      "kicker": "READING & COMPREHENSION",
+      "title": "Why Going Straight Up Fails Immediately · Check",
+      "passage_label": "Applied Reading Check",
+      "hero_emoji": "🛰️",
+      "passage_paragraphs": [
+        "If you launch a rocket straight up 400 km to ISS altitude and cut engines, it falls straight back down—gravity there is still **89%** as strong as on your living-room floor!",
+        "Astronauts float because they are perpetually falling around Earth sideways at **28,000 km/h**."
+      ],
+      "reading_tip": "Flip next for the exact-replica green Answer Key.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "In the reading, what does \"Delta-v (Δv)\" accurately refer to?",
+          "options": [
+            "Firing engines while already moving fast yields extra kinetic energy.",
+            "~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.",
+            "Total velocity change a rocket can achieve (the currency of space)."
+          ],
+          "correct_option_index": 2,
+          "explanation": "Delta-v (Δv) → Total velocity change a rocket can achieve (the currency of space)."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "In the scene, \"Orbital Velocity\" has the exact same meaning and role as \"Hohmann Transfer\".",
+          "correct_bool": false,
+          "explanation": "Orbital Velocity (~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.) differs cleanly from Hohmann Transfer (Fuel-optimal two-burn ellipse connecting two circular orbits.).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "kind": "open",
+          "prompt": "Give a short example using \"Perigee / Apogee\".",
+          "correct_answer": "Burns are most efficient at perigee!"
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s8",
+      "layout": "grammar_focus",
+      "auto_answer_slide": true,
+      "kicker": "CORE MECHANISM & CHECK",
+      "title": "The Orbital Rendezvous Paradox: Slow Down to Catch Up!",
+      "rule_summary": "Lower orbits have shorter circumferences AND higher orbital speeds—so **braking** drops you lower where you overtake the station ahead.",
+      "rule_formula": "v = √(GM / r)   ⇒   Smaller radius r  →  HIGHER orbital speed v",
+      "rule_rows": [
+        {
+          "label": "Burn Forward",
+          "form": "Raises opposite side",
+          "usage": "Moves to slower high orbit",
+          "example": "You fall BEHIND target"
+        },
+        {
+          "label": "Burn Backward",
+          "form": "Lowers opposite side",
+          "usage": "Drops to faster low orbit",
+          "example": "You CATCH UP to target"
+        },
+        {
+          "label": "Halfway to Anywhere",
+          "form": "LEO = 9.4 km/s Δv",
+          "usage": "Mars transfer = +3.6 km/s",
+          "example": "Escaping Earth is the hardest part"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "fill_blank",
+          "prompt": "Complete the core pattern: Burn Forward → ________ (Moves to slower high orbit).",
+          "correct_answer": "Raises opposite side",
+          "explanation": "Burn Forward uses \"Raises opposite side\" (Moves to slower high orbit)."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Which statement accurately describes \"Burn Forward\"?",
+          "options": [
+            "Burn Forward is never used in everyday English contexts.",
+            "Burn Forward (Raises opposite side) — Moves to slower high orbit.",
+            "Burn Backward always replaces Burn Forward without changing meaning or nuance."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Burn Forward (Raises opposite side): Moves to slower high orbit."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the rule table, learners can safely ignore the difference between Burn Forward and Burn Backward.",
+          "correct_bool": false,
+          "explanation": "Lower orbits have shorter circumferences AND higher orbital speeds—so braking drops you lower where you overtake the station ahead.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s9",
+      "layout": "grammar_drill",
+      "auto_answer_slide": true,
+      "kicker": "PRACTICE DRILL · CHOOSE THE FORM",
+      "title": "Choose the Accurate Expression",
+      "subtitle": "Pick the accurate choice inside each numbered pill, then flip to verify.",
+      "passage_label": "5 Targeted Choices",
+      "hero_emoji": "✍️",
+      "accent_emojis": [
+        "🛰️",
+        "🌍",
+        "🌕",
+        "📐"
+      ],
+      "drill_mode": "choose_form",
+      "drill_passage": "1. When expressing \"~7.8 km/s sideways in LEO so Earth’s curve drops beneath you.\", pick [*Orbital / Delta-v]. 2. In \"Why Going Straight Up Fails Immediately\", choose [*Hohmann / Perigee] cleanly. 3. To convey \"Firing engines while already moving fast yields extra kinetic energy.\", use [*Oberth / Phasing]. 4. When applying the core pattern, rely on [*Burn Forward / Halfway to Anywhere]. 5. Finally, to match \"To catch a station ahead of you, brake to a lower FASTER orbit!\", finish with [*Phasing / Orbital].",
+      "drill_tip_label": "QUICK TIP",
+      "drill_tip": "Lower orbits have shorter circumferences AND higher orbital speeds—so **braking** drops you lower where you overtake the station ahead.",
+      "answer_summary_note": "Compare your 5 choices against the highlighted green replica."
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s10",
+      "layout": "chart_insight",
+      "auto_answer_slide": true,
+      "kicker": "VISUAL DATA INSIGHT",
+      "title": "TYPICAL DELTA-V COST FROM EARTH (KM/S)",
+      "chart": {
+        "chart_type": "donut",
+        "title": "TYPICAL DELTA-V COST FROM EARTH (KM/S)",
+        "center_value": "9.4",
+        "center_label": "TOP",
+        "segments": [
+          {
+            "label": "To LEO",
+            "value": 9.4
+          },
+          {
+            "label": "LEO→Lunar",
+            "value": 4.1
+          },
+          {
+            "label": "LEO→Mars",
+            "value": 3.6
+          },
+          {
+            "label": "LEO→GEO",
+            "value": 3.9
+          }
+        ],
+        "caption": "Reaching Low Earth Orbit consumes more Δv than traveling from LEO all the way to Mars transfer!"
+      },
+      "takeaways": [
+        "**To LEO** (9.4) leads this comparison clearly.",
+        "Reaching Low Earth Orbit consumes more Δv than traveling from LEO all the way to Mars transfer!"
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "What direct takeaway stands out from the chart?",
+          "options": [
+            "To LEO stands out with the highest value (9.4) in the chart.",
+            "Every single category shown carries the exact same numeric value.",
+            "LEO→Mars significantly exceeds To LEO in the chart data."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Reaching Low Earth Orbit consumes more Δv than traveling from LEO all the way to Mars transfer!"
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the chart, To LEO (9.4) scores higher than LEO→Mars (3.6).",
+          "correct_bool": true,
+          "explanation": "To LEO (9.4) vs. LEO→Mars (3.6).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s11",
+      "layout": "debate",
+      "kicker": "STRUCTURED DEBATE",
+      "title": "Debate: Balancing Speed vs. Depth in Space & Robotics",
+      "debate_for": {
+        "title": "Practice-First Immersion",
+        "emoji": "🛰️",
+        "points": [
+          "Builds immediate real-world intuition through concrete scenarios.",
+          "Accelerates confidence and active recall under realistic conditions.",
+          "Makes abstract rules stick effortlessly once seen in context."
+        ]
+      },
+      "debate_against": {
+        "title": "Structure-First Foundations",
+        "emoji": "🌍",
+        "points": [
+          "Prevents hidden misconceptions from hardening into habits.",
+          "Provides a reusable mental framework across new topics.",
+          "Sharpens edge-case precision when stakes are high."
+        ]
+      },
+      "sentence_starters": [
+        "In my view…",
+        "While that’s true…",
+        "A balanced approach…",
+        "In real practice…"
+      ]
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s12",
+      "layout": "recap",
+      "kicker": "LESSON RECAP",
+      "title": "Your Study Toolkit",
+      "recap_pillars": [
+        {
+          "title": "Core Terms",
+          "emoji": "🗂️",
+          "items": [
+            "Orbital Velocity",
+            "Delta-v (Δv)",
+            "Hohmann Transfer"
+          ]
+        },
+        {
+          "title": "Key Pairings",
+          "emoji": "✨",
+          "items": [
+            "Perigee / Apogee",
+            "Oberth Effect",
+            "Phasing Paradox"
+          ]
+        },
+        {
+          "title": "Core Rule",
+          "emoji": "📐",
+          "items": [
+            "Burn Forward",
+            "Burn Backward",
+            "Halfway to Anywhere"
+          ]
+        },
+        {
+          "title": "Next Step",
+          "emoji": "🚀",
+          "items": [
+            "Review green answer keys",
+            "Practice 3 items aloud tomorrow",
+            "Export full-bleed PDF"
+          ]
+        }
+      ],
+      "confidence_label": "Rate your mastery of this deck (1–5 stars)",
+      "homework_prompt": "Create or speak three quick examples using \"Orbital Velocity\" and today’s core rule (\"The Orbital Rendezvous Paradox: Slow Down to Catch Up!\")."
+    },
+    {
+      "id": "sl-top-orbital-hohmann-s13",
+      "layout": "back_cover",
+      "kicker": "STUDY DECK COMPLETE",
+      "title": "Well Done! · Deck Complete",
+      "subtitle": "Revisit the green exact-replica answer keys tomorrow to lock in durable recall.",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌍",
+        "🌕",
+        "📐"
+      ],
+      "footer_note": "Case Archive — Slide Studio Library"
+    }
+  ]
+}

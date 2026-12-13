@@ -1,0 +1,1224 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS FIELD BRIEFING",
+    "domain": "Space & Robotics",
+    "subject_type": "Mars",
+    "rotation_label": "Space & Robotics · Brief",
+    "case_code": "SPC-503",
+    "difficulty": "Beginner",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · SPC-503 · CONVERSATIONAL",
+    "title": "Flying a Helicopter in 1% Atmospheric Density",
+    "subtitle": "How NASA’s Ingenuity rotorcraft pulled off 72 flights on Mars where air is thinner than 100,000 feet on Earth",
+    "vignette": "Mars has 38% of Earth’s gravity—yet only 1% of Earth’s surface air density, making aerodynamic lift ~35× harder to generate without exceeding transonic blade-tip speeds.",
+    "objective": "Balance rotor RPM, blade tip Mach number (Mars speed of sound is only 240 m/s!), and ultra-light carbon-foam rotor mass.",
+    "why_this_matters": "Ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres.",
+    "tags": [
+      "Space & Robotics",
+      "Mars",
+      "Aerodynamics",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "LOWER MARS GRAVITY ≠ EASIER FLIGHT",
+    "plate_subtitle": "1% air density forces ultra-light 2,500 RPM rotors right up to the Martian Mach wall",
+    "plate_caption": "Five-slide conceptual briefing for Flying a Helicopter in 1% Atmospheric Density (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-503 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Air Density",
+        "value": "0.015 kg/m³ (~1% of Earth sea level)"
+      },
+      {
+        "label": "Speed of Sound",
+        "value": "~240 m/s in cold CO₂ (vs 343 m/s Earth)"
+      },
+      {
+        "label": "Craft Mass",
+        "value": "1.8 kg total · 1.2 m coaxial rotors"
+      },
+      {
+        "label": "Outcome",
+        "value": "72 flights (planned for 5!)"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "LOWER MARS GRAVITY ≠ EASIER FLIGHT",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "LOWER MARS GRAVITY ≠ EASIER FLIGHT",
+        "subtitle": "1% air density forces ultra-light 2,500 RPM rotors right up to the Martian Mach wall",
+        "body": "Mars has 38% of Earth’s gravity—yet only 1% of Earth’s surface air density, making aerodynamic lift ~35× harder to generate without exceeding transonic blade-tip speeds. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Solar Panel Dust Blocking\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Solar Panel Dust Blocking / Radio Light-Time Delay Alone. Yet paired evidence across Earth Heli, Earth Drone, Mars Hover (Winter), Mars Hover (Summer), Max Mach Limit shows why that shortcut fails to explain the sharp shift at Max Mach Limit.",
+        "takeaway": "Falsify Solar Panel Dust Blocking with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres. Once Required Rotor Speed (RPM) crosses 2600 RPM, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 2600 RPM boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 2900 RPM peak at Max Mach Limit against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Balance rotor RPM, blade tip Mach number (Mars speed of sound is only 240 m/s!), and ultra-light carbon-foam rotor mass. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Solar Panel Dust Blocking / Radio Light-Time Delay Alone produce a flawed diagnosis in \"Flying a Helicopter in 1% Atmospheric Density\"?",
+      "options": [
+        "It ignores that Required Rotor Speed (RPM) was never measured across Earth Heli–Earth Drone–Mars Hover (Winter)–Mars Hover (Summer)–Max Mach Limit.",
+        "It mistakes surface correlation (Solar Panel Dust Blocking / Radio Light-Time Delay Alone) for the structural driver (Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound) that actually governs Required Rotor Speed (RPM).",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It assumes 2600 RPM thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 1,
+      "explanation": "Blaming Solar Panel Dust Blocking / Radio Light-Time Delay Alone overlooks Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound, which governs both the Max Mach Limit spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Required Rotor Speed (RPM)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-503 · Verified Telemetry",
+      "headline": "Required Rotor Speed (RPM) diverged sharply at Max Mach Limit, crossing the 2600 RPM reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-503 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🚁",
+              "label": "PEAK READING",
+              "value": "2900 RPM",
+              "delta": "at Max Mach Limit",
+              "tone": "warning",
+              "detail": "Primary Required Rotor Speed (RPM) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "2600 RPM",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "2500 RPM",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "2900 RPM",
+              "delta": "Max Mach Limit",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of SPC-503: Mars has 38% of Earth’s gravity—yet only 1% of Earth’s surface air density, making aerodynamic lift ~35× harder to generate without exceeding transonic blade-tip speeds.",
+            "Across the five tracked regimes (Earth Heli, Earth Drone, Mars Hover (Winter), Mars Hover (Summer), Max Mach Limit), Required Rotor Speed (RPM) moved from 450 RPM to a peak of 2900 RPM at Max Mach Limit. Comparing this trajectory against the steady baseline (2500 RPM) immediately flags Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "REQUIRED ROTOR SPEED (RPM) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (RPM)",
+          "y_label": "Required Rotor Speed (RPM) (RPM)",
+          "labels": [
+            "Earth Heli",
+            "Earth Drone",
+            "Mars Hover (Winter)",
+            "Mars Hover (Summer)",
+            "Max Mach Limit"
+          ],
+          "series": [
+            {
+              "name": "Observed Required Rotor Speed (RPM)",
+              "type": "bar",
+              "values": [
+                450,
+                1200,
+                2400,
+                2700,
+                2900
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                2500,
+                2500,
+                2500,
+                2500,
+                2500
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 2600,
+            "label": "Threshold 2600 RPM"
+          },
+          "caption": "Observe the divergence around Max Mach Limit relative to the 2600 RPM threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED REQUIRED ROTOR SPEED (RPM) LOG",
+          "subtitle": "Measured in RPM",
+          "columns": [
+            "Regime / Interval",
+            "Observed (RPM)",
+            "Baseline (RPM)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Earth Heli",
+                "450",
+                "2500",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Earth Drone",
+                "1200",
+                "2500",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Mars Hover (Winter)",
+                "2400",
+                "2500",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Mars Hover (Summer)",
+                "2700",
+                "2500",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Max Mach Limit",
+                "2900",
+                "2500",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 2600 RPM for SPC-503."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Solar Panel Dust Blocking / Radio Light-Time Delay Alone from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Required Rotor Speed (RPM)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Required Rotor Speed (RPM) stayed completely invariant across all intervals between 450 and 2900 RPM.",
+            "It proves Solar Panel Dust Blocking / Radio Light-Time Delay Alone accounts for 100% of the 2900 RPM reading at Max Mach Limit without secondary effects.",
+            "It demonstrates that abandoning baseline Required Rotor Speed (RPM) tracking eliminates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound automatically.",
+            "It isolates how Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound shifts Required Rotor Speed (RPM) across operational states rather than defaulting to Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Required Rotor Speed (RPM) trajectory directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound instead of stopping at the plausible confounder (Solar Panel Dust Blocking / Radio Light-Time Delay Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2600 RPM benchmark and evidence in \"Primary Signal Profile: Required Rotor Speed (RPM)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 2600 RPM threshold separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from surface-level confounders.",
+            "Treating LOWER MARS GRAVITY ≠ EASIER FLIGHT as an equality lets teams skip quantitative verification at Max Mach Limit.",
+            "Raising the Required Rotor Speed (RPM) threshold far above 2900 RPM resolves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Required Rotor Speed (RPM) makes Solar Panel Dust Blocking / Radio Light-Time Delay Alone the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2600 RPM benchmark with discriminating signals distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Required Rotor Speed (RPM) confirms that Solar Panel Dust Blocking / Radio Light-Time Delay Alone alone explains the Required Rotor Speed (RPM) shift and proves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Solar Panel Dust Blocking / Radio Light-Time Delay Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Ultra-Low Atmospheric Density Lift Deficit B",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-503 · Technical Artifact",
+      "headline": "Tracing where Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 0.015 kg/m³ (~1% of Earth sea level).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Max Mach Limit.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Required Rotor Speed (RPM) registers 2900 RPM.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "5",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AERO MISSION LEAD",
+          "quote": "Spin too slow and you never leave the Martian dirt; spin 15% too fast and your blade tips hit shockwaves in cold CO₂."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres.",
+          "establishes": "Pinpoints Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone?",
+          "concepts": [
+            "Space & Robotics",
+            "Mars",
+            "Aerodynamics",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Required Rotor Speed (RPM) stayed completely invariant across all intervals between 450 and 2900 RPM.",
+            "It isolates how Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound shifts Required Rotor Speed (RPM) across operational states rather than defaulting to Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+            "It demonstrates that abandoning baseline Required Rotor Speed (RPM) tracking eliminates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound automatically.",
+            "It proves Solar Panel Dust Blocking / Radio Light-Time Delay Alone accounts for 100% of the 2900 RPM reading at Max Mach Limit without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Required Rotor Speed (RPM) trajectory directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound instead of stopping at the plausible confounder (Solar Panel Dust Blocking / Radio Light-Time Delay Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2600 RPM benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 2600 RPM threshold separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from surface-level confounders.",
+            "Raising the Required Rotor Speed (RPM) threshold far above 2900 RPM resolves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Solar Panel Dust Blocking / Radio Light-Time Delay Alone the sole valid interpretation.",
+            "Treating LOWER MARS GRAVITY ≠ EASIER FLIGHT as an equality lets teams skip quantitative verification at Max Mach Limit."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2600 RPM benchmark with discriminating signals distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Required Rotor Speed (RPM) (reaching 2900 RPM at Max Mach Limit) support diagnosing Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound while ruling out Solar Panel Dust Blocking / Radio Light-Time Delay Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Required Rotor Speed (RPM) behavior against baseline expectations and ruled-out confounders confirms Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound as the primary driver in SPC-503."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-503 · Longitudinal Trace",
+      "headline": "How SPC-503 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Space & Robotics · SPC-503",
+          "center_value": "2900RPM",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Ultra-Low Atmospheric Dens",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (450 RPM at Earth Heli) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound crosses the 2600 RPM tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Required Rotor Speed (RPM) peaks at 2900 RPM (Max Mach Limit), prompting misdirected fixes aimed at Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound and moves readings toward 2900 RPM.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+            "From a conversational perspective, the critical mistake analysts make when first opening SPC-503 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound against Solar Panel Dust Blocking / Radio Light-Time Delay Alone using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Solar Panel Dust Blocking / Radio Light-Time Delay Alone accounts for 100% of the 2900 RPM reading at Max Mach Limit without secondary effects.",
+            "It demonstrates that abandoning baseline Required Rotor Speed (RPM) tracking eliminates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound automatically.",
+            "It isolates how Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound shifts Required Rotor Speed (RPM) across operational states rather than defaulting to Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+            "It shows Required Rotor Speed (RPM) stayed completely invariant across all intervals between 450 and 2900 RPM."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Required Rotor Speed (RPM) trajectory directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound instead of stopping at the plausible confounder (Solar Panel Dust Blocking / Radio Light-Time Delay Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2600 RPM benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 2600 RPM threshold separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Solar Panel Dust Blocking / Radio Light-Time Delay Alone the sole valid interpretation.",
+            "Treating LOWER MARS GRAVITY ≠ EASIER FLIGHT as an equality lets teams skip quantitative verification at Max Mach Limit.",
+            "Raising the Required Rotor Speed (RPM) threshold far above 2900 RPM resolves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2600 RPM benchmark with discriminating signals distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Solar Panel Dust Blocking / Radio Light-Time Delay Alone alone explains the Required Rotor Speed (RPM) shift and proves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Solar Panel Dust Blocking / Radio Light-Time Delay Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-503 · Confounder Audit",
+      "headline": "Why Solar Panel Dust Blocking / Radio Light-Time Delay Alone fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Solar Panel Dust Blocking",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Required Rotor Speed (RPM) stays well within 2600 RPM",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Ultra-Low Atmospheric Density Lift (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Max Mach Limit spike (2900 RPM)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Ultra-Low Atmospheric Density Lift",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Max Mach Limit (2900 RPM)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Solar Panel Dust Blocking",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Earth Drone—ruling out chronic miscalibration.",
+            "Control metrics outside the Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound pathway remained stable throughout the peak window.",
+            "Interventions targeting only Solar Panel Dust Blocking / Radio Light-Time Delay Alone produced negligible improvement in Required Rotor Speed (RPM)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Required Rotor Speed (RPM) tracking eliminates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound automatically.",
+            "It proves Solar Panel Dust Blocking / Radio Light-Time Delay Alone accounts for 100% of the 2900 RPM reading at Max Mach Limit without secondary effects.",
+            "It isolates how Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound shifts Required Rotor Speed (RPM) across operational states rather than defaulting to Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+            "It shows Required Rotor Speed (RPM) stayed completely invariant across all intervals between 450 and 2900 RPM."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Required Rotor Speed (RPM) trajectory directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound instead of stopping at the plausible confounder (Solar Panel Dust Blocking / Radio Light-Time Delay Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2600 RPM benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Solar Panel Dust Blocking / Radio Light-Time Delay Alone the sole valid interpretation.",
+            "Treating LOWER MARS GRAVITY ≠ EASIER FLIGHT as an equality lets teams skip quantitative verification at Max Mach Limit.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 2600 RPM threshold separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from surface-level confounders.",
+            "Raising the Required Rotor Speed (RPM) threshold far above 2900 RPM resolves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2600 RPM benchmark with discriminating signals distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Required Rotor Speed (RPM) (reaching 2900 RPM at Max Mach Limit) support diagnosing Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound while ruling out Solar Panel Dust Blocking / Radio Light-Time Delay Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Required Rotor Speed (RPM) behavior against baseline expectations and ruled-out confounders confirms Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound as the primary driver in SPC-503."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "SPC-503 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 2600 RPM",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-503",
+          "marker_value": "2900 RPM",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Max Mach Limit, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 2600 RPM",
+          "y_label": "Required Rotor Speed (RPM) (RPM)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 382.5,
+              "q1": 2375,
+              "median": 2500,
+              "q3": 2700,
+              "max": 3000
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 450,
+              "q1": 1307.5,
+              "median": 2042.5,
+              "q3": 2557,
+              "max": 2900
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 2000,
+              "q1": 2300,
+              "median": 2550,
+              "q3": 2800.0000000000005,
+              "max": 3125
+            }
+          ],
+          "threshold": {
+            "value": 2600,
+            "label": "Threshold 2600 RPM"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Required Rotor Speed (RPM)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Air Density",
+              "value": "0.015 kg/m³ (~1% of Earth sea level)"
+            },
+            {
+              "label": "Speed of Sound",
+              "value": "~240 m/s in cold CO₂ (vs 343 m/s Earth)"
+            },
+            {
+              "label": "Craft Mass",
+              "value": "1.8 kg total · 1.2 m coaxial rotors"
+            },
+            {
+              "label": "Outcome",
+              "value": "72 flights (planned for 5!)"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound directly—moving Required Rotor Speed (RPM) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Balance rotor RPM, blade tip Mach number (Mars speed of sound is only 240 m/s!), and ultra-light carbon-foam rotor mass. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Required Rotor Speed (RPM) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Solar Panel Dust Blocking / Radio Light-Time Delay Alone accounts for 100% of the 2900 RPM reading at Max Mach Limit without secondary effects.",
+            "It shows Required Rotor Speed (RPM) stayed completely invariant across all intervals between 450 and 2900 RPM.",
+            "It isolates how Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound shifts Required Rotor Speed (RPM) across operational states rather than defaulting to Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+            "It demonstrates that abandoning baseline Required Rotor Speed (RPM) tracking eliminates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Required Rotor Speed (RPM) trajectory directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound instead of stopping at the plausible confounder (Solar Panel Dust Blocking / Radio Light-Time Delay Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2600 RPM benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Solar Panel Dust Blocking / Radio Light-Time Delay Alone the sole valid interpretation.",
+            "Raising the Required Rotor Speed (RPM) threshold far above 2900 RPM resolves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound without altering the underlying system.",
+            "Treating LOWER MARS GRAVITY ≠ EASIER FLIGHT as an equality lets teams skip quantitative verification at Max Mach Limit.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 2600 RPM threshold separates Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2600 RPM benchmark with discriminating signals distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Solar Panel Dust Blocking / Radio Light-Time Delay Alone alone explains the Required Rotor Speed (RPM) shift and proves Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Solar Panel Dust Blocking / Radio Light-Time Delay Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-503",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Flying a Helicopter in 1% Atmospheric Density\", contrasting Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound against Solar Panel Dust Blocking / Radio Light-Time Delay Alone across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound",
+        "summary": "Ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres. Recognizable by threshold crossing in Required Rotor Speed (RPM) around 2600 RPM.",
+        "key_points": [
+          "Peaks sharply at Max Mach Limit (2900 RPM) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Solar Panel Dust Blocking",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "LOWER MARS GRAVITY ≠ EASIER FLIGHT: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-503",
+        "subtitle": "Comparative reference profile (RPM)",
+        "y_label": "Required Rotor Speed (RPM) (RPM)",
+        "labels": [
+          "Earth Heli",
+          "Earth Drone",
+          "Mars Hover (Winter)",
+          "Mars Hover (Summer)",
+          "Max Mach Limit"
+        ],
+        "series": [
+          {
+            "name": "Observed Required Rotor Speed (RPM)",
+            "type": "bar",
+            "values": [
+              450,
+              1200,
+              2400,
+              2700,
+              2900
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              2500,
+              2500,
+              2500,
+              2500,
+              2500
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 2600,
+          "label": "Threshold 2600 RPM"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "2900 RPM",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Ultra-Low Atmospheric Densit",
+          "Solar Panel Dust Blocking"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Max Mach Limit",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound",
+        "definition": "Primary structural driver in SPC-503 responsible for pushing Required Rotor Speed (RPM) past 2600 RPM."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Required Rotor Speed (RPM) behaved at Max Mach Limit versus post-mitigation (2900 RPM) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from Solar Panel Dust Blocking / Radio Light-Time Delay Alone in Space & Robotics?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Required Rotor Speed (RPM) at Max Mach Limit paired with stable control metrics outside the coupled pathway.",
+          "Raising the 2600 RPM alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"LOWER MARS GRAVITY ≠ EASIER FLIGHT\" matter when designing safeguards for SPC-503?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound silently erodes structural margins.",
+          "Because Solar Panel Dust Blocking / Radio Light-Time Delay Alone always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"LOWER MARS GRAVITY ≠ EASIER FLIGHT\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound evade initial proxy dashboards in \"Flying a Helicopter in 1% Atmospheric Density\"—and what structural guardrail keeps Required Rotor Speed (RPM) safely controlled?",
+    "application_and_learning": "Translate \"LOWER MARS GRAVITY ≠ EASIER FLIGHT\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the Max Mach Limit reading (2900 RPM) directly against the 2600 RPM threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Flying a Helicopter in 1% Atmospheric Density (4 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound in SPC-503, or is Solar Panel Dust Blocking the simpler answer?",
+      "body": "I just walked through Flying a Helicopter in 1% Atmospheric Density. On the surface, Solar Panel Dust Blocking / Radio Light-Time Delay Alone feels like the simplest explanation for Required Rotor Speed (RPM) jumping to 2900 RPM at Max Mach Limit. Convince me with hard evidence from the records why we actually need structural changes targeting Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound.",
+      "upvotes": 52
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 42,
+        "body": "Hold on—before blaming Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound exclusively, are we sure Solar Panel Dust Blocking / Radio Light-Time Delay Alone wasn't quietly amplifying the Max Mach Limit reading of 2900 RPM?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 29,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound directly, Required Rotor Speed (RPM) recovered toward 2900 RPM, whereas patching Solar Panel Dust Blocking / Radio Light-Time Delay Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 26,
+        "body": "Both points matter for practice: Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound clearly drove the 2600 RPM breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound directly, Required Rotor Speed (RPM) recovered toward 2900 RPM, whereas patching Solar Panel Dust Blocking / Radio Light-Time Delay Alone barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Flying a Helicopter in 1% Atmospheric Density\" resolve the opening debate between Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound and Solar Panel Dust Blocking / Radio Light-Time Delay Alone?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound explains the paired anomalies and recovery toward 2900 RPM, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Solar Panel Dust Blocking / Radio Light-Time Delay Alone caused the entire 2900 RPM excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Required Rotor Speed (RPM) dips below 2900 RPM."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 2900 RPM to confirm Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Flying a Helicopter in 1% Atmospheric Density\" dossier (SPC-503), what is the primary root cause of the 2900 RPM spike in Required Rotor Speed (RPM)?",
+        "options": [
+          "Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Solar Panel Dust Blocking / Radio Light-Time Delay Alone"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound uniquely accounts for both the timing at Max Mach Limit and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Flying a Helicopter in 1% Atmospheric Density\" teaches across Space & Robotics?",
+        "options": [
+          "Solar Panel Dust Blocking / Radio Light-Time Delay Alone should always be patched first before collecting baseline data.",
+          "LOWER MARS GRAVITY ≠ EASIER FLIGHT — 1% air density forces ultra-light 2,500 RPM rotors right up to the Martian Mach wall.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 1,
+        "explanation": "\"LOWER MARS GRAVITY ≠ EASIER FLIGHT\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Solar Panel Dust Blocking / Radio Light-Time Delay Alone?",
+        "options": [
+          "Because Required Rotor Speed (RPM) never exceeded 2600 RPM during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from SPC-503.",
+          "Because Solar Panel Dust Blocking / Radio Light-Time Delay Alone directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Required Rotor Speed (RPM) reach its most extreme reading (2900 RPM)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Max Mach Limit — highlighting the exact regime where Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound peaked.",
+          "Earth Heli (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 2900 RPM excursion squarely at Max Mach Limit."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Required Rotor Speed (RPM) sensors were offline throughout Max Mach Limit.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Solar Panel Dust Blocking / Radio Light-Time Delay Alone."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Required Rotor Speed (RPM)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Solar Panel Dust Blocking / Radio Light-Time Delay Alone will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 450 RPM."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-503 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Earth Heli.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Required Rotor Speed (RPM) stays controlled relative to 2600 RPM.",
+          "Remove the 2600 RPM reference line from dashboards."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does ingenuity’s 72 flights opened aerial planetary exploration—while exposing the tight transonic aerodynamic envelope of low-density atmospheres?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Space & Robotics systems behave linearly across every possible scale."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-503 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Solar Panel Dust Blocking / Radio Light-Time Delay Alone.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the Max Mach Limit outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (2600 RPM), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Flying a Helicopter in 1% Atmospheric Density\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Ultra-Low Atmospheric Density Lift Deficit Bounded by Lower Martian Speed of Sound with stratified early-warning alerts and automated guardrails.",
+          "Accept 2900 RPM excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Solar Panel Dust Blocking / Radio Light-Time Delay Alone while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

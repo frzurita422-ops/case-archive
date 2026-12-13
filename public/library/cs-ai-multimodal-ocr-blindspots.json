@@ -1,0 +1,1228 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FIELD BRIEFING",
+    "domain": "AI",
+    "subject_type": "Vision-Language",
+    "rotation_label": "AI · Brief",
+    "case_code": "AI-502",
+    "difficulty": "Beginner",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · AI-502 · CONVERSATIONAL",
+    "title": "Misreading Fine Print in Vision-Language Models",
+    "subtitle": "Why resizing a 300-DPI invoice to 336×336 patches caused a VLM to hallucinate decimal points",
+    "vignette": "An accounts-payable VLM extracted bold vendor logos flawlessly yet turned `$1,420.50` into `$14,205.00` on dense multi-column invoices.",
+    "objective": "Link fixed patch-grid resolution to sub-pixel decimal blurring and verify dynamic AnyRes tiling + OCR hybrid verification.",
+    "why_this_matters": "Vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled.",
+    "tags": [
+      "AI",
+      "Vision-Language",
+      "OCR",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "CRISP LOGOS ≠ LEGIBLE DECIMALS",
+    "plate_subtitle": "Fixed low-res vision grids blur tiny punctuation into costly hallucinations",
+    "plate_caption": "Five-slide conceptual briefing for Misreading Fine Print in Vision-Language Models (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-502 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Input Doc",
+        "value": "2400×3200 scanned invoice"
+      },
+      {
+        "label": "Vision Grid",
+        "value": "336×336 (8× downsampled)"
+      },
+      {
+        "label": "Error Pattern",
+        "value": "Dropped decimal points & commas"
+      },
+      {
+        "label": "Fix",
+        "value": "Dynamic high-res tiling + regex sum check"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "CRISP LOGOS ≠ LEGIBLE DECIMALS",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "CRISP LOGOS ≠ LEGIBLE DECIMALS",
+        "subtitle": "Fixed low-res vision grids blur tiny punctuation into costly hallucinations",
+        "body": "An accounts-payable VLM extracted bold vendor logos flawlessly yet turned `$1,420.50` into `$14,205.00` on dense multi-column invoices. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Weak Language Decoder\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Weak Language Decoder / Missing Few-Shot Prompt Examples. Yet paired evidence across 336px Single, 512px Single, AnyRes 2×2, AnyRes 4×4, VLM + OCR Check shows why that shortcut fails to explain the sharp shift at VLM + OCR Check.",
+        "takeaway": "Falsify Weak Language Decoder with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled. Once Numeric Field Exact Match crosses 95 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 95 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 99.2 % peak at VLM + OCR Check against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Link fixed patch-grid resolution to sub-pixel decimal blurring and verify dynamic AnyRes tiling + OCR hybrid verification. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Weak Language Decoder / Missing Few-Shot Prompt Examples produce a flawed diagnosis in \"Misreading Fine Print in Vision-Language Models\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It assumes 95 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Weak Language Decoder / Missing Few-Shot Prompt Examples) for the structural driver (Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation) that actually governs Numeric Field Exact Match.",
+        "It ignores that Numeric Field Exact Match was never measured across 336px Single–512px Single–AnyRes 2×2–AnyRes 4×4–VLM + OCR Check."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Weak Language Decoder / Missing Few-Shot Prompt Examples overlooks Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation, which governs both the VLM + OCR Check spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Numeric Field Exact Match",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-502 · Verified Telemetry",
+      "headline": "Numeric Field Exact Match diverged sharply at VLM + OCR Check, crossing the 95 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-502 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "👁️",
+              "label": "PEAK READING",
+              "value": "99.2 %",
+              "delta": "at VLM + OCR Check",
+              "tone": "warning",
+              "detail": "Primary Numeric Field Exact Match excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "95 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "95 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "99.2 %",
+              "delta": "VLM + OCR Check",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of AI-502: An accounts-payable VLM extracted bold vendor logos flawlessly yet turned `$1,420.50` into `$14,205.00` on dense multi-column invoices.",
+            "Across the five tracked regimes (336px Single, 512px Single, AnyRes 2×2, AnyRes 4×4, VLM + OCR Check), Numeric Field Exact Match moved from 64 % to a peak of 99.2 % at VLM + OCR Check. Comparing this trajectory against the steady baseline (95 %) immediately flags Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "NUMERIC FIELD EXACT MATCH ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Numeric Field Exact Match (%)",
+          "labels": [
+            "336px Single",
+            "512px Single",
+            "AnyRes 2×2",
+            "AnyRes 4×4",
+            "VLM + OCR Check"
+          ],
+          "series": [
+            {
+              "name": "Observed Numeric Field Exact Match",
+              "type": "bar",
+              "values": [
+                64,
+                77,
+                89,
+                96,
+                99.2
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                95,
+                95,
+                95,
+                95,
+                95
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 95,
+            "label": "Threshold 95 %"
+          },
+          "caption": "Observe the divergence around VLM + OCR Check relative to the 95 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED NUMERIC FIELD EXACT MATCH LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "336px Single",
+                "64",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "512px Single",
+                "77",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "AnyRes 2×2",
+                "89",
+                "95",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "AnyRes 4×4",
+                "96",
+                "95",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "VLM + OCR Check",
+                "99.2",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 95 % for AI-502."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Weak Language Decoder / Missing Few-Shot Prompt Examples from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Numeric Field Exact Match\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Numeric Field Exact Match tracking eliminates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation automatically.",
+            "It proves Weak Language Decoder / Missing Few-Shot Prompt Examples accounts for 100% of the 99.2 % reading at VLM + OCR Check without secondary effects.",
+            "It shows Numeric Field Exact Match stayed completely invariant across all intervals between 64 and 99.2 %.",
+            "It isolates how Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation shifts Numeric Field Exact Match across operational states rather than defaulting to Weak Language Decoder / Missing Few-Shot Prompt Examples."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Numeric Field Exact Match trajectory directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation instead of stopping at the plausible confounder (Weak Language Decoder / Missing Few-Shot Prompt Examples)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Primary Signal Profile: Numeric Field Exact Match\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 95 % threshold separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from surface-level confounders.",
+            "Treating CRISP LOGOS ≠ LEGIBLE DECIMALS as an equality lets teams skip quantitative verification at VLM + OCR Check.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Numeric Field Exact Match makes Weak Language Decoder / Missing Few-Shot Prompt Examples the sole valid interpretation.",
+            "Raising the Numeric Field Exact Match threshold far above 99.2 % resolves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Numeric Field Exact Match, paired measurements of Numeric Field Exact Match (reaching 99.2 % at VLM + OCR Check) support diagnosing Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation while ruling out Weak Language Decoder / Missing Few-Shot Prompt Examples as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Numeric Field Exact Match behavior against baseline expectations and ruled-out confounders confirms Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation as the primary driver in AI-502."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Fixed Patch-Grid Downsampling Blurring Sub-P",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-502 · Technical Artifact",
+      "headline": "Tracing where Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 2400×3200 scanned invoice.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward VLM + OCR Check.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Numeric Field Exact Match registers 99.2 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "5",
+          "4": "0",
+          "5": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "DOCUMENT AI LEAD",
+          "quote": "A period that was 3 pixels wide on the original scan shrunk to 0.3 pixels—so the model guessed where the decimal belonged."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled.",
+          "establishes": "Pinpoints Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples?",
+          "concepts": [
+            "AI",
+            "Vision-Language",
+            "OCR",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Numeric Field Exact Match stayed completely invariant across all intervals between 64 and 99.2 %.",
+            "It proves Weak Language Decoder / Missing Few-Shot Prompt Examples accounts for 100% of the 99.2 % reading at VLM + OCR Check without secondary effects.",
+            "It demonstrates that abandoning baseline Numeric Field Exact Match tracking eliminates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation automatically.",
+            "It isolates how Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation shifts Numeric Field Exact Match across operational states rather than defaulting to Weak Language Decoder / Missing Few-Shot Prompt Examples."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Numeric Field Exact Match trajectory directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation instead of stopping at the plausible confounder (Weak Language Decoder / Missing Few-Shot Prompt Examples)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating CRISP LOGOS ≠ LEGIBLE DECIMALS as an equality lets teams skip quantitative verification at VLM + OCR Check.",
+            "Raising the Numeric Field Exact Match threshold far above 99.2 % resolves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 95 % threshold separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Weak Language Decoder / Missing Few-Shot Prompt Examples the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Weak Language Decoder / Missing Few-Shot Prompt Examples alone explains the Numeric Field Exact Match shift and proves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Weak Language Decoder / Missing Few-Shot Prompt Examples is the misleading diagnostic shortcut; the quantitative evidence points directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-502 · Longitudinal Trace",
+      "headline": "How AI-502 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "AI · AI-502",
+          "center_value": "99.2%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Fixed Patch-Grid Downsampl",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (64 % at 336px Single) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation crosses the 95 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Numeric Field Exact Match peaks at 99.2 % (VLM + OCR Check), prompting misdirected fixes aimed at Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation and moves readings toward 99.2 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+            "From a conversational perspective, the critical mistake analysts make when first opening AI-502 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation against Weak Language Decoder / Missing Few-Shot Prompt Examples using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Weak Language Decoder / Missing Few-Shot Prompt Examples accounts for 100% of the 99.2 % reading at VLM + OCR Check without secondary effects.",
+            "It demonstrates that abandoning baseline Numeric Field Exact Match tracking eliminates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation automatically.",
+            "It isolates how Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation shifts Numeric Field Exact Match across operational states rather than defaulting to Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+            "It shows Numeric Field Exact Match stayed completely invariant across all intervals between 64 and 99.2 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Numeric Field Exact Match trajectory directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation instead of stopping at the plausible confounder (Weak Language Decoder / Missing Few-Shot Prompt Examples)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Numeric Field Exact Match threshold far above 99.2 % resolves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation without altering the underlying system.",
+            "Treating CRISP LOGOS ≠ LEGIBLE DECIMALS as an equality lets teams skip quantitative verification at VLM + OCR Check.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 95 % threshold separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Weak Language Decoder / Missing Few-Shot Prompt Examples the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Weak Language Decoder / Missing Few-Shot Prompt Examples alone explains the Numeric Field Exact Match shift and proves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Weak Language Decoder / Missing Few-Shot Prompt Examples is the misleading diagnostic shortcut; the quantitative evidence points directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-502 · Confounder Audit",
+      "headline": "Why Weak Language Decoder / Missing Few-Shot Prompt Examples fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Weak Language Decoder",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Numeric Field Exact Match stays well within 95 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Fixed Patch-Grid Downsampling Blur (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact VLM + OCR Check spike (99.2 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Fixed Patch-Grid Downsampling Blur",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at VLM + OCR Check (99.2 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Weak Language Decoder",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 512px Single—ruling out chronic miscalibration.",
+            "Control metrics outside the Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation pathway remained stable throughout the peak window.",
+            "Interventions targeting only Weak Language Decoder / Missing Few-Shot Prompt Examples produced negligible improvement in Numeric Field Exact Match."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Numeric Field Exact Match tracking eliminates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation automatically.",
+            "It shows Numeric Field Exact Match stayed completely invariant across all intervals between 64 and 99.2 %.",
+            "It proves Weak Language Decoder / Missing Few-Shot Prompt Examples accounts for 100% of the 99.2 % reading at VLM + OCR Check without secondary effects.",
+            "It isolates how Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation shifts Numeric Field Exact Match across operational states rather than defaulting to Weak Language Decoder / Missing Few-Shot Prompt Examples."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Numeric Field Exact Match trajectory directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation instead of stopping at the plausible confounder (Weak Language Decoder / Missing Few-Shot Prompt Examples)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Weak Language Decoder / Missing Few-Shot Prompt Examples the sole valid interpretation.",
+            "Raising the Numeric Field Exact Match threshold far above 99.2 % resolves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 95 % threshold separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from surface-level confounders.",
+            "Treating CRISP LOGOS ≠ LEGIBLE DECIMALS as an equality lets teams skip quantitative verification at VLM + OCR Check."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Numeric Field Exact Match (reaching 99.2 % at VLM + OCR Check) support diagnosing Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation while ruling out Weak Language Decoder / Missing Few-Shot Prompt Examples as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Numeric Field Exact Match behavior against baseline expectations and ruled-out confounders confirms Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation as the primary driver in AI-502."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "AI-502 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 95 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-502",
+          "marker_value": "99.2 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During VLM + OCR Check, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 95 %",
+          "x_label": "System Stress Index",
+          "y_label": "Numeric Field Exact Match (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 64,
+              "r": 10,
+              "label": "336px Single",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 77,
+              "r": 14,
+              "label": "512px Single",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 89,
+              "r": 20,
+              "label": "AnyRes 2×2",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 96,
+              "r": 26,
+              "label": "AnyRes 4×4",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 99.2,
+              "r": 16,
+              "label": "VLM + OCR Check",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Numeric Field Exact Match."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Input Doc",
+              "value": "2400×3200 scanned invoice"
+            },
+            {
+              "label": "Vision Grid",
+              "value": "336×336 (8× downsampled)"
+            },
+            {
+              "label": "Error Pattern",
+              "value": "Dropped decimal points & commas"
+            },
+            {
+              "label": "Fix",
+              "value": "Dynamic high-res tiling + regex sum check"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation directly—moving Numeric Field Exact Match reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Link fixed patch-grid resolution to sub-pixel decimal blurring and verify dynamic AnyRes tiling + OCR hybrid verification. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Numeric Field Exact Match back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Weak Language Decoder / Missing Few-Shot Prompt Examples accounts for 100% of the 99.2 % reading at VLM + OCR Check without secondary effects.",
+            "It isolates how Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation shifts Numeric Field Exact Match across operational states rather than defaulting to Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+            "It demonstrates that abandoning baseline Numeric Field Exact Match tracking eliminates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation automatically.",
+            "It shows Numeric Field Exact Match stayed completely invariant across all intervals between 64 and 99.2 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Numeric Field Exact Match trajectory directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation instead of stopping at the plausible confounder (Weak Language Decoder / Missing Few-Shot Prompt Examples)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 95 % threshold separates Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from surface-level confounders.",
+            "Raising the Numeric Field Exact Match threshold far above 99.2 % resolves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation without altering the underlying system.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Weak Language Decoder / Missing Few-Shot Prompt Examples the sole valid interpretation.",
+            "Treating CRISP LOGOS ≠ LEGIBLE DECIMALS as an equality lets teams skip quantitative verification at VLM + OCR Check."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Weak Language Decoder / Missing Few-Shot Prompt Examples alone explains the Numeric Field Exact Match shift and proves Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Weak Language Decoder / Missing Few-Shot Prompt Examples is the misleading diagnostic shortcut; the quantitative evidence points directly to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-502",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Misreading Fine Print in Vision-Language Models\", contrasting Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation against Weak Language Decoder / Missing Few-Shot Prompt Examples across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation",
+        "summary": "Vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled. Recognizable by threshold crossing in Numeric Field Exact Match around 95 %.",
+        "key_points": [
+          "Peaks sharply at VLM + OCR Check (99.2 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Weak Language Decoder",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "CRISP LOGOS ≠ LEGIBLE DECIMALS: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-502",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "99.2 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Fixed Patch-Grid Downsamplin",
+          "Weak Language Decoder"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near VLM + OCR Check",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation",
+        "definition": "Primary structural driver in AI-502 responsible for pushing Numeric Field Exact Match past 95 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Numeric Field Exact Match behaved at VLM + OCR Check versus post-mitigation (99.2 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from Weak Language Decoder / Missing Few-Shot Prompt Examples in AI?",
+        "options": [
+          "Raising the 95 % alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Numeric Field Exact Match at VLM + OCR Check paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"CRISP LOGOS ≠ LEGIBLE DECIMALS\" matter when designing safeguards for AI-502?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Weak Language Decoder / Missing Few-Shot Prompt Examples always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation silently erodes structural margins.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production."
+        ],
+        "correct_index": 2,
+        "explanation": "\"CRISP LOGOS ≠ LEGIBLE DECIMALS\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation evade initial proxy dashboards in \"Misreading Fine Print in Vision-Language Models\"—and what structural guardrail keeps Numeric Field Exact Match safely controlled?",
+    "application_and_learning": "Translate \"CRISP LOGOS ≠ LEGIBLE DECIMALS\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the VLM + OCR Check reading (99.2 %) directly against the 95 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Misreading Fine Print in Vision-Language Models (4 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation in AI-502, or is Weak Language Decoder the simpler answer?",
+      "body": "I just walked through Misreading Fine Print in Vision-Language Models. On the surface, Weak Language Decoder / Missing Few-Shot Prompt Examples feels like the simplest explanation for Numeric Field Exact Match jumping to 99.2 % at VLM + OCR Check. Convince me with hard evidence from the records why we actually need structural changes targeting Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation.",
+      "upvotes": 50
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 43,
+        "body": "Hold on—before blaming Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation exclusively, are we sure Weak Language Decoder / Missing Few-Shot Prompt Examples wasn't quietly amplifying the VLM + OCR Check reading of 99.2 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation directly, Numeric Field Exact Match recovered toward 99.2 %, whereas patching Weak Language Decoder / Missing Few-Shot Prompt Examples barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 27,
+        "body": "Both points matter for practice: Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation clearly drove the 95 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation directly, Numeric Field Exact Match recovered toward 99.2 %, whereas patching Weak Language Decoder / Missing Few-Shot Prompt Examples barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Misreading Fine Print in Vision-Language Models\" resolve the opening debate between Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation and Weak Language Decoder / Missing Few-Shot Prompt Examples?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Numeric Field Exact Match dips below 99.2 %.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Weak Language Decoder / Missing Few-Shot Prompt Examples caused the entire 99.2 % excursion.",
+        "The thread resolves that Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation explains the paired anomalies and recovery toward 99.2 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 99.2 % to confirm Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Misreading Fine Print in Vision-Language Models\" dossier (AI-502), what is the primary root cause of the 99.2 % spike in Numeric Field Exact Match?",
+        "options": [
+          "Weak Language Decoder / Missing Few-Shot Prompt Examples",
+          "Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation uniquely accounts for both the timing at VLM + OCR Check and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Misreading Fine Print in Vision-Language Models\" teaches across AI?",
+        "options": [
+          "CRISP LOGOS ≠ LEGIBLE DECIMALS — Fixed low-res vision grids blur tiny punctuation into costly hallucinations.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Weak Language Decoder / Missing Few-Shot Prompt Examples should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"CRISP LOGOS ≠ LEGIBLE DECIMALS\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Weak Language Decoder / Missing Few-Shot Prompt Examples?",
+        "options": [
+          "Because Weak Language Decoder / Missing Few-Shot Prompt Examples directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Numeric Field Exact Match never exceeded 95 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from AI-502."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Numeric Field Exact Match reach its most extreme reading (99.2 %)?",
+        "options": [
+          "336px Single (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "VLM + OCR Check — highlighting the exact regime where Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation peaked.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 99.2 % excursion squarely at VLM + OCR Check."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+          "They proved that Numeric Field Exact Match sensors were offline throughout VLM + OCR Check.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 0,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Numeric Field Exact Match) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Weak Language Decoder / Missing Few-Shot Prompt Examples will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 64 %.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-502 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Numeric Field Exact Match stays controlled relative to 95 %.",
+          "Remove the 95 % reference line from dashboards.",
+          "Test only under zero-load idle conditions matching 336px Single.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does vision encoders compress images into fixed token patches; small typography loses critical pixels unless high-res tiling is enabled?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because AI systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-502 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (95 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Weak Language Decoder / Missing Few-Shot Prompt Examples.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the VLM + OCR Check outlier as irrelevant noise."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Misreading Fine Print in Vision-Language Models\" over the long term?",
+        "options": [
+          "Optimize solely for Weak Language Decoder / Missing Few-Shot Prompt Examples while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Fixed Patch-Grid Downsampling Blurring Sub-Pixel Decimal Punctuation with stratified early-warning alerts and automated guardrails.",
+          "Accept 99.2 % excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

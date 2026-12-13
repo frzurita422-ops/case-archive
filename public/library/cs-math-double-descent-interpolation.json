@@ -1,0 +1,1931 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MATH GUIDED INQUIRY",
+    "domain": "Math",
+    "subject_type": "Statistical Learning",
+    "rotation_label": "Math · Long",
+    "case_code": "MTH-501",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "SOCRATIC INQUIRY · MTH-501 · SOCRATIC / GUIDED",
+    "title": "Beyond the Bias–Variance U-Curve: Double Descent",
+    "subtitle": "Why adding MORE parameters past 100% training interpolation unexpectedly LOWERED test error again",
+    "vignette": "Classical statistics warned that fitting zero training error guarantees catastrophic overfitting—yet increasing model width 5× past the interpolation threshold cut test error in half.",
+    "objective": "Map the classical U-curve, the sharp interpolation peak ($p \\approx n$), and the modern overparameterized minimum-norm smoothing regime.",
+    "why_this_matters": "Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted.",
+    "tags": [
+      "Math",
+      "Statistical Learning",
+      "Double Descent",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "ZERO TRAINING ERROR ≠ WORST OVERFITTING",
+    "plate_subtitle": "Minimum-norm interpolation smooths predictions well past the p = n cliff",
+    "plate_caption": "Five-slide conceptual briefing for Beyond the Bias–Variance U-Curve: Double Descent (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "MATH BASELINE CLIPBOARD",
+    "subheader": "MTH-501 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Critical Point",
+        "value": "p = n (exact interpolation threshold)"
+      },
+      {
+        "label": "Test Error at p=n",
+        "value": "44.8% (severe noise fitting)"
+      },
+      {
+        "label": "Test Error at p=10n",
+        "value": "11.4% (implicit minimum-L2 norm)"
+      },
+      {
+        "label": "Regularizer",
+        "value": "Optimal ridge λ removes peak entirely"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "ZERO TRAINING ERROR ≠ WORST OVERFITTING",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MATH",
+        "headline": "ZERO TRAINING ERROR ≠ WORST OVERFITTING",
+        "subtitle": "Minimum-norm interpolation smooths predictions well past the p = n cliff",
+        "body": "Classical statistics warned that fitting zero training error guarantees catastrophic overfitting—yet increasing model width 5× past the interpolation threshold cut test error in half. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Test-Set Data Leakage\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Test-Set Data Leakage / Lucky Random Seed. Yet paired evidence across p=0.2n, p=0.6n, p=1.0n (Peak), p=3n, p=10n (Smooth) shows why that shortcut fails to explain the sharp shift at p=1.0n (Peak).",
+        "takeaway": "Falsify Test-Set Data Leakage with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted. Once Out-of-Sample Test Error crosses 18 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 18 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 44.8 % peak at p=1.0n (Peak) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Map the classical U-curve, the sharp interpolation peak ($p \\approx n$), and the modern overparameterized minimum-norm smoothing regime. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Test-Set Data Leakage / Lucky Random Seed produce a flawed diagnosis in \"Beyond the Bias–Variance U-Curve: Double Descent\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Math.",
+        "It assumes 18 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Test-Set Data Leakage / Lucky Random Seed) for the structural driver (Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing) that actually governs Out-of-Sample Test Error.",
+        "It ignores that Out-of-Sample Test Error was never measured across p=0.2n–p=0.6n–p=1.0n (Peak)–p=3n–p=10n (Smooth)."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Test-Set Data Leakage / Lucky Random Seed overlooks Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing, which governs both the p=1.0n (Peak) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Out-of-Sample Test Error",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MTH-501 · Verified Telemetry",
+      "headline": "Out-of-Sample Test Error diverged sharply at p=1.0n (Peak), crossing the 18 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MTH-501 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "📈",
+              "label": "PEAK READING",
+              "value": "44.8 %",
+              "delta": "at p=1.0n (Peak)",
+              "tone": "warning",
+              "detail": "Primary Out-of-Sample Test Error excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "18 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "18 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "11.4 %",
+              "delta": "p=10n (Smooth)",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Before naming a single cause in MTH-501, pause and ask what the baseline measurements actually rule out. Classical statistics warned that fitting zero training error guarantees catastrophic overfitting—yet increasing model width 5× past the interpolation threshold cut test error in half.",
+            "Across the five tracked regimes (p=0.2n, p=0.6n, p=1.0n (Peak), p=3n, p=10n (Smooth)), Out-of-Sample Test Error moved from 26 % to a peak of 44.8 % at p=1.0n (Peak). Comparing this trajectory against the steady baseline (18 %) immediately flags Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as a prime suspect.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "OUT-OF-SAMPLE TEST ERROR ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Out-of-Sample Test Error (%)",
+          "labels": [
+            "p=0.2n",
+            "p=0.6n",
+            "p=1.0n (Peak)",
+            "p=3n",
+            "p=10n (Smooth)"
+          ],
+          "series": [
+            {
+              "name": "Observed Out-of-Sample Test Error",
+              "type": "bar",
+              "values": [
+                26,
+                17.5,
+                44.8,
+                16.2,
+                11.4
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                18,
+                18,
+                18,
+                18,
+                18
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 18,
+            "label": "Threshold 18 %"
+          },
+          "caption": "Observe the divergence around p=1.0n (Peak) relative to the 18 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED OUT-OF-SAMPLE TEST ERROR LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "p=0.2n",
+                "26",
+                "18",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "p=0.6n",
+                "17.5",
+                "18",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "p=1.0n (Peak)",
+                "44.8",
+                "18",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "p=3n",
+                "16.2",
+                "18",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "p=10n (Smooth)",
+                "11.4",
+                "18",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 18 % for MTH-501."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "TUTOR’S GUIDING QUESTION",
+          "body": "Resist jumping to Test-Set Data Leakage / Lucky Random Seed from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Out-of-Sample Test Error\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Primary Signal Profile: Out-of-Sample Test Error\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Out-of-Sample Test Error makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Out-of-Sample Test Error confirms that Test-Set Data Leakage / Lucky Random Seed alone explains the Out-of-Sample Test Error shift and proves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Test-Set Data Leakage / Lucky Random Seed is the misleading diagnostic shortcut; the quantitative evidence points directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Interpolation-Threshold Variance Spike & Min",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MTH-501 · Technical Artifact",
+      "headline": "Tracing where Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within p = n (exact interpolation threshold).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward p=1.0n (Peak).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Out-of-Sample Test Error registers 44.8 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "T",
+          "2": "H",
+          "3": "-",
+          "4": "5",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "LEARNING THEORIST",
+          "quote": "Right at p = n there is only ONE jagged curve that hits every noisy point; at p = 10n there are infinitely many, and gradient descent picks the smoothest one."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted.",
+          "establishes": "Pinpoints Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed?",
+          "concepts": [
+            "Math",
+            "Statistical Learning",
+            "Double Descent",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Ignoring pertinent absent features in Mechanism Audit makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Test-Set Data Leakage / Lucky Random Seed alone explains the Out-of-Sample Test Error shift and proves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Test-Set Data Leakage / Lucky Random Seed is the misleading diagnostic shortcut; the quantitative evidence points directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MTH-501 · Longitudinal Trace",
+      "headline": "How MTH-501 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Math · MTH-501",
+          "center_value": "44.8%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Interpolation-Threshold Va",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (26 % at p=0.2n) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing crosses the 18 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Out-of-Sample Test Error peaks at 44.8 % (p=1.0n (Peak)), prompting misdirected fixes aimed at Test-Set Data Leakage / Lucky Random Seed.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing and moves readings toward 11.4 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Test-Set Data Leakage / Lucky Random Seed.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Hold that working hypothesis in mind as you test it against the next piece of evidence: Next, Record 04 formally pits Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing against Test-Set Data Leakage / Lucky Random Seed using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Out-of-Sample Test Error (reaching 44.8 % at p=1.0n (Peak)) support diagnosing Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while ruling out Test-Set Data Leakage / Lucky Random Seed as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Out-of-Sample Test Error behavior against baseline expectations and ruled-out confounders confirms Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the primary driver in MTH-501."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MTH-501 · Confounder Audit",
+      "headline": "Why Test-Set Data Leakage / Lucky Random Seed fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Test-Set Data Leakage",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Out-of-Sample Test Error stays well within 18 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Interpolation-Threshold Variance S (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact p=1.0n (Peak) spike (44.8 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Interpolation-Threshold Variance S",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at p=1.0n (Peak) (44.8 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Test-Set Data Leakage",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to p=0.6n—ruling out chronic miscalibration.",
+            "Control metrics outside the Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing pathway remained stable throughout the peak window.",
+            "Interventions targeting only Test-Set Data Leakage / Lucky Random Seed produced negligible improvement in Out-of-Sample Test Error."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Out-of-Sample Test Error (reaching 44.8 % at p=1.0n (Peak)) support diagnosing Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while ruling out Test-Set Data Leakage / Lucky Random Seed as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Out-of-Sample Test Error behavior against baseline expectations and ruled-out confounders confirms Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the primary driver in MTH-501."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "MTH-501 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 18 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MATH RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MTH-501",
+          "marker_value": "44.8 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During p=1.0n (Peak), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 18 %",
+          "x_label": "System Stress Index",
+          "y_label": "Out-of-Sample Test Error (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 26,
+              "r": 10,
+              "label": "p=0.2n",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 17.5,
+              "r": 14,
+              "label": "p=0.6n",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 44.8,
+              "r": 20,
+              "label": "p=1.0n (Peak)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 16.2,
+              "r": 26,
+              "label": "p=3n",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 11.4,
+              "r": 16,
+              "label": "p=10n (Smooth)",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Out-of-Sample Test Error."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Critical Point",
+              "value": "p = n (exact interpolation threshold)"
+            },
+            {
+              "label": "Test Error at p=n",
+              "value": "44.8% (severe noise fitting)"
+            },
+            {
+              "label": "Test Error at p=10n",
+              "value": "11.4% (implicit minimum-L2 norm)"
+            },
+            {
+              "label": "Regularizer",
+              "value": "Optimal ridge λ removes peak entirely"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly—moving Out-of-Sample Test Error reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Map the classical U-curve, the sharp interpolation peak ($p \\approx n$), and the modern overparameterized minimum-norm smoothing regime. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Out-of-Sample Test Error back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Math"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Ignoring pertinent absent features in Severity Calibration makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Test-Set Data Leakage / Lucky Random Seed alone explains the Out-of-Sample Test Error shift and proves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Test-Set Data Leakage / Lucky Random Seed is the misleading diagnostic shortcut; the quantitative evidence points directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "MTH-501 · Stress Matrix",
+      "headline": "Mapping how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Out-of-Sample Test Error",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "p=0.2n",
+            "p=0.6n",
+            "p=1.0n (Peak)",
+            "p=3n"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              10,
+              12,
+              17,
+              21
+            ],
+            [
+              13,
+              20,
+              31,
+              36
+            ],
+            [
+              16,
+              29,
+              37,
+              41
+            ],
+            [
+              20,
+              38,
+              42,
+              45
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Out-of-Sample Test Error comfortably below 18 %. Only when two realistic field stressors overlapped simultaneously did Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing cross the nonlinear tipping point.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "26 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "17.5 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (p=1.0n (Peak))",
+                "44.8 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "11.4 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the two-factor sensitivity matrix against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Test-Set Data Leakage / Lucky Random Seed alone explains the Out-of-Sample Test Error shift and proves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Test-Set Data Leakage / Lucky Random Seed is the misleading diagnostic shortcut; the quantitative evidence points directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "MTH-501 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Out-of-Sample Test Error",
+          "y_label": "Out-of-Sample Test Error (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 9.69,
+              "q1": 17.099999999999998,
+              "median": 18,
+              "q3": 19.44,
+              "max": 21.599999999999998
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 11.4,
+              "q1": 23.1,
+              "median": 33.1,
+              "q3": 40.1,
+              "max": 44.8
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 14.4,
+              "q1": 16.560000000000002,
+              "median": 18.36,
+              "q3": 20.160000000000004,
+              "max": 22.5
+            }
+          ],
+          "threshold": {
+            "value": 18,
+            "label": "Threshold 18 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 44.8 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying MTH-501 by exposure regime immediately separates resilient units from the exact pocket suffering Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders.",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Out-of-Sample Test Error (reaching 44.8 % at p=1.0n (Peak)) support diagnosing Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while ruling out Test-Set Data Leakage / Lucky Random Seed as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Out-of-Sample Test Error behavior against baseline expectations and ruled-out confounders confirms Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the primary driver in MTH-501."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "MTH-501 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Out-of-Sample Test Error well below 18 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for MTH-501 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly rather than cosmetically masking Out-of-Sample Test Error.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Test-Set Data Leakage / Lucky Random Seed alone explains the Out-of-Sample Test Error shift and proves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Test-Set Data Leakage / Lucky Random Seed is the misleading diagnostic shortcut; the quantitative evidence points directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "MTH-501 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "11.4 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across MTH-501",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Out-of-Sample Test Error (reaching 44.8 % at p=1.0n (Peak)) support diagnosing Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while ruling out Test-Set Data Leakage / Lucky Random Seed as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Out-of-Sample Test Error behavior against baseline expectations and ruled-out confounders confirms Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the primary driver in MTH-501."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "MTH-501 · Capstone Record",
+      "headline": "Generalizing \"ZERO TRAINING ERROR ≠ WORST OVERFITTING\" beyond MTH-501",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "ZERO TRAINING ERROR ≠ WORST OVERFITTING governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from MTH-501, the lasting lesson is universal: ZERO TRAINING ERROR ≠ WORST OVERFITTING. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Math work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Test-Set Data Leakage / Lucky Random Seed, and verify fixes under coupled stress.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening MTH-501 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (26 → 17.5 → 44.8 → 16.2 → 11.4 %) against the expected reference (18, 18, 18, 18, 18 %) reveals a clean inflection window. Notice how Test-Set Data Leakage / Lucky Random Seed would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing in a brand-new system before Out-of-Sample Test Error spikes?",
+          "concepts": [
+            "Math",
+            "ZERO TRAINING ERROR ≠ WORST OVERFITTING",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing shifts Out-of-Sample Test Error across operational states rather than defaulting to Test-Set Data Leakage / Lucky Random Seed.",
+            "It proves Test-Set Data Leakage / Lucky Random Seed accounts for 100% of the 44.8 % reading at p=1.0n (Peak) without secondary effects.",
+            "It demonstrates that abandoning baseline Out-of-Sample Test Error tracking eliminates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing automatically.",
+            "It shows Out-of-Sample Test Error stayed completely invariant across all intervals between 11.4 and 44.8 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Out-of-Sample Test Error trajectory directly to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing instead of stopping at the plausible confounder (Test-Set Data Leakage / Lucky Random Seed)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Test-Set Data Leakage / Lucky Random Seed the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 18 % threshold separates Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from surface-level confounders.",
+            "Treating ZERO TRAINING ERROR ≠ WORST OVERFITTING as an equality lets teams skip quantitative verification at p=1.0n (Peak).",
+            "Raising the Out-of-Sample Test Error threshold far above 44.8 % resolves Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Out-of-Sample Test Error (reaching 44.8 % at p=1.0n (Peak)) support diagnosing Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while ruling out Test-Set Data Leakage / Lucky Random Seed as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Out-of-Sample Test Error behavior against baseline expectations and ruled-out confounders confirms Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing as the primary driver in MTH-501."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MATH REFERENCE ATLAS",
+    "title": "Math Conceptual Atlas · MTH-501",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Beyond the Bias–Variance U-Curve: Double Descent\", contrasting Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing against Test-Set Data Leakage / Lucky Random Seed across recent Math research.",
+    "systems_and_structures": [
+      {
+        "title": "Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing",
+        "summary": "Double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted. Recognizable by threshold crossing in Out-of-Sample Test Error around 18 %.",
+        "key_points": [
+          "Peaks sharply at p=1.0n (Peak) (44.8 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Test-Set Data Leakage",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Math.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "ZERO TRAINING ERROR ≠ WORST OVERFITTING: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · MTH-501",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "11.4 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Interpolation-Threshold Vari",
+          "Test-Set Data Leakage"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near p=1.0n (Peak)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Math; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Interpolation-Threshold Variance Spike",
+        "definition": "Primary structural driver in MTH-501 responsible for pushing Out-of-Sample Test Error past 18 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Out-of-Sample Test Error behaved at p=1.0n (Peak) versus post-mitigation (11.4 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from Test-Set Data Leakage / Lucky Random Seed in Math?",
+        "options": [
+          "Raising the 18 % alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Out-of-Sample Test Error at p=1.0n (Peak) paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"ZERO TRAINING ERROR ≠ WORST OVERFITTING\" matter when designing safeguards for MTH-501?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Test-Set Data Leakage / Lucky Random Seed always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Math are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"ZERO TRAINING ERROR ≠ WORST OVERFITTING\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests always exaggerate Out-of-Sample Test Error above observed field peaks.",
+          "Single-variable tests automatically detect Test-Set Data Leakage / Lucky Random Seed without baseline controls.",
+          "Single-variable tests eliminate the need to track 18 % limits."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Out-of-Sample Test Error outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for MTH-501 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from p=0.2n.",
+          "Independent post-intervention stress testing showing Out-of-Sample Test Error remains controlled under coupled peak conditions.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Out-of-Sample Test Error approaches 18 %."
+        ],
+        "correct_index": 1,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing evade initial proxy dashboards in \"Beyond the Bias–Variance U-Curve: Double Descent\"—and what structural guardrail keeps Out-of-Sample Test Error safely controlled?",
+    "application_and_learning": "Translate \"ZERO TRAINING ERROR ≠ WORST OVERFITTING\" into one concrete checklist item you can apply in your own Math work.",
+    "nudges": [
+      "Compare the p=1.0n (Peak) reading (44.8 %) directly against the 18 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Test-Set Data Leakage / Lucky Random Seed.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Beyond the Bias–Variance U-Curve: Double Descent (10 peer comments)",
+    "channel": "#math-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Math Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing in MTH-501, or is Test-Set Data Leakage the simpler answer?",
+      "body": "I just walked through Beyond the Bias–Variance U-Curve: Double Descent. On the surface, Test-Set Data Leakage / Lucky Random Seed feels like the simplest explanation for Out-of-Sample Test Error jumping to 44.8 % at p=1.0n (Peak). Convince me with hard evidence from the records why we actually need structural changes targeting Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing.",
+      "upvotes": 38
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 35,
+        "body": "Hold on—before blaming Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing exclusively, are we sure Test-Set Data Leakage / Lucky Random Seed wasn't quietly amplifying the p=1.0n (Peak) reading of 44.8 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly, Out-of-Sample Test Error recovered toward 11.4 %, whereas patching Test-Set Data Leakage / Lucky Random Seed barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 19,
+        "body": "Both points matter for practice: Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing clearly drove the 18 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly, Out-of-Sample Test Error recovered toward 11.4 %, whereas patching Test-Set Data Leakage / Lucky Random Seed barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 41,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Out-of-Sample Test Error hits 44.8 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly, Out-of-Sample Test Error recovered toward 11.4 %, whereas patching Test-Set Data Leakage / Lucky Random Seed barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 25,
+        "body": "Hold on—before blaming Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing exclusively, are we sure Test-Set Data Leakage / Lucky Random Seed wasn't quietly amplifying the p=1.0n (Peak) reading of 44.8 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly, Out-of-Sample Test Error recovered toward 11.4 %, whereas patching Test-Set Data Leakage / Lucky Random Seed barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 47,
+        "body": "Hold on—before blaming Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing exclusively, are we sure Test-Set Data Leakage / Lucky Random Seed wasn't quietly amplifying the p=1.0n (Peak) reading of 44.8 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing directly, Out-of-Sample Test Error recovered toward 11.4 %, whereas patching Test-Set Data Leakage / Lucky Random Seed barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Beyond the Bias–Variance U-Curve: Double Descent\" resolve the opening debate between Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing and Test-Set Data Leakage / Lucky Random Seed?",
+      "options": [
+        "The thread resolves that Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing explains the paired anomalies and recovery toward 11.4 %, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Test-Set Data Leakage / Lucky Random Seed caused the entire 44.8 % excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Out-of-Sample Test Error dips below 44.8 %."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 11.4 % to confirm Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Beyond the Bias–Variance U-Curve: Double Descent\" dossier (MTH-501), what is the primary root cause of the 44.8 % spike in Out-of-Sample Test Error?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Test-Set Data Leakage / Lucky Random Seed",
+          "Isolated measurement unit conversion error",
+          "Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing uniquely accounts for both the timing at p=1.0n (Peak) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Beyond the Bias–Variance U-Curve: Double Descent\" teaches across Math?",
+        "options": [
+          "Test-Set Data Leakage / Lucky Random Seed should always be patched first before collecting baseline data.",
+          "ZERO TRAINING ERROR ≠ WORST OVERFITTING — Minimum-norm interpolation smooths predictions well past the p = n cliff.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 1,
+        "explanation": "\"ZERO TRAINING ERROR ≠ WORST OVERFITTING\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Test-Set Data Leakage / Lucky Random Seed?",
+        "options": [
+          "Because Test-Set Data Leakage / Lucky Random Seed directly predicted the exact recovery curve seen after mitigation.",
+          "Because Out-of-Sample Test Error never exceeded 18 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from MTH-501.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Out-of-Sample Test Error reach its most extreme reading (44.8 %)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "p=1.0n (Peak) — highlighting the exact regime where Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing peaked.",
+          "p=0.2n (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 44.8 % excursion squarely at p=1.0n (Peak)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Test-Set Data Leakage / Lucky Random Seed.",
+          "They proved that Out-of-Sample Test Error sensors were offline throughout p=1.0n (Peak).",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Out-of-Sample Test Error) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Test-Set Data Leakage / Lucky Random Seed will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 26 %."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MTH-501 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching p=0.2n.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Remove the 18 % reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Out-of-Sample Test Error stays controlled relative to 18 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does double descent explains why modern massive overparameterized neural networks generalize cleanly instead of collapsing as classical textbooks predicted?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Math systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MTH-501 to a future Math project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Test-Set Data Leakage / Lucky Random Seed.",
+          "Post-hoc excuses dismissing the p=1.0n (Peak) outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (18 %), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Beyond the Bias–Variance U-Curve: Double Descent\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Interpolation-Threshold Variance Spike & Minimum-Norm Overparameterized Smoothing with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Test-Set Data Leakage / Lucky Random Seed while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 44.8 % excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

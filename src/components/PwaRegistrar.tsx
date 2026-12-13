@@ -23,16 +23,28 @@ export function PwaRegistrar() {
       if ('caches' in window) {
         caches
           .keys()
-          .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+          .then((keys) =>
+            Promise.all(
+              keys
+                .filter((k) => k !== 'case-archive-library-offline-v1')
+                .map((k) => caches.delete(k))
+            )
+          )
           .catch(() => undefined);
       }
       return;
     }
 
     const register = () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-        // Ignore registration issues in unsupported contexts
-      });
+      navigator.serviceWorker
+        .register('/sw.js', { scope: '/' })
+        .then((reg) => {
+          // Proactively check for updated service worker so installed PWAs update seamlessly
+          reg.update().catch(() => undefined);
+        })
+        .catch(() => {
+          // Ignore registration issues in unsupported contexts
+        });
     };
 
     if (document.readyState === 'complete') {

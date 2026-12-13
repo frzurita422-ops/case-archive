@@ -1,0 +1,510 @@
+{
+  "deck_meta": {
+    "title": "Modern Cryptography: Public Keys, Signatures & Zero-Knowledge",
+    "subtitle": "Understand how strangers agree on secrets in public, sign code, and prove facts without revealing data.",
+    "topic": "Cybersecurity · Intermediate",
+    "language": "English",
+    "level": "Intermediate",
+    "estimated_minutes": "40 min",
+    "default_decoration": "midnight-ink",
+    "orientation": "landscape",
+    "default_orientation": "landscape",
+    "bilingual_mode": "Single-Language Visual Study Deck",
+    "answer_badge_label": "✅ ANSWER KEY"
+  },
+  "image_requests": [],
+  "slides": [
+    {
+      "id": "sl-top-cryptography-zk-s1",
+      "layout": "cover",
+      "kicker": "INTERMEDIATE · CYBERSECURITY",
+      "title": "Modern Cryptography: Public Keys, Signatures & Zero-Knowledge",
+      "subtitle": "Understand how strangers agree on secrets in public, sign code, and prove facts without revealing data.",
+      "badge": "Intermediate · Landscape · 40 min",
+      "hero_emoji": "🔐",
+      "accent_emojis": [
+        "🔑",
+        "🛡️",
+        "✍️",
+        "💻"
+      ],
+      "footer_left": "Interactive Study Deck",
+      "footer_right": "Exact-Replica Green Answer Slides Included"
+    },
+    {
+      "id": "sl-top-cryptography-zk-s2",
+      "layout": "overview_map",
+      "kicker": "LESSON ROADMAP",
+      "title": "Your 5-Step Study Map",
+      "subtitle": "Understand how strangers agree on secrets in public, sign code, and prove facts without revealing data.",
+      "hero_emoji": "🔐",
+      "accent_emojis": [
+        "🔑",
+        "🛡️",
+        "✍️",
+        "💻"
+      ],
+      "stations": [
+        {
+          "number": "01",
+          "emoji": "🗂️",
+          "title": "6 Core Items",
+          "description": "High-leverage vocabulary with clear usage."
+        },
+        {
+          "number": "02",
+          "emoji": "🔗",
+          "title": "Quick Match",
+          "description": "Pair all 6 items before checking green keys."
+        },
+        {
+          "number": "03",
+          "emoji": "📖",
+          "title": "Two Strangers Mixing Paint in Public",
+          "description": "Applied reading scene + comprehension."
+        },
+        {
+          "number": "04",
+          "emoji": "📐",
+          "title": "Encryption Keeps Secrets; Signat",
+          "description": "Core rule table + choose-the-form drill."
+        },
+        {
+          "number": "05",
+          "emoji": "📊",
+          "title": "Data & Synthesis",
+          "description": "Visual chart check, debate & recap."
+        }
+      ],
+      "trivia_box": {
+        "title": "QUICK CHECK",
+        "question": "Which item matches: \"Public key (padlock shared openly) + Private key (kept secret).\"?",
+        "options": [
+          "Asymmetric Keys",
+          "Digital Signature",
+          "Hash (SHA-256)"
+        ],
+        "correct_option_index": 0
+      }
+    },
+    {
+      "id": "sl-top-cryptography-zk-s3",
+      "layout": "warmup",
+      "kicker": "WARM-UP · THINK & SPEAK",
+      "title": "Activate Your Intuition",
+      "subtitle": "Connect what you already know to today’s topic.",
+      "prompt_cards": [
+        {
+          "emoji": "🔑",
+          "label": "Warm-Up 01",
+          "question": "Where might you encounter or use **Asymmetric Keys** in real life?",
+          "hint": "Picture a vivid everyday moment."
+        },
+        {
+          "emoji": "🛡️",
+          "label": "Warm-Up 02",
+          "question": "What common misconception surrounds ==Encryption Keeps Secrets; Signatur==?",
+          "hint": "Predict before checking the rule slide!"
+        },
+        {
+          "emoji": "✍️",
+          "label": "Warm-Up 03",
+          "question": "What aspect of **Two Strangers Mixing Paint in Public** are you most curious to master?",
+          "hint": "Say one short thought aloud."
+        }
+      ],
+      "partner_instruction": "Say each answer aloud or jot a quick note before advancing to the vocabulary grid."
+    },
+    {
+      "id": "sl-top-cryptography-zk-s4",
+      "layout": "vocab_grid",
+      "kicker": "CORE VOCABULARY & CONCEPTS",
+      "title": "Six Essential Building Blocks",
+      "subtitle": "Study each ==highlighted term== alongside its real-world example.",
+      "vocab_items": [
+        {
+          "term": "Asymmetric Keys",
+          "part_of_speech": "pair",
+          "emoji": "🔑",
+          "definition": "Public key (padlock shared openly) + Private key (kept secret).",
+          "example": "Encrypt with public; unlock only with **private**."
+        },
+        {
+          "term": "Digital Signature",
+          "part_of_speech": "proof",
+          "emoji": "✍️",
+          "definition": "Proves a message came from the private-key holder unaltered.",
+          "example": "Signed software stops tampering."
+        },
+        {
+          "term": "Hash (SHA-256)",
+          "part_of_speech": "digest",
+          "emoji": "🧩",
+          "definition": "One-way digital fingerprint; 1-bit change scrambles the entire output.",
+          "example": "Hashes verify integrity in microseconds."
+        },
+        {
+          "term": "Key Exchange (ECDH)",
+          "part_of_speech": "handshake",
+          "emoji": "🤝",
+          "definition": "Lets two strangers derive a shared secret over a watched wire.",
+          "example": "Powers HTTPS & Signal messaging."
+        },
+        {
+          "term": "Zero-Knowledge Proof",
+          "part_of_speech": "magic",
+          "emoji": "🎩",
+          "definition": "Proves a statement is true without revealing the secret witness.",
+          "example": "Prove age ≥ 18 without showing birthdate!"
+        },
+        {
+          "term": "Post-Quantum (ML-KEM)",
+          "part_of_speech": "future",
+          "emoji": "🛡️",
+          "definition": "Lattice-based cryptography designed to resist quantum computers.",
+          "example": "Standardized by NIST in 2024."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-cryptography-zk-s5",
+      "layout": "vocab_match",
+      "auto_answer_slide": true,
+      "kicker": "SELF-CHECK MATCH",
+      "title": "Match Term to Meaning",
+      "subtitle": "Pair items 1–6 with definitions A–F, then flip for the green key.",
+      "match_pairs": [
+        {
+          "term": "Asymmetric Keys",
+          "emoji": "🔑",
+          "letter": "A",
+          "definition": "One-way digital fingerprint; 1-bit change scrambles the entire output.",
+          "match_letter": "C"
+        },
+        {
+          "term": "Digital Signature",
+          "emoji": "✍️",
+          "letter": "B",
+          "definition": "Proves a statement is true without revealing the secret witness.",
+          "match_letter": "E"
+        },
+        {
+          "term": "Hash (SHA-256)",
+          "emoji": "🧩",
+          "letter": "C",
+          "definition": "Public key (padlock shared openly) + Private key (kept secret).",
+          "match_letter": "A"
+        },
+        {
+          "term": "Key Exchange (ECDH)",
+          "emoji": "🤝",
+          "letter": "D",
+          "definition": "Lattice-based cryptography designed to resist quantum computers.",
+          "match_letter": "F"
+        },
+        {
+          "term": "Zero-Knowledge Proof",
+          "emoji": "🎩",
+          "letter": "E",
+          "definition": "Proves a message came from the private-key holder unaltered.",
+          "match_letter": "B"
+        },
+        {
+          "term": "Post-Quantum (ML-KEM)",
+          "emoji": "🛡️",
+          "letter": "F",
+          "definition": "Lets two strangers derive a shared secret over a watched wire.",
+          "match_letter": "D"
+        }
+      ],
+      "answer_summary_note": "Each key item maps cleanly to one exact meaning."
+    },
+    {
+      "id": "sl-top-cryptography-zk-s6",
+      "layout": "reading_passage",
+      "kicker": "STUDY READING · PART 1",
+      "title": "Two Strangers Mixing Paint in Public",
+      "passage_label": "Intermediate · Cybersecurity",
+      "hero_emoji": "🔐",
+      "accent_emojis": [
+        "🔑",
+        "🛡️",
+        "✍️",
+        "💻"
+      ],
+      "passage_paragraphs": [
+        "How do your phone and bank agree on a secret key while Wi-Fi eavesdroppers watch every packet? Like mixing paint colors: mixing is trivial, un-mixing is mathematically impossible.",
+        "Adding **Zero-Knowledge Proofs** takes privacy one step further—letting you prove your salary or age meets a rule without ever handing over the raw document."
+      ],
+      "reading_tip": "Notice how bolded keywords connect directly to the core rule: Encryption Keeps Secrets; Signatures Prove Identity."
+    },
+    {
+      "id": "sl-top-cryptography-zk-s7",
+      "layout": "reading_comprehension",
+      "auto_answer_slide": true,
+      "kicker": "READING & COMPREHENSION",
+      "title": "Two Strangers Mixing Paint in Public · Check",
+      "passage_label": "Applied Reading Check",
+      "hero_emoji": "🔑",
+      "passage_paragraphs": [
+        "How do your phone and bank agree on a secret key while Wi-Fi eavesdroppers watch every packet? Like mixing paint colors: mixing is trivial, un-mixing is mathematically impossible.",
+        "Adding **Zero-Knowledge Proofs** takes privacy one step further—letting you prove your salary or age meets a rule without ever handing over the raw document."
+      ],
+      "reading_tip": "Flip next for the exact-replica green Answer Key.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "In the reading, what does \"Digital Signature\" accurately refer to?",
+          "options": [
+            "Proves a message came from the private-key holder unaltered.",
+            "Proves a statement is true without revealing the secret witness.",
+            "Public key (padlock shared openly) + Private key (kept secret)."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Digital Signature → Proves a message came from the private-key holder unaltered."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "In the scene, \"Asymmetric Keys\" has the exact same meaning and role as \"Hash (SHA-256)\".",
+          "correct_bool": false,
+          "explanation": "Asymmetric Keys (Public key (padlock shared openly) + Private key (kept secret).) differs cleanly from Hash (SHA-256) (One-way digital fingerprint; 1-bit change scrambles the entire output.).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "kind": "open",
+          "prompt": "Give a short example using \"Key Exchange (ECDH)\".",
+          "correct_answer": "Powers HTTPS & Signal messaging."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-cryptography-zk-s8",
+      "layout": "grammar_focus",
+      "auto_answer_slide": true,
+      "kicker": "CORE MECHANISM & CHECK",
+      "title": "Encryption Keeps Secrets; Signatures Prove Identity",
+      "rule_summary": "Never confuse **Confidentiality (Encryption)** with **Authenticity (Signatures)**—HTTPS needs both!",
+      "rule_formula": "Public Key Encrypts → Private Decrypts   ·   Private Signs → Public Verifies",
+      "rule_rows": [
+        {
+          "label": "AES-256 (Symmetric)",
+          "form": "1 shared secret key",
+          "usage": "Ultra-fast bulk data",
+          "example": "Encrypts actual HTTPS traffic"
+        },
+        {
+          "label": "ECDH / ML-KEM",
+          "form": "Asymmetric exchange",
+          "usage": "Agrees on AES key safely",
+          "example": "Runs at connection start"
+        },
+        {
+          "label": "ZK Proof",
+          "form": "Sound + Zero-Knowledge",
+          "usage": "Verifies hidden witness",
+          "example": "Privacy-preserving credentials"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "fill_blank",
+          "prompt": "Complete the core pattern: AES-256 (Symmetric) → ________ (Ultra-fast bulk data).",
+          "correct_answer": "1 shared secret key",
+          "explanation": "AES-256 (Symmetric) uses \"1 shared secret key\" (Ultra-fast bulk data)."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Which statement accurately describes \"AES-256 (Symmetric)\"?",
+          "options": [
+            "AES-256 (Symmetric) (1 shared secret key) — Ultra-fast bulk data.",
+            "AES-256 (Symmetric) is never used in everyday English contexts.",
+            "ECDH / ML-KEM always replaces AES-256 (Symmetric) without changing meaning or nuance."
+          ],
+          "correct_option_index": 0,
+          "explanation": "AES-256 (Symmetric) (1 shared secret key): Ultra-fast bulk data."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "Key rule check: Never confuse Confidentiality (Encryption) with Authenticity (Signatures)—HTTPS needs both!",
+          "correct_bool": true,
+          "explanation": "Never confuse Confidentiality (Encryption) with Authenticity (Signatures)—HTTPS needs both!",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-cryptography-zk-s9",
+      "layout": "grammar_drill",
+      "auto_answer_slide": true,
+      "kicker": "PRACTICE DRILL · CHOOSE THE FORM",
+      "title": "Choose the Accurate Expression",
+      "subtitle": "Pick the accurate choice inside each numbered pill, then flip to verify.",
+      "passage_label": "5 Targeted Choices",
+      "hero_emoji": "✍️",
+      "accent_emojis": [
+        "🔑",
+        "🛡️",
+        "✍️",
+        "💻"
+      ],
+      "drill_mode": "choose_form",
+      "drill_passage": "1. When expressing \"Public key (padlock shared openly) + Private key (kept secret).\", pick [Digital / *Asymmetric]. 2. In \"Two Strangers Mixing Paint in Public\", choose [Key / *Hash] cleanly. 3. To convey \"Proves a statement is true without revealing the secret witness.\", use [Post-Quantum / *Zero-Knowledge]. 4. When applying the core pattern, rely on [ZK Proof / *AES-256 (Symmetric)]. 5. Finally, to match \"Lattice-based cryptography designed to resist quantum computers.\", finish with [Asymmetric / *Post-Quantum].",
+      "drill_tip_label": "QUICK TIP",
+      "drill_tip": "Never confuse **Confidentiality (Encryption)** with **Authenticity (Signatures)**—HTTPS needs both!",
+      "answer_summary_note": "Compare your 5 choices against the highlighted green replica."
+    },
+    {
+      "id": "sl-top-cryptography-zk-s10",
+      "layout": "chart_insight",
+      "auto_answer_slide": true,
+      "kicker": "VISUAL DATA INSIGHT",
+      "title": "RELATIVE COMPUTE SPEED (OPS / SEC LOG INDEX)",
+      "chart": {
+        "chart_type": "bar",
+        "title": "RELATIVE COMPUTE SPEED (OPS / SEC LOG INDEX)",
+        "labels": [
+          "AES-256",
+          "SHA-256",
+          "Ed25519 Sign",
+          "ZK-SNARK Prove"
+        ],
+        "series": [
+          {
+            "name": "RELATIVE COMPUTE SPEED",
+            "values": [
+              100,
+              92,
+              54,
+              18
+            ]
+          }
+        ],
+        "caption": "Real protocols combine fast symmetric AES for data with asymmetric/ZK math for trust."
+      },
+      "takeaways": [
+        "**AES-256** (100) leads this comparison clearly.",
+        "Real protocols combine fast symmetric AES for data with asymmetric/ZK math for trust."
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "What direct takeaway stands out from the chart?",
+          "options": [
+            "ZK-SNARK Prove significantly exceeds AES-256 in the chart data.",
+            "AES-256 stands out with the highest value (100) in the chart.",
+            "Every single category shown carries the exact same numeric value."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Real protocols combine fast symmetric AES for data with asymmetric/ZK math for trust."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the chart, AES-256 (100) scores higher than ZK-SNARK Prove (18).",
+          "correct_bool": true,
+          "explanation": "AES-256 (100) vs. ZK-SNARK Prove (18).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-cryptography-zk-s11",
+      "layout": "debate",
+      "kicker": "STRUCTURED DEBATE",
+      "title": "Debate: Balancing Speed vs. Depth in Cybersecurity",
+      "debate_for": {
+        "title": "Practice-First Immersion",
+        "emoji": "🔑",
+        "points": [
+          "Builds immediate real-world intuition through concrete scenarios.",
+          "Accelerates confidence and active recall under realistic conditions.",
+          "Makes abstract rules stick effortlessly once seen in context."
+        ]
+      },
+      "debate_against": {
+        "title": "Structure-First Foundations",
+        "emoji": "🛡️",
+        "points": [
+          "Prevents hidden misconceptions from hardening into habits.",
+          "Provides a reusable mental framework across new topics.",
+          "Sharpens edge-case precision when stakes are high."
+        ]
+      },
+      "sentence_starters": [
+        "In my view…",
+        "While that’s true…",
+        "A balanced approach…",
+        "In real practice…"
+      ]
+    },
+    {
+      "id": "sl-top-cryptography-zk-s12",
+      "layout": "recap",
+      "kicker": "LESSON RECAP",
+      "title": "Your Study Toolkit",
+      "recap_pillars": [
+        {
+          "title": "Core Terms",
+          "emoji": "🗂️",
+          "items": [
+            "Asymmetric Keys",
+            "Digital Signature",
+            "Hash (SHA-256)"
+          ]
+        },
+        {
+          "title": "Key Pairings",
+          "emoji": "✨",
+          "items": [
+            "Key Exchange (ECDH)",
+            "Zero-Knowledge Proof",
+            "Post-Quantum (ML-KEM)"
+          ]
+        },
+        {
+          "title": "Core Rule",
+          "emoji": "📐",
+          "items": [
+            "AES-256 (Symmetric)",
+            "ECDH / ML-KEM",
+            "ZK Proof"
+          ]
+        },
+        {
+          "title": "Next Step",
+          "emoji": "🚀",
+          "items": [
+            "Review green answer keys",
+            "Practice 3 items aloud tomorrow",
+            "Export full-bleed PDF"
+          ]
+        }
+      ],
+      "confidence_label": "Rate your mastery of this deck (1–5 stars)",
+      "homework_prompt": "Create or speak three quick examples using \"Asymmetric Keys\" and today’s core rule (\"Encryption Keeps Secrets; Signatures Prove Identity\")."
+    },
+    {
+      "id": "sl-top-cryptography-zk-s13",
+      "layout": "back_cover",
+      "kicker": "STUDY DECK COMPLETE",
+      "title": "Well Done! · Deck Complete",
+      "subtitle": "Revisit the green exact-replica answer keys tomorrow to lock in durable recall.",
+      "hero_emoji": "🔐",
+      "accent_emojis": [
+        "🔑",
+        "🛡️",
+        "✍️",
+        "💻"
+      ],
+      "footer_note": "Case Archive — Slide Studio Library"
+    }
+  ]
+}

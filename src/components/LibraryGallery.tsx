@@ -14,8 +14,41 @@ import {
 } from '@/lib/libraryCatalog';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { isValidThemeId, THEMES } from '@/lib/themeManager';
+import {
+  getOfflineCacheStatus,
+  syncAllOfflineAssets,
+  type OfflineCacheStatus,
+  type OfflineSyncProgress,
+} from '@/lib/offlineCache';
 
 const PAGE_SIZE = 12;
+const READ_STORAGE_KEY = 'case_archive_library_read_v1';
+
+type ReadFilterMode = 'all' | 'unread' | 'read';
+
+function loadReadSlugs(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = window.localStorage.getItem(READ_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((s): s is string => typeof s === 'string'));
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return new Set();
+}
+
+function saveReadSlugs(slugs: Set<string>) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(slugs)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 function applyDocumentTheme(themeId: ThemeId) {
   if (typeof document === 'undefined') return;
@@ -30,17 +63,73 @@ export function LibraryGallery() {
   const [theme, setTheme] = useState<ThemeId>('clinical-sage');
   const [studioFilter, setStudioFilter] = useState<'all' | LibraryStudioId>('all');
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
+  const [readFilter, setReadFilter] = useState<ReadFilterMode>('all');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [readSlugs, setReadSlugs] = useState<Set<string>>(() => new Set());
+  const [offlineStatus, setOfflineStatus] = useState<OfflineCacheStatus>({
+    supported: true,
+    cachedDemos: 0,
+    totalDemos: LIBRARY_CATALOG.length,
+    isComplete: false,
+  });
+  const [syncProgress, setSyncProgress] = useState<OfflineSyncProgress | null>(null);
+  const [isOnline, setIsOnline] = useState<boolean>(true);
 
   const galleryTopRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const saved = loadGlobalTheme('clinical-sage');
     applyDocumentTheme(saved);
-    const t = window.setTimeout(() => setTheme(saved), 0);
-    return () => window.clearTimeout(t);
+    const savedRead = loadReadSlugs();
+    const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
+    const t = window.setTimeout(() => {
+      setTheme(saved);
+      setReadSlugs(savedRead);
+      setIsOnline(onlineNow);
+    }, 0);
+
+    getOfflineCacheStatus()
+      .then((status) => setOfflineStatus(status))
+      .catch(() => undefined);
+
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
+
+  const toggleReadSlug = (slug: string, e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setReadSlugs((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) {
+        next.delete(slug);
+      } else {
+        next.add(slug);
+      }
+      saveReadSlugs(next);
+      return next;
+    });
+  };
+
+  const handleOfflineSync = async () => {
+    if (syncProgress !== null) return;
+    setSyncProgress({ done: offlineStatus.cachedDemos, total: LIBRARY_CATALOG.length, phase: 'routes' });
+    try {
+      const updated = await syncAllOfflineAssets((prog) => setSyncProgress(prog));
+      setOfflineStatus(updated);
+    } finally {
+      setSyncProgress(null);
+    }
+  };
 
   const handleSelectTheme = (nextTheme: ThemeId) => {
     setTheme(nextTheme);
@@ -61,6 +150,8 @@ export function LibraryGallery() {
     return LIBRARY_CATALOG.filter((item) => {
       if (studioFilter !== 'all' && item.studio !== studioFilter) return false;
       if (topicFilter !== 'All Topics' && item.category !== topicFilter) return false;
+      if (readFilter === 'read' && !readSlugs.has(item.slug)) return false;
+      if (readFilter === 'unread' && readSlugs.has(item.slug)) return false;
       if (!q) return true;
       const studioMeta = getLibraryStudioMeta(item.studio);
       const haystack = [
@@ -76,12 +167,21 @@ export function LibraryGallery() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [studioFilter, topicFilter, query]);
+  }, [studioFilter, topicFilter, readFilter, readSlugs, query]);
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const startIdx = (safePage - 1) * PAGE_SIZE;
   const pageItems = filteredItems.slice(startIdx, startIdx + PAGE_SIZE);
+
+  // Sliding 4-page window: Page 1 -> [1,2,3,4], Page 2 -> [2,3,4,5], clamped at the tail
+  const PAGE_WINDOW = 4;
+  const windowStart = Math.max(1, Math.min(safePage, totalPages - PAGE_WINDOW + 1));
+  const windowEnd = Math.min(totalPages, windowStart + PAGE_WINDOW - 1);
+  const visiblePages = Array.from(
+    { length: windowEnd - windowStart + 1 },
+    (_, i) => windowStart + i
+  );
 
   const changePage = (next: number) => {
     const clamped = Math.max(1, Math.min(totalPages, next));
@@ -92,12 +192,16 @@ export function LibraryGallery() {
   const handleResetFilters = () => {
     setStudioFilter('all');
     setTopicFilter('All Topics');
+    setReadFilter('all');
     setQuery('');
     setPage(1);
   };
 
   const hasActiveFilters =
-    studioFilter !== 'all' || topicFilter !== 'All Topics' || query.trim().length > 0;
+    studioFilter !== 'all' ||
+    topicFilter !== 'All Topics' ||
+    readFilter !== 'all' ||
+    query.trim().length > 0;
 
   return (
     <main className="home-shell">
@@ -137,21 +241,22 @@ export function LibraryGallery() {
         <p className="home-lead">
           Browse {LIBRARY_CATALOG.length} pre-built, schema-verified JSON demos—including{' '}
           <strong>{studioCounts['case-study'] || 0} Case Studies</strong> (Brief, Normal, Long &amp;
-          Very Long across 15 disciplines), Slide Studio decks (including A0/A1 Japanese, Mandarin
-          &amp; French), Career Path roadmaps, Social Media feeds, and CueDeck video storyboards.
-          Click any card to jump straight to its studio with
-          the dictionary already loaded and validated—ready to enter with one click.
+          Very Long across 15 disciplines),{' '}
+          <strong>{studioCounts['slide-studio'] || 0} Slide Studio decks</strong> (Japanese A0,
+          Mandarin A0, French A1–C1 &amp; 20 STEM/Humanities decks), Career Path roadmaps, Social
+          Media feeds, and CueDeck video storyboards. Click any card to jump straight to its studio
+          with the dictionary already loaded and validated—ready to enter with one click.
         </p>
         <div className="home-links">
-          <span>24 Case Studies</span>
+          <span>{studioCounts['case-study'] || 0} Case Studies</span>
           <span>·</span>
-          <span>24 Slide Decks (A0–B2 &amp; STEM)</span>
+          <span>{studioCounts['slide-studio'] || 0} Slide Decks (A0–C1 &amp; STEM)</span>
           <span>·</span>
-          <span>5 Career Paths</span>
+          <span>{studioCounts['career-path'] || 0} Career Paths</span>
           <span>·</span>
-          <span>5 Social Feeds</span>
+          <span>{studioCounts['social-media'] || 0} Social Feeds</span>
           <span>·</span>
-          <span>2 CueDecks</span>
+          <span>{studioCounts['cuedeck'] || 0} CueDecks</span>
         </div>
       </section>
 
@@ -166,15 +271,37 @@ export function LibraryGallery() {
               Filter by Studio, Subject Topic, Language Level, or Keyword
             </strong>
           </div>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleResetFilters}
-            >
-              Reset filters
-            </button>
-          )}
+          <div className="lib-band-actions">
+            {!isOnline && <span className="lib-offline-pill">✈ Offline Mode</span>}
+            {offlineStatus.supported && (
+              <button
+                type="button"
+                className={`lib-offline-btn ${offlineStatus.isComplete ? 'is-ready' : ''}`}
+                disabled={syncProgress !== null || (!isOnline && !offlineStatus.isComplete)}
+                onClick={handleOfflineSync}
+                title="Download all 7 studios and all Demo Library JSON files to your device for offline use"
+              >
+                {syncProgress
+                  ? syncProgress.phase === 'routes'
+                    ? '⬇ Caching studios…'
+                    : `⬇ Saving ${syncProgress.done}/${syncProgress.total}…`
+                  : offlineStatus.isComplete
+                    ? `✓ Offline Ready (${offlineStatus.cachedDemos}/${offlineStatus.totalDemos})`
+                    : offlineStatus.cachedDemos > 0
+                      ? `⬇ Save All Offline (${offlineStatus.cachedDemos}/${offlineStatus.totalDemos})`
+                      : `⬇ Save All ${offlineStatus.totalDemos} Offline`}
+              </button>
+            )}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleResetFilters}
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
         </div>
         <div className="card-body">
           <div className="lib-search-row">
@@ -244,7 +371,7 @@ export function LibraryGallery() {
         </div>
       </article>
 
-      {/* Results Count */}
+      {/* Results Count & Read Filter */}
       <div className="lib-results-bar">
         <span className="micro-label">
           {filteredItems.length === 0
@@ -254,7 +381,38 @@ export function LibraryGallery() {
                 filteredItems.length
               )} OF ${filteredItems.length} DEMOS · PAGE ${safePage} OF ${totalPages}`}
         </span>
-        <span className="micro-label">CLICK ANY CARD TO AUTO-LOAD &amp; VALIDATE</span>
+        <div className="lib-read-filter-group" role="group" aria-label="Filter by read status">
+          <button
+            type="button"
+            className={`lib-read-filter-btn ${readFilter === 'all' ? 'active' : ''}`}
+            onClick={() => {
+              setReadFilter('all');
+              setPage(1);
+            }}
+          >
+            All
+          </button>
+          <button
+            type="button"
+            className={`lib-read-filter-btn ${readFilter === 'unread' ? 'active' : ''}`}
+            onClick={() => {
+              setReadFilter('unread');
+              setPage(1);
+            }}
+          >
+            Unread ({LIBRARY_CATALOG.length - readSlugs.size})
+          </button>
+          <button
+            type="button"
+            className={`lib-read-filter-btn ${readFilter === 'read' ? 'active' : ''}`}
+            onClick={() => {
+              setReadFilter('read');
+              setPage(1);
+            }}
+          >
+            ✓ Read ({readSlugs.size})
+          </button>
+        </div>
       </div>
 
       {/* Card Matrix Grid */}
@@ -282,14 +440,33 @@ export function LibraryGallery() {
               ['--card-border' as string]: studio.borderHex,
             } as React.CSSProperties;
 
+            const isRead = readSlugs.has(item.slug);
+
             return (
-              <Link key={item.slug} href={targetHref} className="lib-card" style={cardStyle}>
+              <Link
+                key={item.slug}
+                href={targetHref}
+                className={`lib-card ${isRead ? 'is-read' : ''}`}
+                style={cardStyle}
+              >
                 <div className="lib-card-head">
                   <span className="lib-studio-pill">
                     <span>{studio.emoji}</span>
                     <span>{studio.shortLabel}</span>
                   </span>
-                  <span className="micro-label">{item.estimatedTime}</span>
+                  <div className="lib-card-head-right">
+                    <span className="micro-label">{item.estimatedTime}</span>
+                    <button
+                      type="button"
+                      className={`lib-read-btn ${isRead ? 'is-read' : ''}`}
+                      aria-pressed={isRead}
+                      aria-label={isRead ? `Mark "${item.title}" as unread` : `Mark "${item.title}" as read`}
+                      title={isRead ? 'Read — click to clear' : 'Mark as read'}
+                      onClick={(e) => toggleReadSlug(item.slug, e)}
+                    >
+                      {isRead ? '✓ Read' : '○'}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="lib-card-body">
@@ -337,7 +514,7 @@ export function LibraryGallery() {
           >
             ← Prev
           </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+          {visiblePages.map((p) => (
             <button
               key={p}
               type="button"
@@ -356,6 +533,9 @@ export function LibraryGallery() {
           >
             Next →
           </button>
+          <span className="lib-page-meta">
+            Page {safePage} of {totalPages}
+          </span>
         </nav>
       )}
 

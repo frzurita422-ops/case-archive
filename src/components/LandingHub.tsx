@@ -15,6 +15,8 @@ import {
 } from '@/lib/libraryCatalog';
 
 const TOTAL_LIBRARY_DEMOS = LIBRARY_CATALOG.length;
+const TOTAL_CASE_STUDIES = LIBRARY_CATALOG.filter((item) => item.studio === 'case-study').length;
+const TOTAL_SLIDE_DECKS = LIBRARY_CATALOG.filter((item) => item.studio === 'slide-studio').length;
 
 interface StudioPortalCard {
   number: string;
@@ -97,8 +99,8 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
     href: '/library',
     accentHex: '#3f6212',
     description:
-      `Skip setup and explore ${TOTAL_LIBRARY_DEMOS} schema-verified JSON demos (including 100 Case Studies) spanning AI, cybersecurity, engineering, medicine, climate, space, law, economics, and A0–B2 languages.`,
-    features: [`${TOTAL_LIBRARY_DEMOS} Validated JSONs`, '100 Case Studies', '1-Click Load'],
+      `Skip setup and explore ${TOTAL_LIBRARY_DEMOS} schema-verified JSON demos (${TOTAL_CASE_STUDIES} Case Studies & ${TOTAL_SLIDE_DECKS} Slide Decks) spanning AI, cybersecurity, engineering, medicine, climate, space, law, economics, and A0–C1 languages.`,
+    features: [`${TOTAL_LIBRARY_DEMOS} Validated JSONs`, `${TOTAL_CASE_STUDIES} Case Studies`, 'Offline Ready'],
     cta: 'Browse Demo Library →',
   },
 ];

@@ -116,6 +116,91 @@
   margin-bottom: 16px;
 }
 
+.lib-band-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lib-offline-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+}
+
+.lib-offline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lib-offline-btn:hover:not(:disabled) {
+  border-color: var(--accent-green);
+  background: var(--surface-teal);
+  color: var(--accent-green);
+}
+
+.lib-offline-btn.is-ready {
+  background: var(--surface-teal);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.lib-offline-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.lib-read-filter-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper);
+  overflow: hidden;
+}
+
+.lib-read-filter-btn {
+  padding: 4px 10px;
+  border: none;
+  border-right: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.lib-read-filter-btn:last-child {
+  border-right: none;
+}
+
+.lib-read-filter-btn:hover {
+  color: var(--ink-primary);
+  background: var(--surface-paper-warm);
+}
+
+.lib-read-filter-btn.active {
+  background: var(--ink-primary);
+  color: var(--surface-paper);
+}
+
 /* 3-Column Desktop / 2-Column Tablet / 1-Column Mobile Matrix Grid */
 .lib-grid {
   display: grid;
@@ -161,6 +246,55 @@
   padding: 10px 14px;
   background: var(--surface-paper-warm);
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.lib-card-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lib-read-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lib-read-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--surface-teal);
+}
+
+.lib-read-btn.is-read {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #ffffff;
+  padding: 0 9px;
+}
+
+.lib-card.is-read {
+  background: var(--surface-paper-warm);
+}
+
+html[data-theme='midnight-archive'] .lib-read-btn.is-read {
+  background: #2f7d5d;
+  border-color: #2f7d5d;
+  color: #ffffff;
 }
 
 .lib-studio-pill {
@@ -295,14 +429,25 @@ html[data-theme='midnight-archive'] .lib-card-cta {
 
 /* Pagination Bar */
 .lib-pagination {
-  margin-top: 26px;
-  padding-top: 18px;
+  margin-top: 28px;
+  margin-bottom: 34px;
+  padding-top: 20px;
+  padding-bottom: 6px;
   border-top: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.lib-page-meta {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
 }
 
 .lib-page-btn {

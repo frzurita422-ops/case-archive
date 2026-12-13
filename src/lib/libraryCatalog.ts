@@ -1,5 +1,5 @@
 /* ============================================================================
-   Case Archive — Demo Library Catalog (136 Pre-Validated JSON Demos · 100 Case Studies)
+   Case Archive — Demo Library Catalog (256 Pre-Validated JSON Demos · 150 Case Studies · 94 Slide Decks)
    ============================================================================ */
 
 export type LibraryStudioId =
@@ -2515,5 +2515,2197 @@ export const LIBRARY_CATALOG: readonly LibraryDemoItem[] = [
     "stats": "5 Records · 29 Qs · Normal",
     "estimatedTime": "25–35 min",
     "jsonPath": "/library/cs-ai-diffusion-flow-matching.json"
+  },
+  {
+    "slug": "cs-ai-speculative-decoding-stall",
+    "studio": "case-study",
+    "title": "When Speculative Decoding Slows Down",
+    "subtitle": "Why pairing a 1B draft model with a 70B verifier degraded throughput on domain-specific medical coding",
+    "category": "AI",
+    "level": "Advanced · Normal",
+    "emoji": "⚡",
+    "tags": [
+      "AI",
+      "Speculative Decoding",
+      "Inference"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-ai-speculative-decoding-stall.json"
+  },
+  {
+    "slug": "cs-cyber-oauth-consent-phishing",
+    "studio": "case-study",
+    "title": "One Click Granted Mail.ReadWrite Forever",
+    "subtitle": "How a malicious OAuth app harvested executive emails without stealing a single password or bypassing MFA",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Normal",
+    "emoji": "🪝",
+    "tags": [
+      "Cybersecurity",
+      "OAuth",
+      "Identity"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-cyber-oauth-consent-phishing.json"
+  },
+  {
+    "slug": "cs-eng-distributed-clock-skew-spanners",
+    "studio": "case-study",
+    "title": "Time Travel Bugs in Multi-Region Databases",
+    "subtitle": "How a 140 ms NTP clock jump broke causal ordering across continents—and how bounded uncertainty wait fixes it",
+    "category": "Engineering",
+    "level": "Advanced · Long",
+    "emoji": "⏱️",
+    "tags": [
+      "Engineering",
+      "Distributed Systems",
+      "Databases",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-eng-distributed-clock-skew-spanners.json"
+  },
+  {
+    "slug": "cs-math-double-descent-interpolation",
+    "studio": "case-study",
+    "title": "Beyond the Bias–Variance U-Curve: Double Descent",
+    "subtitle": "Why adding MORE parameters past 100% training interpolation unexpectedly LOWERED test error again",
+    "category": "Math",
+    "level": "Advanced · Long",
+    "emoji": "📈",
+    "tags": [
+      "Math",
+      "Statistical Learning",
+      "Double Descent",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-math-double-descent-interpolation.json"
+  },
+  {
+    "slug": "cs-sci-nuclear-fusion-ignition-gain",
+    "studio": "case-study",
+    "title": "Target Gain vs. Wall-Plug Gain in Laser Fusion",
+    "subtitle": "Decoding why NIF’s historic Q_target > 2.0 ignition milestone still requires a 100× leap in laser efficiency for grid power",
+    "category": "Science",
+    "level": "Intermediate · Long",
+    "emoji": "☀️",
+    "tags": [
+      "Science",
+      "Fusion",
+      "Physics",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-sci-nuclear-fusion-ignition-gain.json"
+  },
+  {
+    "slug": "cs-med-blood-biomarker-alzheimers",
+    "studio": "case-study",
+    "title": "Blood p-Tau217 vs. Amyloid PET Scans",
+    "subtitle": "Evaluating how a simple plasma p-Tau217 blood test matched 92% spinal-tap accuracy—and why asymptomatic screening still risks harm",
+    "category": "Medicine",
+    "level": "Intermediate · Long",
+    "emoji": "🧠",
+    "tags": [
+      "Medicine",
+      "Neurology",
+      "Biomarkers",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-med-blood-biomarker-alzheimers.json"
+  },
+  {
+    "slug": "cs-psych-interleaved-practice-math",
+    "studio": "case-study",
+    "title": "Why Blocked Homework Feels Smooth Yet Fails on Exams",
+    "subtitle": "How mixing problem types (interleaving) cut homework accuracy 18% yet doubled exam problem-selection accuracy",
+    "category": "Psychology",
+    "level": "Beginner · Brief",
+    "emoji": "🔀",
+    "tags": [
+      "Psychology",
+      "Education",
+      "Learning",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-psych-interleaved-practice-math.json"
+  },
+  {
+    "slug": "cs-hist-printing-press-information",
+    "studio": "case-study",
+    "title": "Gutenberg’s Alloy & Europe’s Information Explosion",
+    "subtitle": "Why movable metal type cut book prices 80% within 50 years—and why hand-copied errors actually got fixed faster in print",
+    "category": "History",
+    "level": "Beginner · Normal",
+    "emoji": "🖨️",
+    "tags": [
+      "History",
+      "Technology",
+      "Information"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-hist-printing-press-information.json"
+  },
+  {
+    "slug": "cs-biz-freemium-paywall-conversion",
+    "studio": "case-study",
+    "title": "When a Generous Free Tier Cannibalizes Pro Upgrades",
+    "subtitle": "Diagnosing why raising free-tier limits doubled active users while shrinking paid conversion from 4.8% to 1.9%",
+    "category": "Business",
+    "level": "Intermediate · Normal",
+    "emoji": "💎",
+    "tags": [
+      "Business",
+      "Product-Led Growth",
+      "Pricing"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-biz-freemium-paywall-conversion.json"
+  },
+  {
+    "slug": "cs-music-spatial-atmos-downmix",
+    "studio": "case-study",
+    "title": "When a Dolby Atmos Mix Collapses on Stereo Earbuds",
+    "subtitle": "Diagnosing comb-filtering phase cancellation when 3D object mixes fold down to binaural headphones and mono speakers",
+    "category": "Music",
+    "level": "Intermediate · Normal",
+    "emoji": "🔊",
+    "tags": [
+      "Music",
+      "Spatial Audio",
+      "Dolby Atmos"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-music-spatial-atmos-downmix.json"
+  },
+  {
+    "slug": "cs-lang-spaced-input-comprehension",
+    "studio": "case-study",
+    "title": "The 95% Comprehensible Input Threshold",
+    "subtitle": "Why jumping straight into native novels with 75% word familiarity stalled vocabulary growth compared to 95% graded reading",
+    "category": "Languages",
+    "level": "Intermediate · Normal",
+    "emoji": "📚",
+    "tags": [
+      "Languages",
+      "SLA",
+      "Reading Science"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-lang-spaced-input-comprehension.json"
+  },
+  {
+    "slug": "cs-clim-sodium-ion-cold-weather",
+    "studio": "case-study",
+    "title": "Sodium-Ion Batteries at -20 °C",
+    "subtitle": "Why lower-density sodium-ion cells beat LFP lithium packs in sub-zero grid storage and winter urban micro-EVs",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Normal",
+    "emoji": "🧂",
+    "tags": [
+      "Climate & Energy",
+      "Sodium-Ion",
+      "Storage"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-clim-sodium-ion-cold-weather.json"
+  },
+  {
+    "slug": "cs-space-lunar-south-pole-regolith",
+    "studio": "case-study",
+    "title": "Razor-Sharp Moon Dust in Rover Seals",
+    "subtitle": "Why electrostatically charged lunar regolith seized Artemis-class test rover bearings within 48 hours of simulated sunlight",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Long",
+    "emoji": "🌒",
+    "tags": [
+      "Space & Robotics",
+      "Lunar",
+      "Artemis",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-space-lunar-south-pole-regolith.json"
+  },
+  {
+    "slug": "cs-law-synthetic-biometrics-privacy",
+    "studio": "case-study",
+    "title": "Facial Embeddings & Biometric Consent Liability",
+    "subtitle": "Why storing \"irreversible\" 512-dimensional face vectors still triggered strict biometric-privacy statutory damages",
+    "category": "Law & Policy",
+    "level": "Intermediate · Normal",
+    "emoji": "🧬",
+    "tags": [
+      "Law & Policy",
+      "Privacy",
+      "Biometrics"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-law-synthetic-biometrics-privacy.json"
+  },
+  {
+    "slug": "cs-econ-cbdc-instant-rails-fednow",
+    "studio": "case-study",
+    "title": "Instant Settlement vs. Commercial Bank Disintermediation",
+    "subtitle": "Comparing fast private-bank rails (Pix / UPI / FedNow) against retail Central Bank Digital Currencies during financial stress",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Normal",
+    "emoji": "⚡",
+    "tags": [
+      "Economics & FinTech",
+      "Payments",
+      "Central Banking"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-econ-cbdc-instant-rails-fednow.json"
+  },
+  {
+    "slug": "cs-ai-multimodal-ocr-blindspots",
+    "studio": "case-study",
+    "title": "Misreading Fine Print in Vision-Language Models",
+    "subtitle": "Why resizing a 300-DPI invoice to 336×336 patches caused a VLM to hallucinate decimal points",
+    "category": "AI",
+    "level": "Beginner · Brief",
+    "emoji": "👁️",
+    "tags": [
+      "AI",
+      "Vision-Language",
+      "OCR",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-ai-multimodal-ocr-blindspots.json"
+  },
+  {
+    "slug": "cs-cyber-memory-safety-use-after-free",
+    "studio": "case-study",
+    "title": "Dangling Pointers in a High-Speed Media Parser",
+    "subtitle": "Tracing a zero-click Use-After-Free heap exploit in C++ and evaluating hardware MTE + Rust migration trade-offs",
+    "category": "Cybersecurity",
+    "level": "Advanced · Long",
+    "emoji": "🧱",
+    "tags": [
+      "Cybersecurity",
+      "Memory Safety",
+      "Exploit Mitigation",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-cyber-memory-safety-use-after-free.json"
+  },
+  {
+    "slug": "cs-eng-3d-printed-rocket-fatigue",
+    "studio": "case-study",
+    "title": "Micro-Pores in 3D-Printed Inconel Turbopumps",
+    "subtitle": "Why additive-manufactured rocket impellers failed high-cycle fatigue at 60% of forged design life",
+    "category": "Engineering",
+    "level": "Intermediate · Normal",
+    "emoji": "🔧",
+    "tags": [
+      "Engineering",
+      "Additive Mfg",
+      "Metallurgy"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-eng-3d-printed-rocket-fatigue.json"
+  },
+  {
+    "slug": "cs-math-causal-dag-collider-bias",
+    "studio": "case-study",
+    "title": "When Controlling for a Variable Invents Fake Correlation",
+    "subtitle": "Exposing Berkson’s collider bias inside hospital EHR studies that made smoking look protective against severe infection",
+    "category": "Math",
+    "level": "Intermediate · Normal",
+    "emoji": "🔀",
+    "tags": [
+      "Math",
+      "Causal Inference",
+      "Statistics"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-math-causal-dag-collider-bias.json"
+  },
+  {
+    "slug": "cs-sci-amoc-ocean-circulation",
+    "studio": "case-study",
+    "title": "Freshwater Salinity Signals in the North Atlantic",
+    "subtitle": "Evaluating early-warning variance indicators and meltwater feedback loops in the Atlantic Meridional Overturning Circulation (AMOC)",
+    "category": "Science",
+    "level": "Advanced · Very Long",
+    "emoji": "🌊",
+    "tags": [
+      "Science",
+      "Oceanography",
+      "Climate Physics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-amoc-ocean-circulation.json"
+  },
+  {
+    "slug": "cs-med-car-t-autoimmune-lupus",
+    "studio": "case-study",
+    "title": "Resetting the Immune System in Severe Lupus",
+    "subtitle": "How CD19 CAR-T cells originally built for leukemia achieved drug-free remission in refractory autoimmune disease",
+    "category": "Medicine",
+    "level": "Advanced · Very Long",
+    "emoji": "🛡️",
+    "tags": [
+      "Medicine",
+      "Immunology",
+      "CAR-T",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-car-t-autoimmune-lupus.json"
+  },
+  {
+    "slug": "cs-psych-goodharts-law-metrics",
+    "studio": "case-study",
+    "title": "When a Target Stops Being a Good Measure",
+    "subtitle": "How tying support bonuses to 4-minute call handle time spiked repeat call-backs by 64%",
+    "category": "Psychology",
+    "level": "Intermediate · Normal",
+    "emoji": "🎯",
+    "tags": [
+      "Psychology",
+      "Incentives",
+      "Behavioral Econ"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-psych-goodharts-law-metrics.json"
+  },
+  {
+    "slug": "cs-hist-roman-concrete-self-healing",
+    "studio": "case-study",
+    "title": "Why 2,000-Year-Old Roman Seawalls Heal Their Own Cracks",
+    "subtitle": "How 2023–2025 spectroscopy solved the mystery of white lime clasts and hot-mixed pozzolanic marine concrete",
+    "category": "History",
+    "level": "Intermediate · Normal",
+    "emoji": "🏛️",
+    "tags": [
+      "History",
+      "Materials",
+      "Ancient Rome"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-hist-roman-concrete-self-healing.json"
+  },
+  {
+    "slug": "cs-biz-nearshoring-tariff-resilience",
+    "studio": "case-study",
+    "title": "China+1 Supply Chain Hidden Sub-Tier Dependency",
+    "subtitle": "Why moving final assembly to Mexico still left 82% of an electronics firm’s bill-of-materials exposed to a single coastal port",
+    "category": "Business",
+    "level": "Intermediate · Long",
+    "emoji": "🚢",
+    "tags": [
+      "Business",
+      "Supply Chain",
+      "Geopolitics",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-biz-nearshoring-tariff-resilience.json"
+  },
+  {
+    "slug": "cs-music-ai-stem-separation-bleed",
+    "studio": "case-study",
+    "title": "Separating Vocals & Guitar from a 1968 Mono Tape",
+    "subtitle": "How hybrid time-frequency transformer models unmixed mono archival recordings—and where harmonic overlap still bleeds",
+    "category": "Music",
+    "level": "Beginner · Brief",
+    "emoji": "🎸",
+    "tags": [
+      "Music",
+      "Audio AI",
+      "Restoration",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-music-ai-stem-separation-bleed.json"
+  },
+  {
+    "slug": "cs-lang-japanese-wa-vs-ga",
+    "studio": "case-study",
+    "title": "Solving Japanese は (Wa) vs. が (Ga) Once and For All",
+    "subtitle": "How shifting from \"subject\" to \"known topic vs. new spotlight\" makes Japanese sentence structure click instantly",
+    "category": "Languages",
+    "level": "Beginner · Brief",
+    "emoji": "🌸",
+    "tags": [
+      "Languages",
+      "Japanese",
+      "Grammar",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-lang-japanese-wa-vs-ga.json"
+  },
+  {
+    "slug": "cs-clim-hvdc-interconnection-queue",
+    "studio": "case-study",
+    "title": "2,600 GW Stuck in the Grid Interconnection Queue",
+    "subtitle": "Why solar and battery projects ready to build wait 5+ years to plug into transmission—and how Grid-Enhancing Technologies unlock capacity fast",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Long",
+    "emoji": "🗼",
+    "tags": [
+      "Climate & Energy",
+      "Grid",
+      "Transmission",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-clim-hvdc-interconnection-queue.json"
+  },
+  {
+    "slug": "cs-space-autonomous-drone-gps-denied",
+    "studio": "case-study",
+    "title": "Navigating Without GPS Inside Underground Tunnels",
+    "subtitle": "How Visual-Inertial Odometry (VIO) + LiDAR SLAM kept autonomous inspection drones on course when GPS vanished and IMU drifted",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Normal",
+    "emoji": "🛸",
+    "tags": [
+      "Space & Robotics",
+      "SLAM",
+      "Autonomous Drones"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-space-autonomous-drone-gps-denied.json"
+  },
+  {
+    "slug": "cs-law-open-source-ai-license-wash",
+    "studio": "case-study",
+    "title": "Open-Weight vs. Open-Source AI Licensing Traps",
+    "subtitle": "Why a startup built its enterprise product on a \"free open\" model—then discovered a 700M-MAU and non-compete restriction in the license",
+    "category": "Law & Policy",
+    "level": "Intermediate · Brief",
+    "emoji": "⚖️",
+    "tags": [
+      "Law & Policy",
+      "Open Source",
+      "AI Governance",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-law-open-source-ai-license-wash.json"
+  },
+  {
+    "slug": "cs-econ-stablecoin-depeg-reserves",
+    "studio": "case-study",
+    "title": "Why a 1:1 Dollar-Backed Stablecoin Traded at $0.87",
+    "subtitle": "Tracing weekend banking-rail closure and reserve-concentration panic during a 48-hour secondary-market de-peg",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Long",
+    "emoji": "🪙",
+    "tags": [
+      "Economics & FinTech",
+      "Stablecoins",
+      "Liquidity",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-econ-stablecoin-depeg-reserves.json"
+  },
+  {
+    "slug": "cs-ai-lora-catastrophic-forgetting",
+    "studio": "case-study",
+    "title": "Fine-Tuning That Erased Safety & Math",
+    "subtitle": "How 2,000 narrow JSON-formatting LoRA examples degraded general reasoning and safety guardrails by 19%",
+    "category": "AI",
+    "level": "Intermediate · Long",
+    "emoji": "🧬",
+    "tags": [
+      "AI",
+      "LoRA",
+      "Fine-Tuning",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-ai-lora-catastrophic-forgetting.json"
+  },
+  {
+    "slug": "cs-cyber-ransomware-backup-immutability",
+    "studio": "case-study",
+    "title": "When Backups Get Encrypted First",
+    "subtitle": "Why a hospital’s nightly cloud backups vanished 20 minutes before ransomware locked clinical workstations",
+    "category": "Cybersecurity",
+    "level": "Beginner · Brief",
+    "emoji": "🗄️",
+    "tags": [
+      "Cybersecurity",
+      "Ransomware",
+      "Resilience",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-cyber-ransomware-backup-immutability.json"
+  },
+  {
+    "slug": "cs-eng-megawatt-ev-charging-grid",
+    "studio": "case-study",
+    "title": "Megawatt Truck Charging & Transformer Harmonics",
+    "subtitle": "Solving overheating substation transformers when six 1.2 MW electric semi chargers ramp simultaneously",
+    "category": "Engineering",
+    "level": "Intermediate · Normal",
+    "emoji": "🚛",
+    "tags": [
+      "Engineering",
+      "Power Electronics",
+      "EVs"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-eng-megawatt-ev-charging-grid.json"
+  },
+  {
+    "slug": "cs-math-zero-knowledge-polynomials",
+    "studio": "case-study",
+    "title": "Proving a Million-Step Computation in 200 Bytes",
+    "subtitle": "How Schwartz–Zippel polynomial identity testing powers succinct Zero-Knowledge SNARKs without revealing private inputs",
+    "category": "Math",
+    "level": "Advanced · Very Long",
+    "emoji": "🎩",
+    "tags": [
+      "Math",
+      "Cryptography",
+      "ZK-SNARKs",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-zero-knowledge-polynomials.json"
+  },
+  {
+    "slug": "cs-sci-ai-weather-graphcast-extremes",
+    "studio": "case-study",
+    "title": "AI Weather Models vs. Category-5 Hurricane Peaks",
+    "subtitle": "Why GraphCast and GenCast beat physics supercomputers on track accuracy—yet initially underpredicted extreme peak winds",
+    "category": "Science",
+    "level": "Intermediate · Normal",
+    "emoji": "🌪️",
+    "tags": [
+      "Science",
+      "Meteorology",
+      "AI for Science"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-sci-ai-weather-graphcast-extremes.json"
+  },
+  {
+    "slug": "cs-med-wearable-afib-false-positives",
+    "studio": "case-study",
+    "title": "Smartwatch AFib Alerts in Healthy 25-Year-Olds",
+    "subtitle": "Why a 98%-specific smartwatch algorithm still produces mostly false alarms in low-prevalence young adults",
+    "category": "Medicine",
+    "level": "Beginner · Brief",
+    "emoji": "⌚",
+    "tags": [
+      "Medicine",
+      "Digital Health",
+      "Bayes",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-med-wearable-afib-false-positives.json"
+  },
+  {
+    "slug": "cs-psych-replication-crisis-power",
+    "studio": "case-study",
+    "title": "Why Classic Priming Effects Vanished in Pre-Registered Trials",
+    "subtitle": "Auditing small-sample power, researcher degrees of freedom, and publication bias in behavioral science",
+    "category": "Psychology",
+    "level": "Intermediate · Long",
+    "emoji": "🔬",
+    "tags": [
+      "Psychology",
+      "Meta-Science",
+      "Statistics",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-psych-replication-crisis-power.json"
+  },
+  {
+    "slug": "cs-hist-longitude-harrison-chronometer",
+    "studio": "case-study",
+    "title": "Solving Longitude at Sea: Clocks vs. Stars",
+    "subtitle": "Why John Harrison’s bimetallic pocket watch H4 beat the Royal Observatory’s lunar-distance astronomers",
+    "category": "History",
+    "level": "Beginner · Brief",
+    "emoji": "🧭",
+    "tags": [
+      "History",
+      "Navigation",
+      "Precision Engineering",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-hist-longitude-harrison-chronometer.json"
+  },
+  {
+    "slug": "cs-biz-creator-economy-platform-risk",
+    "studio": "case-study",
+    "title": "When an Algorithm Change Cuts Reach 72% Overnight",
+    "subtitle": "How a direct-to-consumer brand survived rented-audience volatility by shifting 40% of demand to owned channels",
+    "category": "Business",
+    "level": "Beginner · Brief",
+    "emoji": "📣",
+    "tags": [
+      "Business",
+      "Marketing",
+      "Creator Economy",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-biz-creator-economy-platform-risk.json"
+  },
+  {
+    "slug": "cs-music-rhythmic-microtiming-groove",
+    "studio": "case-study",
+    "title": "Why 100% Quantized Drums Feel Lifeless",
+    "subtitle": "Measuring 15-millisecond laid-back snare microtiming and 1/f fractal human timing fluctuations that create pocket and groove",
+    "category": "Music",
+    "level": "Intermediate · Normal",
+    "emoji": "🥁",
+    "tags": [
+      "Music",
+      "Psychoacoustics",
+      "Rhythm"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-music-rhythmic-microtiming-groove.json"
+  },
+  {
+    "slug": "cs-lang-mandarin-measure-words",
+    "studio": "case-study",
+    "title": "Why You Can’t Say \"Three Books\" Directly in Mandarin",
+    "subtitle": "Decoding the visual shape logic behind Chinese classifiers (个, 本, 张, 条, 杯) instead of rote memorization",
+    "category": "Languages",
+    "level": "Beginner · Brief",
+    "emoji": "🀄",
+    "tags": [
+      "Languages",
+      "Chinese",
+      "Classifiers",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-lang-mandarin-measure-words.json"
+  },
+  {
+    "slug": "cs-clim-green-steel-hydrogen-dri",
+    "studio": "case-study",
+    "title": "Decarbonizing Steel with Hydrogen Direct Reduction",
+    "subtitle": "Why replacing blast-furnace coking coal with green H₂-DRI slashes CO₂ by 92%—and hits a high-grade iron-ore & electrolyzer bottleneck",
+    "category": "Climate & Energy",
+    "level": "Advanced · Very Long",
+    "emoji": "🏗️",
+    "tags": [
+      "Climate & Energy",
+      "Industrial Decarb",
+      "Hydrogen",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-green-steel-hydrogen-dri.json"
+  },
+  {
+    "slug": "cs-space-mars-ingenuity-thin-air",
+    "studio": "case-study",
+    "title": "Flying a Helicopter in 1% Atmospheric Density",
+    "subtitle": "How NASA’s Ingenuity rotorcraft pulled off 72 flights on Mars where air is thinner than 100,000 feet on Earth",
+    "category": "Space & Robotics",
+    "level": "Beginner · Brief",
+    "emoji": "🚁",
+    "tags": [
+      "Space & Robotics",
+      "Mars",
+      "Aerodynamics",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-space-mars-ingenuity-thin-air.json"
+  },
+  {
+    "slug": "cs-law-autonomous-vehicle-liability",
+    "studio": "case-study",
+    "title": "Who Is Liable When Level-3 Meets Handover Failure?",
+    "subtitle": "Analyzing the legal gray zone when a driver gets 6 seconds to reclaim control from conditional highway automation",
+    "category": "Law & Policy",
+    "level": "Advanced · Long",
+    "emoji": "🚗",
+    "tags": [
+      "Law & Policy",
+      "Autonomous Vehicles",
+      "Product Liability",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-law-autonomous-vehicle-liability.json"
+  },
+  {
+    "slug": "cs-econ-ai-productivity-j-curve",
+    "studio": "case-study",
+    "title": "The AI Productivity J-Curve Paradox",
+    "subtitle": "Why firms spending billions on generative AI see flat Year-1 GDP productivity before Year-4 workflow redesign unlocks gains",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "📈",
+    "tags": [
+      "Economics & FinTech",
+      "Macroeconomics",
+      "Productivity",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-ai-productivity-j-curve.json"
+  },
+  {
+    "slug": "cs-ai-voice-latency-turn-taking",
+    "studio": "case-study",
+    "title": "Awkward Pauses in Real-Time Voice AI",
+    "subtitle": "Cutting conversational turn-taking latency from 2,100 ms to 340 ms by replacing cascade pipelines with semantic endpointing",
+    "category": "AI",
+    "level": "Intermediate · Normal",
+    "emoji": "🗣️",
+    "tags": [
+      "AI",
+      "Voice AI",
+      "Real-Time Systems"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-ai-voice-latency-turn-taking.json"
+  },
+  {
+    "slug": "cs-cyber-dns-bgp-hijack-rpki",
+    "studio": "case-study",
+    "title": "Two Hours When Traffic Detoured Through a Rogue AS",
+    "subtitle": "Tracing a more-specific /24 BGP prefix hijack that diverted payment API traffic across another continent",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Normal",
+    "emoji": "🌐",
+    "tags": [
+      "Cybersecurity",
+      "Networking",
+      "BGP",
+      "RPKI"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-cyber-dns-bgp-hijack-rpki.json"
+  },
+  {
+    "slug": "cs-eng-edge-tinyml-sensor-drift",
+    "studio": "case-study",
+    "title": "Predictive Maintenance Fooled by Winter Grease",
+    "subtitle": "Why a TinyML vibration sensor on factory bearings fired 400 false failure alerts every cold Monday morning",
+    "category": "Engineering",
+    "level": "Beginner · Brief",
+    "emoji": "📡",
+    "tags": [
+      "Engineering",
+      "IoT",
+      "TinyML",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-eng-edge-tinyml-sensor-drift.json"
+  },
+  {
+    "slug": "cs-math-kelly-criterion-overbetting",
+    "studio": "case-study",
+    "title": "Going Broke with a 60% Winning Edge",
+    "subtitle": "Why maximizing expected value per bet leads to ruin while fractional Kelly sizing maximizes compound growth",
+    "category": "Math",
+    "level": "Intermediate · Brief",
+    "emoji": "🎲",
+    "tags": [
+      "Math",
+      "Probability",
+      "Kelly Criterion",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-math-kelly-criterion-overbetting.json"
+  },
+  {
+    "slug": "cs-sci-synthetic-biology-phage-therapy",
+    "studio": "case-study",
+    "title": "Engineering Bacteriophages Against Pan-Resistant Infections",
+    "subtitle": "How evolutionary trade-off cocktails forced multidrug-resistant bacteria to drop antibiotic efflux pumps to survive phages",
+    "category": "Science",
+    "level": "Intermediate · Brief",
+    "emoji": "🦠",
+    "tags": [
+      "Science",
+      "Microbiology",
+      "Phage Therapy",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-sci-synthetic-biology-phage-therapy.json"
+  },
+  {
+    "slug": "sl-jp-a0-numbers-counting",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Numbers 1–100 & Everyday Counting",
+    "subtitle": "Count cleanly from いち (1) to ひゃく (100) and read prices at cafes and shops.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🔢",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-numbers-counting.json"
+  },
+  {
+    "slug": "sl-zh-a0-numbers-gestures",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Numbers 1–99 & Chinese Hand Signals",
+    "subtitle": "Count effortlessly from yī (1) to jiǔshíjiǔ (99) and flash one-handed Chinese gestures for 6–10.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🔢",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-numbers-gestures.json"
+  },
+  {
+    "slug": "sl-fr-b1-cinema-critique",
+    "studio": "slide-studio",
+    "title": "Français B1 : Critiquer un Film & Exprimer son Avis",
+    "subtitle": "Nuancer une critique de cinéma avec des connecteurs d’opinion, des adjectifs précis et la mise en relief.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "🎬",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b1-cinema-critique.json"
+  },
+  {
+    "slug": "sl-top-quantum-qubits",
+    "studio": "slide-studio",
+    "title": "Quantum Computing: Qubits, Superposition & Gates",
+    "subtitle": "Understand Bloch spheres, interference, and why quantum computers beat classical chips only on structured problems.",
+    "category": "Science",
+    "level": "Intermediate",
+    "emoji": "⚛️",
+    "orientation": "landscape",
+    "tags": [
+      "Science",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-quantum-qubits.json"
+  },
+  {
+    "slug": "sl-jp-a0-hiragana-kst",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Hiragana K, S & T Rows",
+    "subtitle": "Unlock 15 high-frequency Hiragana (か–と) and start reading real Japanese signs.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "✍️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-hiragana-kst.json"
+  },
+  {
+    "slug": "sl-zh-a0-first-pictographs",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: First 18 Visual Pictograph Characters",
+    "subtitle": "See how 山 (mountain), 水 (water), 火 (fire), and 木 (tree) evolved straight from ancient drawings.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🖌️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-first-pictographs.json"
+  },
+  {
+    "slug": "sl-fr-b1-teletravail-equilibre",
+    "studio": "slide-studio",
+    "title": "Français B1 : Télétravail & Droit à la Déconnexion",
+    "subtitle": "Parler de l’organisation hybride, des trajets évités et des limites numériques en France.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "💻",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b1-teletravail-equilibre.json"
+  },
+  {
+    "slug": "sl-top-crispr-mechanics",
+    "studio": "slide-studio",
+    "title": "CRISPR-Cas9, Base Editing & Prime Editing",
+    "subtitle": "Compare molecular scissors, single-letter chemical pencils, and search-and-replace genome editors.",
+    "category": "Medicine",
+    "level": "Intermediate",
+    "emoji": "🧬",
+    "orientation": "portrait",
+    "tags": [
+      "Medicine",
+      "Portrait",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-crispr-mechanics.json"
+  },
+  {
+    "slug": "sl-jp-a0-katakana-cafe",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Katakana Café & Loanwords",
+    "subtitle": "Read sharp-angled Katakana menus—from コーヒー (coffee) to ケーキ (cake)—on Day One.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "☕",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-katakana-cafe.json"
+  },
+  {
+    "slug": "sl-zh-a0-self-intro-jiao",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Self-Introductions with 是 & 叫",
+    "subtitle": "Introduce your name, nationality, and profession cleanly with zero verb conjugations.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "👋",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-self-intro-jiao.json"
+  },
+  {
+    "slug": "sl-fr-b1-voyage-train",
+    "studio": "slide-studio",
+    "title": "Français B1 : Voyager en Train & Mobilité Douce",
+    "subtitle": "Comparer TGV, trains de nuit et vols courts tout en maîtrisant le comparatif et le conditionnel de conseil.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "🚄",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b1-voyage-train.json"
+  },
+  {
+    "slug": "sl-top-solar-battery-grids",
+    "studio": "slide-studio",
+    "title": "How Modern Solar + Battery Grids Balance 24/7 Power",
+    "subtitle": "See how inverters, LFP megabatteries, and grid frequency keep lights steady from noon sun to midnight.",
+    "category": "Climate & Energy",
+    "level": "Beginner",
+    "emoji": "☀️",
+    "orientation": "landscape",
+    "tags": [
+      "Climate & Energy",
+      "Landscape",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-solar-battery-grids.json"
+  },
+  {
+    "slug": "sl-jp-a0-self-intro",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Friendly Self-Introductions",
+    "subtitle": "Share your name, country, and warm closing phrase よろしく おねがいします smoothly.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🤝",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-self-intro.json"
+  },
+  {
+    "slug": "sl-zh-a0-family-titles",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Family Members & Respectful Titles",
+    "subtitle": "Talk about 爸爸 (dad), 妈妈 (mom), 哥哥/姐姐 (older siblings) and use 的 (de) for possession.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "👨‍👩‍👧‍👦",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-family-titles.json"
+  },
+  {
+    "slug": "sl-fr-b1-recit-passe",
+    "studio": "slide-studio",
+    "title": "Français B1 : Raconter un Imprévu au Passé",
+    "subtitle": "Tisser avec aisance imparfait (décor), passé composé (action) et plus-que-parfait (antériorité).",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "📖",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b1-recit-passe.json"
+  },
+  {
+    "slug": "sl-top-neural-backprop",
+    "studio": "slide-studio",
+    "title": "Neural Networks & Backpropagation Made Visual",
+    "subtitle": "Follow forward predictions, loss landscapes, and the chain-rule gradient step that lets machines learn.",
+    "category": "AI",
+    "level": "Beginner",
+    "emoji": "🧠",
+    "orientation": "portrait",
+    "tags": [
+      "AI",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-neural-backprop.json"
+  },
+  {
+    "slug": "sl-jp-a0-family-polite",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Family Words & Humble vs. Polite",
+    "subtitle": "Learn why Japanese uses one set of words for YOUR family (ちち, はは) and another for someone else’s.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "👨‍👩‍👧",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-family-polite.json"
+  },
+  {
+    "slug": "sl-zh-a0-tea-dimsum",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Ordering Bubble Tea & Dim Sum",
+    "subtitle": "Customize sweetness, ice, and tea cups smoothly with 我要 (I want) and 一杯 (one cup).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🧋",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-tea-dimsum.json"
+  },
+  {
+    "slug": "sl-fr-b1-terroir-saisons",
+    "studio": "slide-studio",
+    "title": "Français B1 : Circuits Courts & Marchés de Terroir",
+    "subtitle": "Découvrir les labels AOP, la saisonnalité agricole et les pronoms relatifs qui, que, où et dont.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "🧺",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b1-terroir-saisons.json"
+  },
+  {
+    "slug": "sl-top-cryptography-zk",
+    "studio": "slide-studio",
+    "title": "Modern Cryptography: Public Keys, Signatures & Zero-Knowledge",
+    "subtitle": "Understand how strangers agree on secrets in public, sign code, and prove facts without revealing data.",
+    "category": "Cybersecurity",
+    "level": "Intermediate",
+    "emoji": "🔐",
+    "orientation": "landscape",
+    "tags": [
+      "Cybersecurity",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-cryptography-zk.json"
+  },
+  {
+    "slug": "sl-jp-a0-konbini-register",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Konbini Checkout Survival",
+    "subtitle": "Understand the 4 rapid questions clerks ask at 7-Eleven, Lawson, and FamilyMart—and answer effortlessly.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🏪",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-konbini-register.json"
+  },
+  {
+    "slug": "sl-zh-a0-how-much-shopping",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Asking \"How Much?\" (多少钱) & Buying",
+    "subtitle": "Ask prices, compare 便宜 (cheap) vs. 贵 (expensive), and pay smoothly with 块 (kuài).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🛍️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-how-much-shopping.json"
+  },
+  {
+    "slug": "sl-fr-b1-medias-verif",
+    "studio": "slide-studio",
+    "title": "Français B1 : Vérifier l’Information à l’Ère Numérique",
+    "subtitle": "Déjouer les infox, recouper ses sources et rapporter un discours avec le discours indirect.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "📰",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b1-medias-verif.json"
+  },
+  {
+    "slug": "sl-top-behavioral-nudges",
+    "studio": "slide-studio",
+    "title": "Behavioral Economics: Defaults, Framing & Choice Architecture",
+    "subtitle": "Why small changes in option ordering and opt-out defaults move participation from 18% to 86%.",
+    "category": "Business",
+    "level": "Beginner",
+    "emoji": "🧭",
+    "orientation": "portrait",
+    "tags": [
+      "Business",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-behavioral-nudges.json"
+  },
+  {
+    "slug": "sl-jp-a0-sushi-tea-order",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Ordering Food & Drinks Politely",
+    "subtitle": "Point, count with ひとつ・ふたつ, and say おいしい! with natural restaurant etiquette.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🍣",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-sushi-tea-order.json"
+  },
+  {
+    "slug": "sl-zh-a0-time-days",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Telling Time & Days of the Week",
+    "subtitle": "Master Chinese dates and weekdays in 5 minutes—because Monday is literally \"Week-One\"!",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "📅",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-time-days.json"
+  },
+  {
+    "slug": "sl-fr-b1-colocation-logement",
+    "studio": "slide-studio",
+    "title": "Français B1 : Logement, Bail & Vie en Colocation",
+    "subtitle": "Comprendre une annonce immobilière, négocier le quotidien et utiliser les pronoms y et en.",
+    "category": "Languages",
+    "level": "French · B1",
+    "emoji": "🏠",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b1-colocation-logement.json"
+  },
+  {
+    "slug": "sl-top-game-theory-nash",
+    "studio": "slide-studio",
+    "title": "Game Theory: Prisoner’s Dilemma & Nash Equilibrium",
+    "subtitle": "See why rational players get stuck in lose–lose traps—and how repeated games unlock cooperation.",
+    "category": "Math",
+    "level": "Intermediate",
+    "emoji": "♟️",
+    "orientation": "landscape",
+    "tags": [
+      "Math",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-game-theory-nash.json"
+  },
+  {
+    "slug": "sl-jp-a0-days-time",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Telling Time & Days of the Week",
+    "subtitle": "Read train departures with 〜じ (o’clock), はん (half past), and element-themed days of the week.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🕒",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-days-time.json"
+  },
+  {
+    "slug": "sl-zh-a0-taxi-directions",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Taking a Taxi & Asking Directions",
+    "subtitle": "Guide drivers cleanly with 一直走 (go straight), 左转 (turn left), 右转 (turn right), and 这里停 (stop here).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🚕",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-taxi-directions.json"
+  },
+  {
+    "slug": "sl-fr-b2-ia-droit-auteur",
+    "studio": "slide-studio",
+    "title": "Français B2 : L’IA Générative & le Droit d’Auteur",
+    "subtitle": "Débattre de l’originalité, de la rémunération créative et des enjeux réglementaires européens avec nuance.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "🤖",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b2-ia-droit-auteur.json"
+  },
+  {
+    "slug": "sl-top-sleep-architecture",
+    "studio": "slide-studio",
+    "title": "Human Sleep Architecture: N3 Deep Sleep & REM Cycles",
+    "subtitle": "Map your 90-minute ultradian sleep waves and see why cutting off the last 90 minutes destroys REM learning.",
+    "category": "Psychology",
+    "level": "Beginner",
+    "emoji": "😴",
+    "orientation": "portrait",
+    "tags": [
+      "Psychology",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-sleep-architecture.json"
+  },
+  {
+    "slug": "sl-jp-a0-station-directions",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Train Stations & Simple Directions",
+    "subtitle": "Ask どこですか (Where is…?) and follow みぎ (right), ひだり (left), and まっすぐ (straight).",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🚉",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-station-directions.json"
+  },
+  {
+    "slug": "sl-zh-a0-weather-seasons",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Weather & Four Seasons Talk",
+    "subtitle": "Describe today’s sky using 很热 (very hot), 很冷 (very cold), 下雨 (raining), and 春夏秋冬.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🌤️",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-weather-seasons.json"
+  },
+  {
+    "slug": "sl-fr-b2-subjonctif-nuance",
+    "studio": "slide-studio",
+    "title": "Français B2 : Le Subjonctif du Doute et de la Nuance",
+    "subtitle": "Distinguer certitude (indicatif) et subjectivité (subjonctif) dans l’argumentation orale et écrite.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "📐",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b2-subjonctif-nuance.json"
+  },
+  {
+    "slug": "sl-top-relativity-spacetime",
+    "studio": "slide-studio",
+    "title": "Einstein’s Relativity: Time Dilation & GPS Satellites",
+    "subtitle": "Why moving clocks tick slower, gravity warps time, and your phone’s GPS would drift 11 km/day without Einstein.",
+    "category": "Science",
+    "level": "Intermediate",
+    "emoji": "🌌",
+    "orientation": "landscape",
+    "tags": [
+      "Science",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-relativity-spacetime.json"
+  },
+  {
+    "slug": "sl-jp-a0-weather-seasons",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Weather & the Four Seasons",
+    "subtitle": "Start effortless small talk with あつい (hot), さむい (cold), あめ (rain), and はる (spring).",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🌸",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-weather-seasons.json"
+  },
+  {
+    "slug": "sl-zh-a0-colors-clothes",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Colors & Everyday Shopping Words",
+    "subtitle": "Spot 红色 (red), 蓝色 (blue), 白色 (white), 黑色 (black) and try on clothes cleanly.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🎨",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-colors-clothes.json"
+  },
+  {
+    "slug": "sl-fr-b2-transition-energetique",
+    "studio": "slide-studio",
+    "title": "Français B2 : Transition Énergétique & Mix Bas-Carbone",
+    "subtitle": "Analyser l’intermittence, le pilotage du réseau et la sobriété énergétique dans le débat français.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "⚡",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b2-transition-energetique.json"
+  },
+  {
+    "slug": "sl-top-orbital-hohmann",
+    "studio": "slide-studio",
+    "title": "Orbital Mechanics: Why Orbit Means Falling & Missing",
+    "subtitle": "Understand Δv budgets, Hohmann transfer ellipses, and why slowing down actually makes you catch up in orbit.",
+    "category": "Space & Robotics",
+    "level": "Intermediate",
+    "emoji": "🚀",
+    "orientation": "portrait",
+    "tags": [
+      "Space & Robotics",
+      "Portrait",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-orbital-hohmann.json"
+  },
+  {
+    "slug": "sl-jp-a0-colors-objects",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Everyday Colors & Objects",
+    "subtitle": "Describe bags, umbrellas, and clothes using あかい (red), あおい (blue), しろい (white), and くろい (black).",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🎨",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-colors-objects.json"
+  },
+  {
+    "slug": "sl-zh-a0-daily-routine",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Simple Daily Routine Verbs",
+    "subtitle": "Describe your day with 起床 (wake up), 工作 (work), 学习 (study), 吃饭 (eat), and 睡觉 (sleep).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "☀️",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-daily-routine.json"
+  },
+  {
+    "slug": "sl-fr-b2-architecture-patrimoine",
+    "studio": "slide-studio",
+    "title": "Français B2 : Patrimoine Urbain & Ville Résiliente",
+    "subtitle": "Adapter les centres historiques haussmanniens aux canicules tout en préservant leur identité architecturale.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "🏛️",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b2-architecture-patrimoine.json"
+  },
+  {
+    "slug": "sl-top-music-modal-interchange",
+    "studio": "slide-studio",
+    "title": "Music Harmony: Modal Interchange & Borrowed Chords",
+    "subtitle": "Unlock instant cinematic emotion by borrowing iv, ♭VI, and ♭VII chords from the parallel minor key.",
+    "category": "Music",
+    "level": "Intermediate",
+    "emoji": "🎹",
+    "orientation": "landscape",
+    "tags": [
+      "Music",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-music-modal-interchange.json"
+  },
+  {
+    "slug": "sl-jp-a0-shopping-how-much",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Asking \"How Much?\" & Shopping",
+    "subtitle": "Shop confidently with いくらですか (How much?), やすい (cheap), たかい (expensive), and これ を ください.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🛍️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-shopping-how-much.json"
+  },
+  {
+    "slug": "sl-zh-a0-likes-hobbies",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Expressing Likes & Hobbies (喜欢)",
+    "subtitle": "Share what you enjoy using 喜欢 (like), 很喜欢 (really like), 最喜欢 (favorite), and 也 (also).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🎵",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-likes-hobbies.json"
+  },
+  {
+    "slug": "sl-fr-b2-economie-circulaire",
+    "studio": "slide-studio",
+    "title": "Français B2 : Économie Circulaire & Mode Durable",
+    "subtitle": "Distinguer vrai réemploi et écoblanchiment (greenwashing) à travers l’indice de réparabilité.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "♻️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b2-economie-circulaire.json"
+  },
+  {
+    "slug": "sl-top-roman-engineering",
+    "studio": "slide-studio",
+    "title": "Ancient Roman Engineering: Arches, Aqueducts & Concrete",
+    "subtitle": "Discover how gentle 0.2% gravity slopes and compressive stone arches supplied Rome with 1 million m³ of daily water.",
+    "category": "History",
+    "level": "Beginner",
+    "emoji": "🏛️",
+    "orientation": "portrait",
+    "tags": [
+      "History",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-roman-engineering.json"
+  },
+  {
+    "slug": "sl-jp-a0-daily-verbs-masu",
+    "studio": "slide-studio",
+    "title": "Japanese A0: First Polite Daily Verbs (〜ます)",
+    "subtitle": "Talk about your day with たべます (eat), のみます (drink), いきます (go), and ねます (sleep).",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "☀️",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-daily-verbs-masu.json"
+  },
+  {
+    "slug": "sl-zh-a0-polite-qing",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Polite Requests & Classroom Phrases",
+    "subtitle": "Sound warm and respectful with 请问 (excuse me), 慢慢说 (speak slowly), and 再说一遍 (say again).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🙏",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-polite-qing.json"
+  },
+  {
+    "slug": "sl-fr-b2-biais-decision",
+    "studio": "slide-studio",
+    "title": "Français B2 : Psychologie de la Décision & Biais Cognitifs",
+    "subtitle": "Nommer l’aversion à la perte, les coûts irrécupérables et l’effet de cadrage dans la vie quotidienne.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "🧠",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-b2-biais-decision.json"
+  },
+  {
+    "slug": "sl-top-supply-chain-resilience",
+    "studio": "slide-studio",
+    "title": "Supply Chain Resilience: Just-in-Time vs. Just-in-Case",
+    "subtitle": "Balance lean inventory turns against dual-sourcing, safety stock, and chokepoint risk.",
+    "category": "Business",
+    "level": "Intermediate",
+    "emoji": "📦",
+    "orientation": "landscape",
+    "tags": [
+      "Business",
+      "Landscape",
+      "Intermediate"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-supply-chain-resilience.json"
+  },
+  {
+    "slug": "sl-jp-a0-polite-requests",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Polite Requests & Classroom Phrases",
+    "subtitle": "Ask anyone to speak slowly, repeat, or write a word using もう いちど and ゆっくり おねがいします.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🙋",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-jp-a0-polite-requests.json"
+  },
+  {
+    "slug": "sl-zh-a0-eating-dietary",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Dining Out & Dietary Needs",
+    "subtitle": "Order noodles, specify 不要辣 (not spicy) or 吃素 (vegetarian), and ask for the bill (买单).",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "🍜",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-zh-a0-eating-dietary.json"
+  },
+  {
+    "slug": "sl-fr-b2-francophonie-plurielle",
+    "studio": "slide-studio",
+    "title": "Français B2 : La Francophonie Plurielle dans le Monde",
+    "subtitle": "Célébrer la richesse lexicale de Dakar, Montréal, Bruxelles et Genève au-delà du seul français hexagonal.",
+    "category": "Languages",
+    "level": "French · B2",
+    "emoji": "🌍",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "B2"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-b2-francophonie-plurielle.json"
+  },
+  {
+    "slug": "sl-top-immunology-mrna",
+    "studio": "slide-studio",
+    "title": "How Your Immune System & mRNA Vaccines Actually Work",
+    "subtitle": "Follow innate rapid responders, adaptive B/T-cell memory, and how mRNA delivers a temporary training blueprint.",
+    "category": "Medicine",
+    "level": "Beginner",
+    "emoji": "💉",
+    "orientation": "portrait",
+    "tags": [
+      "Medicine",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-immunology-mrna.json"
+  },
+  {
+    "slug": "sl-jp-a0-travel-survival",
+    "studio": "slide-studio",
+    "title": "Japanese A0: Emergency & Travel Survival Pack",
+    "subtitle": "Handle Wi-Fi, luggage, allergies, and polite help calls with calm A0 Japanese phrases.",
+    "category": "Languages",
+    "level": "Japanese · A0",
+    "emoji": "🧳",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Japanese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-jp-a0-travel-survival.json"
+  },
+  {
+    "slug": "sl-zh-a0-airport-travel",
+    "studio": "slide-studio",
+    "title": "Mandarin A0: Airport, Hotel & Travel Survival",
+    "subtitle": "Check in smoothly, find 出口 (Exit), ask for Wi-Fi, and handle travel hiccups calmly.",
+    "category": "Languages",
+    "level": "Chinese · A0",
+    "emoji": "✈️",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "Chinese",
+      "A0"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-zh-a0-airport-travel.json"
+  },
+  {
+    "slug": "sl-fr-c1-rhetorique-ironie",
+    "studio": "slide-studio",
+    "title": "Français C1 : Rhétorique, Ironie & Implicite dans la Presse",
+    "subtitle": "Décoder les sous-entendus, la litote, l’antiphrase et les stratégies de persuasion éditoriale.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "🖋️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-c1-rhetorique-ironie.json"
+  },
+  {
+    "slug": "sl-top-calculus-visual",
+    "studio": "slide-studio",
+    "title": "Calculus Visually: Derivatives, Integrals & Fundamental Theorem",
+    "subtitle": "See derivatives as instant speedometer slope, integrals as accumulated distance, and why they undo each other.",
+    "category": "Math",
+    "level": "Beginner",
+    "emoji": "📈",
+    "orientation": "landscape",
+    "tags": [
+      "Math",
+      "Landscape",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-calculus-visual.json"
+  },
+  {
+    "slug": "sl-fr-c1-litterature-autofiction",
+    "studio": "slide-studio",
+    "title": "Français C1 : Littérature Contemporaine & Autofiction",
+    "subtitle": "Explorer le pacte autobiographique, la mémoire sociale (Annie Ernaux) et les subtilités du style neutre.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "📚",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-c1-litterature-autofiction.json"
+  },
+  {
+    "slug": "sl-top-euv-lithography",
+    "studio": "slide-studio",
+    "title": "How EUV Lithography Prints 2-Nanometer Transistors",
+    "subtitle": "Trace tin droplets zapped 50,000 times/second by CO₂ lasers, atomically flat Bragg mirrors, and chip yield.",
+    "category": "Engineering",
+    "level": "Advanced",
+    "emoji": "🔬",
+    "orientation": "portrait",
+    "tags": [
+      "Engineering",
+      "Portrait",
+      "Advanced"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-euv-lithography.json"
+  },
+  {
+    "slug": "sl-fr-c1-philosophie-technique",
+    "studio": "slide-studio",
+    "title": "Français C1 : Philosophie de la Technique & Autonomie",
+    "subtitle": "Discuter de l’outil neutre face au milieu technique (Ellul, Simondon) avec une argumentation structurée.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "⚙️",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-c1-philosophie-technique.json"
+  },
+  {
+    "slug": "sl-top-separation-of-powers",
+    "studio": "slide-studio",
+    "title": "Constitutional Design: Checks, Balances & Rule of Law",
+    "subtitle": "See how legislative, executive, and judicial branches restrain concentrated power—and where modern friction arises.",
+    "category": "Law & Policy",
+    "level": "Beginner",
+    "emoji": "⚖️",
+    "orientation": "landscape",
+    "tags": [
+      "Law & Policy",
+      "Landscape",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-separation-of-powers.json"
+  },
+  {
+    "slug": "sl-fr-c1-souverainete-numerique",
+    "studio": "slide-studio",
+    "title": "Français C1 : Diplomatie Européenne & Souveraineté Numérique",
+    "subtitle": "Analyser l’effet Bruxelles, les semi-conducteurs et les infrastructures cloud en français institutionnel.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "🇪🇺",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-c1-souverainete-numerique.json"
+  },
+  {
+    "slug": "sl-top-acoustics-sound-design",
+    "studio": "slide-studio",
+    "title": "Acoustics & Sound Design: Waveforms, Harmonics & EQ",
+    "subtitle": "Understand why a flute and a violin playing the exact same 440 Hz A-note sound completely different.",
+    "category": "Music",
+    "level": "Beginner",
+    "emoji": "🎧",
+    "orientation": "portrait",
+    "tags": [
+      "Music",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-acoustics-sound-design.json"
+  },
+  {
+    "slug": "sl-fr-c1-registres-concordance",
+    "studio": "slide-studio",
+    "title": "Français C1 : Registres Soutenus & Concordance des Temps",
+    "subtitle": "Passer sans faux pas du familier au soutenu, reconnaître le passé simple et maîtriser le subjonctif passé.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "🎻",
+    "orientation": "landscape",
+    "tags": [
+      "Languages",
+      "Landscape",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-fr-c1-registres-concordance.json"
+  },
+  {
+    "slug": "sl-top-microplastics-ocean",
+    "studio": "slide-studio",
+    "title": "Ocean Plastics & Microfibers: Sources, Gyres & Solutions",
+    "subtitle": "See why synthetic laundry fibers and tire wear outweigh plastic straws—and which upstream fixes actually scale.",
+    "category": "Climate & Energy",
+    "level": "Beginner",
+    "emoji": "🌊",
+    "orientation": "landscape",
+    "tags": [
+      "Climate & Energy",
+      "Landscape",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Landscape",
+    "estimatedTime": "40 min",
+    "jsonPath": "/library/sl-top-microplastics-ocean.json"
+  },
+  {
+    "slug": "sl-fr-c1-bioethique-progres",
+    "studio": "slide-studio",
+    "title": "Français C1 : Bioéthique, Génomique & Limites du Progrès",
+    "subtitle": "Peser l’édition génique CRISPR entre guérison thérapeutique et dérive eugéniste en français scientifique.",
+    "category": "Languages",
+    "level": "French · C1",
+    "emoji": "🧬",
+    "orientation": "portrait",
+    "tags": [
+      "Languages",
+      "Portrait",
+      "French",
+      "C1"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-fr-c1-bioethique-progres.json"
+  },
+  {
+    "slug": "sl-top-cognitive-load-study",
+    "studio": "slide-studio",
+    "title": "Cognitive Load & High-Impact Study Architecture",
+    "subtitle": "Work WITH your 4-slot working memory using chunking, dual coding, retrieval practice, and spacing.",
+    "category": "Psychology",
+    "level": "Beginner",
+    "emoji": "🧠",
+    "orientation": "portrait",
+    "tags": [
+      "Psychology",
+      "Portrait",
+      "Beginner"
+    ],
+    "stats": "18 Slides · Portrait",
+    "estimatedTime": "35 min",
+    "jsonPath": "/library/sl-top-cognitive-load-study.json"
   }
 ];

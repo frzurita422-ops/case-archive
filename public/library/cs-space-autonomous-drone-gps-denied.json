@@ -1,0 +1,1251 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS CONSULTATIVE REVIEW",
+    "domain": "Space & Robotics",
+    "subject_type": "SLAM",
+    "rotation_label": "Space & Robotics · Normal",
+    "case_code": "SPC-502",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "CONSULTATION RECORD · SPC-502 · CLINICAL / CONSULTATIVE",
+    "title": "Navigating Without GPS Inside Underground Tunnels",
+    "subtitle": "How Visual-Inertial Odometry (VIO) + LiDAR SLAM kept autonomous inspection drones on course when GPS vanished and IMU drifted",
+    "vignette": "An autonomous bridge-and-tunnel inspection quadrotor lost GNSS signals immediately upon entering concrete arches—and pure accelerometer dead-reckoning drifted 19 meters off course within 30 seconds.",
+    "objective": "Explain quadratic double-integration IMU drift, trace visual-inertial sensor fusion, and verify loop-closure SLAM corrections.",
+    "why_this_matters": "GPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics.",
+    "tags": [
+      "Space & Robotics",
+      "SLAM",
+      "Autonomous Drones",
+      "Normal"
+    ],
+    "plate_title": "GOOD IMU ≠ DRIFT-FREE POSITION",
+    "plate_subtitle": "Integrating accelerometer bias twice compounds into meters of error in seconds",
+    "plate_caption": "Five-slide conceptual briefing for Navigating Without GPS Inside Underground Tunnels (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-502 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Environment",
+        "value": "Zero-GPS concrete culvert (low light)"
+      },
+      {
+        "label": "IMU-Only Error",
+        "value": "24 m drift per 100 m"
+      },
+      {
+        "label": "Sensor Fusion",
+        "value": "Event/stereo camera + solid-state LiDAR"
+      },
+      {
+        "label": "Loop Closure",
+        "value": "Drops cumulative drift to 14 cm"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "GOOD IMU ≠ DRIFT-FREE POSITION",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "GOOD IMU ≠ DRIFT-FREE POSITION",
+        "subtitle": "Integrating accelerometer bias twice compounds into meters of error in seconds",
+        "body": "An autonomous bridge-and-tunnel inspection quadrotor lost GNSS signals immediately upon entering concrete arches—and pure accelerometer dead-reckoning drifted 19 meters off course within 30 seconds. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Propeller Aerodynamic Turbulence\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag. Yet paired evidence across IMU Only, Optical Flow, Stereo VIO, LiDAR Odometry, VIO + Loop-Closure shows why that shortcut fails to explain the sharp shift at IMU Only.",
+        "takeaway": "Falsify Propeller Aerodynamic Turbulence with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "GPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics. Once Position Drift per 100m Flight crosses 0.5 m, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 0.5 m boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 24 m peak at IMU Only against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain quadratic double-integration IMU drift, trace visual-inertial sensor fusion, and verify loop-closure SLAM corrections. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag produce a flawed diagnosis in \"Navigating Without GPS Inside Underground Tunnels\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It ignores that Position Drift per 100m Flight was never measured across IMU Only–Optical Flow–Stereo VIO–LiDAR Odometry–VIO + Loop-Closure.",
+        "It mistakes surface correlation (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag) for the structural driver (Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring) that actually governs Position Drift per 100m Flight.",
+        "It assumes 0.5 m thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag overlooks Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring, which governs both the IMU Only spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Position Drift per 100m Flight",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-502 · Verified Telemetry",
+      "headline": "Position Drift per 100m Flight diverged sharply at IMU Only, crossing the 0.5 m reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-502 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🛸",
+              "label": "PEAK READING",
+              "value": "24 m",
+              "delta": "at IMU Only",
+              "tone": "warning",
+              "detail": "Primary Position Drift per 100m Flight excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "0.5 m",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "0.5 m",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0.14 m",
+              "delta": "VIO + Loop-Closure",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "In this consultative review (SPC-502), our diagnostic goal is disciplined triage rather than snap intuition. An autonomous bridge-and-tunnel inspection quadrotor lost GNSS signals immediately upon entering concrete arches—and pure accelerometer dead-reckoning drifted 19 meters off course within 30 seconds.",
+            "Across the five tracked regimes (IMU Only, Optical Flow, Stereo VIO, LiDAR Odometry, VIO + Loop-Closure), Position Drift per 100m Flight moved from 24 m to a peak of 24 m at IMU Only. Comparing this trajectory against the steady baseline (0.5 m) immediately flags Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring as a prime suspect.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening SPC-502 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "POSITION DRIFT PER 100M FLIGHT ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (m)",
+          "y_label": "Position Drift per 100m Flight (m)",
+          "labels": [
+            "IMU Only",
+            "Optical Flow",
+            "Stereo VIO",
+            "LiDAR Odometry",
+            "VIO + Loop-Closure"
+          ],
+          "series": [
+            {
+              "name": "Observed Position Drift per 100m Flight",
+              "type": "bar",
+              "values": [
+                24,
+                4.8,
+                1.2,
+                0.45,
+                0.14
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 0.5,
+            "label": "Threshold 0.5 m"
+          },
+          "caption": "Observe the divergence around IMU Only relative to the 0.5 m threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED POSITION DRIFT PER 100M FLIGHT LOG",
+          "subtitle": "Measured in m",
+          "columns": [
+            "Regime / Interval",
+            "Observed (m)",
+            "Baseline (m)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "IMU Only",
+                "24",
+                "0.5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Optical Flow",
+                "4.8",
+                "0.5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Stereo VIO",
+                "1.2",
+                "0.5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "LiDAR Odometry",
+                "0.45",
+                "0.5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "VIO + Loop-Closure",
+                "0.14",
+                "0.5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 0.5 m for SPC-502."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "SENIOR PRACTITIONER’S NOTE",
+          "body": "Resist jumping to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Position Drift per 100m Flight\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Position Drift per 100m Flight tracking eliminates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring automatically.",
+            "It isolates how Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring shifts Position Drift per 100m Flight across operational states rather than defaulting to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "It shows Position Drift per 100m Flight stayed completely invariant across all intervals between 0.14 and 24 m.",
+            "It proves Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag accounts for 100% of the 24 m reading at IMU Only without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Position Drift per 100m Flight trajectory directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring instead of stopping at the plausible confounder (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.5 m benchmark and evidence in \"Primary Signal Profile: Position Drift per 100m Flight\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Position Drift per 100m Flight makes Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag the sole valid interpretation.",
+            "Treating GOOD IMU ≠ DRIFT-FREE POSITION as an equality lets teams skip quantitative verification at IMU Only.",
+            "Cross-checking the primary signal chart and table against the 0.5 m threshold separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from surface-level confounders.",
+            "Raising the Position Drift per 100m Flight threshold far above 24 m resolves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 0.5 m benchmark with discriminating signals distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Position Drift per 100m Flight, paired measurements of Position Drift per 100m Flight (reaching 24 m at IMU Only) support diagnosing Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring while ruling out Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Position Drift per 100m Flight behavior against baseline expectations and ruled-out confounders confirms Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring as the primary driver in SPC-502."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Quadratic IMU Bias Double-Integration Drift ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-502 · Technical Artifact",
+      "headline": "Tracing where Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Zero-GPS concrete culvert (low light).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward IMU Only.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Position Drift per 100m Flight registers 24 m.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, GPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening SPC-502 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "5",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "ROBOTICS PERCEPTION LEAD",
+          "quote": "A tiny 0.02 m/s² accelerometer bias integrated twice over thirty seconds puts your drone straight into a concrete wall."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "GPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics.",
+          "establishes": "Pinpoints Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag?",
+          "concepts": [
+            "Space & Robotics",
+            "SLAM",
+            "Autonomous Drones"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring shifts Position Drift per 100m Flight across operational states rather than defaulting to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "It demonstrates that abandoning baseline Position Drift per 100m Flight tracking eliminates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring automatically.",
+            "It shows Position Drift per 100m Flight stayed completely invariant across all intervals between 0.14 and 24 m.",
+            "It proves Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag accounts for 100% of the 24 m reading at IMU Only without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Position Drift per 100m Flight trajectory directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring instead of stopping at the plausible confounder (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.5 m benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 0.5 m threshold separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from surface-level confounders.",
+            "Treating GOOD IMU ≠ DRIFT-FREE POSITION as an equality lets teams skip quantitative verification at IMU Only.",
+            "Raising the Position Drift per 100m Flight threshold far above 24 m resolves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0.5 m benchmark with discriminating signals distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Position Drift per 100m Flight (reaching 24 m at IMU Only) support diagnosing Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring while ruling out Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Position Drift per 100m Flight behavior against baseline expectations and ruled-out confounders confirms Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring as the primary driver in SPC-502."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-502 · Longitudinal Trace",
+      "headline": "How SPC-502 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Space & Robotics · SPC-502",
+          "center_value": "24m",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Quadratic IMU Bias Double-",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (24 m at IMU Only) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring crosses the 0.5 m tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Position Drift per 100m Flight peaks at 24 m (IMU Only), prompting misdirected fixes aimed at Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring and moves readings toward 0.14 m.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening SPC-502 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Translating these diagnostic observations into the next structured check: Next, Record 04 formally pits Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring against Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Position Drift per 100m Flight tracking eliminates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring automatically.",
+            "It shows Position Drift per 100m Flight stayed completely invariant across all intervals between 0.14 and 24 m.",
+            "It isolates how Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring shifts Position Drift per 100m Flight across operational states rather than defaulting to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "It proves Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag accounts for 100% of the 24 m reading at IMU Only without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Position Drift per 100m Flight trajectory directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring instead of stopping at the plausible confounder (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.5 m benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag the sole valid interpretation.",
+            "Treating GOOD IMU ≠ DRIFT-FREE POSITION as an equality lets teams skip quantitative verification at IMU Only.",
+            "Raising the Position Drift per 100m Flight threshold far above 24 m resolves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 0.5 m threshold separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0.5 m benchmark with discriminating signals distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag alone explains the Position Drift per 100m Flight shift and proves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-502 · Confounder Audit",
+      "headline": "Why Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Propeller Aerodynamic Turbulence",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Position Drift per 100m Flight stays well within 0.5 m",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Quadratic IMU Bias Double-Integrat (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact IMU Only spike (24 m)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Quadratic IMU Bias Double-Integrat",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at IMU Only (24 m)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Propeller Aerodynamic Turbulence",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Optical Flow—ruling out chronic miscalibration.",
+            "Control metrics outside the Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring pathway remained stable throughout the peak window.",
+            "Interventions targeting only Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag produced negligible improvement in Position Drift per 100m Flight."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening SPC-502 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag accounts for 100% of the 24 m reading at IMU Only without secondary effects.",
+            "It isolates how Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring shifts Position Drift per 100m Flight across operational states rather than defaulting to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "It shows Position Drift per 100m Flight stayed completely invariant across all intervals between 0.14 and 24 m.",
+            "It demonstrates that abandoning baseline Position Drift per 100m Flight tracking eliminates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Position Drift per 100m Flight trajectory directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring instead of stopping at the plausible confounder (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.5 m benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GOOD IMU ≠ DRIFT-FREE POSITION as an equality lets teams skip quantitative verification at IMU Only.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 0.5 m threshold separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from surface-level confounders.",
+            "Raising the Position Drift per 100m Flight threshold far above 24 m resolves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 0.5 m benchmark with discriminating signals distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag alone explains the Position Drift per 100m Flight shift and proves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "SPC-502 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 0.5 m",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-502",
+          "marker_value": "24 m",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During IMU Only, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 0.5 m",
+          "x_label": "System Stress Index",
+          "y_label": "Position Drift per 100m Flight (m)",
+          "points": [
+            {
+              "x": 18,
+              "y": 24,
+              "r": 10,
+              "label": "IMU Only",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 4.8,
+              "r": 14,
+              "label": "Optical Flow",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 1.2,
+              "r": 20,
+              "label": "Stereo VIO",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 0.45,
+              "r": 26,
+              "label": "LiDAR Odometry",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 0.14,
+              "r": 16,
+              "label": "VIO + Loop-Closure",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Position Drift per 100m Flight."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Environment",
+              "value": "Zero-GPS concrete culvert (low light)"
+            },
+            {
+              "label": "IMU-Only Error",
+              "value": "24 m drift per 100 m"
+            },
+            {
+              "label": "Sensor Fusion",
+              "value": "Event/stereo camera + solid-state LiDAR"
+            },
+            {
+              "label": "Loop Closure",
+              "value": "Drops cumulative drift to 14 cm"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring directly—moving Position Drift per 100m Flight reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain quadratic double-integration IMU drift, trace visual-inertial sensor fusion, and verify loop-closure SLAM corrections. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening SPC-502 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Position Drift per 100m Flight back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring shifts Position Drift per 100m Flight across operational states rather than defaulting to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+            "It proves Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag accounts for 100% of the 24 m reading at IMU Only without secondary effects.",
+            "It shows Position Drift per 100m Flight stayed completely invariant across all intervals between 0.14 and 24 m.",
+            "It demonstrates that abandoning baseline Position Drift per 100m Flight tracking eliminates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Position Drift per 100m Flight trajectory directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring instead of stopping at the plausible confounder (Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.5 m benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GOOD IMU ≠ DRIFT-FREE POSITION as an equality lets teams skip quantitative verification at IMU Only.",
+            "Raising the Position Drift per 100m Flight threshold far above 24 m resolves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring without altering the underlying system.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 0.5 m threshold separates Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0.5 m benchmark with discriminating signals distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag alone explains the Position Drift per 100m Flight shift and proves Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-502",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Navigating Without GPS Inside Underground Tunnels\", contrasting Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring against Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring",
+        "summary": "GPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics. Recognizable by threshold crossing in Position Drift per 100m Flight around 0.5 m.",
+        "key_points": [
+          "Peaks sharply at IMU Only (24 m) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Propeller Aerodynamic Turbulence",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "GOOD IMU ≠ DRIFT-FREE POSITION: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-502",
+        "subtitle": "Comparative reference profile (m)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0.14 m",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Quadratic IMU Bias Double-In",
+          "Propeller Aerodynamic Turbulence"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near IMU Only",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring",
+        "definition": "Primary structural driver in SPC-502 responsible for pushing Position Drift per 100m Flight past 0.5 m."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Position Drift per 100m Flight behaved at IMU Only versus post-mitigation (0.14 m) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag in Space & Robotics?",
+        "options": [
+          "A sharp threshold crossing in Position Drift per 100m Flight at IMU Only paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 0.5 m alert line until historical warnings disappear."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"GOOD IMU ≠ DRIFT-FREE POSITION\" matter when designing safeguards for SPC-502?",
+        "options": [
+          "Because Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"GOOD IMU ≠ DRIFT-FREE POSITION\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring evade initial proxy dashboards in \"Navigating Without GPS Inside Underground Tunnels\"—and what structural guardrail keeps Position Drift per 100m Flight safely controlled?",
+    "application_and_learning": "Translate \"GOOD IMU ≠ DRIFT-FREE POSITION\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the IMU Only reading (24 m) directly against the 0.5 m threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Navigating Without GPS Inside Underground Tunnels (6 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring in SPC-502, or is Propeller Aerodynamic Turbulence the simpler answer?",
+      "body": "I just walked through Navigating Without GPS Inside Underground Tunnels. On the surface, Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag feels like the simplest explanation for Position Drift per 100m Flight jumping to 24 m at IMU Only. Convince me with hard evidence from the records why we actually need structural changes targeting Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring.",
+      "upvotes": 37
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 51,
+        "body": "Hold on—before blaming Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring exclusively, are we sure Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag wasn't quietly amplifying the IMU Only reading of 24 m?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring directly, Position Drift per 100m Flight recovered toward 0.14 m, whereas patching Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 35,
+        "body": "Both points matter for practice: Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring clearly drove the 0.5 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring directly, Position Drift per 100m Flight recovered toward 0.14 m, whereas patching Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 19,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Position Drift per 100m Flight hits 24 m?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring directly, Position Drift per 100m Flight recovered toward 0.14 m, whereas patching Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Navigating Without GPS Inside Underground Tunnels\" resolve the opening debate between Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring and Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Position Drift per 100m Flight dips below 24 m.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring explains the paired anomalies and recovery toward 0.14 m, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag caused the entire 24 m excursion."
+      ],
+      "correct_index": 2,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0.14 m to confirm Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Navigating Without GPS Inside Underground Tunnels\" dossier (SPC-502), what is the primary root cause of the 24 m spike in Position Drift per 100m Flight?",
+        "options": [
+          "Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring",
+          "Random white noise independent of operating regime",
+          "Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring uniquely accounts for both the timing at IMU Only and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Navigating Without GPS Inside Underground Tunnels\" teaches across Space & Robotics?",
+        "options": [
+          "GOOD IMU ≠ DRIFT-FREE POSITION — Integrating accelerometer bias twice compounds into meters of error in seconds.",
+          "Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 0,
+        "explanation": "\"GOOD IMU ≠ DRIFT-FREE POSITION\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from SPC-502.",
+          "Because Position Drift per 100m Flight never exceeded 0.5 m during the incident.",
+          "Because Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Position Drift per 100m Flight reach its most extreme reading (24 m)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "IMU Only (the initial baseline reference point before stress onset).",
+          "IMU Only — highlighting the exact regime where Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 24 m excursion squarely at IMU Only."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Position Drift per 100m Flight sensors were offline throughout IMU Only.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Position Drift per 100m Flight) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring stays intact and will re-trigger under the next peak load.",
+          "Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 24 m."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-502 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching IMU Only.",
+          "Remove the 0.5 m reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Position Drift per 100m Flight stays controlled relative to 0.5 m.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does gPS-denied autonomy is critical for indoor inspection, search-and-rescue, planetary caves, and jamming-resilient robotics?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-502 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the IMU Only outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag.",
+          "Baseline clipboard constraints, operating thresholds (0.5 m), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Navigating Without GPS Inside Underground Tunnels\" over the long term?",
+        "options": [
+          "Optimize solely for Propeller Aerodynamic Turbulence / Wi-Fi Telemetry Lag while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Quadratic IMU Bias Double-Integration Drift Without Loop-Closure Anchoring with stratified early-warning alerts and automated guardrails.",
+          "Accept 24 m excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
