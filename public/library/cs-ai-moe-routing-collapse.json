@@ -1,0 +1,2000 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI RESEARCH MONOGRAPH",
+    "domain": "AI",
+    "subject_type": "MoE",
+    "rotation_label": "AI · Very Long",
+    "case_code": "AI-413",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · AI-413 · ACADEMIC / FORMAL",
+    "title": "Dead Experts in a Sparse MoE",
+    "subtitle": "Diagnosing router collapse where 3 of 64 experts absorbed 78% of tokens in a trillion-parameter run",
+    "vignette": "Midway through training a 64-expert Mixture-of-Experts model, validation perplexity plateaued while GPU all-to-all communication latency tripled across the cluster.",
+    "objective": "Trace winner-take-all router feedback loops, compare auxiliary load-balancing loss vs. auxiliary-loss-free bias updates, and restore expert specialization.",
+    "why_this_matters": "Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective.",
+    "tags": [
+      "AI",
+      "MoE",
+      "Deep Learning",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "TOTAL PARAMETERS ≠ ACTIVE CAPACITY",
+    "plate_subtitle": "Collapsed routers turn 64 experts into 3 overloaded bottlenecks",
+    "plate_caption": "Five-slide conceptual briefing for Dead Experts in a Sparse MoE (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-413 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Architecture",
+        "value": "64 routed + 2 shared experts (Top-2)"
+      },
+      {
+        "label": "Token Drop Rate",
+        "value": "24.7% at capacity factor 1.25"
+      },
+      {
+        "label": "All-to-All Straggler Delay",
+        "value": "3.4× baseline step time"
+      },
+      {
+        "label": "Inactive Experts (<0.2%)",
+        "value": "41 of 64 experts starved"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "TOTAL PARAMETERS ≠ ACTIVE CAPACITY",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "TOTAL PARAMETERS ≠ ACTIVE CAPACITY",
+        "subtitle": "Collapsed routers turn 64 experts into 3 overloaded bottlenecks",
+        "body": "Midway through training a 64-expert Mixture-of-Experts model, validation perplexity plateaued while GPU all-to-all communication latency tripled across the cluster. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Learning-Rate Warmup Too Short\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Learning-Rate Warmup Too Short / Gradient Clipping Threshold. Yet paired evidence across Step 5k, Step 15k, Step 30k, Step 45k, Step 60k shows why that shortcut fails to explain the sharp shift at Step 60k.",
+        "takeaway": "Falsify Learning-Rate Warmup Too Short with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Winner-Take-All Router Collapse & Straggler All-to-All Stalls",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective. Once Top-3 Expert Token Share crosses 18 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 18 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 78.1 % peak at Step 60k against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace winner-take-all router feedback loops, compare auxiliary load-balancing loss vs. auxiliary-loss-free bias updates, and restore expert specialization. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Winner-Take-All Router Collapse & Straggler All-to-All Stalls structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Learning-Rate Warmup Too Short / Gradient Clipping Threshold produce a flawed diagnosis in \"Dead Experts in a Sparse MoE\"?",
+      "options": [
+        "It ignores that Top-3 Expert Token Share was never measured across Step 5k–Step 15k–Step 30k–Step 45k–Step 60k.",
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It assumes 18 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Learning-Rate Warmup Too Short / Gradient Clipping Threshold) for the structural driver (Winner-Take-All Router Collapse & Straggler All-to-All Stalls) that actually governs Top-3 Expert Token Share."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Learning-Rate Warmup Too Short / Gradient Clipping Threshold overlooks Winner-Take-All Router Collapse & Straggler All-to-All Stalls, which governs both the Step 60k spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Top-3 Expert Token Share",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-413 · Verified Telemetry",
+      "headline": "Top-3 Expert Token Share diverged sharply at Step 60k, crossing the 18 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-413 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🔀",
+              "label": "PEAK READING",
+              "value": "78.1 %",
+              "delta": "at Step 60k",
+              "tone": "warning",
+              "detail": "Primary Top-3 Expert Token Share excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "18 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "78.1 %",
+              "delta": "Step 60k",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (AI-413). Midway through training a 64-expert Mixture-of-Experts model, validation perplexity plateaued while GPU all-to-all communication latency tripled across the cluster.",
+            "Across the five tracked regimes (Step 5k, Step 15k, Step 30k, Step 45k, Step 60k), Top-3 Expert Token Share moved from 7.5 % to a peak of 78.1 % at Step 60k. Comparing this trajectory against the steady baseline (5 %) immediately flags Winner-Take-All Router Collapse & Straggler All-to-All Stalls as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "TOP-3 EXPERT TOKEN SHARE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Top-3 Expert Token Share (%)",
+          "labels": [
+            "Step 5k",
+            "Step 15k",
+            "Step 30k",
+            "Step 45k",
+            "Step 60k"
+          ],
+          "series": [
+            {
+              "name": "Observed Top-3 Expert Token Share",
+              "type": "bar",
+              "values": [
+                7.5,
+                16.2,
+                39.4,
+                62.8,
+                78.1
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5.2,
+                5.4,
+                5.1,
+                5.3
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 18,
+            "label": "Threshold 18 %"
+          },
+          "caption": "Observe the divergence around Step 60k relative to the 18 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED TOP-3 EXPERT TOKEN SHARE LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Step 5k",
+                "7.5",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Step 15k",
+                "16.2",
+                "5.2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Step 30k",
+                "39.4",
+                "5.4",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Step 45k",
+                "62.8",
+                "5.1",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Step 60k",
+                "78.1",
+                "5.3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 18 % for AI-413."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to Learning-Rate Warmup Too Short / Gradient Clipping Threshold from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Top-3 Expert Token Share\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Primary Signal Profile: Top-3 Expert Token Share\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Top-3 Expert Token Share makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Top-3 Expert Token Share confirms that Learning-Rate Warmup Too Short / Gradient Clipping Threshold alone explains the Top-3 Expert Token Share shift and proves Winner-Take-All Router Collapse & Straggler All-to-All Stalls plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Learning-Rate Warmup Too Short / Gradient Clipping Threshold is the misleading diagnostic shortcut; the quantitative evidence points directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Winner-Take-All Router Collapse & Straggler ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-413 · Technical Artifact",
+      "headline": "Tracing where Winner-Take-All Router Collapse & Straggler All-to-All Stalls concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 64 routed + 2 shared experts (Top-2).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Step 60k.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Winner-Take-All Router Collapse & Straggler All-to-All Stalls triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Top-3 Expert Token Share registers 78.1 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Winner-Take-All Router Collapse & Straggler All-to-All Stalls engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "4",
+          "4": "1",
+          "5": "3",
+          "type": "code"
+        },
+        {
+          "type": "math_proof",
+          "mode": "derivation",
+          "title": "Auxiliary-Loss-Free Dynamic Bias Routing",
+          "steps": [
+            {
+              "label": "Step 1 · Biased Top-K Selection",
+              "explanation": "Add a per-expert load bias $b_i$ solely to routing selection without polluting token gradients:",
+              "formula": "$$g_i(x) = \\text{TopK}\\!\\left(s_i(x) + b_i,\\; K\\right)$$"
+            },
+            {
+              "label": "Step 2 · Bias Update Rule",
+              "explanation": "Nudge $b_i$ downward for overloaded experts and upward for underloaded experts each batch:",
+              "formula": "$$b_i \\leftarrow b_i - \\gamma \\cdot \\text{sign}\\!\\left(\\bar{c}_i - \\frac{K}{N}\\right)$$"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "PRETRAINING LEAD",
+          "quote": "Cranking the auxiliary balance penalty fixed GPU utilization, but it actively fought the cross-entropy loss and cost us two full points on MMLU."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective.",
+          "establishes": "Pinpoints Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold?",
+          "concepts": [
+            "AI",
+            "MoE",
+            "Deep Learning",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Cross-checking the causal process flow and technical artifact against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Learning-Rate Warmup Too Short / Gradient Clipping Threshold alone explains the Top-3 Expert Token Share shift and proves Winner-Take-All Router Collapse & Straggler All-to-All Stalls plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Learning-Rate Warmup Too Short / Gradient Clipping Threshold is the misleading diagnostic shortcut; the quantitative evidence points directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-413 · Longitudinal Trace",
+      "headline": "How AI-413 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "AI · AI-413",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Winner-Take-All Router Collapse & Straggler All-to-All Stalls immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (7.5 % at Step 5k) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Winner-Take-All Router Collapse & Straggler All-to-All Stalls crosses the 18 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Top-3 Expert Token Share peaks at 78.1 % (Step 60k), prompting misdirected fixes aimed at Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Winner-Take-All Router Collapse & Straggler All-to-All Stalls and moves readings toward 78.1 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Winner-Take-All Router Collapse & Straggler All-to-All Stalls is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Winner-Take-All Router Collapse & Straggler All-to-All Stalls against Learning-Rate Warmup Too Short / Gradient Clipping Threshold using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Top-3 Expert Token Share (reaching 78.1 % at Step 60k) support diagnosing Winner-Take-All Router Collapse & Straggler All-to-All Stalls while ruling out Learning-Rate Warmup Too Short / Gradient Clipping Threshold as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Top-3 Expert Token Share behavior against baseline expectations and ruled-out confounders confirms Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the primary driver in AI-413."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-413 · Confounder Audit",
+      "headline": "Why Learning-Rate Warmup Too Short / Gradient Clipping Threshold fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Learning-Rate Warmup Too Short",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Top-3 Expert Token Share stays well within 18 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Winner-Take-All Router Collapse &  (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Step 60k spike (78.1 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Winner-Take-All Router Collapse & ",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Step 60k (78.1 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Learning-Rate Warmup Too Short",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Step 15k—ruling out chronic miscalibration.",
+            "Control metrics outside the Winner-Take-All Router Collapse & Straggler All-to-All Stalls pathway remained stable throughout the peak window.",
+            "Interventions targeting only Learning-Rate Warmup Too Short / Gradient Clipping Threshold produced negligible improvement in Top-3 Expert Token Share."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Top-3 Expert Token Share (reaching 78.1 % at Step 60k) support diagnosing Winner-Take-All Router Collapse & Straggler All-to-All Stalls while ruling out Learning-Rate Warmup Too Short / Gradient Clipping Threshold as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Top-3 Expert Token Share behavior against baseline expectations and ruled-out confounders confirms Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the primary driver in AI-413."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "AI-413 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 18 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-413",
+          "marker_value": "78.1 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Step 60k, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 18 %",
+          "y_label": "Top-3 Expert Token Share (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 4.25,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 7.5,
+              "q1": 32.2,
+              "median": 53.4,
+              "q3": 68.2,
+              "max": 78.1
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 18,
+            "label": "Threshold 18 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Top-3 Expert Token Share."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Architecture",
+              "value": "64 routed + 2 shared experts (Top-2)"
+            },
+            {
+              "label": "Token Drop Rate",
+              "value": "24.7% at capacity factor 1.25"
+            },
+            {
+              "label": "All-to-All Straggler Delay",
+              "value": "3.4× baseline step time"
+            },
+            {
+              "label": "Inactive Experts (<0.2%)",
+              "value": "41 of 64 experts starved"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly—moving Top-3 Expert Token Share reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace winner-take-all router feedback loops, compare auxiliary load-balancing loss vs. auxiliary-loss-free bias updates, and restore expert specialization. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Top-3 Expert Token Share back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Ignoring pertinent absent features in Severity Calibration makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Learning-Rate Warmup Too Short / Gradient Clipping Threshold alone explains the Top-3 Expert Token Share shift and proves Winner-Take-All Router Collapse & Straggler All-to-All Stalls plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Learning-Rate Warmup Too Short / Gradient Clipping Threshold is the misleading diagnostic shortcut; the quantitative evidence points directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "AI-413 · Stress Matrix",
+      "headline": "Mapping how Winner-Take-All Router Collapse & Straggler All-to-All Stalls behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Top-3 Expert Token Share",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Step 5k",
+            "Step 15k",
+            "Step 30k",
+            "Step 45k"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              7,
+              8,
+              26,
+              33
+            ],
+            [
+              8,
+              30,
+              47,
+              55
+            ],
+            [
+              24,
+              45,
+              64,
+              71
+            ],
+            [
+              31,
+              58,
+              73,
+              78
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Top-3 Expert Token Share comfortably below 18 %. Only when two realistic field stressors overlapped simultaneously did Winner-Take-All Router Collapse & Straggler All-to-All Stalls cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "7.5 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "16.2 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Step 60k)",
+                "78.1 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "78.1 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Top-3 Expert Token Share (reaching 78.1 % at Step 60k) support diagnosing Winner-Take-All Router Collapse & Straggler All-to-All Stalls while ruling out Learning-Rate Warmup Too Short / Gradient Clipping Threshold as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Top-3 Expert Token Share behavior against baseline expectations and ruled-out confounders confirms Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the primary driver in AI-413."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "AI-413 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Top-3 Expert Token Share",
+          "center_value": "78.1%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Winner-Take-All Router Col",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Winner-Take-All Router Collapse & Straggler All-to-All Stalls inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 78.1 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying AI-413 by exposure regime immediately separates resilient units from the exact pocket suffering Winner-Take-All Router Collapse & Straggler All-to-All Stalls.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the stratified subgroup distributions against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Top-3 Expert Token Share (reaching 78.1 % at Step 60k) support diagnosing Winner-Take-All Router Collapse & Straggler All-to-All Stalls while ruling out Learning-Rate Warmup Too Short / Gradient Clipping Threshold as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Top-3 Expert Token Share behavior against baseline expectations and ruled-out confounders confirms Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the primary driver in AI-413."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "AI-413 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Winner-Take-All Router Collapse & Straggler All-to-All Stalls",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Winner-Take-All Router Collapse & Straggler All-to-All Stalls before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Top-3 Expert Token Share well below 18 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for AI-413 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Winner-Take-All Router Collapse & Straggler All-to-All Stalls.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly rather than cosmetically masking Top-3 Expert Token Share.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Cross-checking the layered guardrail architecture against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Learning-Rate Warmup Too Short / Gradient Clipping Threshold alone explains the Top-3 Expert Token Share shift and proves Winner-Take-All Router Collapse & Straggler All-to-All Stalls plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Learning-Rate Warmup Too Short / Gradient Clipping Threshold is the misleading diagnostic shortcut; the quantitative evidence points directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "AI-413 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "78.1 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across AI-413",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Winner-Take-All Router Collapse & Straggler All-to-All Stalls pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation.",
+            "Cross-checking the verification scorecard and residual risk limits against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Top-3 Expert Token Share (reaching 78.1 % at Step 60k) support diagnosing Winner-Take-All Router Collapse & Straggler All-to-All Stalls while ruling out Learning-Rate Warmup Too Short / Gradient Clipping Threshold as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Top-3 Expert Token Share behavior against baseline expectations and ruled-out confounders confirms Winner-Take-All Router Collapse & Straggler All-to-All Stalls as the primary driver in AI-413."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "AI-413 · Capstone Record",
+      "headline": "Generalizing \"TOTAL PARAMETERS ≠ ACTIVE CAPACITY\" beyond AI-413",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "TOTAL PARAMETERS ≠ ACTIVE CAPACITY governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from AI-413, the lasting lesson is universal: TOTAL PARAMETERS ≠ ACTIVE CAPACITY. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Winner-Take-All Router Collapse & Straggler All-to-All Stalls quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future AI work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Learning-Rate Warmup Too Short / Gradient Clipping Threshold, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-413 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Winner-Take-All Router Collapse & Straggler All-to-All Stalls activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (7.5 → 16.2 → 39.4 → 62.8 → 78.1 %) against the expected reference (5, 5.2, 5.4, 5.1, 5.3 %) reveals a clean inflection window. Notice how Learning-Rate Warmup Too Short / Gradient Clipping Threshold would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Winner-Take-All Router Collapse & Straggler All-to-All Stalls repeatedly saw Top-3 Expert Token Share regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Winner-Take-All Router Collapse & Straggler All-to-All Stalls in a brand-new system before Top-3 Expert Token Share spikes?",
+          "concepts": [
+            "AI",
+            "TOTAL PARAMETERS ≠ ACTIVE CAPACITY",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Top-3 Expert Token Share stayed completely invariant across all intervals between 7.5 and 78.1 %.",
+            "It isolates how Winner-Take-All Router Collapse & Straggler All-to-All Stalls shifts Top-3 Expert Token Share across operational states rather than defaulting to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+            "It demonstrates that abandoning baseline Top-3 Expert Token Share tracking eliminates Winner-Take-All Router Collapse & Straggler All-to-All Stalls automatically.",
+            "It proves Learning-Rate Warmup Too Short / Gradient Clipping Threshold accounts for 100% of the 78.1 % reading at Step 60k without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Top-3 Expert Token Share trajectory directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls instead of stopping at the plausible confounder (Learning-Rate Warmup Too Short / Gradient Clipping Threshold)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 18 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOTAL PARAMETERS ≠ ACTIVE CAPACITY as an equality lets teams skip quantitative verification at Step 60k.",
+            "Cross-checking the cross-domain synthesis framework against the 18 % threshold separates Winner-Take-All Router Collapse & Straggler All-to-All Stalls from surface-level confounders.",
+            "Raising the Top-3 Expert Token Share threshold far above 78.1 % resolves Winner-Take-All Router Collapse & Straggler All-to-All Stalls without altering the underlying system.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Learning-Rate Warmup Too Short / Gradient Clipping Threshold the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 18 % benchmark with discriminating signals distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that Learning-Rate Warmup Too Short / Gradient Clipping Threshold alone explains the Top-3 Expert Token Share shift and proves Winner-Take-All Router Collapse & Straggler All-to-All Stalls plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Learning-Rate Warmup Too Short / Gradient Clipping Threshold is the misleading diagnostic shortcut; the quantitative evidence points directly to Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-413",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Dead Experts in a Sparse MoE\", contrasting Winner-Take-All Router Collapse & Straggler All-to-All Stalls against Learning-Rate Warmup Too Short / Gradient Clipping Threshold across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Winner-Take-All Router Collapse & Straggler All-to-All Stalls",
+        "summary": "Sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective. Recognizable by threshold crossing in Top-3 Expert Token Share around 18 %.",
+        "key_points": [
+          "Peaks sharply at Step 60k (78.1 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Learning-Rate Warmup Too Short",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "TOTAL PARAMETERS ≠ ACTIVE CAPACITY: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Winner-Take-All Router Collapse & Straggler All-to-All Stalls and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-413",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Top-3 Expert Token Share (%)",
+        "labels": [
+          "Step 5k",
+          "Step 15k",
+          "Step 30k",
+          "Step 45k",
+          "Step 60k"
+        ],
+        "series": [
+          {
+            "name": "Observed Top-3 Expert Token Share",
+            "type": "bar",
+            "values": [
+              7.5,
+              16.2,
+              39.4,
+              62.8,
+              78.1
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              5,
+              5.2,
+              5.4,
+              5.1,
+              5.3
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 18,
+          "label": "Threshold 18 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "78.1 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Winner-Take-All Router Colla",
+          "Learning-Rate Warmup Too Short"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Step 60k",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Winner-Take-All Router Collapse",
+        "definition": "Primary structural driver in AI-413 responsible for pushing Top-3 Expert Token Share past 18 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Top-3 Expert Token Share behaved at Step 60k versus post-mitigation (78.1 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Winner-Take-All Router Collapse & Straggler All-to-All Stalls from Learning-Rate Warmup Too Short / Gradient Clipping Threshold in AI?",
+        "options": [
+          "Raising the 18 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Top-3 Expert Token Share at Step 60k paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Winner-Take-All Router Collapse & Straggler All-to-All Stalls from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"TOTAL PARAMETERS ≠ ACTIVE CAPACITY\" matter when designing safeguards for AI-413?",
+        "options": [
+          "Because Learning-Rate Warmup Too Short / Gradient Clipping Threshold always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Winner-Take-All Router Collapse & Straggler All-to-All Stalls silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 2,
+        "explanation": "\"TOTAL PARAMETERS ≠ ACTIVE CAPACITY\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Winner-Take-All Router Collapse & Straggler All-to-All Stalls?",
+        "options": [
+          "Single-variable tests automatically detect Learning-Rate Warmup Too Short / Gradient Clipping Threshold without baseline controls.",
+          "Single-variable tests eliminate the need to track 18 % limits.",
+          "Single-variable tests always exaggerate Top-3 Expert Token Share above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap."
+        ],
+        "correct_index": 3,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Top-3 Expert Token Share outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Winner-Take-All Router Collapse & Straggler All-to-All Stalls without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for AI-413 is genuinely durable?",
+        "options": [
+          "Disabling alerts whenever Top-3 Expert Token Share approaches 18 %.",
+          "Independent post-intervention stress testing showing Top-3 Expert Token Share remains controlled under coupled peak conditions.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Re-running only the low-stress baseline condition from Step 5k."
+        ],
+        "correct_index": 1,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Winner-Take-All Router Collapse & Straggler All-to-All Stalls evade initial proxy dashboards in \"Dead Experts in a Sparse MoE\"—and what structural guardrail keeps Top-3 Expert Token Share safely controlled?",
+    "application_and_learning": "Translate \"TOTAL PARAMETERS ≠ ACTIVE CAPACITY\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Step 60k reading (78.1 %) directly against the 18 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Dead Experts in a Sparse MoE (14 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Winner-Take-All Router Collapse & Straggler All-to-All Stalls in AI-413, or is Learning-Rate Warmup Too Short the simpler answer?",
+      "body": "I just walked through Dead Experts in a Sparse MoE. On the surface, Learning-Rate Warmup Too Short / Gradient Clipping Threshold feels like the simplest explanation for Top-3 Expert Token Share jumping to 78.1 % at Step 60k. Convince me with hard evidence from the records why we actually need structural changes targeting Winner-Take-All Router Collapse & Straggler All-to-All Stalls.",
+      "upvotes": 36
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 28,
+        "body": "Hold on—before blaming Winner-Take-All Router Collapse & Straggler All-to-All Stalls exclusively, are we sure Learning-Rate Warmup Too Short / Gradient Clipping Threshold wasn't quietly amplifying the Step 60k reading of 78.1 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 50,
+        "body": "Both points matter for practice: Winner-Take-All Router Collapse & Straggler All-to-All Stalls clearly drove the 18 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 34,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Top-3 Expert Token Share hits 78.1 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 18,
+        "body": "Hold on—before blaming Winner-Take-All Router Collapse & Straggler All-to-All Stalls exclusively, are we sure Learning-Rate Warmup Too Short / Gradient Clipping Threshold wasn't quietly amplifying the Step 60k reading of 78.1 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 40,
+        "body": "Hold on—before blaming Winner-Take-All Router Collapse & Straggler All-to-All Stalls exclusively, are we sure Learning-Rate Warmup Too Short / Gradient Clipping Threshold wasn't quietly amplifying the Step 60k reading of 78.1 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 48,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 24,
+        "body": "Both points matter for practice: Winner-Take-All Router Collapse & Straggler All-to-All Stalls clearly drove the 18 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 35,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 46,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Top-3 Expert Token Share hits 78.1 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Winner-Take-All Router Collapse & Straggler All-to-All Stalls directly, Top-3 Expert Token Share recovered toward 78.1 %, whereas patching Learning-Rate Warmup Too Short / Gradient Clipping Threshold barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Dead Experts in a Sparse MoE\" resolve the opening debate between Winner-Take-All Router Collapse & Straggler All-to-All Stalls and Learning-Rate Warmup Too Short / Gradient Clipping Threshold?",
+      "options": [
+        "The thread resolves that Winner-Take-All Router Collapse & Straggler All-to-All Stalls explains the paired anomalies and recovery toward 78.1 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Top-3 Expert Token Share dips below 78.1 %.",
+        "Participants unanimously agreed that Learning-Rate Warmup Too Short / Gradient Clipping Threshold caused the entire 78.1 % excursion."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 78.1 % to confirm Winner-Take-All Router Collapse & Straggler All-to-All Stalls while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Dead Experts in a Sparse MoE\" dossier (AI-413), what is the primary root cause of the 78.1 % spike in Top-3 Expert Token Share?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error",
+          "Winner-Take-All Router Collapse & Straggler All-to-All Stalls",
+          "Learning-Rate Warmup Too Short / Gradient Clipping Threshold"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Winner-Take-All Router Collapse & Straggler All-to-All Stalls uniquely accounts for both the timing at Step 60k and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Dead Experts in a Sparse MoE\" teaches across AI?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "TOTAL PARAMETERS ≠ ACTIVE CAPACITY — Collapsed routers turn 64 experts into 3 overloaded bottlenecks.",
+          "Learning-Rate Warmup Too Short / Gradient Clipping Threshold should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 1,
+        "explanation": "\"TOTAL PARAMETERS ≠ ACTIVE CAPACITY\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Learning-Rate Warmup Too Short / Gradient Clipping Threshold?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Learning-Rate Warmup Too Short / Gradient Clipping Threshold directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from AI-413.",
+          "Because Top-3 Expert Token Share never exceeded 18 % during the incident."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Top-3 Expert Token Share reach its most extreme reading (78.1 %)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "Step 5k (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Step 60k — highlighting the exact regime where Winner-Take-All Router Collapse & Straggler All-to-All Stalls peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 78.1 % excursion squarely at Step 60k."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Top-3 Expert Token Share sensors were offline throughout Step 60k.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Learning-Rate Warmup Too Short / Gradient Clipping Threshold."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Top-3 Expert Token Share) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Learning-Rate Warmup Too Short / Gradient Clipping Threshold will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 7.5 %.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Winner-Take-All Router Collapse & Straggler All-to-All Stalls stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-413 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Step 5k.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Top-3 Expert Token Share stays controlled relative to 18 %.",
+          "Remove the 18 % reference line from dashboards."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Winner-Take-All Router Collapse & Straggler All-to-All Stalls."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does sparse MoE models deliver dense quality at a fraction of FLOPs only when token routing stays balanced without fighting the language-modeling objective?",
+        "options": [
+          "Because AI systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-413 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Learning-Rate Warmup Too Short / Gradient Clipping Threshold.",
+          "Baseline clipboard constraints, operating thresholds (18 %), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the Step 60k outlier as irrelevant noise."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Winner-Take-All Router Collapse & Straggler All-to-All Stalls early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Dead Experts in a Sparse MoE\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Winner-Take-All Router Collapse & Straggler All-to-All Stalls with stratified early-warning alerts and automated guardrails.",
+          "Accept 78.1 % excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Learning-Rate Warmup Too Short / Gradient Clipping Threshold while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

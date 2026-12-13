@@ -1,0 +1,1229 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "BUSINESS FIELD BRIEFING",
+    "domain": "Business",
+    "subject_type": "Experimentation",
+    "rotation_label": "Business · Brief",
+    "case_code": "BIZ-405",
+    "difficulty": "Beginner",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · BIZ-405 · CONVERSATIONAL",
+    "title": "The Phantom 14% Conversion Lift",
+    "subtitle": "How checking an A/B test dashboard every morning and stopping at p < 0.05 inflated false positives to 31%",
+    "vignette": "A growth team shipped twelve \"statistically significant\" checkout tweaks in one quarter—yet aggregate quarterly conversion rate didn’t move by a single basis point.",
+    "objective": "Explain optional-stopping alpha inflation and Sample Ratio Mismatch (SRM), and apply fixed-horizon or always-valid sequential testing.",
+    "why_this_matters": "Peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue.",
+    "tags": [
+      "Business",
+      "Experimentation",
+      "Analytics",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "p < 0.05 ON DAY 3 ≠ REAL LIFT",
+    "plate_subtitle": "Daily peeking inflates false positives from 5% to over 30%",
+    "plate_caption": "Five-slide conceptual briefing for The Phantom 14% Conversion Lift (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "BUSINESS BASELINE CLIPBOARD",
+    "subheader": "BIZ-405 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Nominal Alpha",
+        "value": "5.0% significance threshold"
+      },
+      {
+        "label": "Observed Practice",
+        "value": "Daily dashboard peeking + early stop"
+      },
+      {
+        "label": "Effective False Pos.",
+        "value": "31.4% (6× inflated)"
+      },
+      {
+        "label": "Fix",
+        "value": "Pre-committed horizon or mSPRT sequential"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "p < 0.05 ON DAY 3 ≠ REAL LIFT",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · BUSINESS",
+        "headline": "p < 0.05 ON DAY 3 ≠ REAL LIFT",
+        "subtitle": "Daily peeking inflates false positives from 5% to over 30%",
+        "body": "A growth team shipped twelve \"statistically significant\" checkout tweaks in one quarter—yet aggregate quarterly conversion rate didn’t move by a single basis point. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Optional-Stopping Peeking Inflation & Sample Ratio Mismatch directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Seasonal Currency Fluctuation\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Seasonal Currency Fluctuation / Payment Gateway Latency. Yet paired evidence across Fixed Horizon, 2 Peeks, 5 Peeks, Daily 14d, Always-Valid Seq shows why that shortcut fails to explain the sharp shift at Daily 14d.",
+        "takeaway": "Falsify Seasonal Currency Fluctuation with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Optional-Stopping Peeking Inflation & Sample Ratio Mismatch",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue. Once False-Positive Launch Rate crosses 5 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 31.4 % peak at Daily 14d against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain optional-stopping alpha inflation and Sample Ratio Mismatch (SRM), and apply fixed-horizon or always-valid sequential testing. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Optional-Stopping Peeking Inflation & Sample Ratio Mismatch structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Seasonal Currency Fluctuation / Payment Gateway Latency produce a flawed diagnosis in \"The Phantom 14% Conversion Lift\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Business.",
+        "It ignores that False-Positive Launch Rate was never measured across Fixed Horizon–2 Peeks–5 Peeks–Daily 14d–Always-Valid Seq.",
+        "It mistakes surface correlation (Seasonal Currency Fluctuation / Payment Gateway Latency) for the structural driver (Optional-Stopping Peeking Inflation & Sample Ratio Mismatch) that actually governs False-Positive Launch Rate.",
+        "It assumes 5 % thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Seasonal Currency Fluctuation / Payment Gateway Latency overlooks Optional-Stopping Peeking Inflation & Sample Ratio Mismatch, which governs both the Daily 14d spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: False-Positive Launch Rate",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "BIZ-405 · Verified Telemetry",
+      "headline": "False-Positive Launch Rate diverged sharply at Daily 14d, crossing the 5 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "BIZ-405 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "📊",
+              "label": "PEAK READING",
+              "value": "31.4 %",
+              "delta": "at Daily 14d",
+              "tone": "warning",
+              "detail": "Primary False-Positive Launch Rate excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "4.8 %",
+              "delta": "Always-Valid Seq",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of BIZ-405: A growth team shipped twelve \"statistically significant\" checkout tweaks in one quarter—yet aggregate quarterly conversion rate didn’t move by a single basis point.",
+            "Across the five tracked regimes (Fixed Horizon, 2 Peeks, 5 Peeks, Daily 14d, Always-Valid Seq), False-Positive Launch Rate moved from 5 % to a peak of 31.4 % at Daily 14d. Comparing this trajectory against the steady baseline (5 %) immediately flags Optional-Stopping Peeking Inflation & Sample Ratio Mismatch as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "FALSE-POSITIVE LAUNCH RATE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "False-Positive Launch Rate (%)",
+          "labels": [
+            "Fixed Horizon",
+            "2 Peeks",
+            "5 Peeks",
+            "Daily 14d",
+            "Always-Valid Seq"
+          ],
+          "series": [
+            {
+              "name": "Observed False-Positive Launch Rate",
+              "type": "line",
+              "values": [
+                5,
+                8.3,
+                14.2,
+                31.4,
+                4.8
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 %"
+          },
+          "caption": "Observe the divergence around Daily 14d relative to the 5 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED FALSE-POSITIVE LAUNCH RATE LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Fixed Horizon",
+                "5",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "2 Peeks",
+                "8.3",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "5 Peeks",
+                "14.2",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Daily 14d",
+                "31.4",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Always-Valid Seq",
+                "4.8",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 % for BIZ-405."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Seasonal Currency Fluctuation / Payment Gateway Latency from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: False-Positive Launch Rate\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Seasonal Currency Fluctuation / Payment Gateway Latency accounts for 100% of the 31.4 % reading at Daily 14d without secondary effects.",
+            "It isolates how Optional-Stopping Peeking Inflation & Sample Ratio Mismatch shifts False-Positive Launch Rate across operational states rather than defaulting to Seasonal Currency Fluctuation / Payment Gateway Latency.",
+            "It shows False-Positive Launch Rate stayed completely invariant across all intervals between 4.8 and 31.4 %.",
+            "It demonstrates that abandoning baseline False-Positive Launch Rate tracking eliminates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed False-Positive Launch Rate trajectory directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch instead of stopping at the plausible confounder (Seasonal Currency Fluctuation / Payment Gateway Latency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Primary Signal Profile: False-Positive Launch Rate\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: False-Positive Launch Rate makes Seasonal Currency Fluctuation / Payment Gateway Latency the sole valid interpretation.",
+            "Raising the False-Positive Launch Rate threshold far above 31.4 % resolves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch without altering the underlying system.",
+            "Treating p < 0.05 ON DAY 3 ≠ REAL LIFT as an equality lets teams skip quantitative verification at Daily 14d.",
+            "Cross-checking the primary signal chart and table against the 5 % threshold separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: False-Positive Launch Rate, paired measurements of False-Positive Launch Rate (reaching 31.4 % at Daily 14d) support diagnosing Optional-Stopping Peeking Inflation & Sample Ratio Mismatch while ruling out Seasonal Currency Fluctuation / Payment Gateway Latency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing False-Positive Launch Rate behavior against baseline expectations and ruled-out confounders confirms Optional-Stopping Peeking Inflation & Sample Ratio Mismatch as the primary driver in BIZ-405."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Optional-Stopping Peeking Inflation & Sample",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "BIZ-405 · Technical Artifact",
+      "headline": "Tracing where Optional-Stopping Peeking Inflation & Sample Ratio Mismatch concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 5.0% significance threshold.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Daily 14d.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Optional-Stopping Peeking Inflation & Sample Ratio Mismatch triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "False-Positive Launch Rate registers 31.4 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Optional-Stopping Peeking Inflation & Sample Ratio Mismatch engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "B",
+          "1": "I",
+          "2": "Z",
+          "3": "-",
+          "4": "4",
+          "5": "0",
+          "6": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "EXPERIMENTATION LEAD",
+          "quote": "If you roll dice every morning and stop the moment you get lucky, you didn’t discover a winning feature—you harvested variance."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue.",
+          "establishes": "Pinpoints Optional-Stopping Peeking Inflation & Sample Ratio Mismatch as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency?",
+          "concepts": [
+            "Business",
+            "Experimentation",
+            "Analytics",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Optional-Stopping Peeking Inflation & Sample Ratio Mismatch shifts False-Positive Launch Rate across operational states rather than defaulting to Seasonal Currency Fluctuation / Payment Gateway Latency.",
+            "It shows False-Positive Launch Rate stayed completely invariant across all intervals between 4.8 and 31.4 %.",
+            "It demonstrates that abandoning baseline False-Positive Launch Rate tracking eliminates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch automatically.",
+            "It proves Seasonal Currency Fluctuation / Payment Gateway Latency accounts for 100% of the 31.4 % reading at Daily 14d without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed False-Positive Launch Rate trajectory directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch instead of stopping at the plausible confounder (Seasonal Currency Fluctuation / Payment Gateway Latency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the False-Positive Launch Rate threshold far above 31.4 % resolves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch without altering the underlying system.",
+            "Treating p < 0.05 ON DAY 3 ≠ REAL LIFT as an equality lets teams skip quantitative verification at Daily 14d.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Seasonal Currency Fluctuation / Payment Gateway Latency the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 5 % threshold separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of False-Positive Launch Rate (reaching 31.4 % at Daily 14d) support diagnosing Optional-Stopping Peeking Inflation & Sample Ratio Mismatch while ruling out Seasonal Currency Fluctuation / Payment Gateway Latency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing False-Positive Launch Rate behavior against baseline expectations and ruled-out confounders confirms Optional-Stopping Peeking Inflation & Sample Ratio Mismatch as the primary driver in BIZ-405."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "BIZ-405 · Longitudinal Trace",
+      "headline": "How BIZ-405 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Business · BIZ-405",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (5 % at Fixed Horizon) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Optional-Stopping Peeking Inflation & Sample Ratio Mismatch crosses the 5 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "False-Positive Launch Rate peaks at 31.4 % (Daily 14d), prompting misdirected fixes aimed at Seasonal Currency Fluctuation / Payment Gateway Latency.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Optional-Stopping Peeking Inflation & Sample Ratio Mismatch and moves readings toward 4.8 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Optional-Stopping Peeking Inflation & Sample Ratio Mismatch is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Seasonal Currency Fluctuation / Payment Gateway Latency.",
+            "From a conversational perspective, the critical mistake analysts make when first opening BIZ-405 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Optional-Stopping Peeking Inflation & Sample Ratio Mismatch activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Optional-Stopping Peeking Inflation & Sample Ratio Mismatch against Seasonal Currency Fluctuation / Payment Gateway Latency using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Seasonal Currency Fluctuation / Payment Gateway Latency accounts for 100% of the 31.4 % reading at Daily 14d without secondary effects.",
+            "It isolates how Optional-Stopping Peeking Inflation & Sample Ratio Mismatch shifts False-Positive Launch Rate across operational states rather than defaulting to Seasonal Currency Fluctuation / Payment Gateway Latency.",
+            "It shows False-Positive Launch Rate stayed completely invariant across all intervals between 4.8 and 31.4 %.",
+            "It demonstrates that abandoning baseline False-Positive Launch Rate tracking eliminates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed False-Positive Launch Rate trajectory directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch instead of stopping at the plausible confounder (Seasonal Currency Fluctuation / Payment Gateway Latency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the False-Positive Launch Rate threshold far above 31.4 % resolves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Seasonal Currency Fluctuation / Payment Gateway Latency the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 % threshold separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from surface-level confounders.",
+            "Treating p < 0.05 ON DAY 3 ≠ REAL LIFT as an equality lets teams skip quantitative verification at Daily 14d."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of False-Positive Launch Rate (reaching 31.4 % at Daily 14d) support diagnosing Optional-Stopping Peeking Inflation & Sample Ratio Mismatch while ruling out Seasonal Currency Fluctuation / Payment Gateway Latency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing False-Positive Launch Rate behavior against baseline expectations and ruled-out confounders confirms Optional-Stopping Peeking Inflation & Sample Ratio Mismatch as the primary driver in BIZ-405."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "BIZ-405 · Confounder Audit",
+      "headline": "Why Seasonal Currency Fluctuation / Payment Gateway Latency fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Seasonal Currency Fluctuation",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "False-Positive Launch Rate stays well within 5 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Optional-Stopping Peeking Inflatio (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Daily 14d spike (31.4 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Optional-Stopping Peeking Inflatio",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Daily 14d (31.4 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Seasonal Currency Fluctuation",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 2 Peeks—ruling out chronic miscalibration.",
+            "Control metrics outside the Optional-Stopping Peeking Inflation & Sample Ratio Mismatch pathway remained stable throughout the peak window.",
+            "Interventions targeting only Seasonal Currency Fluctuation / Payment Gateway Latency produced negligible improvement in False-Positive Launch Rate."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Optional-Stopping Peeking Inflation & Sample Ratio Mismatch shifts False-Positive Launch Rate across operational states rather than defaulting to Seasonal Currency Fluctuation / Payment Gateway Latency.",
+            "It demonstrates that abandoning baseline False-Positive Launch Rate tracking eliminates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch automatically.",
+            "It shows False-Positive Launch Rate stayed completely invariant across all intervals between 4.8 and 31.4 %.",
+            "It proves Seasonal Currency Fluctuation / Payment Gateway Latency accounts for 100% of the 31.4 % reading at Daily 14d without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed False-Positive Launch Rate trajectory directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch instead of stopping at the plausible confounder (Seasonal Currency Fluctuation / Payment Gateway Latency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating p < 0.05 ON DAY 3 ≠ REAL LIFT as an equality lets teams skip quantitative verification at Daily 14d.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Seasonal Currency Fluctuation / Payment Gateway Latency the sole valid interpretation.",
+            "Raising the False-Positive Launch Rate threshold far above 31.4 % resolves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 % threshold separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Seasonal Currency Fluctuation / Payment Gateway Latency alone explains the False-Positive Launch Rate shift and proves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Seasonal Currency Fluctuation / Payment Gateway Latency is the misleading diagnostic shortcut; the quantitative evidence points directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "BIZ-405 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "BUSINESS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak BIZ-405",
+          "marker_value": "31.4 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Daily 14d, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 5 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Fixed Horizon",
+            "2 Peeks",
+            "5 Peeks",
+            "Daily 14d"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              4,
+              5,
+              11,
+              14
+            ],
+            [
+              5,
+              13,
+              20,
+              23
+            ],
+            [
+              10,
+              19,
+              26,
+              29
+            ],
+            [
+              13,
+              25,
+              30,
+              31
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across False-Positive Launch Rate."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Nominal Alpha",
+              "value": "5.0% significance threshold"
+            },
+            {
+              "label": "Observed Practice",
+              "value": "Daily dashboard peeking + early stop"
+            },
+            {
+              "label": "Effective False Pos.",
+              "value": "31.4% (6× inflated)"
+            },
+            {
+              "label": "Fix",
+              "value": "Pre-committed horizon or mSPRT sequential"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Optional-Stopping Peeking Inflation & Sample Ratio Mismatch directly—moving False-Positive Launch Rate reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain optional-stopping alpha inflation and Sample Ratio Mismatch (SRM), and apply fixed-horizon or always-valid sequential testing. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts False-Positive Launch Rate back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Business"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows False-Positive Launch Rate stayed completely invariant across all intervals between 4.8 and 31.4 %.",
+            "It demonstrates that abandoning baseline False-Positive Launch Rate tracking eliminates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch automatically.",
+            "It proves Seasonal Currency Fluctuation / Payment Gateway Latency accounts for 100% of the 31.4 % reading at Daily 14d without secondary effects.",
+            "It isolates how Optional-Stopping Peeking Inflation & Sample Ratio Mismatch shifts False-Positive Launch Rate across operational states rather than defaulting to Seasonal Currency Fluctuation / Payment Gateway Latency."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed False-Positive Launch Rate trajectory directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch instead of stopping at the plausible confounder (Seasonal Currency Fluctuation / Payment Gateway Latency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Seasonal Currency Fluctuation / Payment Gateway Latency the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 % threshold separates Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from surface-level confounders.",
+            "Raising the False-Positive Launch Rate threshold far above 31.4 % resolves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch without altering the underlying system.",
+            "Treating p < 0.05 ON DAY 3 ≠ REAL LIFT as an equality lets teams skip quantitative verification at Daily 14d."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Seasonal Currency Fluctuation / Payment Gateway Latency alone explains the False-Positive Launch Rate shift and proves Optional-Stopping Peeking Inflation & Sample Ratio Mismatch plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Seasonal Currency Fluctuation / Payment Gateway Latency is the misleading diagnostic shortcut; the quantitative evidence points directly to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "BUSINESS REFERENCE ATLAS",
+    "title": "Business Conceptual Atlas · BIZ-405",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Phantom 14% Conversion Lift\", contrasting Optional-Stopping Peeking Inflation & Sample Ratio Mismatch against Seasonal Currency Fluctuation / Payment Gateway Latency across recent Business research.",
+    "systems_and_structures": [
+      {
+        "title": "Optional-Stopping Peeking Inflation & Sample Ratio Mismatch",
+        "summary": "Peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue. Recognizable by threshold crossing in False-Positive Launch Rate around 5 %.",
+        "key_points": [
+          "Peaks sharply at Daily 14d (31.4 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Seasonal Currency Fluctuation",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Business.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "p < 0.05 ON DAY 3 ≠ REAL LIFT: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Optional-Stopping Peeking Inflation & Sample Ratio Mismatch and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · BIZ-405",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "4.8 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Optional-Stopping Peeking In",
+          "Seasonal Currency Fluctuation"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Daily 14d",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Business; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Optional-Stopping Peeking Inflation",
+        "definition": "Primary structural driver in BIZ-405 responsible for pushing False-Positive Launch Rate past 5 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how False-Positive Launch Rate behaved at Daily 14d versus post-mitigation (4.8 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from Seasonal Currency Fluctuation / Payment Gateway Latency in Business?",
+        "options": [
+          "Raising the 5 % alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in False-Positive Launch Rate at Daily 14d paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Optional-Stopping Peeking Inflation & Sample Ratio Mismatch from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"p < 0.05 ON DAY 3 ≠ REAL LIFT\" matter when designing safeguards for BIZ-405?",
+        "options": [
+          "Because Seasonal Currency Fluctuation / Payment Gateway Latency always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Optional-Stopping Peeking Inflation & Sample Ratio Mismatch silently erodes structural margins.",
+          "Because quantitative baselines in Business are inherently unmeasurable in production."
+        ],
+        "correct_index": 2,
+        "explanation": "\"p < 0.05 ON DAY 3 ≠ REAL LIFT\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Optional-Stopping Peeking Inflation & Sample Ratio Mismatch evade initial proxy dashboards in \"The Phantom 14% Conversion Lift\"—and what structural guardrail keeps False-Positive Launch Rate safely controlled?",
+    "application_and_learning": "Translate \"p < 0.05 ON DAY 3 ≠ REAL LIFT\" into one concrete checklist item you can apply in your own Business work.",
+    "nudges": [
+      "Compare the Daily 14d reading (31.4 %) directly against the 5 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Seasonal Currency Fluctuation / Payment Gateway Latency.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Phantom 14% Conversion Lift (4 peer comments)",
+    "channel": "#business-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Business Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Optional-Stopping Peeking Inflation & Sample Ratio Mismatch in BIZ-405, or is Seasonal Currency Fluctuation the simpler answer?",
+      "body": "I just walked through The Phantom 14% Conversion Lift. On the surface, Seasonal Currency Fluctuation / Payment Gateway Latency feels like the simplest explanation for False-Positive Launch Rate jumping to 31.4 % at Daily 14d. Convince me with hard evidence from the records why we actually need structural changes targeting Optional-Stopping Peeking Inflation & Sample Ratio Mismatch.",
+      "upvotes": 37
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 43,
+        "body": "Hold on—before blaming Optional-Stopping Peeking Inflation & Sample Ratio Mismatch exclusively, are we sure Seasonal Currency Fluctuation / Payment Gateway Latency wasn't quietly amplifying the Daily 14d reading of 31.4 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Optional-Stopping Peeking Inflation & Sample Ratio Mismatch directly, False-Positive Launch Rate recovered toward 4.8 %, whereas patching Seasonal Currency Fluctuation / Payment Gateway Latency barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 27,
+        "body": "Both points matter for practice: Optional-Stopping Peeking Inflation & Sample Ratio Mismatch clearly drove the 5 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Optional-Stopping Peeking Inflation & Sample Ratio Mismatch directly, False-Positive Launch Rate recovered toward 4.8 %, whereas patching Seasonal Currency Fluctuation / Payment Gateway Latency barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Phantom 14% Conversion Lift\" resolve the opening debate between Optional-Stopping Peeking Inflation & Sample Ratio Mismatch and Seasonal Currency Fluctuation / Payment Gateway Latency?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once False-Positive Launch Rate dips below 31.4 %.",
+        "Participants unanimously agreed that Seasonal Currency Fluctuation / Payment Gateway Latency caused the entire 31.4 % excursion.",
+        "The thread resolves that Optional-Stopping Peeking Inflation & Sample Ratio Mismatch explains the paired anomalies and recovery toward 4.8 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition."
+      ],
+      "correct_index": 2,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 4.8 % to confirm Optional-Stopping Peeking Inflation & Sample Ratio Mismatch while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Phantom 14% Conversion Lift\" dossier (BIZ-405), what is the primary root cause of the 31.4 % spike in False-Positive Launch Rate?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Optional-Stopping Peeking Inflation & Sample Ratio Mismatch",
+          "Random white noise independent of operating regime",
+          "Seasonal Currency Fluctuation / Payment Gateway Latency"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Optional-Stopping Peeking Inflation & Sample Ratio Mismatch uniquely accounts for both the timing at Daily 14d and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Phantom 14% Conversion Lift\" teaches across Business?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "p < 0.05 ON DAY 3 ≠ REAL LIFT — Daily peeking inflates false positives from 5% to over 30%.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Seasonal Currency Fluctuation / Payment Gateway Latency should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 1,
+        "explanation": "\"p < 0.05 ON DAY 3 ≠ REAL LIFT\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Seasonal Currency Fluctuation / Payment Gateway Latency?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from BIZ-405.",
+          "Because Seasonal Currency Fluctuation / Payment Gateway Latency directly predicted the exact recovery curve seen after mitigation.",
+          "Because False-Positive Launch Rate never exceeded 5 % during the incident."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did False-Positive Launch Rate reach its most extreme reading (31.4 %)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "Daily 14d — highlighting the exact regime where Optional-Stopping Peeking Inflation & Sample Ratio Mismatch peaked.",
+          "Fixed Horizon (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 31.4 % excursion squarely at Daily 14d."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that False-Positive Launch Rate sensors were offline throughout Daily 14d.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Seasonal Currency Fluctuation / Payment Gateway Latency.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (False-Positive Launch Rate) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Optional-Stopping Peeking Inflation & Sample Ratio Mismatch stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 5 %.",
+          "Seasonal Currency Fluctuation / Payment Gateway Latency will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for BIZ-405 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify False-Positive Launch Rate stays controlled relative to 5 %.",
+          "Remove the 5 % reference line from dashboards.",
+          "Test only under zero-load idle conditions matching Fixed Horizon."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Optional-Stopping Peeking Inflation & Sample Ratio Mismatch."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does peeking daily at fixed-sample p-values turns random noise into celebratory launch decks that fail to move real revenue?",
+        "options": [
+          "Because Business systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from BIZ-405 to a future Business project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Seasonal Currency Fluctuation / Payment Gateway Latency.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the Daily 14d outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (5 %), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Optional-Stopping Peeking Inflation & Sample Ratio Mismatch early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Phantom 14% Conversion Lift\" over the long term?",
+        "options": [
+          "Optimize solely for Seasonal Currency Fluctuation / Payment Gateway Latency while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 31.4 % excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Optional-Stopping Peeking Inflation & Sample Ratio Mismatch with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1932 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MUSIC RESEARCH MONOGRAPH",
+    "domain": "Music",
+    "subject_type": "DSP",
+    "rotation_label": "Music · Long",
+    "case_code": "MUS-402",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · MUS-402 · ACADEMIC / FORMAL",
+    "title": "Artifacts Inside 6 kbps Neural Audio Codecs",
+    "subtitle": "Diagnosing metallic cymbal shimmer and stereo phase drift in residual vector-quantized audio tokenizers",
+    "vignette": "A real-time music-streaming and AI-audio team compressed 48 kHz stereo audio down to 6 kbps using a neural RVQ codec—achieving crystal-clear vocals yet introducing eerie metallic warbling on acoustic hi-hats and piano decay.",
+    "objective": "Trace Residual Vector Quantization (RVQ) codebook collapse, contrast time-domain vs. multi-resolution STFT adversarial losses, and inspect high-frequency phase coherence.",
+    "why_this_matters": "Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity.",
+    "tags": [
+      "Music",
+      "DSP",
+      "Neural Codecs",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "CLEAN SPEECH ≠ TRANSPARENT MUSIC",
+    "plate_subtitle": "High-frequency transients and stereo phase expose neural codec codebook limits",
+    "plate_caption": "Five-slide conceptual briefing for Artifacts Inside 6 kbps Neural Audio Codecs (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "MUSIC BASELINE CLIPBOARD",
+    "subheader": "MUS-402 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Target Bitrate",
+        "value": "6.0 kbps @ 48 kHz stereo"
+      },
+      {
+        "label": "Artifact Band",
+        "value": "8–16 kHz cymbal/transient shimmer"
+      },
+      {
+        "label": "Codebook Usage",
+        "value": "34% active entries → 96% after EMA"
+      },
+      {
+        "label": "Fix",
+        "value": "Multi-resolution STFT + Snake activations"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "CLEAN SPEECH ≠ TRANSPARENT MUSIC",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MUSIC",
+        "headline": "CLEAN SPEECH ≠ TRANSPARENT MUSIC",
+        "subtitle": "High-frequency transients and stereo phase expose neural codec codebook limits",
+        "body": "A real-time music-streaming and AI-audio team compressed 48 kHz stereo audio down to 6 kbps using a neural RVQ codec—achieving crystal-clear vocals yet introducing eerie metallic warbling on acoustic hi-hats and piano decay. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Bluetooth Packet Drop\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Bluetooth Packet Drop / DAC Clock Jitter. Yet paired evidence across 3 kbps RVQ, 6 kbps Base, 6 kbps + MR-STFT, 12 kbps DAC, 24 kbps Studio shows why that shortcut fails to explain the sharp shift at 24 kbps Studio.",
+        "takeaway": "Falsify Bluetooth Packet Drop with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity. Once MUSHRA Perceptual Score crosses 80 /100, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 80 /100 boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 95 /100 peak at 24 kbps Studio against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace Residual Vector Quantization (RVQ) codebook collapse, contrast time-domain vs. multi-resolution STFT adversarial losses, and inspect high-frequency phase coherence. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Bluetooth Packet Drop / DAC Clock Jitter produce a flawed diagnosis in \"Artifacts Inside 6 kbps Neural Audio Codecs\"?",
+      "options": [
+        "It ignores that MUSHRA Perceptual Score was never measured across 3 kbps RVQ–6 kbps Base–6 kbps + MR-STFT–12 kbps DAC–24 kbps Studio.",
+        "It overestimates the importance of baseline clipboard measurements in Music.",
+        "It mistakes surface correlation (Bluetooth Packet Drop / DAC Clock Jitter) for the structural driver (RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift) that actually governs MUSHRA Perceptual Score.",
+        "It assumes 80 /100 thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Bluetooth Packet Drop / DAC Clock Jitter overlooks RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift, which governs both the 24 kbps Studio spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: MUSHRA Perceptual Score",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MUS-402 · Verified Telemetry",
+      "headline": "MUSHRA Perceptual Score diverged sharply at 24 kbps Studio, crossing the 80 /100 reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MUS-402 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "🎧",
+              "label": "PEAK READING",
+              "value": "95 /100",
+              "delta": "at 24 kbps Studio",
+              "tone": "warning",
+              "detail": "Primary MUSHRA Perceptual Score excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "80 /100",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "80 /100",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "95 /100",
+              "delta": "24 kbps Studio",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (MUS-402). A real-time music-streaming and AI-audio team compressed 48 kHz stereo audio down to 6 kbps using a neural RVQ codec—achieving crystal-clear vocals yet introducing eerie metallic warbling on acoustic hi-hats and piano decay.",
+            "Across the five tracked regimes (3 kbps RVQ, 6 kbps Base, 6 kbps + MR-STFT, 12 kbps DAC, 24 kbps Studio), MUSHRA Perceptual Score moved from 46 /100 to a peak of 95 /100 at 24 kbps Studio. Comparing this trajectory against the steady baseline (80 /100) immediately flags RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "MUSHRA PERCEPTUAL SCORE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (/100)",
+          "y_label": "MUSHRA Perceptual Score (/100)",
+          "labels": [
+            "3 kbps RVQ",
+            "6 kbps Base",
+            "6 kbps + MR-STFT",
+            "12 kbps DAC",
+            "24 kbps Studio"
+          ],
+          "series": [
+            {
+              "name": "Observed MUSHRA Perceptual Score",
+              "type": "bar",
+              "values": [
+                46,
+                63,
+                79,
+                88,
+                95
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                80,
+                80,
+                80,
+                80,
+                80
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 80,
+            "label": "Threshold 80 /100"
+          },
+          "caption": "Observe the divergence around 24 kbps Studio relative to the 80 /100 threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED MUSHRA PERCEPTUAL SCORE LOG",
+          "subtitle": "Measured in /100",
+          "columns": [
+            "Regime / Interval",
+            "Observed (/100)",
+            "Baseline (/100)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "3 kbps RVQ",
+                "46",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "6 kbps Base",
+                "63",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "6 kbps + MR-STFT",
+                "79",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "12 kbps DAC",
+                "88",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "24 kbps Studio",
+                "95",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 80 /100 for MUS-402."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to Bluetooth Packet Drop / DAC Clock Jitter from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: MUSHRA Perceptual Score\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Primary Signal Profile: MUSHRA Perceptual Score\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Ignoring pertinent absent features in Primary Signal Profile: MUSHRA Perceptual Score makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: MUSHRA Perceptual Score confirms that Bluetooth Packet Drop / DAC Clock Jitter alone explains the MUSHRA Perceptual Score shift and proves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Bluetooth Packet Drop / DAC Clock Jitter is the misleading diagnostic shortcut; the quantitative evidence points directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: RVQ Codebook Under-Utilization & Multi-Band ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MUS-402 · Technical Artifact",
+      "headline": "Tracing where RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 6.0 kbps @ 48 kHz stereo.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 24 kbps Studio.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "MUSHRA Perceptual Score registers 95 /100.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "U",
+          "2": "S",
+          "3": "-",
+          "4": "4",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AUDIO ML RESEARCHER",
+          "quote": "Spoken voices sounded studio-grade at 6 kilobits—then someone played a solo ride cymbal and it turned into underwater bells."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity.",
+          "establishes": "Pinpoints RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter?",
+          "concepts": [
+            "Music",
+            "DSP",
+            "Neural Codecs",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Bluetooth Packet Drop / DAC Clock Jitter alone explains the MUSHRA Perceptual Score shift and proves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Bluetooth Packet Drop / DAC Clock Jitter is the misleading diagnostic shortcut; the quantitative evidence points directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MUS-402 · Longitudinal Trace",
+      "headline": "How MUS-402 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Music · MUS-402",
+          "center_value": "95/100",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "RVQ Codebook Under-Utiliza",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (46 /100 at 3 kbps RVQ) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift crosses the 80 /100 tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "MUSHRA Perceptual Score peaks at 95 /100 (24 kbps Studio), prompting misdirected fixes aimed at Bluetooth Packet Drop / DAC Clock Jitter.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift and moves readings toward 95 /100.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Bluetooth Packet Drop / DAC Clock Jitter.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift against Bluetooth Packet Drop / DAC Clock Jitter using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Bluetooth Packet Drop / DAC Clock Jitter alone explains the MUSHRA Perceptual Score shift and proves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Bluetooth Packet Drop / DAC Clock Jitter is the misleading diagnostic shortcut; the quantitative evidence points directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MUS-402 · Confounder Audit",
+      "headline": "Why Bluetooth Packet Drop / DAC Clock Jitter fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Bluetooth Packet Drop",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "MUSHRA Perceptual Score stays well within 80 /100",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "RVQ Codebook Under-Utilization & M (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 24 kbps Studio spike (95 /100)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "RVQ Codebook Under-Utilization & M",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 24 kbps Studio (95 /100)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Bluetooth Packet Drop",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 6 kbps Base—ruling out chronic miscalibration.",
+            "Control metrics outside the RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift pathway remained stable throughout the peak window.",
+            "Interventions targeting only Bluetooth Packet Drop / DAC Clock Jitter produced negligible improvement in MUSHRA Perceptual Score."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of MUSHRA Perceptual Score (reaching 95 /100 at 24 kbps Studio) support diagnosing RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while ruling out Bluetooth Packet Drop / DAC Clock Jitter as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing MUSHRA Perceptual Score behavior against baseline expectations and ruled-out confounders confirms RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the primary driver in MUS-402."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "MUS-402 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 80 /100",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MUSIC RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MUS-402",
+          "marker_value": "95 /100",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 24 kbps Studio, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 80 /100",
+          "x_label": "System Stress Index",
+          "y_label": "MUSHRA Perceptual Score (/100)",
+          "points": [
+            {
+              "x": 18,
+              "y": 46,
+              "r": 10,
+              "label": "3 kbps RVQ",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 63,
+              "r": 14,
+              "label": "6 kbps Base",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 79,
+              "r": 20,
+              "label": "6 kbps + MR-STFT",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 88,
+              "r": 26,
+              "label": "12 kbps DAC",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 95,
+              "r": 16,
+              "label": "24 kbps Studio",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across MUSHRA Perceptual Score."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Target Bitrate",
+              "value": "6.0 kbps @ 48 kHz stereo"
+            },
+            {
+              "label": "Artifact Band",
+              "value": "8–16 kHz cymbal/transient shimmer"
+            },
+            {
+              "label": "Codebook Usage",
+              "value": "34% active entries → 96% after EMA"
+            },
+            {
+              "label": "Fix",
+              "value": "Multi-resolution STFT + Snake activations"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly—moving MUSHRA Perceptual Score reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace Residual Vector Quantization (RVQ) codebook collapse, contrast time-domain vs. multi-resolution STFT adversarial losses, and inspect high-frequency phase coherence. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts MUSHRA Perceptual Score back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Music"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Ignoring pertinent absent features in Severity Calibration makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Bluetooth Packet Drop / DAC Clock Jitter alone explains the MUSHRA Perceptual Score shift and proves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Bluetooth Packet Drop / DAC Clock Jitter is the misleading diagnostic shortcut; the quantitative evidence points directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "MUS-402 · Stress Matrix",
+      "headline": "Mapping how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across MUSHRA Perceptual Score",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "3 kbps RVQ",
+            "6 kbps Base",
+            "6 kbps + MR-STFT",
+            "12 kbps DAC"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              41,
+              48,
+              42,
+              54
+            ],
+            [
+              51,
+              49,
+              78,
+              90
+            ],
+            [
+              39,
+              73,
+              78,
+              86
+            ],
+            [
+              51,
+              96,
+              89,
+              95
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept MUSHRA Perceptual Score comfortably below 80 /100. Only when two realistic field stressors overlapped simultaneously did RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "46 /100",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "63 /100",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (24 kbps Studio)",
+                "95 /100",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "95 /100",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Cross-checking the two-factor sensitivity matrix against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of MUSHRA Perceptual Score (reaching 95 /100 at 24 kbps Studio) support diagnosing RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while ruling out Bluetooth Packet Drop / DAC Clock Jitter as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing MUSHRA Perceptual Score behavior against baseline expectations and ruled-out confounders confirms RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the primary driver in MUS-402."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "MUS-402 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across MUSHRA Perceptual Score",
+          "y_label": "MUSHRA Perceptual Score (/100)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 39.1,
+              "q1": 76,
+              "median": 80,
+              "q3": 86.4,
+              "max": 96
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 46,
+              "q1": 63.1,
+              "median": 77.8,
+              "q3": 88.1,
+              "max": 95
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 64,
+              "q1": 73.60000000000001,
+              "median": 81.6,
+              "q3": 89.60000000000001,
+              "max": 100
+            }
+          ],
+          "threshold": {
+            "value": 80,
+            "label": "Threshold 80 /100"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 95 /100",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying MUS-402 by exposure regime immediately separates resilient units from the exact pocket suffering RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the stratified subgroup distributions against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Bluetooth Packet Drop / DAC Clock Jitter alone explains the MUSHRA Perceptual Score shift and proves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Bluetooth Packet Drop / DAC Clock Jitter is the misleading diagnostic shortcut; the quantitative evidence points directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "MUS-402 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of MUSHRA Perceptual Score well below 80 /100.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for MUS-402 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly rather than cosmetically masking MUSHRA Perceptual Score.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of MUSHRA Perceptual Score (reaching 95 /100 at 24 kbps Studio) support diagnosing RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while ruling out Bluetooth Packet Drop / DAC Clock Jitter as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing MUSHRA Perceptual Score behavior against baseline expectations and ruled-out confounders confirms RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the primary driver in MUS-402."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "MUS-402 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "95 /100",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across MUS-402",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100.",
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of MUSHRA Perceptual Score (reaching 95 /100 at 24 kbps Studio) support diagnosing RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while ruling out Bluetooth Packet Drop / DAC Clock Jitter as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing MUSHRA Perceptual Score behavior against baseline expectations and ruled-out confounders confirms RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the primary driver in MUS-402."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "MUS-402 · Capstone Record",
+      "headline": "Generalizing \"CLEAN SPEECH ≠ TRANSPARENT MUSIC\" beyond MUS-402",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "CLEAN SPEECH ≠ TRANSPARENT MUSIC governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from MUS-402, the lasting lesson is universal: CLEAN SPEECH ≠ TRANSPARENT MUSIC. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Music work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Bluetooth Packet Drop / DAC Clock Jitter, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MUS-402 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (46 → 63 → 79 → 88 → 95 /100) against the expected reference (80, 80, 80, 80, 80 /100) reveals a clean inflection window. Notice how Bluetooth Packet Drop / DAC Clock Jitter would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift in a brand-new system before MUSHRA Perceptual Score spikes?",
+          "concepts": [
+            "Music",
+            "CLEAN SPEECH ≠ TRANSPARENT MUSIC",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift shifts MUSHRA Perceptual Score across operational states rather than defaulting to Bluetooth Packet Drop / DAC Clock Jitter.",
+            "It proves Bluetooth Packet Drop / DAC Clock Jitter accounts for 100% of the 95 /100 reading at 24 kbps Studio without secondary effects.",
+            "It demonstrates that abandoning baseline MUSHRA Perceptual Score tracking eliminates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift automatically.",
+            "It shows MUSHRA Perceptual Score stayed completely invariant across all intervals between 46 and 95 /100."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed MUSHRA Perceptual Score trajectory directly to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift instead of stopping at the plausible confounder (Bluetooth Packet Drop / DAC Clock Jitter)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 /100 benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Bluetooth Packet Drop / DAC Clock Jitter the sole valid interpretation.",
+            "Raising the MUSHRA Perceptual Score threshold far above 95 /100 resolves RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without altering the underlying system.",
+            "Treating CLEAN SPEECH ≠ TRANSPARENT MUSIC as an equality lets teams skip quantitative verification at 24 kbps Studio.",
+            "Cross-checking the cross-domain synthesis framework against the 80 /100 threshold separates RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 80 /100 benchmark with discriminating signals distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of MUSHRA Perceptual Score (reaching 95 /100 at 24 kbps Studio) support diagnosing RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while ruling out Bluetooth Packet Drop / DAC Clock Jitter as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing MUSHRA Perceptual Score behavior against baseline expectations and ruled-out confounders confirms RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift as the primary driver in MUS-402."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MUSIC REFERENCE ATLAS",
+    "title": "Music Conceptual Atlas · MUS-402",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Artifacts Inside 6 kbps Neural Audio Codecs\", contrasting RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift against Bluetooth Packet Drop / DAC Clock Jitter across recent Music research.",
+    "systems_and_structures": [
+      {
+        "title": "RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift",
+        "summary": "Neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity. Recognizable by threshold crossing in MUSHRA Perceptual Score around 80 /100.",
+        "key_points": [
+          "Peaks sharply at 24 kbps Studio (95 /100) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Bluetooth Packet Drop",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Music.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "CLEAN SPEECH ≠ TRANSPARENT MUSIC: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · MUS-402",
+        "subtitle": "Comparative reference profile (/100)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "95 /100",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "RVQ Codebook Under-Utilizati",
+          "Bluetooth Packet Drop"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 24 kbps Studio",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Music; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "RVQ Codebook Under-Utilization",
+        "definition": "Primary structural driver in MUS-402 responsible for pushing MUSHRA Perceptual Score past 80 /100."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how MUSHRA Perceptual Score behaved at 24 kbps Studio versus post-mitigation (95 /100) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from Bluetooth Packet Drop / DAC Clock Jitter in Music?",
+        "options": [
+          "Raising the 80 /100 alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in MUSHRA Perceptual Score at 24 kbps Studio paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"CLEAN SPEECH ≠ TRANSPARENT MUSIC\" matter when designing safeguards for MUS-402?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Music are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift silently erodes structural margins.",
+          "Because Bluetooth Packet Drop / DAC Clock Jitter always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"CLEAN SPEECH ≠ TRANSPARENT MUSIC\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift?",
+        "options": [
+          "Single-variable tests automatically detect Bluetooth Packet Drop / DAC Clock Jitter without baseline controls.",
+          "Single-variable tests eliminate the need to track 80 /100 limits.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests always exaggerate MUSHRA Perceptual Score above observed field peaks."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying MUSHRA Perceptual Score outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for MUS-402 is genuinely durable?",
+        "options": [
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing MUSHRA Perceptual Score remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever MUSHRA Perceptual Score approaches 80 /100.",
+          "Re-running only the low-stress baseline condition from 3 kbps RVQ."
+        ],
+        "correct_index": 1,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift evade initial proxy dashboards in \"Artifacts Inside 6 kbps Neural Audio Codecs\"—and what structural guardrail keeps MUSHRA Perceptual Score safely controlled?",
+    "application_and_learning": "Translate \"CLEAN SPEECH ≠ TRANSPARENT MUSIC\" into one concrete checklist item you can apply in your own Music work.",
+    "nudges": [
+      "Compare the 24 kbps Studio reading (95 /100) directly against the 80 /100 threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Bluetooth Packet Drop / DAC Clock Jitter.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Artifacts Inside 6 kbps Neural Audio Codecs (10 peer comments)",
+    "channel": "#music-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Music Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift in MUS-402, or is Bluetooth Packet Drop the simpler answer?",
+      "body": "I just walked through Artifacts Inside 6 kbps Neural Audio Codecs. On the surface, Bluetooth Packet Drop / DAC Clock Jitter feels like the simplest explanation for MUSHRA Perceptual Score jumping to 95 /100 at 24 kbps Studio. Convince me with hard evidence from the records why we actually need structural changes targeting RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift.",
+      "upvotes": 39
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 19,
+        "body": "Hold on—before blaming RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift exclusively, are we sure Bluetooth Packet Drop / DAC Clock Jitter wasn't quietly amplifying the 24 kbps Studio reading of 95 /100?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 24,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly, MUSHRA Perceptual Score recovered toward 95 /100, whereas patching Bluetooth Packet Drop / DAC Clock Jitter barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 41,
+        "body": "Both points matter for practice: RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift clearly drove the 80 /100 breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 42,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly, MUSHRA Perceptual Score recovered toward 95 /100, whereas patching Bluetooth Packet Drop / DAC Clock Jitter barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 25,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before MUSHRA Perceptual Score hits 95 /100?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 29,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly, MUSHRA Perceptual Score recovered toward 95 /100, whereas patching Bluetooth Packet Drop / DAC Clock Jitter barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 47,
+        "body": "Hold on—before blaming RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift exclusively, are we sure Bluetooth Packet Drop / DAC Clock Jitter wasn't quietly amplifying the 24 kbps Studio reading of 95 /100?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly, MUSHRA Perceptual Score recovered toward 95 /100, whereas patching Bluetooth Packet Drop / DAC Clock Jitter barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 31,
+        "body": "Hold on—before blaming RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift exclusively, are we sure Bluetooth Packet Drop / DAC Clock Jitter wasn't quietly amplifying the 24 kbps Studio reading of 95 /100?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift directly, MUSHRA Perceptual Score recovered toward 95 /100, whereas patching Bluetooth Packet Drop / DAC Clock Jitter barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Artifacts Inside 6 kbps Neural Audio Codecs\" resolve the opening debate between RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift and Bluetooth Packet Drop / DAC Clock Jitter?",
+      "options": [
+        "Participants unanimously agreed that Bluetooth Packet Drop / DAC Clock Jitter caused the entire 95 /100 excursion.",
+        "Commenters concluded that headline averages alone are sufficient once MUSHRA Perceptual Score dips below 95 /100.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift explains the paired anomalies and recovery toward 95 /100, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 95 /100 to confirm RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Artifacts Inside 6 kbps Neural Audio Codecs\" dossier (MUS-402), what is the primary root cause of the 95 /100 spike in MUSHRA Perceptual Score?",
+        "options": [
+          "RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Bluetooth Packet Drop / DAC Clock Jitter"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift uniquely accounts for both the timing at 24 kbps Studio and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Artifacts Inside 6 kbps Neural Audio Codecs\" teaches across Music?",
+        "options": [
+          "CLEAN SPEECH ≠ TRANSPARENT MUSIC — High-frequency transients and stereo phase expose neural codec codebook limits.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Bluetooth Packet Drop / DAC Clock Jitter should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"CLEAN SPEECH ≠ TRANSPARENT MUSIC\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Bluetooth Packet Drop / DAC Clock Jitter?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from MUS-402.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because MUSHRA Perceptual Score never exceeded 80 /100 during the incident.",
+          "Because Bluetooth Packet Drop / DAC Clock Jitter directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did MUSHRA Perceptual Score reach its most extreme reading (95 /100)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "3 kbps RVQ (the initial baseline reference point before stress onset).",
+          "24 kbps Studio — highlighting the exact regime where RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 95 /100 excursion squarely at 24 kbps Studio."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Bluetooth Packet Drop / DAC Clock Jitter.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that MUSHRA Perceptual Score sensors were offline throughout 24 kbps Studio."
+        ],
+        "correct_index": 0,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (MUSHRA Perceptual Score) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 46 /100.",
+          "Bluetooth Packet Drop / DAC Clock Jitter will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MUS-402 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching 3 kbps RVQ.",
+          "Remove the 80 /100 reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify MUSHRA Perceptual Score stays controlled relative to 80 /100.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does neural audio codecs power 2024–2026 real-time voice AIs and generative music models—understanding their perceptual blind spots is key to studio fidelity?",
+        "options": [
+          "Because Music systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MUS-402 to a future Music project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the 24 kbps Studio outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Bluetooth Packet Drop / DAC Clock Jitter.",
+          "Baseline clipboard constraints, operating thresholds (80 /100), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Artifacts Inside 6 kbps Neural Audio Codecs\" over the long term?",
+        "options": [
+          "Accept 95 /100 excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of RVQ Codebook Under-Utilization & Multi-Band Phase Reconstruction Drift with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Bluetooth Packet Drop / DAC Clock Jitter while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

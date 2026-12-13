@@ -1,0 +1,1249 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MEDICINE CONSULTATIVE REVIEW",
+    "domain": "Medicine",
+    "subject_type": "Neurotech",
+    "rotation_label": "Medicine · Normal",
+    "case_code": "MED-406",
+    "difficulty": "Advanced",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "CONSULTATION RECORD · MED-406 · CLINICAL / CONSULTATIVE",
+    "title": "Decoding Attempted Speech at 78 Words/Min",
+    "subtitle": "Why an intracortical speech BCI needed daily unsupervised recalibration to keep word error rate below 3%",
+    "vignette": "A participant with ALS spoke fluently at 78 words per minute through a 256-channel motor-cortex implant—until signal drift over 14 days quietly pushed word error rate from 2.5% to 21%.",
+    "objective": "Distinguish micro-motion & glial-sheath electrode drift from neural plasticity, and verify how self-supervised language-model-guided recalibration restores day-1 accuracy.",
+    "why_this_matters": "2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential.",
+    "tags": [
+      "Medicine",
+      "Neurotech",
+      "BCI",
+      "Normal"
+    ],
+    "plate_title": "ACCURATE DAY 1 ≠ STABLE DAY 30",
+    "plate_subtitle": "Micro-scale electrode drift shifts spike distributions unless continuously recalibrated",
+    "plate_caption": "Five-slide conceptual briefing for Decoding Attempted Speech at 78 Words/Min (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "MEDICINE BASELINE CLIPBOARD",
+    "subheader": "MED-406 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Implant",
+        "value": "4×64-channel microelectrode arrays"
+      },
+      {
+        "label": "Decoding Speed",
+        "value": "78 words/min (125k vocab)"
+      },
+      {
+        "label": "Static Day-14 WER",
+        "value": "21.2% due to electrode drift"
+      },
+      {
+        "label": "Self-Calibrating WER",
+        "value": "2.7% maintained over 8 months"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "ACCURATE DAY 1 ≠ STABLE DAY 30",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MEDICINE",
+        "headline": "ACCURATE DAY 1 ≠ STABLE DAY 30",
+        "subtitle": "Micro-scale electrode drift shifts spike distributions unless continuously recalibrated",
+        "body": "A participant with ALS spoke fluently at 78 words per minute through a 256-channel motor-cortex implant—until signal drift over 14 days quietly pushed word error rate from 2.5% to 21%. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Micro-Motion & Glial Impedance Spike-Manifold Drift directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Rapid Cortical Neuron Death\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Rapid Cortical Neuron Death / Language Model Vocabulary Gap. Yet paired evidence across Day 1, Day 5, Day 10, Day 14 (Static), Auto-Recalibrated shows why that shortcut fails to explain the sharp shift at Day 14 (Static).",
+        "takeaway": "Falsify Rapid Cortical Neuron Death with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Micro-Motion & Glial Impedance Spike-Manifold Drift",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential. Once Word Error Rate (WER) crosses 5 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 21.2 % peak at Day 14 (Static) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Distinguish micro-motion & glial-sheath electrode drift from neural plasticity, and verify how self-supervised language-model-guided recalibration restores day-1 accuracy. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Micro-Motion & Glial Impedance Spike-Manifold Drift structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Rapid Cortical Neuron Death / Language Model Vocabulary Gap produce a flawed diagnosis in \"Decoding Attempted Speech at 78 Words/Min\"?",
+      "options": [
+        "It ignores that Word Error Rate (WER) was never measured across Day 1–Day 5–Day 10–Day 14 (Static)–Auto-Recalibrated.",
+        "It overestimates the importance of baseline clipboard measurements in Medicine.",
+        "It mistakes surface correlation (Rapid Cortical Neuron Death / Language Model Vocabulary Gap) for the structural driver (Micro-Motion & Glial Impedance Spike-Manifold Drift) that actually governs Word Error Rate (WER).",
+        "It assumes 5 % thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Rapid Cortical Neuron Death / Language Model Vocabulary Gap overlooks Micro-Motion & Glial Impedance Spike-Manifold Drift, which governs both the Day 14 (Static) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Word Error Rate (WER)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MED-406 · Verified Telemetry",
+      "headline": "Word Error Rate (WER) diverged sharply at Day 14 (Static), crossing the 5 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MED-406 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🧠",
+              "label": "PEAK READING",
+              "value": "21.2 %",
+              "delta": "at Day 14 (Static)",
+              "tone": "warning",
+              "detail": "Primary Word Error Rate (WER) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "3 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "2.7 %",
+              "delta": "Auto-Recalibrated",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "In this consultative review (MED-406), our diagnostic goal is disciplined triage rather than snap intuition. A participant with ALS spoke fluently at 78 words per minute through a 256-channel motor-cortex implant—until signal drift over 14 days quietly pushed word error rate from 2.5% to 21%.",
+            "Across the five tracked regimes (Day 1, Day 5, Day 10, Day 14 (Static), Auto-Recalibrated), Word Error Rate (WER) moved from 2.5 % to a peak of 21.2 % at Day 14 (Static). Comparing this trajectory against the steady baseline (3 %) immediately flags Micro-Motion & Glial Impedance Spike-Manifold Drift as a prime suspect.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening MED-406 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Micro-Motion & Glial Impedance Spike-Manifold Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "WORD ERROR RATE (WER) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Word Error Rate (WER) (%)",
+          "labels": [
+            "Day 1",
+            "Day 5",
+            "Day 10",
+            "Day 14 (Static)",
+            "Auto-Recalibrated"
+          ],
+          "series": [
+            {
+              "name": "Observed Word Error Rate (WER)",
+              "type": "bar",
+              "values": [
+                2.5,
+                6.4,
+                13.8,
+                21.2,
+                2.7
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 %"
+          },
+          "caption": "Observe the divergence around Day 14 (Static) relative to the 5 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED WORD ERROR RATE (WER) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Day 1",
+                "2.5",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Day 5",
+                "6.4",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Day 10",
+                "13.8",
+                "3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Day 14 (Static)",
+                "21.2",
+                "3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Auto-Recalibrated",
+                "2.7",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 % for MED-406."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "SENIOR PRACTITIONER’S NOTE",
+          "body": "Resist jumping to Rapid Cortical Neuron Death / Language Model Vocabulary Gap from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Word Error Rate (WER)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Micro-Motion & Glial Impedance Spike-Manifold Drift shifts Word Error Rate (WER) across operational states rather than defaulting to Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+            "It proves Rapid Cortical Neuron Death / Language Model Vocabulary Gap accounts for 100% of the 21.2 % reading at Day 14 (Static) without secondary effects.",
+            "It shows Word Error Rate (WER) stayed completely invariant across all intervals between 2.5 and 21.2 %.",
+            "It demonstrates that abandoning baseline Word Error Rate (WER) tracking eliminates Micro-Motion & Glial Impedance Spike-Manifold Drift automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Word Error Rate (WER) trajectory directly to Micro-Motion & Glial Impedance Spike-Manifold Drift instead of stopping at the plausible confounder (Rapid Cortical Neuron Death / Language Model Vocabulary Gap)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Primary Signal Profile: Word Error Rate (WER)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Word Error Rate (WER) threshold far above 21.2 % resolves Micro-Motion & Glial Impedance Spike-Manifold Drift without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Word Error Rate (WER) makes Rapid Cortical Neuron Death / Language Model Vocabulary Gap the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 5 % threshold separates Micro-Motion & Glial Impedance Spike-Manifold Drift from surface-level confounders.",
+            "Treating ACCURATE DAY 1 ≠ STABLE DAY 30 as an equality lets teams skip quantitative verification at Day 14 (Static)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Word Error Rate (WER) confirms that Rapid Cortical Neuron Death / Language Model Vocabulary Gap alone explains the Word Error Rate (WER) shift and proves Micro-Motion & Glial Impedance Spike-Manifold Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Rapid Cortical Neuron Death / Language Model Vocabulary Gap is the misleading diagnostic shortcut; the quantitative evidence points directly to Micro-Motion & Glial Impedance Spike-Manifold Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Micro-Motion & Glial Impedance Spike-Manifol",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MED-406 · Technical Artifact",
+      "headline": "Tracing where Micro-Motion & Glial Impedance Spike-Manifold Drift concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 4×64-channel microelectrode arrays.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Day 14 (Static).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Micro-Motion & Glial Impedance Spike-Manifold Drift triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Word Error Rate (WER) registers 21.2 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Micro-Motion & Glial Impedance Spike-Manifold Drift engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, 2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening MED-406 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Micro-Motion & Glial Impedance Spike-Manifold Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "E",
+          "2": "D",
+          "3": "-",
+          "4": "4",
+          "5": "0",
+          "6": "6",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "NEURAL ENGINEERING LEAD",
+          "quote": "A 20-micron shift in brain tissue moves a neuron halfway to the neighboring electrode—unsupervised nightly alignment solved the drift automatically."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential.",
+          "establishes": "Pinpoints Micro-Motion & Glial Impedance Spike-Manifold Drift as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap?",
+          "concepts": [
+            "Medicine",
+            "Neurotech",
+            "BCI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Rapid Cortical Neuron Death / Language Model Vocabulary Gap accounts for 100% of the 21.2 % reading at Day 14 (Static) without secondary effects.",
+            "It shows Word Error Rate (WER) stayed completely invariant across all intervals between 2.5 and 21.2 %.",
+            "It demonstrates that abandoning baseline Word Error Rate (WER) tracking eliminates Micro-Motion & Glial Impedance Spike-Manifold Drift automatically.",
+            "It isolates how Micro-Motion & Glial Impedance Spike-Manifold Drift shifts Word Error Rate (WER) across operational states rather than defaulting to Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Word Error Rate (WER) trajectory directly to Micro-Motion & Glial Impedance Spike-Manifold Drift instead of stopping at the plausible confounder (Rapid Cortical Neuron Death / Language Model Vocabulary Gap)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Rapid Cortical Neuron Death / Language Model Vocabulary Gap the sole valid interpretation.",
+            "Raising the Word Error Rate (WER) threshold far above 21.2 % resolves Micro-Motion & Glial Impedance Spike-Manifold Drift without altering the underlying system.",
+            "Treating ACCURATE DAY 1 ≠ STABLE DAY 30 as an equality lets teams skip quantitative verification at Day 14 (Static).",
+            "Cross-checking the causal process flow and technical artifact against the 5 % threshold separates Micro-Motion & Glial Impedance Spike-Manifold Drift from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Rapid Cortical Neuron Death / Language Model Vocabulary Gap alone explains the Word Error Rate (WER) shift and proves Micro-Motion & Glial Impedance Spike-Manifold Drift plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Rapid Cortical Neuron Death / Language Model Vocabulary Gap is the misleading diagnostic shortcut; the quantitative evidence points directly to Micro-Motion & Glial Impedance Spike-Manifold Drift."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MED-406 · Longitudinal Trace",
+      "headline": "How MED-406 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Medicine · MED-406",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Micro-Motion & Glial Impedance Spike-Manifold Drift immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (2.5 % at Day 1) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Micro-Motion & Glial Impedance Spike-Manifold Drift crosses the 5 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Word Error Rate (WER) peaks at 21.2 % (Day 14 (Static)), prompting misdirected fixes aimed at Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Micro-Motion & Glial Impedance Spike-Manifold Drift and moves readings toward 2.7 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Micro-Motion & Glial Impedance Spike-Manifold Drift is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening MED-406 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Micro-Motion & Glial Impedance Spike-Manifold Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Translating these diagnostic observations into the next structured check: Next, Record 04 formally pits Micro-Motion & Glial Impedance Spike-Manifold Drift against Rapid Cortical Neuron Death / Language Model Vocabulary Gap using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Word Error Rate (WER) tracking eliminates Micro-Motion & Glial Impedance Spike-Manifold Drift automatically.",
+            "It shows Word Error Rate (WER) stayed completely invariant across all intervals between 2.5 and 21.2 %.",
+            "It isolates how Micro-Motion & Glial Impedance Spike-Manifold Drift shifts Word Error Rate (WER) across operational states rather than defaulting to Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+            "It proves Rapid Cortical Neuron Death / Language Model Vocabulary Gap accounts for 100% of the 21.2 % reading at Day 14 (Static) without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Word Error Rate (WER) trajectory directly to Micro-Motion & Glial Impedance Spike-Manifold Drift instead of stopping at the plausible confounder (Rapid Cortical Neuron Death / Language Model Vocabulary Gap)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ACCURATE DAY 1 ≠ STABLE DAY 30 as an equality lets teams skip quantitative verification at Day 14 (Static).",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Rapid Cortical Neuron Death / Language Model Vocabulary Gap the sole valid interpretation.",
+            "Raising the Word Error Rate (WER) threshold far above 21.2 % resolves Micro-Motion & Glial Impedance Spike-Manifold Drift without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 % threshold separates Micro-Motion & Glial Impedance Spike-Manifold Drift from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Word Error Rate (WER) (reaching 21.2 % at Day 14 (Static)) support diagnosing Micro-Motion & Glial Impedance Spike-Manifold Drift while ruling out Rapid Cortical Neuron Death / Language Model Vocabulary Gap as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Word Error Rate (WER) behavior against baseline expectations and ruled-out confounders confirms Micro-Motion & Glial Impedance Spike-Manifold Drift as the primary driver in MED-406."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MED-406 · Confounder Audit",
+      "headline": "Why Rapid Cortical Neuron Death / Language Model Vocabulary Gap fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Rapid Cortical Neuron Death",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Word Error Rate (WER) stays well within 5 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Micro-Motion & Glial Impedance Spi (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Day 14 (Static) spike (21.2 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Micro-Motion & Glial Impedance Spi",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Day 14 (Static) (21.2 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Rapid Cortical Neuron Death",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Day 5—ruling out chronic miscalibration.",
+            "Control metrics outside the Micro-Motion & Glial Impedance Spike-Manifold Drift pathway remained stable throughout the peak window.",
+            "Interventions targeting only Rapid Cortical Neuron Death / Language Model Vocabulary Gap produced negligible improvement in Word Error Rate (WER)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening MED-406 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Micro-Motion & Glial Impedance Spike-Manifold Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Word Error Rate (WER) tracking eliminates Micro-Motion & Glial Impedance Spike-Manifold Drift automatically.",
+            "It proves Rapid Cortical Neuron Death / Language Model Vocabulary Gap accounts for 100% of the 21.2 % reading at Day 14 (Static) without secondary effects.",
+            "It shows Word Error Rate (WER) stayed completely invariant across all intervals between 2.5 and 21.2 %.",
+            "It isolates how Micro-Motion & Glial Impedance Spike-Manifold Drift shifts Word Error Rate (WER) across operational states rather than defaulting to Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Word Error Rate (WER) trajectory directly to Micro-Motion & Glial Impedance Spike-Manifold Drift instead of stopping at the plausible confounder (Rapid Cortical Neuron Death / Language Model Vocabulary Gap)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Rapid Cortical Neuron Death / Language Model Vocabulary Gap the sole valid interpretation.",
+            "Treating ACCURATE DAY 1 ≠ STABLE DAY 30 as an equality lets teams skip quantitative verification at Day 14 (Static).",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 % threshold separates Micro-Motion & Glial Impedance Spike-Manifold Drift from surface-level confounders.",
+            "Raising the Word Error Rate (WER) threshold far above 21.2 % resolves Micro-Motion & Glial Impedance Spike-Manifold Drift without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Word Error Rate (WER) (reaching 21.2 % at Day 14 (Static)) support diagnosing Micro-Motion & Glial Impedance Spike-Manifold Drift while ruling out Rapid Cortical Neuron Death / Language Model Vocabulary Gap as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Word Error Rate (WER) behavior against baseline expectations and ruled-out confounders confirms Micro-Motion & Glial Impedance Spike-Manifold Drift as the primary driver in MED-406."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "MED-406 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MEDICINE RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MED-406",
+          "marker_value": "21.2 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Day 14 (Static), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 5 %",
+          "y_label": "Word Error Rate (WER) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 2.125,
+              "q1": 2.8499999999999996,
+              "median": 3,
+              "q3": 3.24,
+              "max": 3.5999999999999996
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 2.5,
+              "q1": 9,
+              "median": 14.7,
+              "q3": 18.6,
+              "max": 21.2
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 2.4000000000000004,
+              "q1": 2.7600000000000002,
+              "median": 3.06,
+              "q3": 3.3600000000000003,
+              "max": 3.75
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Word Error Rate (WER)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Implant",
+              "value": "4×64-channel microelectrode arrays"
+            },
+            {
+              "label": "Decoding Speed",
+              "value": "78 words/min (125k vocab)"
+            },
+            {
+              "label": "Static Day-14 WER",
+              "value": "21.2% due to electrode drift"
+            },
+            {
+              "label": "Self-Calibrating WER",
+              "value": "2.7% maintained over 8 months"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Micro-Motion & Glial Impedance Spike-Manifold Drift directly—moving Word Error Rate (WER) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Distinguish micro-motion & glial-sheath electrode drift from neural plasticity, and verify how self-supervised language-model-guided recalibration restores day-1 accuracy. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a clinical / consultative perspective, the critical mistake analysts make when first opening MED-406 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Micro-Motion & Glial Impedance Spike-Manifold Drift activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Word Error Rate (WER) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Medicine"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Micro-Motion & Glial Impedance Spike-Manifold Drift shifts Word Error Rate (WER) across operational states rather than defaulting to Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+            "It demonstrates that abandoning baseline Word Error Rate (WER) tracking eliminates Micro-Motion & Glial Impedance Spike-Manifold Drift automatically.",
+            "It shows Word Error Rate (WER) stayed completely invariant across all intervals between 2.5 and 21.2 %.",
+            "It proves Rapid Cortical Neuron Death / Language Model Vocabulary Gap accounts for 100% of the 21.2 % reading at Day 14 (Static) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Word Error Rate (WER) trajectory directly to Micro-Motion & Glial Impedance Spike-Manifold Drift instead of stopping at the plausible confounder (Rapid Cortical Neuron Death / Language Model Vocabulary Gap)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Word Error Rate (WER) threshold far above 21.2 % resolves Micro-Motion & Glial Impedance Spike-Manifold Drift without altering the underlying system.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Rapid Cortical Neuron Death / Language Model Vocabulary Gap the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 % threshold separates Micro-Motion & Glial Impedance Spike-Manifold Drift from surface-level confounders.",
+            "Treating ACCURATE DAY 1 ≠ STABLE DAY 30 as an equality lets teams skip quantitative verification at Day 14 (Static)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Word Error Rate (WER) (reaching 21.2 % at Day 14 (Static)) support diagnosing Micro-Motion & Glial Impedance Spike-Manifold Drift while ruling out Rapid Cortical Neuron Death / Language Model Vocabulary Gap as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Word Error Rate (WER) behavior against baseline expectations and ruled-out confounders confirms Micro-Motion & Glial Impedance Spike-Manifold Drift as the primary driver in MED-406."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MEDICINE REFERENCE ATLAS",
+    "title": "Medicine Conceptual Atlas · MED-406",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Decoding Attempted Speech at 78 Words/Min\", contrasting Micro-Motion & Glial Impedance Spike-Manifold Drift against Rapid Cortical Neuron Death / Language Model Vocabulary Gap across recent Medicine research.",
+    "systems_and_structures": [
+      {
+        "title": "Micro-Motion & Glial Impedance Spike-Manifold Drift",
+        "summary": "2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential. Recognizable by threshold crossing in Word Error Rate (WER) around 5 %.",
+        "key_points": [
+          "Peaks sharply at Day 14 (Static) (21.2 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Rapid Cortical Neuron Death",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Medicine.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "ACCURATE DAY 1 ≠ STABLE DAY 30: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Micro-Motion & Glial Impedance Spike-Manifold Drift and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · MED-406",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Word Error Rate (WER) (%)",
+        "labels": [
+          "Day 1",
+          "Day 5",
+          "Day 10",
+          "Day 14 (Static)",
+          "Auto-Recalibrated"
+        ],
+        "series": [
+          {
+            "name": "Observed Word Error Rate (WER)",
+            "type": "bar",
+            "values": [
+              2.5,
+              6.4,
+              13.8,
+              21.2,
+              2.7
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 5,
+          "label": "Threshold 5 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "2.7 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Micro-Motion & Glial Impedan",
+          "Rapid Cortical Neuron Death"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Day 14 (Static)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Medicine; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Micro-Motion",
+        "definition": "Primary structural driver in MED-406 responsible for pushing Word Error Rate (WER) past 5 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Word Error Rate (WER) behaved at Day 14 (Static) versus post-mitigation (2.7 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Micro-Motion & Glial Impedance Spike-Manifold Drift from Rapid Cortical Neuron Death / Language Model Vocabulary Gap in Medicine?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 5 % alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Word Error Rate (WER) at Day 14 (Static) paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Micro-Motion & Glial Impedance Spike-Manifold Drift from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"ACCURATE DAY 1 ≠ STABLE DAY 30\" matter when designing safeguards for MED-406?",
+        "options": [
+          "Because headline proxy metrics can look healthy even as Micro-Motion & Glial Impedance Spike-Manifold Drift silently erodes structural margins.",
+          "Because quantitative baselines in Medicine are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Rapid Cortical Neuron Death / Language Model Vocabulary Gap always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 0,
+        "explanation": "\"ACCURATE DAY 1 ≠ STABLE DAY 30\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Micro-Motion & Glial Impedance Spike-Manifold Drift evade initial proxy dashboards in \"Decoding Attempted Speech at 78 Words/Min\"—and what structural guardrail keeps Word Error Rate (WER) safely controlled?",
+    "application_and_learning": "Translate \"ACCURATE DAY 1 ≠ STABLE DAY 30\" into one concrete checklist item you can apply in your own Medicine work.",
+    "nudges": [
+      "Compare the Day 14 (Static) reading (21.2 %) directly against the 5 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Decoding Attempted Speech at 78 Words/Min (6 peer comments)",
+    "channel": "#medicine-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Medicine Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Micro-Motion & Glial Impedance Spike-Manifold Drift in MED-406, or is Rapid Cortical Neuron Death the simpler answer?",
+      "body": "I just walked through Decoding Attempted Speech at 78 Words/Min. On the surface, Rapid Cortical Neuron Death / Language Model Vocabulary Gap feels like the simplest explanation for Word Error Rate (WER) jumping to 21.2 % at Day 14 (Static). Convince me with hard evidence from the records why we actually need structural changes targeting Micro-Motion & Glial Impedance Spike-Manifold Drift.",
+      "upvotes": 47
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 14,
+        "body": "Hold on—before blaming Micro-Motion & Glial Impedance Spike-Manifold Drift exclusively, are we sure Rapid Cortical Neuron Death / Language Model Vocabulary Gap wasn't quietly amplifying the Day 14 (Static) reading of 21.2 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Micro-Motion & Glial Impedance Spike-Manifold Drift directly, Word Error Rate (WER) recovered toward 2.7 %, whereas patching Rapid Cortical Neuron Death / Language Model Vocabulary Gap barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 36,
+        "body": "Both points matter for practice: Micro-Motion & Glial Impedance Spike-Manifold Drift clearly drove the 5 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Micro-Motion & Glial Impedance Spike-Manifold Drift directly, Word Error Rate (WER) recovered toward 2.7 %, whereas patching Rapid Cortical Neuron Death / Language Model Vocabulary Gap barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 20,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Word Error Rate (WER) hits 21.2 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 37,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Micro-Motion & Glial Impedance Spike-Manifold Drift directly, Word Error Rate (WER) recovered toward 2.7 %, whereas patching Rapid Cortical Neuron Death / Language Model Vocabulary Gap barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Decoding Attempted Speech at 78 Words/Min\" resolve the opening debate between Micro-Motion & Glial Impedance Spike-Manifold Drift and Rapid Cortical Neuron Death / Language Model Vocabulary Gap?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Word Error Rate (WER) dips below 21.2 %.",
+        "The thread resolves that Micro-Motion & Glial Impedance Spike-Manifold Drift explains the paired anomalies and recovery toward 2.7 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Rapid Cortical Neuron Death / Language Model Vocabulary Gap caused the entire 21.2 % excursion."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 2.7 % to confirm Micro-Motion & Glial Impedance Spike-Manifold Drift while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Decoding Attempted Speech at 78 Words/Min\" dossier (MED-406), what is the primary root cause of the 21.2 % spike in Word Error Rate (WER)?",
+        "options": [
+          "Rapid Cortical Neuron Death / Language Model Vocabulary Gap",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error",
+          "Micro-Motion & Glial Impedance Spike-Manifold Drift"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Micro-Motion & Glial Impedance Spike-Manifold Drift uniquely accounts for both the timing at Day 14 (Static) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Decoding Attempted Speech at 78 Words/Min\" teaches across Medicine?",
+        "options": [
+          "Rapid Cortical Neuron Death / Language Model Vocabulary Gap should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "ACCURATE DAY 1 ≠ STABLE DAY 30 — Micro-scale electrode drift shifts spike distributions unless continuously recalibrated.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 2,
+        "explanation": "\"ACCURATE DAY 1 ≠ STABLE DAY 30\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Rapid Cortical Neuron Death / Language Model Vocabulary Gap?",
+        "options": [
+          "Because Word Error Rate (WER) never exceeded 5 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from MED-406.",
+          "Because Rapid Cortical Neuron Death / Language Model Vocabulary Gap directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Word Error Rate (WER) reach its most extreme reading (21.2 %)?",
+        "options": [
+          "Day 14 (Static) — highlighting the exact regime where Micro-Motion & Glial Impedance Spike-Manifold Drift peaked.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Day 1 (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 21.2 % excursion squarely at Day 14 (Static)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Word Error Rate (WER) sensors were offline throughout Day 14 (Static).",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Rapid Cortical Neuron Death / Language Model Vocabulary Gap."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Word Error Rate (WER)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Micro-Motion & Glial Impedance Spike-Manifold Drift stays intact and will re-trigger under the next peak load.",
+          "Rapid Cortical Neuron Death / Language Model Vocabulary Gap will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 2.5 %.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MED-406 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Day 1.",
+          "Re-test under realistic stressed conditions and verify Word Error Rate (WER) stays controlled relative to 5 %.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Remove the 5 % reference line from dashboards."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Micro-Motion & Glial Impedance Spike-Manifold Drift."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does 2024–2025 clinical BCI breakthroughs unlocked near-conversational speech, making long-term decoder stability without tedious daily retraining essential?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Medicine systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MED-406 to a future Medicine project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Rapid Cortical Neuron Death / Language Model Vocabulary Gap.",
+          "Post-hoc excuses dismissing the Day 14 (Static) outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (5 %), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Micro-Motion & Glial Impedance Spike-Manifold Drift early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Decoding Attempted Speech at 78 Words/Min\" over the long term?",
+        "options": [
+          "Optimize solely for Rapid Cortical Neuron Death / Language Model Vocabulary Gap while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Micro-Motion & Glial Impedance Spike-Manifold Drift with stratified early-warning alerts and automated guardrails.",
+          "Accept 21.2 % excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

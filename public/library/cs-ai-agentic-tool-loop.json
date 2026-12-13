@@ -1,0 +1,1260 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FORENSIC DOSSIER",
+    "domain": "AI",
+    "subject_type": "Agents",
+    "rotation_label": "AI · Normal",
+    "case_code": {
+      "title": "Agent Tool-Loop Circuit Breaker",
+      "filename": "src/agent/circuit_breaker.ts",
+      "language": "typescript",
+      "code": "export function guardToolCall(history: string[], signature: string, maxRepeats = 3): void {\n  const recentSame = history.slice(-6).filter((s) => s === signature).length;\n  if (recentSame >= maxRepeats) {\n    throw new Error('CIRCUIT_OPEN: Repeated identical tool call detected — escalate to human.');\n  }\n}",
+      "caption": "Detecting identical tool+argument signatures halts runaway loops by step 3 instead of step 420."
+    },
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · [object Object] · INVESTIGATIVE",
+    "title": "The Runaway MCP Agent",
+    "subtitle": "Tracing an autonomous coding agent that burned 420 tool calls and $190 in 11 minutes",
+    "vignette": "A newly deployed autonomous DevOps agent entered an infinite retry loop against a staging database tool, spawning duplicate pull requests and exhausting API rate limits.",
+    "objective": "Reconstruct the tool-error feedback loop, distinguish ambiguous tool schemas from model planning flaws, and implement idempotent circuit breakers.",
+    "why_this_matters": "Autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards.",
+    "tags": [
+      "AI",
+      "Agents",
+      "MCP",
+      "Reliability",
+      "Normal"
+    ],
+    "plate_title": "TOOL ACCESS ≠ SAFE AUTONOMY",
+    "plate_subtitle": "Opaque error strings trap agentic loops without circuit breakers",
+    "plate_caption": "Five-slide conceptual briefing for The Runaway MCP Agent (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "[object Object] · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Agent Framework",
+        "value": "Multi-step MCP tool runner"
+      },
+      {
+        "label": "Total Tool Invocations",
+        "value": "420 calls in 11 minutes"
+      },
+      {
+        "label": "Duplicate PRs Opened",
+        "value": "19 identical branches"
+      },
+      {
+        "label": "Root Trigger",
+        "value": "HTTP 200 wrapper hiding soft error"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "TOOL ACCESS ≠ SAFE AUTONOMY",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "TOOL ACCESS ≠ SAFE AUTONOMY",
+        "subtitle": "Opaque error strings trap agentic loops without circuit breakers",
+        "body": "A newly deployed autonomous DevOps agent entered an infinite retry loop against a staging database tool, spawning duplicate pull requests and exhausting API rate limits. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Unbounded Retry Amplification & Non-Idempotent Tool Schemas directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Temperature Too High\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Temperature Too High / Context Window Overflow. Yet paired evidence across Min 1, Min 3, Min 5, Min 8, Min 11 shows why that shortcut fails to explain the sharp shift at Min 11.",
+        "takeaway": "Falsify Temperature Too High with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Unbounded Retry Amplification & Non-Idempotent Tool Schemas",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards. Once Tool Calls per Task crosses 25 calls, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 25 calls boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 420 calls peak at Min 11 against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Reconstruct the tool-error feedback loop, distinguish ambiguous tool schemas from model planning flaws, and implement idempotent circuit breakers. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Unbounded Retry Amplification & Non-Idempotent Tool Schemas structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Temperature Too High / Context Window Overflow produce a flawed diagnosis in \"The Runaway MCP Agent\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It ignores that Tool Calls per Task was never measured across Min 1–Min 3–Min 5–Min 8–Min 11.",
+        "It mistakes surface correlation (Temperature Too High / Context Window Overflow) for the structural driver (Unbounded Retry Amplification & Non-Idempotent Tool Schemas) that actually governs Tool Calls per Task.",
+        "It assumes 25 calls thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Temperature Too High / Context Window Overflow overlooks Unbounded Retry Amplification & Non-Idempotent Tool Schemas, which governs both the Min 11 spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Tool Calls per Task",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "[object Object] · Verified Telemetry",
+      "headline": "Tool Calls per Task diverged sharply at Min 11, crossing the 25 calls reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "[object Object] · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🤖",
+              "label": "PEAK READING",
+              "value": "420 calls",
+              "delta": "at Min 11",
+              "tone": "warning",
+              "detail": "Primary Tool Calls per Task excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "25 calls",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "8 calls",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "420 calls",
+              "delta": "Min 11",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened [object Object] after Tool Calls per Task broke away from baseline expectations. A newly deployed autonomous DevOps agent entered an infinite retry loop against a staging database tool, spawning duplicate pull requests and exhausting API rate limits.",
+            "Across the five tracked regimes (Min 1, Min 3, Min 5, Min 8, Min 11), Tool Calls per Task moved from 12 calls to a peak of 420 calls at Min 11. Comparing this trajectory against the steady baseline (8 calls) immediately flags Unbounded Retry Amplification & Non-Idempotent Tool Schemas as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening [object Object] is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Unbounded Retry Amplification & Non-Idempotent Tool Schemas activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "TOOL CALLS PER TASK ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (calls)",
+          "y_label": "Tool Calls per Task (calls)",
+          "labels": [
+            "Min 1",
+            "Min 3",
+            "Min 5",
+            "Min 8",
+            "Min 11"
+          ],
+          "series": [
+            {
+              "name": "Observed Tool Calls per Task",
+              "type": "line",
+              "values": [
+                12,
+                48,
+                126,
+                274,
+                420
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                8,
+                11,
+                12,
+                12,
+                12
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 25,
+            "label": "Threshold 25 calls"
+          },
+          "caption": "Observe the divergence around Min 11 relative to the 25 calls threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED TOOL CALLS PER TASK LOG",
+          "subtitle": "Measured in calls",
+          "columns": [
+            "Regime / Interval",
+            "Observed (calls)",
+            "Baseline (calls)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Min 1",
+                "12",
+                "8",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Min 3",
+                "48",
+                "11",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Min 5",
+                "126",
+                "12",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Min 8",
+                "274",
+                "12",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Min 11",
+                "420",
+                "12",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 25 calls for [object Object]."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Temperature Too High / Context Window Overflow from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Tool Calls per Task\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Unbounded Retry Amplification & Non-Idempotent Tool Schemas shifts Tool Calls per Task across operational states rather than defaulting to Temperature Too High / Context Window Overflow.",
+            "It demonstrates that abandoning baseline Tool Calls per Task tracking eliminates Unbounded Retry Amplification & Non-Idempotent Tool Schemas automatically.",
+            "It proves Temperature Too High / Context Window Overflow accounts for 100% of the 420 calls reading at Min 11 without secondary effects.",
+            "It shows Tool Calls per Task stayed completely invariant across all intervals between 12 and 420 calls."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Tool Calls per Task trajectory directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas instead of stopping at the plausible confounder (Temperature Too High / Context Window Overflow)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 25 calls benchmark and evidence in \"Primary Signal Profile: Tool Calls per Task\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Tool Calls per Task makes Temperature Too High / Context Window Overflow the sole valid interpretation.",
+            "Raising the Tool Calls per Task threshold far above 420 calls resolves Unbounded Retry Amplification & Non-Idempotent Tool Schemas without altering the underlying system.",
+            "Treating TOOL ACCESS ≠ SAFE AUTONOMY as an equality lets teams skip quantitative verification at Min 11.",
+            "Cross-checking the primary signal chart and table against the 25 calls threshold separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 25 calls benchmark with discriminating signals distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Tool Calls per Task, paired measurements of Tool Calls per Task (reaching 420 calls at Min 11) support diagnosing Unbounded Retry Amplification & Non-Idempotent Tool Schemas while ruling out Temperature Too High / Context Window Overflow as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Tool Calls per Task behavior against baseline expectations and ruled-out confounders confirms Unbounded Retry Amplification & Non-Idempotent Tool Schemas as the primary driver in [object Object]."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Unbounded Retry Amplification & Non-Idempote",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "[object Object] · Technical Artifact",
+      "headline": "Tracing where Unbounded Retry Amplification & Non-Idempotent Tool Schemas concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Multi-step MCP tool runner.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Min 11.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Unbounded Retry Amplification & Non-Idempotent Tool Schemas triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Tool Calls per Task registers 420 calls.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Unbounded Retry Amplification & Non-Idempotent Tool Schemas engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening [object Object] is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Unbounded Retry Amplification & Non-Idempotent Tool Schemas activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Agent Tool-Loop Circuit Breaker",
+          "filename": "src/agent/circuit_breaker.ts",
+          "language": "typescript",
+          "code": "export function guardToolCall(history: string[], signature: string, maxRepeats = 3): void {\n  const recentSame = history.slice(-6).filter((s) => s === signature).length;\n  if (recentSame >= maxRepeats) {\n    throw new Error('CIRCUIT_OPEN: Repeated identical tool call detected — escalate to human.');\n  }\n}",
+          "caption": "Detecting identical tool+argument signatures halts runaway loops by step 3 instead of step 420."
+        },
+        {
+          "type": "quote",
+          "speaker_label": "PLATFORM ARCHITECT",
+          "quote": "The staging tool returned HTTP 200 OK with \"try again\" inside JSON text—so the agent politely retried 420 times."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards.",
+          "establishes": "Pinpoints Unbounded Retry Amplification & Non-Idempotent Tool Schemas as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow?",
+          "concepts": [
+            "AI",
+            "Agents",
+            "MCP",
+            "Reliability"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Tool Calls per Task tracking eliminates Unbounded Retry Amplification & Non-Idempotent Tool Schemas automatically.",
+            "It isolates how Unbounded Retry Amplification & Non-Idempotent Tool Schemas shifts Tool Calls per Task across operational states rather than defaulting to Temperature Too High / Context Window Overflow.",
+            "It shows Tool Calls per Task stayed completely invariant across all intervals between 12 and 420 calls.",
+            "It proves Temperature Too High / Context Window Overflow accounts for 100% of the 420 calls reading at Min 11 without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Tool Calls per Task trajectory directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas instead of stopping at the plausible confounder (Temperature Too High / Context Window Overflow)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 25 calls benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOOL ACCESS ≠ SAFE AUTONOMY as an equality lets teams skip quantitative verification at Min 11.",
+            "Cross-checking the causal process flow and technical artifact against the 25 calls threshold separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Temperature Too High / Context Window Overflow the sole valid interpretation.",
+            "Raising the Tool Calls per Task threshold far above 420 calls resolves Unbounded Retry Amplification & Non-Idempotent Tool Schemas without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 25 calls benchmark with discriminating signals distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Tool Calls per Task (reaching 420 calls at Min 11) support diagnosing Unbounded Retry Amplification & Non-Idempotent Tool Schemas while ruling out Temperature Too High / Context Window Overflow as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Tool Calls per Task behavior against baseline expectations and ruled-out confounders confirms Unbounded Retry Amplification & Non-Idempotent Tool Schemas as the primary driver in [object Object]."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "[object Object] · Longitudinal Trace",
+      "headline": "How [object Object] unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "AI · [object Object]",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Unbounded Retry Amplification & Non-Idempotent Tool Schemas immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (12 calls at Min 1) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Unbounded Retry Amplification & Non-Idempotent Tool Schemas crosses the 25 calls tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Tool Calls per Task peaks at 420 calls (Min 11), prompting misdirected fixes aimed at Temperature Too High / Context Window Overflow.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Unbounded Retry Amplification & Non-Idempotent Tool Schemas and moves readings toward 420 calls.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Unbounded Retry Amplification & Non-Idempotent Tool Schemas is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Temperature Too High / Context Window Overflow.",
+            "From a investigative perspective, the critical mistake analysts make when first opening [object Object] is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Unbounded Retry Amplification & Non-Idempotent Tool Schemas activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Unbounded Retry Amplification & Non-Idempotent Tool Schemas against Temperature Too High / Context Window Overflow using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Tool Calls per Task stayed completely invariant across all intervals between 12 and 420 calls.",
+            "It proves Temperature Too High / Context Window Overflow accounts for 100% of the 420 calls reading at Min 11 without secondary effects.",
+            "It demonstrates that abandoning baseline Tool Calls per Task tracking eliminates Unbounded Retry Amplification & Non-Idempotent Tool Schemas automatically.",
+            "It isolates how Unbounded Retry Amplification & Non-Idempotent Tool Schemas shifts Tool Calls per Task across operational states rather than defaulting to Temperature Too High / Context Window Overflow."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Tool Calls per Task trajectory directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas instead of stopping at the plausible confounder (Temperature Too High / Context Window Overflow)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 25 calls benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TOOL ACCESS ≠ SAFE AUTONOMY as an equality lets teams skip quantitative verification at Min 11.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 25 calls threshold separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from surface-level confounders.",
+            "Raising the Tool Calls per Task threshold far above 420 calls resolves Unbounded Retry Amplification & Non-Idempotent Tool Schemas without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Temperature Too High / Context Window Overflow the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 25 calls benchmark with discriminating signals distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Temperature Too High / Context Window Overflow alone explains the Tool Calls per Task shift and proves Unbounded Retry Amplification & Non-Idempotent Tool Schemas plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Temperature Too High / Context Window Overflow is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "[object Object] · Confounder Audit",
+      "headline": "Why Temperature Too High / Context Window Overflow fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Temperature Too High",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Tool Calls per Task stays well within 25 calls",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Unbounded Retry Amplification & No (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Min 11 spike (420 calls)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Unbounded Retry Amplification & No",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Min 11 (420 calls)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Temperature Too High",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Min 3—ruling out chronic miscalibration.",
+            "Control metrics outside the Unbounded Retry Amplification & Non-Idempotent Tool Schemas pathway remained stable throughout the peak window.",
+            "Interventions targeting only Temperature Too High / Context Window Overflow produced negligible improvement in Tool Calls per Task."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening [object Object] is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Unbounded Retry Amplification & Non-Idempotent Tool Schemas activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Tool Calls per Task stayed completely invariant across all intervals between 12 and 420 calls.",
+            "It demonstrates that abandoning baseline Tool Calls per Task tracking eliminates Unbounded Retry Amplification & Non-Idempotent Tool Schemas automatically.",
+            "It isolates how Unbounded Retry Amplification & Non-Idempotent Tool Schemas shifts Tool Calls per Task across operational states rather than defaulting to Temperature Too High / Context Window Overflow.",
+            "It proves Temperature Too High / Context Window Overflow accounts for 100% of the 420 calls reading at Min 11 without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Tool Calls per Task trajectory directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas instead of stopping at the plausible confounder (Temperature Too High / Context Window Overflow)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 25 calls benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Temperature Too High / Context Window Overflow the sole valid interpretation.",
+            "Treating TOOL ACCESS ≠ SAFE AUTONOMY as an equality lets teams skip quantitative verification at Min 11.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 25 calls threshold separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from surface-level confounders.",
+            "Raising the Tool Calls per Task threshold far above 420 calls resolves Unbounded Retry Amplification & Non-Idempotent Tool Schemas without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 25 calls benchmark with discriminating signals distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Temperature Too High / Context Window Overflow alone explains the Tool Calls per Task shift and proves Unbounded Retry Amplification & Non-Idempotent Tool Schemas plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Temperature Too High / Context Window Overflow is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "[object Object] · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 25 calls",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak [object Object]",
+          "marker_value": "420 calls",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Min 11, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 25 calls",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Min 1",
+            "Min 3",
+            "Min 5",
+            "Min 8"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              11,
+              13,
+              130,
+              164
+            ],
+            [
+              13,
+              151,
+              238,
+              276
+            ],
+            [
+              121,
+              225,
+              344,
+              382
+            ],
+            [
+              156,
+              294,
+              395,
+              420
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Tool Calls per Task."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Agent Framework",
+              "value": "Multi-step MCP tool runner"
+            },
+            {
+              "label": "Total Tool Invocations",
+              "value": "420 calls in 11 minutes"
+            },
+            {
+              "label": "Duplicate PRs Opened",
+              "value": "19 identical branches"
+            },
+            {
+              "label": "Root Trigger",
+              "value": "HTTP 200 wrapper hiding soft error"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Unbounded Retry Amplification & Non-Idempotent Tool Schemas directly—moving Tool Calls per Task reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Reconstruct the tool-error feedback loop, distinguish ambiguous tool schemas from model planning flaws, and implement idempotent circuit breakers. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening [object Object] is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Unbounded Retry Amplification & Non-Idempotent Tool Schemas activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Tool Calls per Task back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Unbounded Retry Amplification & Non-Idempotent Tool Schemas shifts Tool Calls per Task across operational states rather than defaulting to Temperature Too High / Context Window Overflow.",
+            "It proves Temperature Too High / Context Window Overflow accounts for 100% of the 420 calls reading at Min 11 without secondary effects.",
+            "It demonstrates that abandoning baseline Tool Calls per Task tracking eliminates Unbounded Retry Amplification & Non-Idempotent Tool Schemas automatically.",
+            "It shows Tool Calls per Task stayed completely invariant across all intervals between 12 and 420 calls."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Tool Calls per Task trajectory directly to Unbounded Retry Amplification & Non-Idempotent Tool Schemas instead of stopping at the plausible confounder (Temperature Too High / Context Window Overflow)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 25 calls benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Temperature Too High / Context Window Overflow the sole valid interpretation.",
+            "Raising the Tool Calls per Task threshold far above 420 calls resolves Unbounded Retry Amplification & Non-Idempotent Tool Schemas without altering the underlying system.",
+            "Treating TOOL ACCESS ≠ SAFE AUTONOMY as an equality lets teams skip quantitative verification at Min 11.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 25 calls threshold separates Unbounded Retry Amplification & Non-Idempotent Tool Schemas from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 25 calls benchmark with discriminating signals distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Tool Calls per Task (reaching 420 calls at Min 11) support diagnosing Unbounded Retry Amplification & Non-Idempotent Tool Schemas while ruling out Temperature Too High / Context Window Overflow as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Tool Calls per Task behavior against baseline expectations and ruled-out confounders confirms Unbounded Retry Amplification & Non-Idempotent Tool Schemas as the primary driver in [object Object]."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · [object Object]",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Runaway MCP Agent\", contrasting Unbounded Retry Amplification & Non-Idempotent Tool Schemas against Temperature Too High / Context Window Overflow across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Unbounded Retry Amplification & Non-Idempotent Tool Schemas",
+        "summary": "Autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards. Recognizable by threshold crossing in Tool Calls per Task around 25 calls.",
+        "key_points": [
+          "Peaks sharply at Min 11 (420 calls) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Temperature Too High",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "TOOL ACCESS ≠ SAFE AUTONOMY: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Unbounded Retry Amplification & Non-Idempotent Tool Schemas and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · [object Object]",
+        "subtitle": "Comparative reference profile (calls)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "420 calls",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Unbounded Retry Amplificatio",
+          "Temperature Too High"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Min 11",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Unbounded Retry Amplification",
+        "definition": "Primary structural driver in [object Object] responsible for pushing Tool Calls per Task past 25 calls."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Tool Calls per Task behaved at Min 11 versus post-mitigation (420 calls) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Unbounded Retry Amplification & Non-Idempotent Tool Schemas from Temperature Too High / Context Window Overflow in AI?",
+        "options": [
+          "Raising the 25 calls alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Tool Calls per Task at Min 11 paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Unbounded Retry Amplification & Non-Idempotent Tool Schemas from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"TOOL ACCESS ≠ SAFE AUTONOMY\" matter when designing safeguards for [object Object]?",
+        "options": [
+          "Because headline proxy metrics can look healthy even as Unbounded Retry Amplification & Non-Idempotent Tool Schemas silently erodes structural margins.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because Temperature Too High / Context Window Overflow always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 0,
+        "explanation": "\"TOOL ACCESS ≠ SAFE AUTONOMY\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Unbounded Retry Amplification & Non-Idempotent Tool Schemas evade initial proxy dashboards in \"The Runaway MCP Agent\"—and what structural guardrail keeps Tool Calls per Task safely controlled?",
+    "application_and_learning": "Translate \"TOOL ACCESS ≠ SAFE AUTONOMY\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Min 11 reading (420 calls) directly against the 25 calls threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Temperature Too High / Context Window Overflow.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Runaway MCP Agent (6 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Unbounded Retry Amplification & Non-Idempotent Tool Schemas in [object Object], or is Temperature Too High the simpler answer?",
+      "body": "I just walked through The Runaway MCP Agent. On the surface, Temperature Too High / Context Window Overflow feels like the simplest explanation for Tool Calls per Task jumping to 420 calls at Min 11. Convince me with hard evidence from the records why we actually need structural changes targeting Unbounded Retry Amplification & Non-Idempotent Tool Schemas.",
+      "upvotes": 39
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 49,
+        "body": "Hold on—before blaming Unbounded Retry Amplification & Non-Idempotent Tool Schemas exclusively, are we sure Temperature Too High / Context Window Overflow wasn't quietly amplifying the Min 11 reading of 420 calls?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Retry Amplification & Non-Idempotent Tool Schemas directly, Tool Calls per Task recovered toward 420 calls, whereas patching Temperature Too High / Context Window Overflow barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 33,
+        "body": "Both points matter for practice: Unbounded Retry Amplification & Non-Idempotent Tool Schemas clearly drove the 25 calls breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 40,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Retry Amplification & Non-Idempotent Tool Schemas directly, Tool Calls per Task recovered toward 420 calls, whereas patching Temperature Too High / Context Window Overflow barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 17,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Tool Calls per Task hits 420 calls?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Retry Amplification & Non-Idempotent Tool Schemas directly, Tool Calls per Task recovered toward 420 calls, whereas patching Temperature Too High / Context Window Overflow barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Runaway MCP Agent\" resolve the opening debate between Unbounded Retry Amplification & Non-Idempotent Tool Schemas and Temperature Too High / Context Window Overflow?",
+      "options": [
+        "The thread resolves that Unbounded Retry Amplification & Non-Idempotent Tool Schemas explains the paired anomalies and recovery toward 420 calls, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Tool Calls per Task dips below 420 calls.",
+        "Participants unanimously agreed that Temperature Too High / Context Window Overflow caused the entire 420 calls excursion."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 420 calls to confirm Unbounded Retry Amplification & Non-Idempotent Tool Schemas while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Runaway MCP Agent\" dossier ([object Object]), what is the primary root cause of the 420 calls spike in Tool Calls per Task?",
+        "options": [
+          "Unbounded Retry Amplification & Non-Idempotent Tool Schemas",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Temperature Too High / Context Window Overflow"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Unbounded Retry Amplification & Non-Idempotent Tool Schemas uniquely accounts for both the timing at Min 11 and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Runaway MCP Agent\" teaches across AI?",
+        "options": [
+          "TOOL ACCESS ≠ SAFE AUTONOMY — Opaque error strings trap agentic loops without circuit breakers.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Temperature Too High / Context Window Overflow should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"TOOL ACCESS ≠ SAFE AUTONOMY\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Temperature Too High / Context Window Overflow?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Tool Calls per Task never exceeded 25 calls during the incident.",
+          "Because Temperature Too High / Context Window Overflow directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from [object Object]."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Tool Calls per Task reach its most extreme reading (420 calls)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Min 11 — highlighting the exact regime where Unbounded Retry Amplification & Non-Idempotent Tool Schemas peaked.",
+          "Min 1 (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 420 calls excursion squarely at Min 11."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Tool Calls per Task sensors were offline throughout Min 11.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Temperature Too High / Context Window Overflow.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Tool Calls per Task) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Temperature Too High / Context Window Overflow will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 12 calls.",
+          "The underlying coupling driving Unbounded Retry Amplification & Non-Idempotent Tool Schemas stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for [object Object] genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Min 1.",
+          "Re-test under realistic stressed conditions and verify Tool Calls per Task stays controlled relative to 25 calls.",
+          "Remove the 25 calls reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Unbounded Retry Amplification & Non-Idempotent Tool Schemas."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does autonomous agents turn soft error messages into runaway financial and operational loops unless bounded by strict tool budgets and state guards?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because AI systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from [object Object] to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Min 11 outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Temperature Too High / Context Window Overflow.",
+          "Baseline clipboard constraints, operating thresholds (25 calls), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Unbounded Retry Amplification & Non-Idempotent Tool Schemas early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Runaway MCP Agent\" over the long term?",
+        "options": [
+          "Optimize solely for Temperature Too High / Context Window Overflow while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Unbounded Retry Amplification & Non-Idempotent Tool Schemas with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 420 calls excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

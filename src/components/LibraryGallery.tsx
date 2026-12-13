@@ -128,16 +128,18 @@ export function LibraryGallery() {
 
       <section className="home-hero">
         <span className="serif-italic home-kicker">
-          📚 Curated gallery · 60 ready-to-launch JSON demos
+          📚 Curated gallery · {LIBRARY_CATALOG.length} ready-to-launch JSON demos
         </span>
         <h1 className="serif-title home-headline">
           Explore the archive
           <em>click to load &amp; validate.</em>
         </h1>
         <p className="home-lead">
-          Browse 60 pre-built, schema-verified JSON demos across Case Studies, Slide Studio decks
-          (including A0/A1 Japanese, Mandarin &amp; French), Career Path roadmaps, Social Media
-          feeds, and CueDeck video storyboards. Click any card to jump straight to its studio with
+          Browse {LIBRARY_CATALOG.length} pre-built, schema-verified JSON demos—including{' '}
+          <strong>{studioCounts['case-study'] || 0} Case Studies</strong> (Brief, Normal, Long &amp;
+          Very Long across 15 disciplines), Slide Studio decks (including A0/A1 Japanese, Mandarin
+          &amp; French), Career Path roadmaps, Social Media feeds, and CueDeck video storyboards.
+          Click any card to jump straight to its studio with
           the dictionary already loaded and validated—ready to enter with one click.
         </p>
         <div className="home-links">
@@ -179,7 +181,7 @@ export function LibraryGallery() {
             <input
               type="search"
               className="lib-search-input"
-              placeholder="Search 60 demos… (e.g., Japanese A0, Chinese, French, Cybersecurity, Bayes, Transformers, Music)"
+              placeholder={`Search ${LIBRARY_CATALOG.length} demos… (e.g., Test-Time Compute, CRISPR, Geothermal, Japanese A0, EU AI Act, Bank Run)`}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -266,7 +268,7 @@ export function LibraryGallery() {
             Try clearing your search keyword or switching back to All Studios / All Topics.
           </p>
           <button type="button" className="btn btn-primary btn-sm" onClick={handleResetFilters}>
-            Show All 60 Demos
+            Show All {LIBRARY_CATALOG.length} Demos
           </button>
         </div>
       ) : (
@@ -358,7 +360,9 @@ export function LibraryGallery() {
       )}
 
       <footer className="home-footer">
-        <span className="micro-label">CASE ARCHIVE · DEMO LIBRARY · 60 PRE-VALIDATED JSON DEMOS</span>
+        <span className="micro-label">
+          CASE ARCHIVE · DEMO LIBRARY · {LIBRARY_CATALOG.length} PRE-VALIDATED JSON DEMOS
+        </span>
         <span className="micro-label">ZERO SERVER PERSISTENCE · INSTANT LOCAL VALIDATION</span>
       </footer>
     </main>

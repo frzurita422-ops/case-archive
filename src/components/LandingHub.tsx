@@ -8,7 +8,13 @@ import type { ThemeId } from '@/types/case';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { isValidThemeId, THEMES } from '@/lib/themeManager';
-import { findLibraryItemBySlug, getLibraryStudioMeta } from '@/lib/libraryCatalog';
+import {
+  findLibraryItemBySlug,
+  getLibraryStudioMeta,
+  LIBRARY_CATALOG,
+} from '@/lib/libraryCatalog';
+
+const TOTAL_LIBRARY_DEMOS = LIBRARY_CATALOG.length;
 
 interface StudioPortalCard {
   number: string;
@@ -86,13 +92,13 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
   {
     number: 'STUDIO 06',
     title: 'Demo Library',
-    tag: '60 READY DEMOS',
+    tag: `${TOTAL_LIBRARY_DEMOS} READY DEMOS`,
     emoji: '📚',
     href: '/library',
     accentHex: '#3f6212',
     description:
-      'Skip setup and explore 60 schema-verified JSON demos spanning STEM, cybersecurity, AI, history, and A0–B2 Japanese, Mandarin & French—click any card to auto-load and validate in its studio.',
-    features: ['60 Validated JSONs', '5 Studio Formats', '1-Click Load'],
+      `Skip setup and explore ${TOTAL_LIBRARY_DEMOS} schema-verified JSON demos (including 100 Case Studies) spanning AI, cybersecurity, engineering, medicine, climate, space, law, economics, and A0–B2 languages.`,
+    features: [`${TOTAL_LIBRARY_DEMOS} Validated JSONs`, '100 Case Studies', '1-Click Load'],
     cta: 'Browse Demo Library →',
   },
 ];
@@ -170,7 +176,7 @@ export function LandingHub() {
         </p>
         <div className="landing-hero-pills">
           <span className="landing-meta-pill">6 Modular Studios</span>
-          <span className="landing-meta-pill">60 Built-In Library Demos</span>
+          <span className="landing-meta-pill">{TOTAL_LIBRARY_DEMOS} Built-In Library Demos</span>
           <span className="landing-meta-pill">5 Synced Editorial Themes</span>
           <span className="landing-meta-pill">100% Local &amp; Stateless</span>
         </div>
@@ -246,7 +252,7 @@ export function LandingHub() {
             <span className="micro-label">STEP 02 · HYDRATE</span>
             <h3>Paste or drop the JSON</h3>
             <p>
-              Paste the AI&apos;s JSON output—or pick one of the 60 pre-validated demos from the
+              Paste the AI&apos;s JSON output—or pick one of the {TOTAL_LIBRARY_DEMOS} pre-validated demos from the
               Library—to validate and stage your workspace instantly.
             </p>
           </div>

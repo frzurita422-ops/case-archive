@@ -1,0 +1,1944 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING FORENSIC DOSSIER",
+    "domain": "Engineering",
+    "subject_type": "Batteries",
+    "rotation_label": "Engineering · Long",
+    "case_code": "ENG-401",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · ENG-401 · INVESTIGATIVE",
+    "title": "Lithium Needles Through Ceramic",
+    "subtitle": "Why a rigid sulfide solid-state battery still suffered fast-charge dendrite shorting after 140 cycles",
+    "vignette": "Prototype EV solid-state cells passed nail-penetration safety tests cleanly—yet failed abruptly with internal micro-shorts during 4C fast charging at 15 °C.",
+    "objective": "Diagnose lithium filament propagation along grain boundaries and voids, link stack pressure to critical current density, and evaluate interface interlayers.",
+    "why_this_matters": "Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic.",
+    "tags": [
+      "Engineering",
+      "Batteries",
+      "Materials",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE",
+    "plate_subtitle": "Microscopic interface voids focus current and fracture ceramic grains",
+    "plate_caption": "Five-slide conceptual briefing for Lithium Needles Through Ceramic (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-401 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Electrolyte",
+        "value": "Li₆PS₅Cl argyrodite sulfide"
+      },
+      {
+        "label": "Critical Current Density",
+        "value": "3.8 mA/cm² at 15 °C"
+      },
+      {
+        "label": "Failure Mode",
+        "value": "Grain-boundary Li wedge at 140 cycles"
+      },
+      {
+        "label": "Mitigation",
+        "value": "Ag-C nanocomposite interlayer + 5 MPa"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE",
+        "subtitle": "Microscopic interface voids focus current and fracture ceramic grains",
+        "body": "Prototype EV solid-state cells passed nail-penetration safety tests cleanly—yet failed abruptly with internal micro-shorts during 4C fast charging at 15 °C. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Cathode Active-Material Delamination\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Cathode Active-Material Delamination / Thermal Overheating. Yet paired evidence across 1C / 5MPa, 2C / 5MPa, 4C / 1MPa, 4C / 5MPa, 4C + Ag-C Layer shows why that shortcut fails to explain the sharp shift at 4C / 1MPa.",
+        "takeaway": "Falsify Cathode Active-Material Delamination with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic. Once Internal Micro-Short Risk crosses 10 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 10 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 46.5 % peak at 4C / 1MPa against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Diagnose lithium filament propagation along grain boundaries and voids, link stack pressure to critical current density, and evaluate interface interlayers. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Cathode Active-Material Delamination / Thermal Overheating produce a flawed diagnosis in \"Lithium Needles Through Ceramic\"?",
+      "options": [
+        "It assumes 10 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Cathode Active-Material Delamination / Thermal Overheating) for the structural driver (Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries) that actually governs Internal Micro-Short Risk.",
+        "It ignores that Internal Micro-Short Risk was never measured across 1C / 5MPa–2C / 5MPa–4C / 1MPa–4C / 5MPa–4C + Ag-C Layer.",
+        "It overestimates the importance of baseline clipboard measurements in Engineering."
+      ],
+      "correct_index": 1,
+      "explanation": "Blaming Cathode Active-Material Delamination / Thermal Overheating overlooks Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries, which governs both the 4C / 1MPa spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Internal Micro-Short Risk",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-401 · Verified Telemetry",
+      "headline": "Internal Micro-Short Risk diverged sharply at 4C / 1MPa, crossing the 10 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-401 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "🔋",
+              "label": "PEAK READING",
+              "value": "46.5 %",
+              "delta": "at 4C / 1MPa",
+              "tone": "warning",
+              "detail": "Primary Internal Micro-Short Risk excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "10 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "3 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "2.4 %",
+              "delta": "4C + Ag-C Layer",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened ENG-401 after Internal Micro-Short Risk broke away from baseline expectations. Prototype EV solid-state cells passed nail-penetration safety tests cleanly—yet failed abruptly with internal micro-shorts during 4C fast charging at 15 °C.",
+            "Across the five tracked regimes (1C / 5MPa, 2C / 5MPa, 4C / 1MPa, 4C / 5MPa, 4C + Ag-C Layer), Internal Micro-Short Risk moved from 1.2 % to a peak of 46.5 % at 4C / 1MPa. Comparing this trajectory against the steady baseline (3 %) immediately flags Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "INTERNAL MICRO-SHORT RISK ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Internal Micro-Short Risk (%)",
+          "labels": [
+            "1C / 5MPa",
+            "2C / 5MPa",
+            "4C / 1MPa",
+            "4C / 5MPa",
+            "4C + Ag-C Layer"
+          ],
+          "series": [
+            {
+              "name": "Observed Internal Micro-Short Risk",
+              "type": "bar",
+              "values": [
+                1.2,
+                4.8,
+                46.5,
+                19.2,
+                2.4
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 10,
+            "label": "Threshold 10 %"
+          },
+          "caption": "Observe the divergence around 4C / 1MPa relative to the 10 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED INTERNAL MICRO-SHORT RISK LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1C / 5MPa",
+                "1.2",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "2C / 5MPa",
+                "4.8",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "4C / 1MPa",
+                "46.5",
+                "3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "4C / 5MPa",
+                "19.2",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "4C + Ag-C Layer",
+                "2.4",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 10 % for ENG-401."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Cathode Active-Material Delamination / Thermal Overheating from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Internal Micro-Short Risk\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Primary Signal Profile: Internal Micro-Short Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Internal Micro-Short Risk makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Internal Micro-Short Risk confirms that Cathode Active-Material Delamination / Thermal Overheating alone explains the Internal Micro-Short Risk shift and proves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Cathode Active-Material Delamination / Thermal Overheating is the misleading diagnostic shortcut; the quantitative evidence points directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Void-Initiated Lithium Dendrite Propagation ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-401 · Technical Artifact",
+      "headline": "Tracing where Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Li₆PS₅Cl argyrodite sulfide.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 4C / 1MPa.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Internal Micro-Short Risk registers 46.5 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "4",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "ELECTROCHEMISTRY LEAD",
+          "quote": "We assumed a stiff ceramic separator would block soft lithium metal—until X-ray tomography showed lithium prying grain boundaries apart like ice in rock."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic.",
+          "establishes": "Pinpoints Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating?",
+          "concepts": [
+            "Engineering",
+            "Batteries",
+            "Materials",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Internal Micro-Short Risk (reaching 46.5 % at 4C / 1MPa) support diagnosing Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while ruling out Cathode Active-Material Delamination / Thermal Overheating as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Internal Micro-Short Risk behavior against baseline expectations and ruled-out confounders confirms Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the primary driver in ENG-401."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-401 · Longitudinal Trace",
+      "headline": "How ENG-401 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Engineering · ENG-401",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (1.2 % at 1C / 5MPa) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries crosses the 10 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Internal Micro-Short Risk peaks at 46.5 % (4C / 1MPa), prompting misdirected fixes aimed at Cathode Active-Material Delamination / Thermal Overheating.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries and moves readings toward 2.4 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Cathode Active-Material Delamination / Thermal Overheating.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries against Cathode Active-Material Delamination / Thermal Overheating using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Internal Micro-Short Risk (reaching 46.5 % at 4C / 1MPa) support diagnosing Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while ruling out Cathode Active-Material Delamination / Thermal Overheating as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Internal Micro-Short Risk behavior against baseline expectations and ruled-out confounders confirms Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the primary driver in ENG-401."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-401 · Confounder Audit",
+      "headline": "Why Cathode Active-Material Delamination / Thermal Overheating fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Cathode Active-Material Delamination",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Internal Micro-Short Risk stays well within 10 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Void-Initiated Lithium Dendrite Pr (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 4C / 1MPa spike (46.5 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Void-Initiated Lithium Dendrite Pr",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 4C / 1MPa (46.5 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Cathode Active-Material Delamination",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 2C / 5MPa—ruling out chronic miscalibration.",
+            "Control metrics outside the Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries pathway remained stable throughout the peak window.",
+            "Interventions targeting only Cathode Active-Material Delamination / Thermal Overheating produced negligible improvement in Internal Micro-Short Risk."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Cathode Active-Material Delamination / Thermal Overheating alone explains the Internal Micro-Short Risk shift and proves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Cathode Active-Material Delamination / Thermal Overheating is the misleading diagnostic shortcut; the quantitative evidence points directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "ENG-401 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 10 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-401",
+          "marker_value": "46.5 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 4C / 1MPa, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 10 %",
+          "x_label": "System Stress Index",
+          "y_label": "Internal Micro-Short Risk (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 1.2,
+              "r": 10,
+              "label": "1C / 5MPa",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 4.8,
+              "r": 14,
+              "label": "2C / 5MPa",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 46.5,
+              "r": 20,
+              "label": "4C / 1MPa",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 19.2,
+              "r": 26,
+              "label": "4C / 5MPa",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 2.4,
+              "r": 16,
+              "label": "4C + Ag-C Layer",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Internal Micro-Short Risk."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Electrolyte",
+              "value": "Li₆PS₅Cl argyrodite sulfide"
+            },
+            {
+              "label": "Critical Current Density",
+              "value": "3.8 mA/cm² at 15 °C"
+            },
+            {
+              "label": "Failure Mode",
+              "value": "Grain-boundary Li wedge at 140 cycles"
+            },
+            {
+              "label": "Mitigation",
+              "value": "Ag-C nanocomposite interlayer + 5 MPa"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly—moving Internal Micro-Short Risk reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Diagnose lithium filament propagation along grain boundaries and voids, link stack pressure to critical current density, and evaluate interface interlayers. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Internal Micro-Short Risk back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Internal Micro-Short Risk (reaching 46.5 % at 4C / 1MPa) support diagnosing Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while ruling out Cathode Active-Material Delamination / Thermal Overheating as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Internal Micro-Short Risk behavior against baseline expectations and ruled-out confounders confirms Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the primary driver in ENG-401."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "ENG-401 · Stress Matrix",
+      "headline": "Mapping how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Internal Micro-Short Risk",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "1C / 5MPa",
+            "2C / 5MPa",
+            "4C / 1MPa",
+            "4C / 5MPa"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              1,
+              1,
+              14,
+              18
+            ],
+            [
+              1,
+              17,
+              26,
+              31
+            ],
+            [
+              13,
+              25,
+              38,
+              42
+            ],
+            [
+              17,
+              32,
+              44,
+              47
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Internal Micro-Short Risk comfortably below 10 %. Only when two realistic field stressors overlapped simultaneously did Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "1.2 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "4.8 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (4C / 1MPa)",
+                "46.5 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "2.4 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Cross-checking the two-factor sensitivity matrix against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Cathode Active-Material Delamination / Thermal Overheating alone explains the Internal Micro-Short Risk shift and proves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Cathode Active-Material Delamination / Thermal Overheating is the misleading diagnostic shortcut; the quantitative evidence points directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "ENG-401 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Internal Micro-Short Risk",
+          "y_label": "Internal Micro-Short Risk (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 1.02,
+              "q1": 2.8499999999999996,
+              "median": 3,
+              "q3": 3.24,
+              "max": 3.5999999999999996
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1.2,
+              "q1": 17.1,
+              "median": 30.6,
+              "q3": 40.2,
+              "max": 46.5
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 2.4000000000000004,
+              "q1": 2.7600000000000002,
+              "median": 3.06,
+              "q3": 3.3600000000000003,
+              "max": 3.75
+            }
+          ],
+          "threshold": {
+            "value": 10,
+            "label": "Threshold 10 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 46.5 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying ENG-401 by exposure regime immediately separates resilient units from the exact pocket suffering Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the stratified subgroup distributions against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Cathode Active-Material Delamination / Thermal Overheating alone explains the Internal Micro-Short Risk shift and proves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Cathode Active-Material Delamination / Thermal Overheating is the misleading diagnostic shortcut; the quantitative evidence points directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "ENG-401 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Internal Micro-Short Risk well below 10 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for ENG-401 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly rather than cosmetically masking Internal Micro-Short Risk.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Internal Micro-Short Risk (reaching 46.5 % at 4C / 1MPa) support diagnosing Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while ruling out Cathode Active-Material Delamination / Thermal Overheating as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Internal Micro-Short Risk behavior against baseline expectations and ruled-out confounders confirms Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the primary driver in ENG-401."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "ENG-401 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "2.4 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across ENG-401",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Cathode Active-Material Delamination / Thermal Overheating alone explains the Internal Micro-Short Risk shift and proves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Cathode Active-Material Delamination / Thermal Overheating is the misleading diagnostic shortcut; the quantitative evidence points directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "ENG-401 · Capstone Record",
+      "headline": "Generalizing \"SOLID ELECTROLYTE ≠ DENDRITE IMMUNE\" beyond ENG-401",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from ENG-401, the lasting lesson is universal: SOLID ELECTROLYTE ≠ DENDRITE IMMUNE. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Engineering work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Cathode Active-Material Delamination / Thermal Overheating, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-401 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.2 → 4.8 → 46.5 → 19.2 → 2.4 %) against the expected reference (3, 3, 3, 3, 3 %) reveals a clean inflection window. Notice how Cathode Active-Material Delamination / Thermal Overheating would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries in a brand-new system before Internal Micro-Short Risk spikes?",
+          "concepts": [
+            "Engineering",
+            "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Internal Micro-Short Risk stayed completely invariant across all intervals between 1.2 and 46.5 %.",
+            "It demonstrates that abandoning baseline Internal Micro-Short Risk tracking eliminates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries automatically.",
+            "It isolates how Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries shifts Internal Micro-Short Risk across operational states rather than defaulting to Cathode Active-Material Delamination / Thermal Overheating.",
+            "It proves Cathode Active-Material Delamination / Thermal Overheating accounts for 100% of the 46.5 % reading at 4C / 1MPa without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Internal Micro-Short Risk trajectory directly to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries instead of stopping at the plausible confounder (Cathode Active-Material Delamination / Thermal Overheating)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Internal Micro-Short Risk threshold far above 46.5 % resolves Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without altering the underlying system.",
+            "Treating SOLID ELECTROLYTE ≠ DENDRITE IMMUNE as an equality lets teams skip quantitative verification at 4C / 1MPa.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Cathode Active-Material Delamination / Thermal Overheating the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 10 % threshold separates Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 10 % benchmark with discriminating signals distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Internal Micro-Short Risk (reaching 46.5 % at 4C / 1MPa) support diagnosing Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while ruling out Cathode Active-Material Delamination / Thermal Overheating as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Internal Micro-Short Risk behavior against baseline expectations and ruled-out confounders confirms Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries as the primary driver in ENG-401."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-401",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Lithium Needles Through Ceramic\", contrasting Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries against Cathode Active-Material Delamination / Thermal Overheating across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries",
+        "summary": "Solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic. Recognizable by threshold crossing in Internal Micro-Short Risk around 10 %.",
+        "key_points": [
+          "Peaks sharply at 4C / 1MPa (46.5 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Cathode Active-Material Delamination",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-401",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "2.4 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Void-Initiated Lithium Dendr",
+          "Cathode Active-Material Delamination"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 4C / 1MPa",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries",
+        "definition": "Primary structural driver in ENG-401 responsible for pushing Internal Micro-Short Risk past 10 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Internal Micro-Short Risk behaved at 4C / 1MPa versus post-mitigation (2.4 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from Cathode Active-Material Delamination / Thermal Overheating in Engineering?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 10 % alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Internal Micro-Short Risk at 4C / 1MPa paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SOLID ELECTROLYTE ≠ DENDRITE IMMUNE\" matter when designing safeguards for ENG-401?",
+        "options": [
+          "Because Cathode Active-Material Delamination / Thermal Overheating always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"SOLID ELECTROLYTE ≠ DENDRITE IMMUNE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries?",
+        "options": [
+          "Single-variable tests automatically detect Cathode Active-Material Delamination / Thermal Overheating without baseline controls.",
+          "Single-variable tests always exaggerate Internal Micro-Short Risk above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 10 % limits."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Internal Micro-Short Risk outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for ENG-401 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Internal Micro-Short Risk remains controlled under coupled peak conditions.",
+          "Re-running only the low-stress baseline condition from 1C / 5MPa.",
+          "Disabling alerts whenever Internal Micro-Short Risk approaches 10 %.",
+          "A single unverified anecdote confirming subjective improvement after rollout."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries evade initial proxy dashboards in \"Lithium Needles Through Ceramic\"—and what structural guardrail keeps Internal Micro-Short Risk safely controlled?",
+    "application_and_learning": "Translate \"SOLID ELECTROLYTE ≠ DENDRITE IMMUNE\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the 4C / 1MPa reading (46.5 %) directly against the 10 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Cathode Active-Material Delamination / Thermal Overheating.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Lithium Needles Through Ceramic (10 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries in ENG-401, or is Cathode Active-Material Delamination the simpler answer?",
+      "body": "I just walked through Lithium Needles Through Ceramic. On the surface, Cathode Active-Material Delamination / Thermal Overheating feels like the simplest explanation for Internal Micro-Short Risk jumping to 46.5 % at 4C / 1MPa. Convince me with hard evidence from the records why we actually need structural changes targeting Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries.",
+      "upvotes": 49
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 43,
+        "body": "Hold on—before blaming Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries exclusively, are we sure Cathode Active-Material Delamination / Thermal Overheating wasn't quietly amplifying the 4C / 1MPa reading of 46.5 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 41,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly, Internal Micro-Short Risk recovered toward 2.4 %, whereas patching Cathode Active-Material Delamination / Thermal Overheating barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 27,
+        "body": "Both points matter for practice: Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries clearly drove the 10 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 28,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly, Internal Micro-Short Risk recovered toward 2.4 %, whereas patching Cathode Active-Material Delamination / Thermal Overheating barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 49,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Internal Micro-Short Risk hits 46.5 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 46,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly, Internal Micro-Short Risk recovered toward 2.4 %, whereas patching Cathode Active-Material Delamination / Thermal Overheating barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 33,
+        "body": "Hold on—before blaming Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries exclusively, are we sure Cathode Active-Material Delamination / Thermal Overheating wasn't quietly amplifying the 4C / 1MPa reading of 46.5 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 33,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly, Internal Micro-Short Risk recovered toward 2.4 %, whereas patching Cathode Active-Material Delamination / Thermal Overheating barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 17,
+        "body": "Hold on—before blaming Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries exclusively, are we sure Cathode Active-Material Delamination / Thermal Overheating wasn't quietly amplifying the 4C / 1MPa reading of 46.5 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries directly, Internal Micro-Short Risk recovered toward 2.4 %, whereas patching Cathode Active-Material Delamination / Thermal Overheating barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Lithium Needles Through Ceramic\" resolve the opening debate between Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries and Cathode Active-Material Delamination / Thermal Overheating?",
+      "options": [
+        "The thread resolves that Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries explains the paired anomalies and recovery toward 2.4 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Cathode Active-Material Delamination / Thermal Overheating caused the entire 46.5 % excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Internal Micro-Short Risk dips below 46.5 %."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 2.4 % to confirm Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Lithium Needles Through Ceramic\" dossier (ENG-401), what is the primary root cause of the 46.5 % spike in Internal Micro-Short Risk?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries",
+          "Cathode Active-Material Delamination / Thermal Overheating"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries uniquely accounts for both the timing at 4C / 1MPa and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Lithium Needles Through Ceramic\" teaches across Engineering?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Cathode Active-Material Delamination / Thermal Overheating should always be patched first before collecting baseline data.",
+          "SOLID ELECTROLYTE ≠ DENDRITE IMMUNE — Microscopic interface voids focus current and fracture ceramic grains.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 2,
+        "explanation": "\"SOLID ELECTROLYTE ≠ DENDRITE IMMUNE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Cathode Active-Material Delamination / Thermal Overheating?",
+        "options": [
+          "Because Internal Micro-Short Risk never exceeded 10 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from ENG-401.",
+          "Because Cathode Active-Material Delamination / Thermal Overheating directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Internal Micro-Short Risk reach its most extreme reading (46.5 %)?",
+        "options": [
+          "1C / 5MPa (the initial baseline reference point before stress onset).",
+          "4C / 1MPa — highlighting the exact regime where Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 46.5 % excursion squarely at 4C / 1MPa."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Internal Micro-Short Risk sensors were offline throughout 4C / 1MPa.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Cathode Active-Material Delamination / Thermal Overheating."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Internal Micro-Short Risk) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "Cathode Active-Material Delamination / Thermal Overheating will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 1.2 %.",
+          "The underlying coupling driving Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-401 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching 1C / 5MPa.",
+          "Remove the 10 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Internal Micro-Short Risk stays controlled relative to 10 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does solid electrolytes eliminate flammable liquid solvents, yet mechanical pores and interface voids still allow metallic lithium dendrites to wedge straight through ceramic?",
+        "options": [
+          "Because Engineering systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-401 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the 4C / 1MPa outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Cathode Active-Material Delamination / Thermal Overheating.",
+          "Baseline clipboard constraints, operating thresholds (10 %), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Lithium Needles Through Ceramic\" over the long term?",
+        "options": [
+          "Accept 46.5 % excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Cathode Active-Material Delamination / Thermal Overheating while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Void-Initiated Lithium Dendrite Propagation Along Grain Boundaries with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
