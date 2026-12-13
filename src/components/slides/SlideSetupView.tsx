@@ -82,7 +82,7 @@ export function SlideSetupView({
   return (
     <main className="home-shell no-print">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive home">
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
           <BrandWordmark title="CASE ARCHIVE" subtitle="SLIDE STUDIO" />
         </Link>
         <div className="career-topbar-actions">
@@ -101,7 +101,7 @@ export function SlideSetupView({
             ))}
           </select>
           <Link href="/" className="btn btn-secondary btn-sm">
-            ← Back to Case Studio
+            ← Home
           </Link>
         </div>
       </header>

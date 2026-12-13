@@ -1,6 +1,7 @@
-const CACHE_NAME = 'case-archive-pwa-v5';
+const CACHE_NAME = 'case-archive-pwa-v6';
 const CORE_ASSETS = [
   '/',
+  '/case-studio',
   '/career-path',
   '/social-media',
   '/cuedeck',

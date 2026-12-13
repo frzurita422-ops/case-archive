@@ -102,7 +102,7 @@ export function LibraryGallery() {
   return (
     <main className="home-shell">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive home">
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
           <BrandWordmark title="CASE ARCHIVE" subtitle="DEMO LIBRARY" />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -121,7 +121,7 @@ export function LibraryGallery() {
             ))}
           </select>
           <Link href="/" className="btn btn-secondary btn-sm">
-            ← Back to Case Studio
+            ← Home
           </Link>
         </div>
       </header>

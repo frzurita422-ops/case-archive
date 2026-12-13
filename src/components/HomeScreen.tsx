@@ -8,23 +8,10 @@ export function HomeScreen() {
   return (
     <main id="screen-home" className="home-shell">
       <header className="home-topbar">
-        <BrandWordmark />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <Link href="/career-path" className="btn btn-paper btn-sm">
-            🧭 Career Path
-          </Link>
-          <Link href="/social-media" className="btn btn-paper btn-sm">
-            💬 Social Media
-          </Link>
-          <Link href="/cuedeck" className="btn btn-paper btn-sm">
-            🎬 CueDeck
-          </Link>
-          <Link href="/slides" className="btn btn-paper btn-sm">
-            📊 Slide Studio
-          </Link>
-          <Link href="/library" className="btn btn-paper btn-sm">
-            📚 Library
-          </Link>
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+          <BrandWordmark title="CASE ARCHIVE" subtitle="CASE INVESTIGATION STUDIO" />
+        </Link>
+        <div className="career-topbar-actions">
           <select
             id="home-theme-select"
             className="theme-select-compact"
@@ -37,6 +24,9 @@ export function HomeScreen() {
               </option>
             ))}
           </select>
+          <Link href="/" className="btn btn-secondary btn-sm">
+            ← Home
+          </Link>
         </div>
       </header>
 

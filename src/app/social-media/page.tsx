@@ -312,7 +312,7 @@ export default function SocialMediaPage() {
 
       <main className="home-shell social-shell">
         <header className="home-topbar">
-          <Link href="/" className="wordmark-link" title="Return to Case Archive home">
+          <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
             <BrandWordmark title="CASE ARCHIVE" subtitle="SOCIAL MEDIA SIMULATOR" />
           </Link>
 
@@ -332,7 +332,7 @@ export default function SocialMediaPage() {
               ))}
             </select>
             <Link href="/" className="btn btn-secondary btn-sm">
-              ← Back to Case Studio
+              ← Home
             </Link>
           </div>
         </header>

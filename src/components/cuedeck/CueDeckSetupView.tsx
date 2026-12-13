@@ -7,12 +7,7 @@ export function CueDeckSetupView() {
     <main id="cd-viewSetup" className="cd-view active">
       <div className="home-shell">
         <div className="home-topbar">
-          <button
-            type="button"
-            className="wordmark"
-            data-cd-action="switch-view"
-            data-view="setup"
-          >
+          <Link href="/" className="wordmark wordmark-link" title="Return to Case Archive Hub">
             <svg
               className="wordmark-icon"
               viewBox="0 0 24 24"
@@ -29,7 +24,7 @@ export function CueDeckSetupView() {
               <span className="wordmark-title">CueDeck Studio</span>
               <span className="wordmark-sub">Prompt-Driven Video Studio</span>
             </span>
-          </button>
+          </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <select className="select-pill" id="cd-homeThemeSelect" aria-label="Visual Design Theme">
@@ -43,7 +38,7 @@ export function CueDeckSetupView() {
               Shortcuts &amp; OBS Guide
             </button>
             <Link href="/" className="btn btn-sm btn-secondary">
-              ← Back to Case Studio
+              ← Home
             </Link>
           </div>
         </div>

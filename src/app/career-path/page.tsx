@@ -263,7 +263,7 @@ export default function CareerPathPage() {
 
       <main className="home-shell career-shell">
         <header className="home-topbar no-print">
-          <Link href="/" className="wordmark-link" title="Return to Case Archive home">
+          <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
             <BrandWordmark title="CASE ARCHIVE" subtitle="CAREER PATH BUILDER" />
           </Link>
 
@@ -285,7 +285,7 @@ export default function CareerPathPage() {
               ))}
             </select>
             <Link href="/" className="btn btn-secondary btn-sm">
-              ← Back to Case Studio
+              ← Home
             </Link>
           </div>
         </header>

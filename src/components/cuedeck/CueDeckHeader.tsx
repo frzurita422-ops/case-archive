@@ -83,7 +83,7 @@ export function CueDeckHeader() {
           Shortcuts
         </button>
         <Link href="/" className="btn btn-sm btn-secondary">
-          ← Case Studio
+          ← Home
         </Link>
       </div>
     </header>

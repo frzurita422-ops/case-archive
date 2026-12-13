@@ -515,7 +515,7 @@ export function CareerPathDocument({
                                   Load Course in Builder →
                                 </button>
                               ) : (
-                                <Link href="/" className="btn btn-secondary btn-sm">
+                                <Link href="/case-studio" className="btn btn-secondary btn-sm">
                                   Open Case Studio →
                                 </Link>
                               )}

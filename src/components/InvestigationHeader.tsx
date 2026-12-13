@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { THEMES } from '@/lib/themeManager';
 
@@ -39,6 +40,7 @@ export function InvestigationHeader() {
         </select>
         <button className="btn btn-paper btn-sm" id="btn-hdr-guide">Guide &amp; Tutor</button>
         <button className="btn btn-secondary btn-sm" id="btn-new-case">New Case</button>
+        <Link href="/" className="btn btn-secondary btn-sm">← Home</Link>
       </div>
     </header>
   );

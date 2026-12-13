@@ -42,7 +42,7 @@ export const LIBRARY_STUDIOS: readonly LibraryStudioMeta[] = [
     label: 'Case Study',
     shortLabel: 'Case Study',
     emoji: '🔎',
-    route: '/',
+    route: '/case-studio',
     ctaLabel: 'Load in Case Studio →',
     accentHex: '#25644a',
     softBgHex: '#edf6f1',
