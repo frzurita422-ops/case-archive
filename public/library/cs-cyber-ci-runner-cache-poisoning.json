@@ -1,0 +1,1933 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CYBERSECURITY FORENSIC DOSSIER",
+    "domain": "Cybersecurity",
+    "subject_type": "CI/CD",
+    "rotation_label": "Cybersecurity · Long",
+    "case_code": "CYB-703",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CYB-703 · INVESTIGATIVE",
+    "title": "The Pull Request That Poisoned Production Builds",
+    "subtitle": "How an unprivileged fork PR overflowed a shared GitHub Actions cache to inject tampered build artifacts into the main release branch",
+    "vignette": "A read-only pull request from an external contributor was never merged—yet three days later, a signed production release shipped code injected from the CI build cache.",
+    "objective": "Trace branch-scoped cache eviction and fallback key precedence in CI/CD pipelines, then enforce immutable artifact digests and isolated release runners.",
+    "why_this_matters": "Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified.",
+    "tags": [
+      "Cybersecurity",
+      "CI/CD",
+      "Supply Chain",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "UNMERGED PR ≠ ISOLATED BUILD",
+    "plate_subtitle": "Shared CI caches let untrusted pull requests plant poisoned artifacts for release jobs",
+    "plate_caption": "Five-slide conceptual briefing for The Pull Request That Poisoned Production Builds (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "CYBERSECURITY BASELINE CLIPBOARD",
+    "subheader": "CYB-703 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Entry Point",
+        "value": "Untrusted PR workflow with cache write"
+      },
+      {
+        "label": "Technique",
+        "value": "LRU cache eviction + fallback key hijack"
+      },
+      {
+        "label": "Impact",
+        "value": "Tampered binary signed by release workflow"
+      },
+      {
+        "label": "Fix",
+        "value": "Zero shared cache on release builds + SLSA attestation"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "UNMERGED PR ≠ ISOLATED BUILD",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CYBERSECURITY",
+        "headline": "UNMERGED PR ≠ ISOLATED BUILD",
+        "subtitle": "Shared CI caches let untrusted pull requests plant poisoned artifacts for release jobs",
+        "body": "A read-only pull request from an external contributor was never merged—yet three days later, a signed production release shipped code injected from the CI build cache. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Compromised Maintainer 2FA Token\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release. Yet paired evidence across Shared Cache All Branches, Prefix Key Only, Read-Only PR Cache, Isolated Release Runner, Hermetic + SLSA Provenance shows why that shortcut fails to explain the sharp shift at Hermetic + SLSA Provenance.",
+        "takeaway": "Falsify Compromised Maintainer 2FA Token with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified. Once Release Artifact Integrity Verification crosses 100 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 100 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 100 % peak at Hermetic + SLSA Provenance against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace branch-scoped cache eviction and fallback key precedence in CI/CD pipelines, then enforce immutable artifact digests and isolated release runners. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release produce a flawed diagnosis in \"The Pull Request That Poisoned Production Builds\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Cybersecurity.",
+        "It assumes 100 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release) for the structural driver (CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries) that actually governs Release Artifact Integrity Verification.",
+        "It ignores that Release Artifact Integrity Verification was never measured across Shared Cache All Branches–Prefix Key Only–Read-Only PR Cache–Isolated Release Runner–Hermetic + SLSA Provenance."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release overlooks CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries, which governs both the Hermetic + SLSA Provenance spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Release Artifact Integrity Verification",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CYB-703 · Verified Telemetry",
+      "headline": "Release Artifact Integrity Verification diverged sharply at Hermetic + SLSA Provenance, crossing the 100 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CYB-703 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "🏗️",
+              "label": "PEAK READING",
+              "value": "100 %",
+              "delta": "at Hermetic + SLSA Provenance",
+              "tone": "warning",
+              "detail": "Primary Release Artifact Integrity Verification excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "100 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "100 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "100 %",
+              "delta": "Hermetic + SLSA Provenance",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CYB-703 after Release Artifact Integrity Verification broke away from baseline expectations. A read-only pull request from an external contributor was never merged—yet three days later, a signed production release shipped code injected from the CI build cache.",
+            "Across the five tracked regimes (Shared Cache All Branches, Prefix Key Only, Read-Only PR Cache, Isolated Release Runner, Hermetic + SLSA Provenance), Release Artifact Integrity Verification moved from 12 % to a peak of 100 % at Hermetic + SLSA Provenance. Comparing this trajectory against the steady baseline (100 %) immediately flags CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "RELEASE ARTIFACT INTEGRITY VERIFICATION ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Release Artifact Integrity Verification (%)",
+          "labels": [
+            "Shared Cache All Branches",
+            "Prefix Key Only",
+            "Read-Only PR Cache",
+            "Isolated Release Runner",
+            "Hermetic + SLSA Provenance"
+          ],
+          "series": [
+            {
+              "name": "Observed Release Artifact Integrity Verification",
+              "type": "line",
+              "values": [
+                12,
+                34,
+                78,
+                95,
+                100
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 100,
+            "label": "Threshold 100 %"
+          },
+          "caption": "Observe the divergence around Hermetic + SLSA Provenance relative to the 100 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED RELEASE ARTIFACT INTEGRITY VERIFICATION LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Shared Cache All Branches",
+                "12",
+                "100",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Prefix Key Only",
+                "34",
+                "100",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Read-Only PR Cache",
+                "78",
+                "100",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Isolated Release Runner",
+                "95",
+                "100",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Hermetic + SLSA Provenance",
+                "100",
+                "100",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 100 % for CYB-703."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Release Artifact Integrity Verification\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Primary Signal Profile: Release Artifact Integrity Verification\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Release Artifact Integrity Verification makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Cross-checking the primary signal chart and table against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Release Artifact Integrity Verification, paired measurements of Release Artifact Integrity Verification (reaching 100 % at Hermetic + SLSA Provenance) support diagnosing CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while ruling out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Release Artifact Integrity Verification behavior against baseline expectations and ruled-out confounders confirms CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the primary driver in CYB-703."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: CI/CD Cache Eviction & Key-Collision Poisoni",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CYB-703 · Technical Artifact",
+      "headline": "Tracing where CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Untrusted PR workflow with cache write.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Hermetic + SLSA Provenance.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Release Artifact Integrity Verification registers 100 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "Y",
+          "2": "B",
+          "3": "-",
+          "4": "7",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "DEVSECOPS ARCHITECT",
+          "quote": "We spent months locking down `main` branch merges and completely forgot that `main` happily unzipped caches written by strangers."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified.",
+          "establishes": "Pinpoints CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release?",
+          "concepts": [
+            "Cybersecurity",
+            "CI/CD",
+            "Supply Chain",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release alone explains the Release Artifact Integrity Verification shift and proves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release is the misleading diagnostic shortcut; the quantitative evidence points directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CYB-703 · Longitudinal Trace",
+      "headline": "How CYB-703 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Cybersecurity · CYB-703",
+          "center_value": "100%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "CI/CD Cache Eviction & Key",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (12 % at Shared Cache All Branches) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries crosses the 100 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Release Artifact Integrity Verification peaks at 100 % (Hermetic + SLSA Provenance), prompting misdirected fixes aimed at Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries and moves readings toward 100 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries against Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release alone explains the Release Artifact Integrity Verification shift and proves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release is the misleading diagnostic shortcut; the quantitative evidence points directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CYB-703 · Confounder Audit",
+      "headline": "Why Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Compromised Maintainer 2FA Token",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Release Artifact Integrity Verification stays well within 100 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "CI/CD Cache Eviction & Key-Collisi (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Hermetic + SLSA Provenance spike (100 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "CI/CD Cache Eviction & Key-Collisi",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Hermetic + SLSA Provenance (100 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Compromised Maintainer 2FA Token",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Prefix Key Only—ruling out chronic miscalibration.",
+            "Control metrics outside the CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries pathway remained stable throughout the peak window.",
+            "Interventions targeting only Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release produced negligible improvement in Release Artifact Integrity Verification."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release alone explains the Release Artifact Integrity Verification shift and proves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release is the misleading diagnostic shortcut; the quantitative evidence points directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "CYB-703 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 100 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CYBERSECURITY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CYB-703",
+          "marker_value": "100 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Hermetic + SLSA Provenance, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 100 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Shared Cache All Branches",
+            "Prefix Key Only",
+            "Read-Only PR Cache",
+            "Isolated Release Runner"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              11,
+              13,
+              34,
+              43
+            ],
+            [
+              13,
+              39,
+              62,
+              72
+            ],
+            [
+              31,
+              58,
+              82,
+              91
+            ],
+            [
+              40,
+              76,
+              94,
+              100
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Release Artifact Integrity Verification."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Entry Point",
+              "value": "Untrusted PR workflow with cache write"
+            },
+            {
+              "label": "Technique",
+              "value": "LRU cache eviction + fallback key hijack"
+            },
+            {
+              "label": "Impact",
+              "value": "Tampered binary signed by release workflow"
+            },
+            {
+              "label": "Fix",
+              "value": "Zero shared cache on release builds + SLSA attestation"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly—moving Release Artifact Integrity Verification reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace branch-scoped cache eviction and fallback key precedence in CI/CD pipelines, then enforce immutable artifact digests and isolated release runners. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Release Artifact Integrity Verification back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Cybersecurity"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Severity Calibration makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release alone explains the Release Artifact Integrity Verification shift and proves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release is the misleading diagnostic shortcut; the quantitative evidence points directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "CYB-703 · Stress Matrix",
+      "headline": "Mapping how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS INTERACTION BUBBLE MAP",
+          "subtitle": "2D stress sweep across Release Artifact Integrity Verification",
+          "x_label": "System Stress Index",
+          "y_label": "Release Artifact Integrity Verification (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 12,
+              "r": 10,
+              "label": "Shared Cache All Branches",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 34,
+              "r": 14,
+              "label": "Prefix Key Only",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 78,
+              "r": 20,
+              "label": "Read-Only PR Cache",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 95,
+              "r": 26,
+              "label": "Isolated Release Runner",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 100,
+              "r": 16,
+              "label": "Hermetic + SLSA Provenance",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Release Artifact Integrity Verification comfortably below 100 %. Only when two realistic field stressors overlapped simultaneously did CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "12 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "34 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Hermetic + SLSA Provenance)",
+                "100 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "100 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Cross-checking the two-factor sensitivity matrix against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Release Artifact Integrity Verification (reaching 100 % at Hermetic + SLSA Provenance) support diagnosing CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while ruling out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Release Artifact Integrity Verification behavior against baseline expectations and ruled-out confounders confirms CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the primary driver in CYB-703."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "CYB-703 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Release Artifact Integrity Verification",
+          "y_label": "Release Artifact Integrity Verification (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 10.2,
+              "q1": 95,
+              "median": 100,
+              "q3": 108,
+              "max": 120
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 12,
+              "q1": 42.8,
+              "median": 69.2,
+              "q3": 87.7,
+              "max": 100
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 80,
+              "q1": 92,
+              "median": 102,
+              "q3": 112.00000000000001,
+              "max": 125
+            }
+          ],
+          "threshold": {
+            "value": 100,
+            "label": "Threshold 100 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 100 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying CYB-703 by exposure regime immediately separates resilient units from the exact pocket suffering CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Cross-checking the stratified subgroup distributions against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Release Artifact Integrity Verification (reaching 100 % at Hermetic + SLSA Provenance) support diagnosing CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while ruling out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Release Artifact Integrity Verification behavior against baseline expectations and ruled-out confounders confirms CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the primary driver in CYB-703."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "CYB-703 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Release Artifact Integrity Verification well below 100 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for CYB-703 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly rather than cosmetically masking Release Artifact Integrity Verification.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system.",
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Cross-checking the layered guardrail architecture against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Release Artifact Integrity Verification (reaching 100 % at Hermetic + SLSA Provenance) support diagnosing CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while ruling out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Release Artifact Integrity Verification behavior against baseline expectations and ruled-out confounders confirms CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the primary driver in CYB-703."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "CYB-703 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "100 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across CYB-703",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically.",
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Cross-checking the verification scorecard and residual risk limits against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release alone explains the Release Artifact Integrity Verification shift and proves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release is the misleading diagnostic shortcut; the quantitative evidence points directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "CYB-703 · Capstone Record",
+      "headline": "Generalizing \"UNMERGED PR ≠ ISOLATED BUILD\" beyond CYB-703",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "UNMERGED PR ≠ ISOLATED BUILD governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from CYB-703, the lasting lesson is universal: UNMERGED PR ≠ ISOLATED BUILD. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Cybersecurity work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-703 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (12 → 34 → 78 → 95 → 100 %) against the expected reference (100, 100, 100, 100, 100 %) reveals a clean inflection window. Notice how Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries in a brand-new system before Release Artifact Integrity Verification spikes?",
+          "concepts": [
+            "Cybersecurity",
+            "UNMERGED PR ≠ ISOLATED BUILD",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries shifts Release Artifact Integrity Verification across operational states rather than defaulting to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+            "It shows Release Artifact Integrity Verification stayed completely invariant across all intervals between 12 and 100 %.",
+            "It proves Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release accounts for 100% of the 100 % reading at Hermetic + SLSA Provenance without secondary effects.",
+            "It demonstrates that abandoning baseline Release Artifact Integrity Verification tracking eliminates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Release Artifact Integrity Verification trajectory directly to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries instead of stopping at the plausible confounder (Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Treating UNMERGED PR ≠ ISOLATED BUILD as an equality lets teams skip quantitative verification at Hermetic + SLSA Provenance.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 100 % threshold separates CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from surface-level confounders.",
+            "Raising the Release Artifact Integrity Verification threshold far above 100 % resolves CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 % benchmark with discriminating signals distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Release Artifact Integrity Verification (reaching 100 % at Hermetic + SLSA Provenance) support diagnosing CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while ruling out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Release Artifact Integrity Verification behavior against baseline expectations and ruled-out confounders confirms CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries as the primary driver in CYB-703."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CYBERSECURITY REFERENCE ATLAS",
+    "title": "Cybersecurity Conceptual Atlas · CYB-703",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Pull Request That Poisoned Production Builds\", contrasting CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries against Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release across recent Cybersecurity research.",
+    "systems_and_structures": [
+      {
+        "title": "CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries",
+        "summary": "Build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified. Recognizable by threshold crossing in Release Artifact Integrity Verification around 100 %.",
+        "key_points": [
+          "Peaks sharply at Hermetic + SLSA Provenance (100 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Compromised Maintainer 2FA Token",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Cybersecurity.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "UNMERGED PR ≠ ISOLATED BUILD: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · CYB-703",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "100 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "CI/CD Cache Eviction & Key-C",
+          "Compromised Maintainer 2FA Token"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Hermetic + SLSA Provenance",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Cybersecurity; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "CI/CD Cache Eviction",
+        "definition": "Primary structural driver in CYB-703 responsible for pushing Release Artifact Integrity Verification past 100 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Release Artifact Integrity Verification behaved at Hermetic + SLSA Provenance versus post-mitigation (100 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release in Cybersecurity?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Release Artifact Integrity Verification at Hermetic + SLSA Provenance paired with stable control metrics outside the coupled pathway.",
+          "Raising the 100 % alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"UNMERGED PR ≠ ISOLATED BUILD\" matter when designing safeguards for CYB-703?",
+        "options": [
+          "Because Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Cybersecurity are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"UNMERGED PR ≠ ISOLATED BUILD\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release without baseline controls.",
+          "Single-variable tests eliminate the need to track 100 % limits.",
+          "Single-variable tests always exaggerate Release Artifact Integrity Verification above observed field peaks."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Release Artifact Integrity Verification outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for CYB-703 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Release Artifact Integrity Verification remains controlled under coupled peak conditions.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Release Artifact Integrity Verification approaches 100 %.",
+          "Re-running only the low-stress baseline condition from Shared Cache All Branches."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries evade initial proxy dashboards in \"The Pull Request That Poisoned Production Builds\"—and what structural guardrail keeps Release Artifact Integrity Verification safely controlled?",
+    "application_and_learning": "Translate \"UNMERGED PR ≠ ISOLATED BUILD\" into one concrete checklist item you can apply in your own Cybersecurity work.",
+    "nudges": [
+      "Compare the Hermetic + SLSA Provenance reading (100 %) directly against the 100 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Pull Request That Poisoned Production Builds (10 peer comments)",
+    "channel": "#cybersecurity-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Cybersecurity Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries in CYB-703, or is Compromised Maintainer 2FA Token the simpler answer?",
+      "body": "I just walked through The Pull Request That Poisoned Production Builds. On the surface, Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release feels like the simplest explanation for Release Artifact Integrity Verification jumping to 100 % at Hermetic + SLSA Provenance. Convince me with hard evidence from the records why we actually need structural changes targeting CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries.",
+      "upvotes": 40
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 27,
+        "body": "Hold on—before blaming CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries exclusively, are we sure Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release wasn't quietly amplifying the Hermetic + SLSA Provenance reading of 100 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly, Release Artifact Integrity Verification recovered toward 100 %, whereas patching Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 49,
+        "body": "Both points matter for practice: CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries clearly drove the 100 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly, Release Artifact Integrity Verification recovered toward 100 %, whereas patching Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 33,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Release Artifact Integrity Verification hits 100 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly, Release Artifact Integrity Verification recovered toward 100 %, whereas patching Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 17,
+        "body": "Hold on—before blaming CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries exclusively, are we sure Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release wasn't quietly amplifying the Hermetic + SLSA Provenance reading of 100 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly, Release Artifact Integrity Verification recovered toward 100 %, whereas patching Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 39,
+        "body": "Hold on—before blaming CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries exclusively, are we sure Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release wasn't quietly amplifying the Hermetic + SLSA Provenance reading of 100 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries directly, Release Artifact Integrity Verification recovered toward 100 %, whereas patching Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Pull Request That Poisoned Production Builds\" resolve the opening debate between CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries and Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release?",
+      "options": [
+        "Participants unanimously agreed that Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release caused the entire 100 % excursion.",
+        "The thread resolves that CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries explains the paired anomalies and recovery toward 100 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Release Artifact Integrity Verification dips below 100 %."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 100 % to confirm CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Pull Request That Poisoned Production Builds\" dossier (CYB-703), what is the primary root cause of the 100 % spike in Release Artifact Integrity Verification?",
+        "options": [
+          "Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release",
+          "CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries uniquely accounts for both the timing at Hermetic + SLSA Provenance and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Pull Request That Poisoned Production Builds\" teaches across Cybersecurity?",
+        "options": [
+          "Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "UNMERGED PR ≠ ISOLATED BUILD — Shared CI caches let untrusted pull requests plant poisoned artifacts for release jobs."
+        ],
+        "correct_index": 3,
+        "explanation": "\"UNMERGED PR ≠ ISOLATED BUILD\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release?",
+        "options": [
+          "Because Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release directly predicted the exact recovery curve seen after mitigation.",
+          "Because Release Artifact Integrity Verification never exceeded 100 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from CYB-703.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Release Artifact Integrity Verification reach its most extreme reading (100 %)?",
+        "options": [
+          "Shared Cache All Branches (the initial baseline reference point before stress onset).",
+          "Hermetic + SLSA Provenance — highlighting the exact regime where CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 100 % excursion squarely at Hermetic + SLSA Provenance."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+          "They proved that Release Artifact Integrity Verification sensors were offline throughout Hermetic + SLSA Provenance.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Release Artifact Integrity Verification) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 12 %.",
+          "The underlying coupling driving CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries stays intact and will re-trigger under the next peak load.",
+          "Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CYB-703 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Shared Cache All Branches.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Remove the 100 % reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Release Artifact Integrity Verification stays controlled relative to 100 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does build caches often span trust boundaries between untrusted PR previews and privileged release jobs unless strictly isolated and verified?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Cybersecurity systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CYB-703 to a future Cybersecurity project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the Hermetic + SLSA Provenance outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release.",
+          "Baseline clipboard constraints, operating thresholds (100 %), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Pull Request That Poisoned Production Builds\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of CI/CD Cache Eviction & Key-Collision Poisoning Across PR and Release Trust Boundaries with stratified early-warning alerts and automated guardrails.",
+          "Accept 100 % excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Compromised Maintainer 2FA Token / Malicious Upstream PyPI Release while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

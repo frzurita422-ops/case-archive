@@ -1,0 +1,513 @@
+{
+  "deck_meta": {
+    "title": "Hohmann Transfers, Lagrange Points & Delta-V Budgets",
+    "subtitle": "Understand the rocket equation, why space travel is about speed not height, and how orbits actually work.",
+    "topic": "Space & Robotics · Advanced",
+    "language": "English",
+    "level": "Advanced",
+    "estimated_minutes": "35 min",
+    "default_decoration": "botanical-sage",
+    "orientation": "portrait",
+    "default_orientation": "portrait",
+    "bilingual_mode": "Single-Language Visual Study Deck",
+    "answer_badge_label": "✅ ANSWER KEY"
+  },
+  "image_requests": [],
+  "slides": [
+    {
+      "id": "sl-top-orbital-mechanics-basics-s1",
+      "layout": "cover",
+      "kicker": "ADVANCED · SPACE & ROBOTICS",
+      "title": "Hohmann Transfers, Lagrange Points & Delta-V Budgets",
+      "subtitle": "Understand the rocket equation, why space travel is about speed not height, and how orbits actually work.",
+      "badge": "Advanced · Portrait · 35 min",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌙",
+        "🌌",
+        "📐"
+      ],
+      "footer_left": "Interactive Study Deck",
+      "footer_right": "Exact-Replica Green Answer Slides Included"
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s2",
+      "layout": "overview_map",
+      "kicker": "LESSON ROADMAP",
+      "title": "Your 5-Step Study Map",
+      "subtitle": "Understand the rocket equation, why space travel is about speed not height, and how orbits actually work.",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌙",
+        "🌌",
+        "📐"
+      ],
+      "stations": [
+        {
+          "number": "01",
+          "emoji": "🗂️",
+          "title": "6 Core Items",
+          "description": "High-leverage vocabulary with clear usage."
+        },
+        {
+          "number": "02",
+          "emoji": "🔗",
+          "title": "Quick Match",
+          "description": "Pair all 6 items before checking green keys."
+        },
+        {
+          "number": "03",
+          "emoji": "📖",
+          "title": "Once You Reach Low Earth Orbit, You’re Halfway to Anywhere",
+          "description": "Applied reading scene + comprehension."
+        },
+        {
+          "number": "04",
+          "emoji": "📐",
+          "title": "Why Orbit Means Falling Sideways",
+          "description": "Core rule table + choose-the-form drill."
+        },
+        {
+          "number": "05",
+          "emoji": "📊",
+          "title": "Data & Synthesis",
+          "description": "Visual chart check, debate & recap."
+        }
+      ],
+      "trivia_box": {
+        "title": "QUICK CHECK",
+        "question": "Which item matches: \"Total change in velocity a spacecraft can achieve—the true currency of space missions.\"?",
+        "options": [
+          "Hohmann Transfer",
+          "Delta-V (Δv)",
+          "Tsiolkovsky Eq."
+        ],
+        "correct_option_index": 1
+      }
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s3",
+      "layout": "warmup",
+      "kicker": "WARM-UP · THINK & SPEAK",
+      "title": "Activate Your Intuition",
+      "subtitle": "Connect what you already know to today’s topic.",
+      "prompt_cards": [
+        {
+          "emoji": "🛰️",
+          "label": "Warm-Up 01",
+          "question": "Where might you encounter or use **Delta-V (Δv)** in real life?",
+          "hint": "Picture a vivid everyday moment."
+        },
+        {
+          "emoji": "🌙",
+          "label": "Warm-Up 02",
+          "question": "What common misconception surrounds ==Why Orbit Means Falling Sideways F==?",
+          "hint": "Predict before checking the rule slide!"
+        },
+        {
+          "emoji": "🌌",
+          "label": "Warm-Up 03",
+          "question": "What aspect of **Once You Reach Low Earth Orbit, You’re Halfway to Anywhere** are you most curious to master?",
+          "hint": "Say one short thought aloud."
+        }
+      ],
+      "partner_instruction": "Say each answer aloud or jot a quick note before advancing to the vocabulary grid."
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s4",
+      "layout": "vocab_grid",
+      "kicker": "CORE VOCABULARY & CONCEPTS",
+      "title": "Six Essential Building Blocks",
+      "subtitle": "Study each ==highlighted term== alongside its real-world example.",
+      "vocab_items": [
+        {
+          "term": "Delta-V (Δv)",
+          "part_of_speech": "currency",
+          "emoji": "⛽",
+          "definition": "Total change in velocity a spacecraft can achieve—the true currency of space missions.",
+          "example": "Reaching LEO costs ~9.4 km/s of **delta-v**."
+        },
+        {
+          "term": "Tsiolkovsky Eq.",
+          "part_of_speech": "rocket law",
+          "emoji": "📐",
+          "definition": "Exponential relationship between Δv, exhaust velocity, and fuel-to-dry-mass ratio.",
+          "example": "The **rocket equation** punishes extra dry mass severely."
+        },
+        {
+          "term": "Hohmann Transfer",
+          "part_of_speech": "ellipse",
+          "emoji": "🪐",
+          "definition": "Two-burn elliptical path using minimum propellant to move between two circular orbits.",
+          "example": "Mars missions use 8-month **Hohmann transfers**."
+        },
+        {
+          "term": "Oberth Effect",
+          "part_of_speech": "boost",
+          "emoji": "🔥",
+          "definition": "Firing engines at maximum speed near periapsis yields more kinetic energy per kg of fuel.",
+          "example": "Deep-space burns exploit the **Oberth effect**."
+        },
+        {
+          "term": "Lagrange Point",
+          "part_of_speech": "balance",
+          "emoji": "⚖️",
+          "definition": "Five gravitational-centrifugal equilibrium spots (like L2 where JWST parks).",
+          "example": "JWST orbits Sun–Earth **L2** 1.5M km away."
+        },
+        {
+          "term": "Specific Impulse",
+          "part_of_speech": "Isp",
+          "emoji": "⚡",
+          "definition": "Engine fuel efficiency measured in seconds—ion thrusters hit 3,000s vs 350s chemical.",
+          "example": "Higher **Isp** cuts propellant mass exponentially."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s5",
+      "layout": "vocab_match",
+      "auto_answer_slide": true,
+      "kicker": "SELF-CHECK MATCH",
+      "title": "Match Term to Meaning",
+      "subtitle": "Pair items 1–6 with definitions A–F, then flip for the green key.",
+      "match_pairs": [
+        {
+          "term": "Delta-V (Δv)",
+          "emoji": "⛽",
+          "letter": "A",
+          "definition": "Two-burn elliptical path using minimum propellant to move between two circular orbits.",
+          "match_letter": "C"
+        },
+        {
+          "term": "Tsiolkovsky Eq.",
+          "emoji": "📐",
+          "letter": "B",
+          "definition": "Five gravitational-centrifugal equilibrium spots (like L2 where JWST parks).",
+          "match_letter": "E"
+        },
+        {
+          "term": "Hohmann Transfer",
+          "emoji": "🪐",
+          "letter": "C",
+          "definition": "Total change in velocity a spacecraft can achieve—the true currency of space missions.",
+          "match_letter": "A"
+        },
+        {
+          "term": "Oberth Effect",
+          "emoji": "🔥",
+          "letter": "D",
+          "definition": "Engine fuel efficiency measured in seconds—ion thrusters hit 3,000s vs 350s chemical.",
+          "match_letter": "F"
+        },
+        {
+          "term": "Lagrange Point",
+          "emoji": "⚖️",
+          "letter": "E",
+          "definition": "Exponential relationship between Δv, exhaust velocity, and fuel-to-dry-mass ratio.",
+          "match_letter": "B"
+        },
+        {
+          "term": "Specific Impulse",
+          "emoji": "⚡",
+          "letter": "F",
+          "definition": "Firing engines at maximum speed near periapsis yields more kinetic energy per kg of fuel.",
+          "match_letter": "D"
+        }
+      ],
+      "answer_summary_note": "Each key item maps cleanly to one exact meaning."
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s6",
+      "layout": "reading_passage",
+      "kicker": "STUDY READING · PART 1",
+      "title": "Once You Reach Low Earth Orbit, You’re Halfway to Anywhere",
+      "passage_label": "Advanced · Space & Robotics",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌙",
+        "🌌",
+        "📐"
+      ],
+      "passage_paragraphs": [
+        "Climbing 400 km straight up to the Space Station takes barely 15% of a rocket’s energy; the other **85%** accelerates sideways to **28,000 km/h** so Earth’s curve drops away as fast as gravity pulls you down.",
+        "Because of the exponential **Tsiolkovsky rocket equation**, staging drops empty tanks mid-flight—and once you reach LEO, adding just 4 km/s of **Δv** opens the Moon and Mars."
+      ],
+      "reading_tip": "Notice how bolded keywords connect directly to the core rule: Why Orbit Means Falling Sideways Fast Enough to Miss Earth."
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s7",
+      "layout": "reading_comprehension",
+      "auto_answer_slide": true,
+      "kicker": "READING & COMPREHENSION",
+      "title": "Once You Reach Low Earth Orbit, You’re Halfway to Anywhere · Check",
+      "passage_label": "Applied Reading Check",
+      "hero_emoji": "🛰️",
+      "passage_paragraphs": [
+        "Climbing 400 km straight up to the Space Station takes barely 15% of a rocket’s energy; the other **85%** accelerates sideways to **28,000 km/h** so Earth’s curve drops away as fast as gravity pulls you down.",
+        "Because of the exponential **Tsiolkovsky rocket equation**, staging drops empty tanks mid-flight—and once you reach LEO, adding just 4 km/s of **Δv** opens the Moon and Mars."
+      ],
+      "reading_tip": "Flip next for the exact-replica green Answer Key.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "In the reading, what does \"Tsiolkovsky Eq.\" accurately refer to?",
+          "options": [
+            "Five gravitational-centrifugal equilibrium spots (like L2 where JWST parks).",
+            "Exponential relationship between Δv, exhaust velocity, and fuel-to-dry-mass ratio.",
+            "Total change in velocity a spacecraft can achieve—the true currency of space missions."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Tsiolkovsky Eq. → Exponential relationship between Δv, exhaust velocity, and fuel-to-dry-mass ratio."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "In this lesson, \"Delta-V (Δv)\" accurately means: Total change in velocity a spacecraft can achieve—the true currency of space missions.",
+          "correct_bool": true,
+          "explanation": "Delta-V (Δv): Total change in velocity a spacecraft can achieve—the true currency of space missions.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "kind": "open",
+          "prompt": "Give a short example using \"Oberth Effect\".",
+          "correct_answer": "Deep-space burns exploit the Oberth effect."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s8",
+      "layout": "grammar_focus",
+      "auto_answer_slide": true,
+      "kicker": "CORE MECHANISM & CHECK",
+      "title": "Why Orbit Means Falling Sideways Fast Enough to Miss Earth",
+      "rule_summary": "Space isn’t far up (100 km)—orbit is **fast sideways** (**7.8 km/s**). To climb higher, you burn forward at periapsis, then circularize at apoapsis.",
+      "rule_formula": "Δv = I_sp · g₀ · ln( m_initial / m_final )",
+      "rule_rows": [
+        {
+          "label": "Earth → LEO",
+          "form": "~9.4 km/s Δv (gravity + drag)",
+          "usage": "Half the battle of the Solar System!",
+          "example": "Requires 2-stage staging"
+        },
+        {
+          "label": "LEO → Lunar Orbit",
+          "form": "~4.1 km/s Δv",
+          "usage": "Less than half of reaching LEO",
+          "example": "Apollo TLI + LOI burns"
+        },
+        {
+          "label": "LEO → Mars Transfer",
+          "form": "~3.6 km/s Δv (aerobrake)",
+          "usage": "Surprisingly close in Δv to Moon!",
+          "example": "Launch window every 26 mo"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "fill_blank",
+          "prompt": "Complete the core pattern: Earth → LEO → ________ (Half the battle of the Solar System!).",
+          "correct_answer": "~9.4 km/s Δv (gravity + drag)",
+          "explanation": "Earth → LEO uses \"~9.4 km/s Δv (gravity + drag)\" (Half the battle of the Solar System!)."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Which statement accurately describes \"Earth → LEO\"?",
+          "options": [
+            "LEO → Lunar Orbit always replaces Earth → LEO without changing meaning or nuance.",
+            "Earth → LEO (~9.4 km/s Δv (gravity + drag)) — Half the battle of the Solar System!.",
+            "Earth → LEO is never used in everyday English contexts."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Earth → LEO (~9.4 km/s Δv (gravity + drag)): Half the battle of the Solar System!."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the rule table, learners can safely ignore the difference between Earth → LEO and LEO → Lunar Orbit.",
+          "correct_bool": false,
+          "explanation": "Space isn’t far up (100 km)—orbit is fast sideways (7.8 km/s). To climb higher, you burn forward at periapsis, then circularize at apoapsis.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s9",
+      "layout": "grammar_drill",
+      "auto_answer_slide": true,
+      "kicker": "PRACTICE DRILL · CHOOSE THE FORM",
+      "title": "Choose the Accurate Expression",
+      "subtitle": "Pick the accurate choice inside each numbered pill, then flip to verify.",
+      "passage_label": "5 Targeted Choices",
+      "hero_emoji": "✍️",
+      "accent_emojis": [
+        "🛰️",
+        "🌙",
+        "🌌",
+        "📐"
+      ],
+      "drill_mode": "choose_form",
+      "drill_passage": "1. When expressing \"Total change in velocity a spacecraft can achieve—the true currency of space missions.\", pick [*Delta-V / Tsiolkovsky]. 2. In \"Once You Reach Low Earth Orbit, You’re Halfway to Anywhere\", choose [*Hohmann / Oberth] cleanly. 3. To convey \"Five gravitational-centrifugal equilibrium spots (like L2 where JWST parks).\", use [Specific / *Lagrange]. 4. When applying the core pattern, rely on [*Earth → LEO / LEO → Mars Transfer]. 5. Finally, to match \"Engine fuel efficiency measured in seconds—ion thrusters hit 3,000s vs 350s chemical.\", finish with [*Specific / Delta-V].",
+      "drill_tip_label": "QUICK TIP",
+      "drill_tip": "Space isn’t far up (100 km)—orbit is **fast sideways** (**7.8 km/s**). To climb higher, you burn forward at periapsis, then circularize at apoapsis.",
+      "answer_summary_note": "Compare your 5 choices against the highlighted green replica."
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s10",
+      "layout": "chart_insight",
+      "auto_answer_slide": true,
+      "kicker": "VISUAL DATA INSIGHT",
+      "title": "APPROXIMATE DELTA-V BUDGET FROM EARTH SURFACE (KM/S)",
+      "chart": {
+        "chart_type": "donut",
+        "title": "APPROXIMATE DELTA-V BUDGET FROM EARTH SURFACE (KM/S)",
+        "center_value": "9.4",
+        "center_label": "TOP",
+        "segments": [
+          {
+            "label": "To LEO",
+            "value": 9.4
+          },
+          {
+            "label": "LEO → GEO",
+            "value": 3.9
+          },
+          {
+            "label": "LEO → Moon",
+            "value": 4.1
+          },
+          {
+            "label": "LEO → Mars",
+            "value": 3.6
+          }
+        ],
+        "caption": "Escaping Earth’s gravity well to LEO consumes more Δv than traveling onward to the Moon or Mars."
+      },
+      "takeaways": [
+        "**To LEO** (9.4) leads this comparison clearly.",
+        "Escaping Earth’s gravity well to LEO consumes more Δv than traveling onward to the Moon or Mars."
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "What direct takeaway stands out from the chart?",
+          "options": [
+            "LEO → Mars significantly exceeds To LEO in the chart data.",
+            "Every single category shown carries the exact same numeric value.",
+            "To LEO stands out with the highest value (9.4) in the chart."
+          ],
+          "correct_option_index": 2,
+          "explanation": "Escaping Earth’s gravity well to LEO consumes more Δv than traveling onward to the Moon or Mars."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the chart, LEO → Mars (3.6) scores higher than To LEO (9.4).",
+          "correct_bool": false,
+          "explanation": "To LEO (9.4) vs. LEO → Mars (3.6).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s11",
+      "layout": "debate",
+      "kicker": "STRUCTURED DEBATE",
+      "title": "Debate: Balancing Speed vs. Depth in Space & Robotics",
+      "debate_for": {
+        "title": "Practice-First Immersion",
+        "emoji": "🛰️",
+        "points": [
+          "Builds immediate real-world intuition through concrete scenarios.",
+          "Accelerates confidence and active recall under realistic conditions.",
+          "Makes abstract rules stick effortlessly once seen in context."
+        ]
+      },
+      "debate_against": {
+        "title": "Structure-First Foundations",
+        "emoji": "🌙",
+        "points": [
+          "Prevents hidden misconceptions from hardening into habits.",
+          "Provides a reusable mental framework across new topics.",
+          "Sharpens edge-case precision when stakes are high."
+        ]
+      },
+      "sentence_starters": [
+        "In my view…",
+        "While that’s true…",
+        "A balanced approach…",
+        "In real practice…"
+      ]
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s12",
+      "layout": "recap",
+      "kicker": "LESSON RECAP",
+      "title": "Your Study Toolkit",
+      "recap_pillars": [
+        {
+          "title": "Core Terms",
+          "emoji": "🗂️",
+          "items": [
+            "Delta-V (Δv)",
+            "Tsiolkovsky Eq.",
+            "Hohmann Transfer"
+          ]
+        },
+        {
+          "title": "Key Pairings",
+          "emoji": "✨",
+          "items": [
+            "Oberth Effect",
+            "Lagrange Point",
+            "Specific Impulse"
+          ]
+        },
+        {
+          "title": "Core Rule",
+          "emoji": "📐",
+          "items": [
+            "Earth → LEO",
+            "LEO → Lunar Orbit",
+            "LEO → Mars Transfer"
+          ]
+        },
+        {
+          "title": "Next Step",
+          "emoji": "🚀",
+          "items": [
+            "Review green answer keys",
+            "Practice 3 items aloud tomorrow",
+            "Export full-bleed PDF"
+          ]
+        }
+      ],
+      "confidence_label": "Rate your mastery of this deck (1–5 stars)",
+      "homework_prompt": "Create or speak three quick examples using \"Delta-V (Δv)\" and today’s core rule (\"Why Orbit Means Falling Sideways Fast Enough to Miss Earth\")."
+    },
+    {
+      "id": "sl-top-orbital-mechanics-basics-s13",
+      "layout": "back_cover",
+      "kicker": "STUDY DECK COMPLETE",
+      "title": "Well Done! · Deck Complete",
+      "subtitle": "Revisit the green exact-replica answer keys tomorrow to lock in durable recall.",
+      "hero_emoji": "🚀",
+      "accent_emojis": [
+        "🛰️",
+        "🌙",
+        "🌌",
+        "📐"
+      ],
+      "footer_note": "Case Archive — Slide Studio Library"
+    }
+  ]
+}

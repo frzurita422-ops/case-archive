@@ -1,0 +1,1969 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI RESEARCH MONOGRAPH",
+    "domain": "AI",
+    "subject_type": "Evaluation",
+    "rotation_label": "AI · Very Long",
+    "case_code": "AI-703",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · AI-703 · ACADEMIC / FORMAL",
+    "title": "Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences",
+    "subtitle": "Uncovering length bias, position bias, and self-preference in automated pairwise AI evaluation harnesses",
+    "vignette": "A product team optimized prompts against an automated LLM-judge leaderboard—only to discover human experts rated the \"winning\" verbose model worse than the concise baseline.",
+    "objective": "Measure position-swap inconsistency and length-regression slope in LLM judges, then build rubric-anchored, position-balanced, length-controlled evaluation pipelines.",
+    "why_this_matters": "Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness.",
+    "tags": [
+      "AI",
+      "Evaluation",
+      "Benchmarks",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "LONGER RESPONSE ≠ HIGHER QUALITY",
+    "plate_subtitle": "Uncontrolled LLM judges systematically reward verbose answers and first-slot placement",
+    "plate_caption": "Five-slide conceptual briefing for Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-703 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Bias Found",
+        "value": "+19% win-rate boost for 2× longer answers"
+      },
+      {
+        "label": "Position Bias",
+        "value": "Slot A won 62% of identical tie flips"
+      },
+      {
+        "label": "Self-Bias",
+        "value": "Judge favored its own model family by +11 pts"
+      },
+      {
+        "label": "Fix",
+        "value": "Swap A/B slots + atomic fact checklists + human calibration"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "LONGER RESPONSE ≠ HIGHER QUALITY",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "LONGER RESPONSE ≠ HIGHER QUALITY",
+        "subtitle": "Uncontrolled LLM judges systematically reward verbose answers and first-slot placement",
+        "body": "A product team optimized prompts against an automated LLM-judge leaderboard—only to discover human experts rated the \"winning\" verbose model worse than the concise baseline. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Human Annotator Fatigue\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Human Annotator Fatigue / Undersized Evaluation Benchmark. Yet paired evidence across Raw Single Judge, Chain-of-Thought Only, Position-Swapped, Rubric-Scored, Multi-Judge + Length Control shows why that shortcut fails to explain the sharp shift at Multi-Judge + Length Control.",
+        "takeaway": "Falsify Human Annotator Fatigue with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Automated Judge Verbosity, Position, and Self-Style Preference Confounding",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness. Once Human–Judge Pairwise Agreement crosses 82 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 82 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 91 % peak at Multi-Judge + Length Control against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Measure position-swap inconsistency and length-regression slope in LLM judges, then build rubric-anchored, position-balanced, length-controlled evaluation pipelines. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Automated Judge Verbosity, Position, and Self-Style Preference Confounding structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Human Annotator Fatigue / Undersized Evaluation Benchmark produce a flawed diagnosis in \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\"?",
+      "options": [
+        "It assumes 82 % thresholds apply identically to unrelated domains.",
+        "It ignores that Human–Judge Pairwise Agreement was never measured across Raw Single Judge–Chain-of-Thought Only–Position-Swapped–Rubric-Scored–Multi-Judge + Length Control.",
+        "It mistakes surface correlation (Human Annotator Fatigue / Undersized Evaluation Benchmark) for the structural driver (Automated Judge Verbosity, Position, and Self-Style Preference Confounding) that actually governs Human–Judge Pairwise Agreement.",
+        "It overestimates the importance of baseline clipboard measurements in AI."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Human Annotator Fatigue / Undersized Evaluation Benchmark overlooks Automated Judge Verbosity, Position, and Self-Style Preference Confounding, which governs both the Multi-Judge + Length Control spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Human–Judge Pairwise Agreement",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-703 · Verified Telemetry",
+      "headline": "Human–Judge Pairwise Agreement diverged sharply at Multi-Judge + Length Control, crossing the 82 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-703 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "⚖️",
+              "label": "PEAK READING",
+              "value": "91 %",
+              "delta": "at Multi-Judge + Length Control",
+              "tone": "warning",
+              "detail": "Primary Human–Judge Pairwise Agreement excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "82 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "82 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "91 %",
+              "delta": "Multi-Judge + Length Control",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (AI-703). A product team optimized prompts against an automated LLM-judge leaderboard—only to discover human experts rated the \"winning\" verbose model worse than the concise baseline.",
+            "Across the five tracked regimes (Raw Single Judge, Chain-of-Thought Only, Position-Swapped, Rubric-Scored, Multi-Judge + Length Control), Human–Judge Pairwise Agreement moved from 61 % to a peak of 91 % at Multi-Judge + Length Control. Comparing this trajectory against the steady baseline (82 %) immediately flags Automated Judge Verbosity, Position, and Self-Style Preference Confounding as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "HUMAN–JUDGE PAIRWISE AGREEMENT ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Human–Judge Pairwise Agreement (%)",
+          "labels": [
+            "Raw Single Judge",
+            "Chain-of-Thought Only",
+            "Position-Swapped",
+            "Rubric-Scored",
+            "Multi-Judge + Length Control"
+          ],
+          "series": [
+            {
+              "name": "Observed Human–Judge Pairwise Agreement",
+              "type": "bar",
+              "values": [
+                61,
+                69,
+                77,
+                84,
+                91
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                82,
+                82,
+                82,
+                82,
+                82
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 82,
+            "label": "Threshold 82 %"
+          },
+          "caption": "Observe the divergence around Multi-Judge + Length Control relative to the 82 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED HUMAN–JUDGE PAIRWISE AGREEMENT LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Raw Single Judge",
+                "61",
+                "82",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Chain-of-Thought Only",
+                "69",
+                "82",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Position-Swapped",
+                "77",
+                "82",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Rubric-Scored",
+                "84",
+                "82",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Multi-Judge + Length Control",
+                "91",
+                "82",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 82 % for AI-703."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to Human Annotator Fatigue / Undersized Evaluation Benchmark from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Human–Judge Pairwise Agreement\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Primary Signal Profile: Human–Judge Pairwise Agreement\" to avoid misdiagnosis?",
+          "options": [
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Cross-checking the primary signal chart and table against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Human–Judge Pairwise Agreement makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Human–Judge Pairwise Agreement confirms that Human Annotator Fatigue / Undersized Evaluation Benchmark alone explains the Human–Judge Pairwise Agreement shift and proves Automated Judge Verbosity, Position, and Self-Style Preference Confounding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Human Annotator Fatigue / Undersized Evaluation Benchmark is the misleading diagnostic shortcut; the quantitative evidence points directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Automated Judge Verbosity, Position, and Sel",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-703 · Technical Artifact",
+      "headline": "Tracing where Automated Judge Verbosity, Position, and Self-Style Preference Confounding concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within +19% win-rate boost for 2× longer answers.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Multi-Judge + Length Control.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Automated Judge Verbosity, Position, and Self-Style Preference Confounding triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Human–Judge Pairwise Agreement registers 91 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Automated Judge Verbosity, Position, and Self-Style Preference Confounding engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "7",
+          "4": "0",
+          "5": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "EVAL SCIENTIST",
+          "quote": "Our automated judge wasn’t grading accuracy—it was grading who wrote the longest five-bullet essay."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness.",
+          "establishes": "Pinpoints Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark?",
+          "concepts": [
+            "AI",
+            "Evaluation",
+            "Benchmarks",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Human–Judge Pairwise Agreement (reaching 91 % at Multi-Judge + Length Control) support diagnosing Automated Judge Verbosity, Position, and Self-Style Preference Confounding while ruling out Human Annotator Fatigue / Undersized Evaluation Benchmark as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Human–Judge Pairwise Agreement behavior against baseline expectations and ruled-out confounders confirms Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the primary driver in AI-703."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-703 · Longitudinal Trace",
+      "headline": "How AI-703 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "AI · AI-703",
+          "center_value": "91%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Automated Judge Verbosity,",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Automated Judge Verbosity, Position, and Self-Style Preference Confounding immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (61 % at Raw Single Judge) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Automated Judge Verbosity, Position, and Self-Style Preference Confounding crosses the 82 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Human–Judge Pairwise Agreement peaks at 91 % (Multi-Judge + Length Control), prompting misdirected fixes aimed at Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Automated Judge Verbosity, Position, and Self-Style Preference Confounding and moves readings toward 91 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Automated Judge Verbosity, Position, and Self-Style Preference Confounding is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Automated Judge Verbosity, Position, and Self-Style Preference Confounding against Human Annotator Fatigue / Undersized Evaluation Benchmark using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Human Annotator Fatigue / Undersized Evaluation Benchmark alone explains the Human–Judge Pairwise Agreement shift and proves Automated Judge Verbosity, Position, and Self-Style Preference Confounding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Human Annotator Fatigue / Undersized Evaluation Benchmark is the misleading diagnostic shortcut; the quantitative evidence points directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-703 · Confounder Audit",
+      "headline": "Why Human Annotator Fatigue / Undersized Evaluation Benchmark fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Human Annotator Fatigue",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Human–Judge Pairwise Agreement stays well within 82 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Automated Judge Verbosity, Positio (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Multi-Judge + Length Control spike (91 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Automated Judge Verbosity, Positio",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Multi-Judge + Length Control (91 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Human Annotator Fatigue",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Chain-of-Thought Only—ruling out chronic miscalibration.",
+            "Control metrics outside the Automated Judge Verbosity, Position, and Self-Style Preference Confounding pathway remained stable throughout the peak window.",
+            "Interventions targeting only Human Annotator Fatigue / Undersized Evaluation Benchmark produced negligible improvement in Human–Judge Pairwise Agreement."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Human Annotator Fatigue / Undersized Evaluation Benchmark alone explains the Human–Judge Pairwise Agreement shift and proves Automated Judge Verbosity, Position, and Self-Style Preference Confounding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Human Annotator Fatigue / Undersized Evaluation Benchmark is the misleading diagnostic shortcut; the quantitative evidence points directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "AI-703 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 82 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-703",
+          "marker_value": "91 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Multi-Judge + Length Control, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 82 %",
+          "y_label": "Human–Judge Pairwise Agreement (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 51.85,
+              "q1": 77.89999999999999,
+              "median": 82,
+              "q3": 88.56,
+              "max": 98.39999999999999
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 61,
+              "q1": 71.5,
+              "median": 80.5,
+              "q3": 86.8,
+              "max": 91
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 65.60000000000001,
+              "q1": 75.44,
+              "median": 83.64,
+              "q3": 91.84,
+              "max": 102.5
+            }
+          ],
+          "threshold": {
+            "value": 82,
+            "label": "Threshold 82 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Human–Judge Pairwise Agreement."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Bias Found",
+              "value": "+19% win-rate boost for 2× longer answers"
+            },
+            {
+              "label": "Position Bias",
+              "value": "Slot A won 62% of identical tie flips"
+            },
+            {
+              "label": "Self-Bias",
+              "value": "Judge favored its own model family by +11 pts"
+            },
+            {
+              "label": "Fix",
+              "value": "Swap A/B slots + atomic fact checklists + human calibration"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly—moving Human–Judge Pairwise Agreement reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Measure position-swap inconsistency and length-regression slope in LLM judges, then build rubric-anchored, position-balanced, length-controlled evaluation pipelines. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Human–Judge Pairwise Agreement back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Human Annotator Fatigue / Undersized Evaluation Benchmark alone explains the Human–Judge Pairwise Agreement shift and proves Automated Judge Verbosity, Position, and Self-Style Preference Confounding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Human Annotator Fatigue / Undersized Evaluation Benchmark is the misleading diagnostic shortcut; the quantitative evidence points directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "AI-703 · Stress Matrix",
+      "headline": "Mapping how Automated Judge Verbosity, Position, and Self-Style Preference Confounding behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Human–Judge Pairwise Agreement",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Raw Single Judge",
+            "Chain-of-Thought Only",
+            "Position-Swapped",
+            "Rubric-Scored"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              55,
+              64,
+              46,
+              58
+            ],
+            [
+              67,
+              53,
+              84,
+              97
+            ],
+            [
+              43,
+              79,
+              75,
+              83
+            ],
+            [
+              55,
+              103,
+              86,
+              91
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Human–Judge Pairwise Agreement comfortably below 82 %. Only when two realistic field stressors overlapped simultaneously did Automated Judge Verbosity, Position, and Self-Style Preference Confounding cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "61 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "69 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Multi-Judge + Length Control)",
+                "91 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "91 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Cross-checking the two-factor sensitivity matrix against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Human–Judge Pairwise Agreement (reaching 91 % at Multi-Judge + Length Control) support diagnosing Automated Judge Verbosity, Position, and Self-Style Preference Confounding while ruling out Human Annotator Fatigue / Undersized Evaluation Benchmark as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Human–Judge Pairwise Agreement behavior against baseline expectations and ruled-out confounders confirms Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the primary driver in AI-703."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "AI-703 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Human–Judge Pairwise Agreement",
+          "center_value": "91%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Automated Judge Verbosity,",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Automated Judge Verbosity, Position, and Self-Style Preference Confounding inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 91 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying AI-703 by exposure regime immediately separates resilient units from the exact pocket suffering Automated Judge Verbosity, Position, and Self-Style Preference Confounding.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Human–Judge Pairwise Agreement (reaching 91 % at Multi-Judge + Length Control) support diagnosing Automated Judge Verbosity, Position, and Self-Style Preference Confounding while ruling out Human Annotator Fatigue / Undersized Evaluation Benchmark as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Human–Judge Pairwise Agreement behavior against baseline expectations and ruled-out confounders confirms Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the primary driver in AI-703."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "AI-703 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Automated Judge Verbosity, Position, and Self-Style Preference Confounding",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Automated Judge Verbosity, Position, and Self-Style Preference Confounding before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Human–Judge Pairwise Agreement well below 82 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for AI-703 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Automated Judge Verbosity, Position, and Self-Style Preference Confounding.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly rather than cosmetically masking Human–Judge Pairwise Agreement.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Cross-checking the layered guardrail architecture against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Human–Judge Pairwise Agreement (reaching 91 % at Multi-Judge + Length Control) support diagnosing Automated Judge Verbosity, Position, and Self-Style Preference Confounding while ruling out Human Annotator Fatigue / Undersized Evaluation Benchmark as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Human–Judge Pairwise Agreement behavior against baseline expectations and ruled-out confounders confirms Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the primary driver in AI-703."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "AI-703 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "91 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across AI-703",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Automated Judge Verbosity, Position, and Self-Style Preference Confounding pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Cross-checking the verification scorecard and residual risk limits against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Human Annotator Fatigue / Undersized Evaluation Benchmark alone explains the Human–Judge Pairwise Agreement shift and proves Automated Judge Verbosity, Position, and Self-Style Preference Confounding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Human Annotator Fatigue / Undersized Evaluation Benchmark is the misleading diagnostic shortcut; the quantitative evidence points directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "AI-703 · Capstone Record",
+      "headline": "Generalizing \"LONGER RESPONSE ≠ HIGHER QUALITY\" beyond AI-703",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "LONGER RESPONSE ≠ HIGHER QUALITY governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from AI-703, the lasting lesson is universal: LONGER RESPONSE ≠ HIGHER QUALITY. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Automated Judge Verbosity, Position, and Self-Style Preference Confounding quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future AI work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Human Annotator Fatigue / Undersized Evaluation Benchmark, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-703 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Automated Judge Verbosity, Position, and Self-Style Preference Confounding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (61 → 69 → 77 → 84 → 91 %) against the expected reference (82, 82, 82, 82, 82 %) reveals a clean inflection window. Notice how Human Annotator Fatigue / Undersized Evaluation Benchmark would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Automated Judge Verbosity, Position, and Self-Style Preference Confounding repeatedly saw Human–Judge Pairwise Agreement regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Automated Judge Verbosity, Position, and Self-Style Preference Confounding in a brand-new system before Human–Judge Pairwise Agreement spikes?",
+          "concepts": [
+            "AI",
+            "LONGER RESPONSE ≠ HIGHER QUALITY",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Human Annotator Fatigue / Undersized Evaluation Benchmark accounts for 100% of the 91 % reading at Multi-Judge + Length Control without secondary effects.",
+            "It demonstrates that abandoning baseline Human–Judge Pairwise Agreement tracking eliminates Automated Judge Verbosity, Position, and Self-Style Preference Confounding automatically.",
+            "It isolates how Automated Judge Verbosity, Position, and Self-Style Preference Confounding shifts Human–Judge Pairwise Agreement across operational states rather than defaulting to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+            "It shows Human–Judge Pairwise Agreement stayed completely invariant across all intervals between 61 and 91 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Human–Judge Pairwise Agreement trajectory directly to Automated Judge Verbosity, Position, and Self-Style Preference Confounding instead of stopping at the plausible confounder (Human Annotator Fatigue / Undersized Evaluation Benchmark)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 82 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Human–Judge Pairwise Agreement threshold far above 91 % resolves Automated Judge Verbosity, Position, and Self-Style Preference Confounding without altering the underlying system.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Human Annotator Fatigue / Undersized Evaluation Benchmark the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 82 % threshold separates Automated Judge Verbosity, Position, and Self-Style Preference Confounding from surface-level confounders.",
+            "Treating LONGER RESPONSE ≠ HIGHER QUALITY as an equality lets teams skip quantitative verification at Multi-Judge + Length Control."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 82 % benchmark with discriminating signals distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Human–Judge Pairwise Agreement (reaching 91 % at Multi-Judge + Length Control) support diagnosing Automated Judge Verbosity, Position, and Self-Style Preference Confounding while ruling out Human Annotator Fatigue / Undersized Evaluation Benchmark as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Human–Judge Pairwise Agreement behavior against baseline expectations and ruled-out confounders confirms Automated Judge Verbosity, Position, and Self-Style Preference Confounding as the primary driver in AI-703."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-703",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\", contrasting Automated Judge Verbosity, Position, and Self-Style Preference Confounding against Human Annotator Fatigue / Undersized Evaluation Benchmark across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Automated Judge Verbosity, Position, and Self-Style Preference Confounding",
+        "summary": "Optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness. Recognizable by threshold crossing in Human–Judge Pairwise Agreement around 82 %.",
+        "key_points": [
+          "Peaks sharply at Multi-Judge + Length Control (91 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Human Annotator Fatigue",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "LONGER RESPONSE ≠ HIGHER QUALITY: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Automated Judge Verbosity, Position, and Self-Style Preference Confounding and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-703",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Human–Judge Pairwise Agreement (%)",
+        "labels": [
+          "Raw Single Judge",
+          "Chain-of-Thought Only",
+          "Position-Swapped",
+          "Rubric-Scored",
+          "Multi-Judge + Length Control"
+        ],
+        "series": [
+          {
+            "name": "Observed Human–Judge Pairwise Agreement",
+            "type": "bar",
+            "values": [
+              61,
+              69,
+              77,
+              84,
+              91
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              82,
+              82,
+              82,
+              82,
+              82
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 82,
+          "label": "Threshold 82 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "91 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Automated Judge Verbosity, P",
+          "Human Annotator Fatigue"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Multi-Judge + Length Control",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Automated Judge Verbosity, Position, and Self-Style Preference Confounding",
+        "definition": "Primary structural driver in AI-703 responsible for pushing Human–Judge Pairwise Agreement past 82 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Human–Judge Pairwise Agreement behaved at Multi-Judge + Length Control versus post-mitigation (91 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Automated Judge Verbosity, Position, and Self-Style Preference Confounding from Human Annotator Fatigue / Undersized Evaluation Benchmark in AI?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 82 % alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Human–Judge Pairwise Agreement at Multi-Judge + Length Control paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Automated Judge Verbosity, Position, and Self-Style Preference Confounding from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"LONGER RESPONSE ≠ HIGHER QUALITY\" matter when designing safeguards for AI-703?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Automated Judge Verbosity, Position, and Self-Style Preference Confounding silently erodes structural margins.",
+          "Because Human Annotator Fatigue / Undersized Evaluation Benchmark always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"LONGER RESPONSE ≠ HIGHER QUALITY\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Automated Judge Verbosity, Position, and Self-Style Preference Confounding?",
+        "options": [
+          "Single-variable tests automatically detect Human Annotator Fatigue / Undersized Evaluation Benchmark without baseline controls.",
+          "Single-variable tests always exaggerate Human–Judge Pairwise Agreement above observed field peaks.",
+          "Single-variable tests eliminate the need to track 82 % limits.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap."
+        ],
+        "correct_index": 3,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Human–Judge Pairwise Agreement outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Automated Judge Verbosity, Position, and Self-Style Preference Confounding without subgroup splits."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for AI-703 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Human–Judge Pairwise Agreement remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Human–Judge Pairwise Agreement approaches 82 %.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Re-running only the low-stress baseline condition from Raw Single Judge."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Automated Judge Verbosity, Position, and Self-Style Preference Confounding evade initial proxy dashboards in \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\"—and what structural guardrail keeps Human–Judge Pairwise Agreement safely controlled?",
+    "application_and_learning": "Translate \"LONGER RESPONSE ≠ HIGHER QUALITY\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Multi-Judge + Length Control reading (91 %) directly against the 82 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences (14 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Automated Judge Verbosity, Position, and Self-Style Preference Confounding in AI-703, or is Human Annotator Fatigue the simpler answer?",
+      "body": "I just walked through Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences. On the surface, Human Annotator Fatigue / Undersized Evaluation Benchmark feels like the simplest explanation for Human–Judge Pairwise Agreement jumping to 91 % at Multi-Judge + Length Control. Convince me with hard evidence from the records why we actually need structural changes targeting Automated Judge Verbosity, Position, and Self-Style Preference Confounding.",
+      "upvotes": 37
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 44,
+        "body": "Hold on—before blaming Automated Judge Verbosity, Position, and Self-Style Preference Confounding exclusively, are we sure Human Annotator Fatigue / Undersized Evaluation Benchmark wasn't quietly amplifying the Multi-Judge + Length Control reading of 91 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 28,
+        "body": "Both points matter for practice: Automated Judge Verbosity, Position, and Self-Style Preference Confounding clearly drove the 82 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 37,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 50,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Human–Judge Pairwise Agreement hits 91 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 24,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 34,
+        "body": "Hold on—before blaming Automated Judge Verbosity, Position, and Self-Style Preference Confounding exclusively, are we sure Human Annotator Fatigue / Undersized Evaluation Benchmark wasn't quietly amplifying the Multi-Judge + Length Control reading of 91 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 42,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 18,
+        "body": "Hold on—before blaming Automated Judge Verbosity, Position, and Self-Style Preference Confounding exclusively, are we sure Human Annotator Fatigue / Undersized Evaluation Benchmark wasn't quietly amplifying the Multi-Judge + Length Control reading of 91 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 29,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 40,
+        "body": "Both points matter for practice: Automated Judge Verbosity, Position, and Self-Style Preference Confounding clearly drove the 82 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 24,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Human–Judge Pairwise Agreement hits 91 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Automated Judge Verbosity, Position, and Self-Style Preference Confounding directly, Human–Judge Pairwise Agreement recovered toward 91 %, whereas patching Human Annotator Fatigue / Undersized Evaluation Benchmark barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\" resolve the opening debate between Automated Judge Verbosity, Position, and Self-Style Preference Confounding and Human Annotator Fatigue / Undersized Evaluation Benchmark?",
+      "options": [
+        "Participants unanimously agreed that Human Annotator Fatigue / Undersized Evaluation Benchmark caused the entire 91 % excursion.",
+        "The thread resolves that Automated Judge Verbosity, Position, and Self-Style Preference Confounding explains the paired anomalies and recovery toward 91 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Human–Judge Pairwise Agreement dips below 91 %."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 91 % to confirm Automated Judge Verbosity, Position, and Self-Style Preference Confounding while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\" dossier (AI-703), what is the primary root cause of the 91 % spike in Human–Judge Pairwise Agreement?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Automated Judge Verbosity, Position, and Self-Style Preference Confounding",
+          "Human Annotator Fatigue / Undersized Evaluation Benchmark",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Automated Judge Verbosity, Position, and Self-Style Preference Confounding uniquely accounts for both the timing at Multi-Judge + Length Control and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\" teaches across AI?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Human Annotator Fatigue / Undersized Evaluation Benchmark should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "LONGER RESPONSE ≠ HIGHER QUALITY — Uncontrolled LLM judges systematically reward verbose answers and first-slot placement."
+        ],
+        "correct_index": 3,
+        "explanation": "\"LONGER RESPONSE ≠ HIGHER QUALITY\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Human Annotator Fatigue / Undersized Evaluation Benchmark?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from AI-703.",
+          "Because Human–Judge Pairwise Agreement never exceeded 82 % during the incident.",
+          "Because Human Annotator Fatigue / Undersized Evaluation Benchmark directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Human–Judge Pairwise Agreement reach its most extreme reading (91 %)?",
+        "options": [
+          "Multi-Judge + Length Control — highlighting the exact regime where Automated Judge Verbosity, Position, and Self-Style Preference Confounding peaked.",
+          "Raw Single Judge (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 91 % excursion squarely at Multi-Judge + Length Control."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+          "They proved that Human–Judge Pairwise Agreement sensors were offline throughout Multi-Judge + Length Control.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Human–Judge Pairwise Agreement) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Human Annotator Fatigue / Undersized Evaluation Benchmark will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Automated Judge Verbosity, Position, and Self-Style Preference Confounding stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 61 %."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-703 genuinely works?",
+        "options": [
+          "Remove the 82 % reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Human–Judge Pairwise Agreement stays controlled relative to 82 %.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching Raw Single Judge."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Automated Judge Verbosity, Position, and Self-Style Preference Confounding."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does optimizing against a biased automated evaluator quietly rewards bloated filler and stylistic polish over factual correctness?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because AI systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-703 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (82 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Human Annotator Fatigue / Undersized Evaluation Benchmark.",
+          "Post-hoc excuses dismissing the Multi-Judge + Length Control outlier as irrelevant noise."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Automated Judge Verbosity, Position, and Self-Style Preference Confounding early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why the LLM-as-a-Judge Preferred Wrong Essays Over Right Sentences\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Automated Judge Verbosity, Position, and Self-Style Preference Confounding with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Human Annotator Fatigue / Undersized Evaluation Benchmark while leaving Stage-03 coupling unchanged.",
+          "Accept 91 % excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "deck_meta": {
+    "title": "How Transformer Self-Attention & KV Caches Work",
+    "subtitle": "Visualize Queries, Keys, Values, causal masking, and why KV caching accelerates token generation.",
+    "topic": "AI · Intermediate",
+    "language": "English",
+    "level": "Intermediate",
+    "estimated_minutes": "40 min",
+    "default_decoration": "midnight-ink",
+    "orientation": "landscape",
+    "default_orientation": "landscape",
+    "bilingual_mode": "Single-Language Visual Study Deck",
+    "answer_badge_label": "✅ ANSWER KEY"
+  },
+  "image_requests": [],
+  "slides": [
+    {
+      "id": "sl-top-transformer-attention-s1",
+      "layout": "cover",
+      "kicker": "INTERMEDIATE · AI",
+      "title": "How Transformer Self-Attention & KV Caches Work",
+      "subtitle": "Visualize Queries, Keys, Values, causal masking, and why KV caching accelerates token generation.",
+      "badge": "Intermediate · Landscape · 40 min",
+      "hero_emoji": "🤖",
+      "accent_emojis": [
+        "⚡",
+        "🧠",
+        "🔢",
+        "✨"
+      ],
+      "footer_left": "Interactive Study Deck",
+      "footer_right": "Exact-Replica Green Answer Slides Included"
+    },
+    {
+      "id": "sl-top-transformer-attention-s2",
+      "layout": "overview_map",
+      "kicker": "LESSON ROADMAP",
+      "title": "Your 5-Step Study Map",
+      "subtitle": "Visualize Queries, Keys, Values, causal masking, and why KV caching accelerates token generation.",
+      "hero_emoji": "🤖",
+      "accent_emojis": [
+        "⚡",
+        "🧠",
+        "🔢",
+        "✨"
+      ],
+      "stations": [
+        {
+          "number": "01",
+          "emoji": "🗂️",
+          "title": "6 Core Items",
+          "description": "High-leverage vocabulary with clear usage."
+        },
+        {
+          "number": "02",
+          "emoji": "🔗",
+          "title": "Quick Match",
+          "description": "Pair all 6 items before checking green keys."
+        },
+        {
+          "number": "03",
+          "emoji": "📖",
+          "title": "From Reading Once to Writing Token by Token",
+          "description": "Applied reading scene + comprehension."
+        },
+        {
+          "number": "04",
+          "emoji": "📐",
+          "title": "Scaled Dot-Product Attention in ",
+          "description": "Core rule table + choose-the-form drill."
+        },
+        {
+          "number": "05",
+          "emoji": "📊",
+          "title": "Data & Synthesis",
+          "description": "Visual chart check, debate & recap."
+        }
+      ],
+      "trivia_box": {
+        "title": "QUICK CHECK",
+        "question": "Which item matches: \"Three learned projections letting each token ask for and retrieve context.\"?",
+        "options": [
+          "Query / Key / Value",
+          "Softmax Attention",
+          "Causal Mask"
+        ],
+        "correct_option_index": 0
+      }
+    },
+    {
+      "id": "sl-top-transformer-attention-s3",
+      "layout": "warmup",
+      "kicker": "WARM-UP · THINK & SPEAK",
+      "title": "Activate Your Intuition",
+      "subtitle": "Connect what you already know to today’s topic.",
+      "prompt_cards": [
+        {
+          "emoji": "⚡",
+          "label": "Warm-Up 01",
+          "question": "Where might you encounter or use **Query / Key / Value** in real life?",
+          "hint": "Picture a vivid everyday moment."
+        },
+        {
+          "emoji": "🧠",
+          "label": "Warm-Up 02",
+          "question": "What common misconception surrounds ==Scaled Dot-Product Attention in On==?",
+          "hint": "Predict before checking the rule slide!"
+        },
+        {
+          "emoji": "🔢",
+          "label": "Warm-Up 03",
+          "question": "What aspect of **From Reading Once to Writing Token by Token** are you most curious to master?",
+          "hint": "Say one short thought aloud."
+        }
+      ],
+      "partner_instruction": "Say each answer aloud or jot a quick note before advancing to the vocabulary grid."
+    },
+    {
+      "id": "sl-top-transformer-attention-s4",
+      "layout": "vocab_grid",
+      "kicker": "CORE VOCABULARY & CONCEPTS",
+      "title": "Six Essential Building Blocks",
+      "subtitle": "Study each ==highlighted term== alongside its real-world example.",
+      "vocab_items": [
+        {
+          "term": "Query / Key / Value",
+          "part_of_speech": "vectors",
+          "emoji": "🔑",
+          "definition": "Three learned projections letting each token ask for and retrieve context.",
+          "example": "Dot products of **Q and K** score token relevance."
+        },
+        {
+          "term": "Softmax Attention",
+          "part_of_speech": "weights",
+          "emoji": "⚖️",
+          "definition": "Turns raw dot-product scores into probabilities summing to 100%.",
+          "example": "**Softmax** focuses attention on top relevant tokens."
+        },
+        {
+          "term": "Causal Mask",
+          "part_of_speech": "tri-mask",
+          "emoji": "🚧",
+          "definition": "Blocks future tokens so the model only attends leftward during generation.",
+          "example": "A **causal mask** prevents peeking ahead."
+        },
+        {
+          "term": "KV Cache",
+          "part_of_speech": "memory",
+          "emoji": "💾",
+          "definition": "Stores past Keys and Values so each new token avoids recomputing the whole prompt.",
+          "example": "Without a **KV cache**, decoding slows quadratically."
+        },
+        {
+          "term": "Multi-Head",
+          "part_of_speech": "parallel",
+          "emoji": "🐙",
+          "definition": "Runs multiple attention heads in parallel to track syntax, facts, and coreference.",
+          "example": "**Multi-head** attention tracks several links at once."
+        },
+        {
+          "term": "Positional RoPE",
+          "part_of_speech": "order",
+          "emoji": "🌀",
+          "definition": "Rotates Q/K vectors by angle to encode relative token distance.",
+          "example": "**RoPE** teaches Transformers word order cleanly."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-transformer-attention-s5",
+      "layout": "vocab_match",
+      "auto_answer_slide": true,
+      "kicker": "SELF-CHECK MATCH",
+      "title": "Match Term to Meaning",
+      "subtitle": "Pair items 1–6 with definitions A–F, then flip for the green key.",
+      "match_pairs": [
+        {
+          "term": "Query / Key / Value",
+          "emoji": "🔑",
+          "letter": "A",
+          "definition": "Blocks future tokens so the model only attends leftward during generation.",
+          "match_letter": "C"
+        },
+        {
+          "term": "Softmax Attention",
+          "emoji": "⚖️",
+          "letter": "B",
+          "definition": "Runs multiple attention heads in parallel to track syntax, facts, and coreference.",
+          "match_letter": "E"
+        },
+        {
+          "term": "Causal Mask",
+          "emoji": "🚧",
+          "letter": "C",
+          "definition": "Three learned projections letting each token ask for and retrieve context.",
+          "match_letter": "A"
+        },
+        {
+          "term": "KV Cache",
+          "emoji": "💾",
+          "letter": "D",
+          "definition": "Rotates Q/K vectors by angle to encode relative token distance.",
+          "match_letter": "F"
+        },
+        {
+          "term": "Multi-Head",
+          "emoji": "🐙",
+          "letter": "E",
+          "definition": "Turns raw dot-product scores into probabilities summing to 100%.",
+          "match_letter": "B"
+        },
+        {
+          "term": "Positional RoPE",
+          "emoji": "🌀",
+          "letter": "F",
+          "definition": "Stores past Keys and Values so each new token avoids recomputing the whole prompt.",
+          "match_letter": "D"
+        }
+      ],
+      "answer_summary_note": "Each key item maps cleanly to one exact meaning."
+    },
+    {
+      "id": "sl-top-transformer-attention-s6",
+      "layout": "reading_passage",
+      "kicker": "STUDY READING · PART 1",
+      "title": "From Reading Once to Writing Token by Token",
+      "passage_label": "Intermediate · AI",
+      "hero_emoji": "🤖",
+      "accent_emojis": [
+        "⚡",
+        "🧠",
+        "🔢",
+        "✨"
+      ],
+      "passage_paragraphs": [
+        "When you paste a 4,000-word article into an LLM, the **prefill phase** processes every word simultaneously in one massive matrix multiply—storing each word’s **Key and Value** inside GPU memory.",
+        "During generation, the **KV cache** lets the model read those saved summaries instead of re-reading the entire article for every single new word it writes."
+      ],
+      "reading_tip": "Notice how bolded keywords connect directly to the core rule: Scaled Dot-Product Attention in One Equation."
+    },
+    {
+      "id": "sl-top-transformer-attention-s7",
+      "layout": "reading_comprehension",
+      "auto_answer_slide": true,
+      "kicker": "READING & COMPREHENSION",
+      "title": "From Reading Once to Writing Token by Token · Check",
+      "passage_label": "Applied Reading Check",
+      "hero_emoji": "⚡",
+      "passage_paragraphs": [
+        "When you paste a 4,000-word article into an LLM, the **prefill phase** processes every word simultaneously in one massive matrix multiply—storing each word’s **Key and Value** inside GPU memory.",
+        "During generation, the **KV cache** lets the model read those saved summaries instead of re-reading the entire article for every single new word it writes."
+      ],
+      "reading_tip": "Flip next for the exact-replica green Answer Key.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "In the reading, what does \"Softmax Attention\" accurately refer to?",
+          "options": [
+            "Turns raw dot-product scores into probabilities summing to 100%.",
+            "Three learned projections letting each token ask for and retrieve context.",
+            "Runs multiple attention heads in parallel to track syntax, facts, and coreference."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Softmax Attention → Turns raw dot-product scores into probabilities summing to 100%."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "In the scene, \"Query / Key / Value\" has the exact same meaning and role as \"Causal Mask\".",
+          "correct_bool": false,
+          "explanation": "Query / Key / Value (Three learned projections letting each token ask for and retrieve context.) differs cleanly from Causal Mask (Blocks future tokens so the model only attends leftward during generation.).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "kind": "open",
+          "prompt": "Give a short example using \"KV Cache\".",
+          "correct_answer": "Without a KV cache, decoding slows quadratically."
+        }
+      ]
+    },
+    {
+      "id": "sl-top-transformer-attention-s8",
+      "layout": "grammar_focus",
+      "auto_answer_slide": true,
+      "kicker": "CORE MECHANISM & CHECK",
+      "title": "Scaled Dot-Product Attention in One Equation",
+      "rule_summary": "Every token broadcasts a **Key**, asks a **Query**, and blends **Values** weighted by how strongly its Query matches past Keys.",
+      "rule_formula": "Attention(Q, K, V) = softmax( (Q · Kᵀ) / √d_k ) · V",
+      "rule_rows": [
+        {
+          "label": "Prefill Phase",
+          "form": "Processes full prompt in parallel",
+          "usage": "Compute-bound (fast matrix math)",
+          "example": "Populates initial KV cache"
+        },
+        {
+          "label": "Decode Phase",
+          "form": "Generates 1 token per step",
+          "usage": "Memory-bandwidth bound",
+          "example": "Reads cached K/V for every token"
+        },
+        {
+          "label": "√d_k Scaling",
+          "form": "Divides dot product by √dim",
+          "usage": "Prevents tiny softmax gradients",
+          "example": "Keeps training stable at scale"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "fill_blank",
+          "prompt": "Complete the core pattern: Prefill Phase → ________ (Compute-bound (fast matrix math)).",
+          "correct_answer": "Processes full prompt in parallel",
+          "explanation": "Prefill Phase uses \"Processes full prompt in parallel\" (Compute-bound (fast matrix math))."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Which statement accurately describes \"Prefill Phase\"?",
+          "options": [
+            "Prefill Phase is never used in everyday English contexts.",
+            "Decode Phase always replaces Prefill Phase without changing meaning or nuance.",
+            "Prefill Phase (Processes full prompt in parallel) — Compute-bound (fast matrix math)."
+          ],
+          "correct_option_index": 2,
+          "explanation": "Prefill Phase (Processes full prompt in parallel): Compute-bound (fast matrix math)."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "Key rule check: Every token broadcasts a Key, asks a Query, and blends Values weighted by how strongly its Query matches past Keys.",
+          "correct_bool": true,
+          "explanation": "Every token broadcasts a Key, asks a Query, and blends Values weighted by how strongly its Query matches past Keys.",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-transformer-attention-s9",
+      "layout": "grammar_drill",
+      "auto_answer_slide": true,
+      "kicker": "PRACTICE DRILL · CHOOSE THE FORM",
+      "title": "Choose the Accurate Expression",
+      "subtitle": "Pick the accurate choice inside each numbered pill, then flip to verify.",
+      "passage_label": "5 Targeted Choices",
+      "hero_emoji": "✍️",
+      "accent_emojis": [
+        "⚡",
+        "🧠",
+        "🔢",
+        "✨"
+      ],
+      "drill_mode": "choose_form",
+      "drill_passage": "1. When expressing \"Three learned projections letting each token ask for and retrieve context.\", pick [*Query / Softmax]. 2. In \"From Reading Once to Writing Token by Token\", choose [KV / *Causal] cleanly. 3. To convey \"Runs multiple attention heads in parallel to track syntax, facts, and coreference.\", use [Positional / *Multi-Head]. 4. When applying the core pattern, rely on [*Prefill Phase / √d_k Scaling]. 5. Finally, to match \"Rotates Q/K vectors by angle to encode relative token distance.\", finish with [*Positional / Query].",
+      "drill_tip_label": "QUICK TIP",
+      "drill_tip": "Every token broadcasts a **Key**, asks a **Query**, and blends **Values** weighted by how strongly its Query matches past Keys.",
+      "answer_summary_note": "Compare your 5 choices against the highlighted green replica."
+    },
+    {
+      "id": "sl-top-transformer-attention-s10",
+      "layout": "chart_insight",
+      "auto_answer_slide": true,
+      "kicker": "VISUAL DATA INSIGHT",
+      "title": "DECODE LATENCY PER 100 TOKENS (RELATIVE MS)",
+      "chart": {
+        "chart_type": "bar",
+        "title": "DECODE LATENCY PER 100 TOKENS (RELATIVE MS)",
+        "labels": [
+          "No KV Cache",
+          "FP16 KV Cache",
+          "GQA + FP16",
+          "GQA + FP8 KV"
+        ],
+        "series": [
+          {
+            "name": "DECODE LATENCY PER 100",
+            "values": [
+              100,
+              18,
+              9,
+              5
+            ]
+          }
+        ],
+        "caption": "Combining KV caching with Grouped-Query Attention slashes per-token memory traffic dramatically."
+      },
+      "takeaways": [
+        "**No KV Cache** (100) leads this comparison clearly.",
+        "Combining KV caching with Grouped-Query Attention slashes per-token memory traffic dramatically."
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "What direct takeaway stands out from the chart?",
+          "options": [
+            "Every single category shown carries the exact same numeric value.",
+            "No KV Cache stands out with the highest value (100) in the chart.",
+            "GQA + FP8 KV significantly exceeds No KV Cache in the chart data."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Combining KV caching with Grouped-Query Attention slashes per-token memory traffic dramatically."
+        },
+        {
+          "kind": "true_false",
+          "prompt": "According to the chart, No KV Cache (100) scores higher than GQA + FP8 KV (5).",
+          "correct_bool": true,
+          "explanation": "No KV Cache (100) vs. GQA + FP8 KV (5).",
+          "tf_labels": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl-top-transformer-attention-s11",
+      "layout": "debate",
+      "kicker": "STRUCTURED DEBATE",
+      "title": "Debate: Balancing Speed vs. Depth in AI",
+      "debate_for": {
+        "title": "Practice-First Immersion",
+        "emoji": "⚡",
+        "points": [
+          "Builds immediate real-world intuition through concrete scenarios.",
+          "Accelerates confidence and active recall under realistic conditions.",
+          "Makes abstract rules stick effortlessly once seen in context."
+        ]
+      },
+      "debate_against": {
+        "title": "Structure-First Foundations",
+        "emoji": "🧠",
+        "points": [
+          "Prevents hidden misconceptions from hardening into habits.",
+          "Provides a reusable mental framework across new topics.",
+          "Sharpens edge-case precision when stakes are high."
+        ]
+      },
+      "sentence_starters": [
+        "In my view…",
+        "While that’s true…",
+        "A balanced approach…",
+        "In real practice…"
+      ]
+    },
+    {
+      "id": "sl-top-transformer-attention-s12",
+      "layout": "recap",
+      "kicker": "LESSON RECAP",
+      "title": "Your Study Toolkit",
+      "recap_pillars": [
+        {
+          "title": "Core Terms",
+          "emoji": "🗂️",
+          "items": [
+            "Query / Key / Value",
+            "Softmax Attention",
+            "Causal Mask"
+          ]
+        },
+        {
+          "title": "Key Pairings",
+          "emoji": "✨",
+          "items": [
+            "KV Cache",
+            "Multi-Head",
+            "Positional RoPE"
+          ]
+        },
+        {
+          "title": "Core Rule",
+          "emoji": "📐",
+          "items": [
+            "Prefill Phase",
+            "Decode Phase",
+            "√d_k Scaling"
+          ]
+        },
+        {
+          "title": "Next Step",
+          "emoji": "🚀",
+          "items": [
+            "Review green answer keys",
+            "Practice 3 items aloud tomorrow",
+            "Export full-bleed PDF"
+          ]
+        }
+      ],
+      "confidence_label": "Rate your mastery of this deck (1–5 stars)",
+      "homework_prompt": "Create or speak three quick examples using \"Query / Key / Value\" and today’s core rule (\"Scaled Dot-Product Attention in One Equation\")."
+    },
+    {
+      "id": "sl-top-transformer-attention-s13",
+      "layout": "back_cover",
+      "kicker": "STUDY DECK COMPLETE",
+      "title": "Well Done! · Deck Complete",
+      "subtitle": "Revisit the green exact-replica answer keys tomorrow to lock in durable recall.",
+      "hero_emoji": "🤖",
+      "accent_emojis": [
+        "⚡",
+        "🧠",
+        "🔢",
+        "✨"
+      ],
+      "footer_note": "Case Archive — Slide Studio Library"
+    }
+  ]
+}

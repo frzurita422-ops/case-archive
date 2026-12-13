@@ -1,0 +1,1253 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS GUIDED INQUIRY",
+    "domain": "Space & Robotics",
+    "subject_type": "SLAM",
+    "rotation_label": "Space & Robotics · Normal",
+    "case_code": "SPC-702",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "SOCRATIC INQUIRY · SPC-702 · SOCRATIC / GUIDED",
+    "title": "When a Warehouse Robot Mapped the Same Aisle Twice",
+    "subtitle": "Why repetitive shelf geometry triggered false visual-SLAM loop closures that folded an entire factory floorplan on top of itself",
+    "vignette": "An autonomous mobile robot (AMR) navigated smoothly until two identical pallet aisles fooled its camera into believing Aisle 14 was Aisle 4—instantly warping its live map by 40 meters.",
+    "objective": "Distinguish odometry drift from perceptual aliasing in SLAM pose-graph optimization, and implement robust Cauchy kernels + LiDAR/AprilTag geometric consistency checks.",
+    "why_this_matters": "One bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy.",
+    "tags": [
+      "Space & Robotics",
+      "SLAM",
+      "Autonomy",
+      "Normal"
+    ],
+    "plate_title": "IDENTICAL SHELVES ≠ SAME AISLE",
+    "plate_subtitle": "Perceptual aliasing inserts one false loop-closure edge that collapses the whole pose graph",
+    "plate_caption": "Five-slide conceptual briefing for When a Warehouse Robot Mapped the Same Aisle Twice (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-702 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Environment",
+        "value": "Symmetrical 80,000 sq ft fulfillment warehouse"
+      },
+      {
+        "label": "Failure",
+        "value": "Visual BoW matched Aisle 14 to Aisle 4"
+      },
+      {
+        "label": "Graph Impact",
+        "value": "L2 solver warped 120 prior poses to fit bad edge"
+      },
+      {
+        "label": "Fix",
+        "value": "Graduated Non-Convexity (GNC) outlier rejection + LiDAR ICP"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "IDENTICAL SHELVES ≠ SAME AISLE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "IDENTICAL SHELVES ≠ SAME AISLE",
+        "subtitle": "Perceptual aliasing inserts one false loop-closure edge that collapses the whole pose graph",
+        "body": "An autonomous mobile robot (AMR) navigated smoothly until two identical pallet aisles fooled its camera into believing Aisle 14 was Aisle 4—instantly warping its live map by 40 meters. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Slippery Floor Wheel Odometry Slip Only\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag. Yet paired evidence across Visual Odometry Only, Naive L2 Loop Close, LiDAR Geometric Check, Robust Huber/GNC, GNC + Sparse Fiducials shows why that shortcut fails to explain the sharp shift at GNC + Sparse Fiducials.",
+        "takeaway": "Falsify Slippery Floor Wheel Odometry Slip Only with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "One bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy. Once Map Consistency Pass Rate (100 Missions) crosses 95 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 95 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 99.6 % peak at GNC + Sparse Fiducials against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Distinguish odometry drift from perceptual aliasing in SLAM pose-graph optimization, and implement robust Cauchy kernels + LiDAR/AprilTag geometric consistency checks. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag produce a flawed diagnosis in \"When a Warehouse Robot Mapped the Same Aisle Twice\"?",
+      "options": [
+        "It assumes 95 % thresholds apply identically to unrelated domains.",
+        "It ignores that Map Consistency Pass Rate (100 Missions) was never measured across Visual Odometry Only–Naive L2 Loop Close–LiDAR Geometric Check–Robust Huber/GNC–GNC + Sparse Fiducials.",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It mistakes surface correlation (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag) for the structural driver (Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM) that actually governs Map Consistency Pass Rate (100 Missions)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag overlooks Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM, which governs both the GNC + Sparse Fiducials spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Map Consistency Pass Rate (100 Missions)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-702 · Verified Telemetry",
+      "headline": "Map Consistency Pass Rate (100 Missions) diverged sharply at GNC + Sparse Fiducials, crossing the 95 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-702 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🤖",
+              "label": "PEAK READING",
+              "value": "99.6 %",
+              "delta": "at GNC + Sparse Fiducials",
+              "tone": "warning",
+              "detail": "Primary Map Consistency Pass Rate (100 Missions) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "95 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "95 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "99.6 %",
+              "delta": "GNC + Sparse Fiducials",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Before naming a single cause in SPC-702, pause and ask what the baseline measurements actually rule out. An autonomous mobile robot (AMR) navigated smoothly until two identical pallet aisles fooled its camera into believing Aisle 14 was Aisle 4—instantly warping its live map by 40 meters.",
+            "Across the five tracked regimes (Visual Odometry Only, Naive L2 Loop Close, LiDAR Geometric Check, Robust Huber/GNC, GNC + Sparse Fiducials), Map Consistency Pass Rate (100 Missions) moved from 62 % to a peak of 99.6 % at GNC + Sparse Fiducials. Comparing this trajectory against the steady baseline (95 %) immediately flags Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM as a prime suspect.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening SPC-702 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "MAP CONSISTENCY PASS RATE (100 MISSIONS) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Map Consistency Pass Rate (100 Missions) (%)",
+          "labels": [
+            "Visual Odometry Only",
+            "Naive L2 Loop Close",
+            "LiDAR Geometric Check",
+            "Robust Huber/GNC",
+            "GNC + Sparse Fiducials"
+          ],
+          "series": [
+            {
+              "name": "Observed Map Consistency Pass Rate (100 Missions)",
+              "type": "bar",
+              "values": [
+                62,
+                71,
+                89,
+                96,
+                99.6
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                95,
+                95,
+                95,
+                95,
+                95
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 95,
+            "label": "Threshold 95 %"
+          },
+          "caption": "Observe the divergence around GNC + Sparse Fiducials relative to the 95 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED MAP CONSISTENCY PASS RATE (100 MISSIONS) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Visual Odometry Only",
+                "62",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Naive L2 Loop Close",
+                "71",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "LiDAR Geometric Check",
+                "89",
+                "95",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Robust Huber/GNC",
+                "96",
+                "95",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "GNC + Sparse Fiducials",
+                "99.6",
+                "95",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 95 % for SPC-702."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "TUTOR’S GUIDING QUESTION",
+          "body": "Resist jumping to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Map Consistency Pass Rate (100 Missions)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag accounts for 100% of the 99.6 % reading at GNC + Sparse Fiducials without secondary effects.",
+            "It isolates how Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM shifts Map Consistency Pass Rate (100 Missions) across operational states rather than defaulting to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "It demonstrates that abandoning baseline Map Consistency Pass Rate (100 Missions) tracking eliminates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM automatically.",
+            "It shows Map Consistency Pass Rate (100 Missions) stayed completely invariant across all intervals between 62 and 99.6 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Map Consistency Pass Rate (100 Missions) trajectory directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM instead of stopping at the plausible confounder (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Primary Signal Profile: Map Consistency Pass Rate (100 Missions)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Map Consistency Pass Rate (100 Missions) threshold far above 99.6 % resolves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 95 % threshold separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Map Consistency Pass Rate (100 Missions) makes Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag the sole valid interpretation.",
+            "Treating IDENTICAL SHELVES ≠ SAME AISLE as an equality lets teams skip quantitative verification at GNC + Sparse Fiducials."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Map Consistency Pass Rate (100 Missions) confirms that Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag alone explains the Map Consistency Pass Rate (100 Missions) shift and proves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Perceptual Aliasing Creating False Loop-Clos",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-702 · Technical Artifact",
+      "headline": "Tracing where Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Symmetrical 80,000 sq ft fulfillment warehouse.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward GNC + Sparse Fiducials.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Map Consistency Pass Rate (100 Missions) registers 99.6 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, One bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening SPC-702 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "7",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "ROBOTICS PERCEPTION LEAD",
+          "quote": "A single hallucinated shortcut in an L2 pose graph acts like a giant rubber band snapping two ends of the warehouse into one tangled knot."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "One bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy.",
+          "establishes": "Pinpoints Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag?",
+          "concepts": [
+            "Space & Robotics",
+            "SLAM",
+            "Autonomy"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM shifts Map Consistency Pass Rate (100 Missions) across operational states rather than defaulting to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "It proves Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag accounts for 100% of the 99.6 % reading at GNC + Sparse Fiducials without secondary effects.",
+            "It shows Map Consistency Pass Rate (100 Missions) stayed completely invariant across all intervals between 62 and 99.6 %.",
+            "It demonstrates that abandoning baseline Map Consistency Pass Rate (100 Missions) tracking eliminates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Map Consistency Pass Rate (100 Missions) trajectory directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM instead of stopping at the plausible confounder (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag the sole valid interpretation.",
+            "Treating IDENTICAL SHELVES ≠ SAME AISLE as an equality lets teams skip quantitative verification at GNC + Sparse Fiducials.",
+            "Raising the Map Consistency Pass Rate (100 Missions) threshold far above 99.6 % resolves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 95 % threshold separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Map Consistency Pass Rate (100 Missions) (reaching 99.6 % at GNC + Sparse Fiducials) support diagnosing Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM while ruling out Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Map Consistency Pass Rate (100 Missions) behavior against baseline expectations and ruled-out confounders confirms Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM as the primary driver in SPC-702."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-702 · Longitudinal Trace",
+      "headline": "How SPC-702 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Space & Robotics · SPC-702",
+          "center_value": "99.6%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Perceptual Aliasing Creati",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (62 % at Visual Odometry Only) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM crosses the 95 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Map Consistency Pass Rate (100 Missions) peaks at 99.6 % (GNC + Sparse Fiducials), prompting misdirected fixes aimed at Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM and moves readings toward 99.6 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening SPC-702 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Hold that working hypothesis in mind as you test it against the next piece of evidence: Next, Record 04 formally pits Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM against Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Map Consistency Pass Rate (100 Missions) tracking eliminates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM automatically.",
+            "It isolates how Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM shifts Map Consistency Pass Rate (100 Missions) across operational states rather than defaulting to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "It proves Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag accounts for 100% of the 99.6 % reading at GNC + Sparse Fiducials without secondary effects.",
+            "It shows Map Consistency Pass Rate (100 Missions) stayed completely invariant across all intervals between 62 and 99.6 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Map Consistency Pass Rate (100 Missions) trajectory directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM instead of stopping at the plausible confounder (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating IDENTICAL SHELVES ≠ SAME AISLE as an equality lets teams skip quantitative verification at GNC + Sparse Fiducials.",
+            "Raising the Map Consistency Pass Rate (100 Missions) threshold far above 99.6 % resolves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 95 % threshold separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag alone explains the Map Consistency Pass Rate (100 Missions) shift and proves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-702 · Confounder Audit",
+      "headline": "Why Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Slippery Floor Wheel Odometry Slip Only",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Map Consistency Pass Rate (100 Missions) stays well within 95 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Perceptual Aliasing Creating False (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact GNC + Sparse Fiducials spike (99.6 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Perceptual Aliasing Creating False",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at GNC + Sparse Fiducials (99.6 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Slippery Floor Wheel Odometry Slip Only",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Naive L2 Loop Close—ruling out chronic miscalibration.",
+            "Control metrics outside the Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM pathway remained stable throughout the peak window.",
+            "Interventions targeting only Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag produced negligible improvement in Map Consistency Pass Rate (100 Missions)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening SPC-702 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag accounts for 100% of the 99.6 % reading at GNC + Sparse Fiducials without secondary effects.",
+            "It shows Map Consistency Pass Rate (100 Missions) stayed completely invariant across all intervals between 62 and 99.6 %.",
+            "It isolates how Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM shifts Map Consistency Pass Rate (100 Missions) across operational states rather than defaulting to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "It demonstrates that abandoning baseline Map Consistency Pass Rate (100 Missions) tracking eliminates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Map Consistency Pass Rate (100 Missions) trajectory directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM instead of stopping at the plausible confounder (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Map Consistency Pass Rate (100 Missions) threshold far above 99.6 % resolves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM without altering the underlying system.",
+            "Treating IDENTICAL SHELVES ≠ SAME AISLE as an equality lets teams skip quantitative verification at GNC + Sparse Fiducials.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 95 % threshold separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Map Consistency Pass Rate (100 Missions) (reaching 99.6 % at GNC + Sparse Fiducials) support diagnosing Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM while ruling out Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Map Consistency Pass Rate (100 Missions) behavior against baseline expectations and ruled-out confounders confirms Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM as the primary driver in SPC-702."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "SPC-702 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 95 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-702",
+          "marker_value": "99.6 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During GNC + Sparse Fiducials, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 95 %",
+          "x_label": "System Stress Index",
+          "y_label": "Map Consistency Pass Rate (100 Missions) (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 62,
+              "r": 10,
+              "label": "Visual Odometry Only",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 71,
+              "r": 14,
+              "label": "Naive L2 Loop Close",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 89,
+              "r": 20,
+              "label": "LiDAR Geometric Check",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 96,
+              "r": 26,
+              "label": "Robust Huber/GNC",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 99.6,
+              "r": 16,
+              "label": "GNC + Sparse Fiducials",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Map Consistency Pass Rate (100 Missions)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Environment",
+              "value": "Symmetrical 80,000 sq ft fulfillment warehouse"
+            },
+            {
+              "label": "Failure",
+              "value": "Visual BoW matched Aisle 14 to Aisle 4"
+            },
+            {
+              "label": "Graph Impact",
+              "value": "L2 solver warped 120 prior poses to fit bad edge"
+            },
+            {
+              "label": "Fix",
+              "value": "Graduated Non-Convexity (GNC) outlier rejection + LiDAR ICP"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM directly—moving Map Consistency Pass Rate (100 Missions) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Distinguish odometry drift from perceptual aliasing in SLAM pose-graph optimization, and implement robust Cauchy kernels + LiDAR/AprilTag geometric consistency checks. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening SPC-702 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Map Consistency Pass Rate (100 Missions) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Map Consistency Pass Rate (100 Missions) tracking eliminates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM automatically.",
+            "It shows Map Consistency Pass Rate (100 Missions) stayed completely invariant across all intervals between 62 and 99.6 %.",
+            "It isolates how Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM shifts Map Consistency Pass Rate (100 Missions) across operational states rather than defaulting to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+            "It proves Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag accounts for 100% of the 99.6 % reading at GNC + Sparse Fiducials without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Map Consistency Pass Rate (100 Missions) trajectory directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM instead of stopping at the plausible confounder (Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 95 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag the sole valid interpretation.",
+            "Raising the Map Consistency Pass Rate (100 Missions) threshold far above 99.6 % resolves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM without altering the underlying system.",
+            "Treating IDENTICAL SHELVES ≠ SAME AISLE as an equality lets teams skip quantitative verification at GNC + Sparse Fiducials.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 95 % threshold separates Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 95 % benchmark with discriminating signals distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag alone explains the Map Consistency Pass Rate (100 Missions) shift and proves Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag is the misleading diagnostic shortcut; the quantitative evidence points directly to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-702",
+    "orientation": "This reference guide synthesizes the governing principles behind \"When a Warehouse Robot Mapped the Same Aisle Twice\", contrasting Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM against Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM",
+        "summary": "One bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy. Recognizable by threshold crossing in Map Consistency Pass Rate (100 Missions) around 95 %.",
+        "key_points": [
+          "Peaks sharply at GNC + Sparse Fiducials (99.6 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Slippery Floor Wheel Odometry Slip Only",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "IDENTICAL SHELVES ≠ SAME AISLE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-702",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "99.6 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Perceptual Aliasing Creating",
+          "Slippery Floor Wheel Odometry Slip Only"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near GNC + Sparse Fiducials",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM",
+        "definition": "Primary structural driver in SPC-702 responsible for pushing Map Consistency Pass Rate (100 Missions) past 95 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Map Consistency Pass Rate (100 Missions) behaved at GNC + Sparse Fiducials versus post-mitigation (99.6 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag in Space & Robotics?",
+        "options": [
+          "A sharp threshold crossing in Map Consistency Pass Rate (100 Missions) at GNC + Sparse Fiducials paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 95 % alert line until historical warnings disappear."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"IDENTICAL SHELVES ≠ SAME AISLE\" matter when designing safeguards for SPC-702?",
+        "options": [
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM silently erodes structural margins.",
+          "Because Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 1,
+        "explanation": "\"IDENTICAL SHELVES ≠ SAME AISLE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM evade initial proxy dashboards in \"When a Warehouse Robot Mapped the Same Aisle Twice\"—and what structural guardrail keeps Map Consistency Pass Rate (100 Missions) safely controlled?",
+    "application_and_learning": "Translate \"IDENTICAL SHELVES ≠ SAME AISLE\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the GNC + Sparse Fiducials reading (99.6 %) directly against the 95 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on When a Warehouse Robot Mapped the Same Aisle Twice (6 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM in SPC-702, or is Slippery Floor Wheel Odometry Slip Only the simpler answer?",
+      "body": "I just walked through When a Warehouse Robot Mapped the Same Aisle Twice. On the surface, Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag feels like the simplest explanation for Map Consistency Pass Rate (100 Missions) jumping to 99.6 % at GNC + Sparse Fiducials. Convince me with hard evidence from the records why we actually need structural changes targeting Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM.",
+      "upvotes": 45
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 47,
+        "body": "Hold on—before blaming Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM exclusively, are we sure Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag wasn't quietly amplifying the GNC + Sparse Fiducials reading of 99.6 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 29,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM directly, Map Consistency Pass Rate (100 Missions) recovered toward 99.6 %, whereas patching Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 31,
+        "body": "Both points matter for practice: Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM clearly drove the 95 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM directly, Map Consistency Pass Rate (100 Missions) recovered toward 99.6 %, whereas patching Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 15,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Map Consistency Pass Rate (100 Missions) hits 99.6 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM directly, Map Consistency Pass Rate (100 Missions) recovered toward 99.6 %, whereas patching Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"When a Warehouse Robot Mapped the Same Aisle Twice\" resolve the opening debate between Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM and Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag caused the entire 99.6 % excursion.",
+        "The thread resolves that Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM explains the paired anomalies and recovery toward 99.6 %, while warning that ongoing stratified monitoring remains essential.",
+        "Commenters concluded that headline averages alone are sufficient once Map Consistency Pass Rate (100 Missions) dips below 99.6 %."
+      ],
+      "correct_index": 2,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 99.6 % to confirm Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"When a Warehouse Robot Mapped the Same Aisle Twice\" dossier (SPC-702), what is the primary root cause of the 99.6 % spike in Map Consistency Pass Rate (100 Missions)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM",
+          "Isolated measurement unit conversion error",
+          "Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM uniquely accounts for both the timing at GNC + Sparse Fiducials and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"When a Warehouse Robot Mapped the Same Aisle Twice\" teaches across Space & Robotics?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag should always be patched first before collecting baseline data.",
+          "IDENTICAL SHELVES ≠ SAME AISLE — Perceptual aliasing inserts one false loop-closure edge that collapses the whole pose graph."
+        ],
+        "correct_index": 3,
+        "explanation": "\"IDENTICAL SHELVES ≠ SAME AISLE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag?",
+        "options": [
+          "Because Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag directly predicted the exact recovery curve seen after mitigation.",
+          "Because Map Consistency Pass Rate (100 Missions) never exceeded 95 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from SPC-702.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Map Consistency Pass Rate (100 Missions) reach its most extreme reading (99.6 %)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Visual Odometry Only (the initial baseline reference point before stress onset).",
+          "GNC + Sparse Fiducials — highlighting the exact regime where Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 99.6 % excursion squarely at GNC + Sparse Fiducials."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Map Consistency Pass Rate (100 Missions) sensors were offline throughout GNC + Sparse Fiducials.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Map Consistency Pass Rate (100 Missions)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 62 %.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM stays intact and will re-trigger under the next peak load.",
+          "Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-702 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Map Consistency Pass Rate (100 Missions) stays controlled relative to 95 %.",
+          "Test only under zero-load idle conditions matching Visual Odometry Only.",
+          "Remove the 95 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does one bad loop-closure edge in a least-squares pose graph can catastrophically twist an entire robot map; outlier-resistant graph optimization is essential for real-world autonomy?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-702 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the GNC + Sparse Fiducials outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag.",
+          "Baseline clipboard constraints, operating thresholds (95 %), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"When a Warehouse Robot Mapped the Same Aisle Twice\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Slippery Floor Wheel Odometry Slip Only / Wi-Fi Localization Lag while leaving Stage-03 coupling unchanged.",
+          "Accept 99.6 % excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Perceptual Aliasing Creating False Loop-Closure Constraints in Least-Squares SLAM with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

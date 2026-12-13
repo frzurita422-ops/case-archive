@@ -1,0 +1,1266 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FORENSIC DOSSIER",
+    "domain": "AI",
+    "subject_type": "Inference",
+    "rotation_label": "AI · Normal",
+    "case_code": "AI-702",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · AI-702 · INVESTIGATIVE",
+    "title": "The One-Second Timestamp That Broke Prompt Caching",
+    "subtitle": "How injecting `Current time: 14:32:07` on line 1 of a 12,000-token system prompt destroyed 95% of prefix cache hits and tripled API spend",
+    "vignette": "An enterprise coding assistant enabled prompt caching expecting a 75% cost drop—yet monthly inference invoices actually increased while time-to-first-token stayed sluggish.",
+    "objective": "Trace autoregressive prefix-hash invalidation from dynamic tokens placed before static instructions and restructure prompts into strict static-prefix / dynamic-suffix order.",
+    "why_this_matters": "LLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it.",
+    "tags": [
+      "AI",
+      "Inference",
+      "Caching",
+      "Normal"
+    ],
+    "plate_title": "LINE-1 TIMESTAMP ≠ FREE METADATA",
+    "plate_subtitle": "One dynamic character at token 5 invalidates 12,000 cached prefix tokens downstream",
+    "plate_caption": "Five-slide conceptual briefing for The One-Second Timestamp That Broke Prompt Caching (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-702 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Prompt Length",
+        "value": "12,400 static policy + tool tokens"
+      },
+      {
+        "label": "Offending Line",
+        "value": "`Now: 2026-12-13T14:32:07Z` on line 1"
+      },
+      {
+        "label": "Cost Impact",
+        "value": "3.4× higher prefill spend & +1.6s TTFT"
+      },
+      {
+        "label": "Fix",
+        "value": "Move dynamic date/user state strictly to the end of prompt"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "LINE-1 TIMESTAMP ≠ FREE METADATA",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "LINE-1 TIMESTAMP ≠ FREE METADATA",
+        "subtitle": "One dynamic character at token 5 invalidates 12,000 cached prefix tokens downstream",
+        "body": "An enterprise coding assistant enabled prompt caching expecting a 75% cost drop—yet monthly inference invoices actually increased while time-to-first-token stayed sluggish. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Provider Cache Eviction TTL Too Short\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Provider Cache Eviction TTL Too Short / High Request Concurrency. Yet paired evidence across Timestamp Line 1, User ID Line 2, Minute Granularity, Static Prefix Only, Static + Tool Schema First shows why that shortcut fails to explain the sharp shift at Static + Tool Schema First.",
+        "takeaway": "Falsify Provider Cache Eviction TTL Too Short with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "LLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it. Once Prompt Prefix Cache Hit Rate crosses 80 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 80 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 94 % peak at Static + Tool Schema First against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace autoregressive prefix-hash invalidation from dynamic tokens placed before static instructions and restructure prompts into strict static-prefix / dynamic-suffix order. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Provider Cache Eviction TTL Too Short / High Request Concurrency produce a flawed diagnosis in \"The One-Second Timestamp That Broke Prompt Caching\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It assumes 80 % thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Provider Cache Eviction TTL Too Short / High Request Concurrency) for the structural driver (Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks) that actually governs Prompt Prefix Cache Hit Rate.",
+        "It ignores that Prompt Prefix Cache Hit Rate was never measured across Timestamp Line 1–User ID Line 2–Minute Granularity–Static Prefix Only–Static + Tool Schema First."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Provider Cache Eviction TTL Too Short / High Request Concurrency overlooks Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks, which governs both the Static + Tool Schema First spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Prompt Prefix Cache Hit Rate",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-702 · Verified Telemetry",
+      "headline": "Prompt Prefix Cache Hit Rate diverged sharply at Static + Tool Schema First, crossing the 80 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-702 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🗂️",
+              "label": "PEAK READING",
+              "value": "94 %",
+              "delta": "at Static + Tool Schema First",
+              "tone": "warning",
+              "detail": "Primary Prompt Prefix Cache Hit Rate excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "80 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "80 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "94 %",
+              "delta": "Static + Tool Schema First",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened AI-702 after Prompt Prefix Cache Hit Rate broke away from baseline expectations. An enterprise coding assistant enabled prompt caching expecting a 75% cost drop—yet monthly inference invoices actually increased while time-to-first-token stayed sluggish.",
+            "Across the five tracked regimes (Timestamp Line 1, User ID Line 2, Minute Granularity, Static Prefix Only, Static + Tool Schema First), Prompt Prefix Cache Hit Rate moved from 4 % to a peak of 94 % at Static + Tool Schema First. Comparing this trajectory against the steady baseline (80 %) immediately flags Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-702 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "PROMPT PREFIX CACHE HIT RATE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Prompt Prefix Cache Hit Rate (%)",
+          "labels": [
+            "Timestamp Line 1",
+            "User ID Line 2",
+            "Minute Granularity",
+            "Static Prefix Only",
+            "Static + Tool Schema First"
+          ],
+          "series": [
+            {
+              "name": "Observed Prompt Prefix Cache Hit Rate",
+              "type": "line",
+              "values": [
+                4,
+                7,
+                38,
+                86,
+                94
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                80,
+                80,
+                80,
+                80,
+                80
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 80,
+            "label": "Threshold 80 %"
+          },
+          "caption": "Observe the divergence around Static + Tool Schema First relative to the 80 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED PROMPT PREFIX CACHE HIT RATE LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Timestamp Line 1",
+                "4",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "User ID Line 2",
+                "7",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Minute Granularity",
+                "38",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Static Prefix Only",
+                "86",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Static + Tool Schema First",
+                "94",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 80 % for AI-702."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Provider Cache Eviction TTL Too Short / High Request Concurrency from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Prompt Prefix Cache Hit Rate\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Prompt Prefix Cache Hit Rate tracking eliminates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks automatically.",
+            "It isolates how Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks shifts Prompt Prefix Cache Hit Rate across operational states rather than defaulting to Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+            "It proves Provider Cache Eviction TTL Too Short / High Request Concurrency accounts for 100% of the 94 % reading at Static + Tool Schema First without secondary effects.",
+            "It shows Prompt Prefix Cache Hit Rate stayed completely invariant across all intervals between 4 and 94 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Prompt Prefix Cache Hit Rate trajectory directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks instead of stopping at the plausible confounder (Provider Cache Eviction TTL Too Short / High Request Concurrency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 % benchmark and evidence in \"Primary Signal Profile: Prompt Prefix Cache Hit Rate\" to avoid misdiagnosis?",
+          "options": [
+            "Treating LINE-1 TIMESTAMP ≠ FREE METADATA as an equality lets teams skip quantitative verification at Static + Tool Schema First.",
+            "Raising the Prompt Prefix Cache Hit Rate threshold far above 94 % resolves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 80 % threshold separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Prompt Prefix Cache Hit Rate makes Provider Cache Eviction TTL Too Short / High Request Concurrency the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 80 % benchmark with discriminating signals distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Prompt Prefix Cache Hit Rate, paired measurements of Prompt Prefix Cache Hit Rate (reaching 94 % at Static + Tool Schema First) support diagnosing Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks while ruling out Provider Cache Eviction TTL Too Short / High Request Concurrency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Prompt Prefix Cache Hit Rate behavior against baseline expectations and ruled-out confounders confirms Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks as the primary driver in AI-702."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Dynamic Prefix Mutation Invalidating Autoreg",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-702 · Technical Artifact",
+      "headline": "Tracing where Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 12,400 static policy + tool tokens.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Static + Tool Schema First.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Prompt Prefix Cache Hit Rate registers 94 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, LLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-702 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "7",
+          "4": "0",
+          "5": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AI PLATFORM ENGINEER",
+          "quote": "Moving one timestamp from line 1 to line 400 saved us $42,000 a month and cut latency in half."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "LLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it.",
+          "establishes": "Pinpoints Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency?",
+          "concepts": [
+            "AI",
+            "Inference",
+            "Caching"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks shifts Prompt Prefix Cache Hit Rate across operational states rather than defaulting to Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+            "It demonstrates that abandoning baseline Prompt Prefix Cache Hit Rate tracking eliminates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks automatically.",
+            "It shows Prompt Prefix Cache Hit Rate stayed completely invariant across all intervals between 4 and 94 %.",
+            "It proves Provider Cache Eviction TTL Too Short / High Request Concurrency accounts for 100% of the 94 % reading at Static + Tool Schema First without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Prompt Prefix Cache Hit Rate trajectory directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks instead of stopping at the plausible confounder (Provider Cache Eviction TTL Too Short / High Request Concurrency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 80 % threshold separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from surface-level confounders.",
+            "Treating LINE-1 TIMESTAMP ≠ FREE METADATA as an equality lets teams skip quantitative verification at Static + Tool Schema First.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Provider Cache Eviction TTL Too Short / High Request Concurrency the sole valid interpretation.",
+            "Raising the Prompt Prefix Cache Hit Rate threshold far above 94 % resolves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 % benchmark with discriminating signals distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Prompt Prefix Cache Hit Rate (reaching 94 % at Static + Tool Schema First) support diagnosing Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks while ruling out Provider Cache Eviction TTL Too Short / High Request Concurrency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Prompt Prefix Cache Hit Rate behavior against baseline expectations and ruled-out confounders confirms Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks as the primary driver in AI-702."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-702 · Longitudinal Trace",
+      "headline": "How AI-702 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "AI · AI-702",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (4 % at Timestamp Line 1) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks crosses the 80 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Prompt Prefix Cache Hit Rate peaks at 94 % (Static + Tool Schema First), prompting misdirected fixes aimed at Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks and moves readings toward 94 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-702 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks against Provider Cache Eviction TTL Too Short / High Request Concurrency using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Prompt Prefix Cache Hit Rate tracking eliminates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks automatically.",
+            "It shows Prompt Prefix Cache Hit Rate stayed completely invariant across all intervals between 4 and 94 %.",
+            "It isolates how Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks shifts Prompt Prefix Cache Hit Rate across operational states rather than defaulting to Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+            "It proves Provider Cache Eviction TTL Too Short / High Request Concurrency accounts for 100% of the 94 % reading at Static + Tool Schema First without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Prompt Prefix Cache Hit Rate trajectory directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks instead of stopping at the plausible confounder (Provider Cache Eviction TTL Too Short / High Request Concurrency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Provider Cache Eviction TTL Too Short / High Request Concurrency the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 80 % threshold separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from surface-level confounders.",
+            "Raising the Prompt Prefix Cache Hit Rate threshold far above 94 % resolves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks without altering the underlying system.",
+            "Treating LINE-1 TIMESTAMP ≠ FREE METADATA as an equality lets teams skip quantitative verification at Static + Tool Schema First."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 % benchmark with discriminating signals distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Provider Cache Eviction TTL Too Short / High Request Concurrency alone explains the Prompt Prefix Cache Hit Rate shift and proves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Provider Cache Eviction TTL Too Short / High Request Concurrency is the misleading diagnostic shortcut; the quantitative evidence points directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-702 · Confounder Audit",
+      "headline": "Why Provider Cache Eviction TTL Too Short / High Request Concurrency fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Provider Cache Eviction TTL Too Short",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Prompt Prefix Cache Hit Rate stays well within 80 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Dynamic Prefix Mutation Invalidati (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Static + Tool Schema First spike (94 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Dynamic Prefix Mutation Invalidati",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Static + Tool Schema First (94 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Provider Cache Eviction TTL Too Short",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to User ID Line 2—ruling out chronic miscalibration.",
+            "Control metrics outside the Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks pathway remained stable throughout the peak window.",
+            "Interventions targeting only Provider Cache Eviction TTL Too Short / High Request Concurrency produced negligible improvement in Prompt Prefix Cache Hit Rate."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-702 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Provider Cache Eviction TTL Too Short / High Request Concurrency accounts for 100% of the 94 % reading at Static + Tool Schema First without secondary effects.",
+            "It demonstrates that abandoning baseline Prompt Prefix Cache Hit Rate tracking eliminates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks automatically.",
+            "It shows Prompt Prefix Cache Hit Rate stayed completely invariant across all intervals between 4 and 94 %.",
+            "It isolates how Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks shifts Prompt Prefix Cache Hit Rate across operational states rather than defaulting to Provider Cache Eviction TTL Too Short / High Request Concurrency."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Prompt Prefix Cache Hit Rate trajectory directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks instead of stopping at the plausible confounder (Provider Cache Eviction TTL Too Short / High Request Concurrency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 80 % threshold separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from surface-level confounders.",
+            "Raising the Prompt Prefix Cache Hit Rate threshold far above 94 % resolves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Provider Cache Eviction TTL Too Short / High Request Concurrency the sole valid interpretation.",
+            "Treating LINE-1 TIMESTAMP ≠ FREE METADATA as an equality lets teams skip quantitative verification at Static + Tool Schema First."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 % benchmark with discriminating signals distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Prompt Prefix Cache Hit Rate (reaching 94 % at Static + Tool Schema First) support diagnosing Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks while ruling out Provider Cache Eviction TTL Too Short / High Request Concurrency as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Prompt Prefix Cache Hit Rate behavior against baseline expectations and ruled-out confounders confirms Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks as the primary driver in AI-702."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "AI-702 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 80 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-702",
+          "marker_value": "94 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Static + Tool Schema First, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 80 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Timestamp Line 1",
+            "User ID Line 2",
+            "Minute Granularity",
+            "Static Prefix Only"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              4,
+              4,
+              29,
+              37
+            ],
+            [
+              4,
+              34,
+              54,
+              63
+            ],
+            [
+              27,
+              51,
+              77,
+              86
+            ],
+            [
+              35,
+              67,
+              88,
+              94
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Prompt Prefix Cache Hit Rate."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Prompt Length",
+              "value": "12,400 static policy + tool tokens"
+            },
+            {
+              "label": "Offending Line",
+              "value": "`Now: 2026-12-13T14:32:07Z` on line 1"
+            },
+            {
+              "label": "Cost Impact",
+              "value": "3.4× higher prefill spend & +1.6s TTFT"
+            },
+            {
+              "label": "Fix",
+              "value": "Move dynamic date/user state strictly to the end of prompt"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks directly—moving Prompt Prefix Cache Hit Rate reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace autoregressive prefix-hash invalidation from dynamic tokens placed before static instructions and restructure prompts into strict static-prefix / dynamic-suffix order. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-702 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Prompt Prefix Cache Hit Rate back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Provider Cache Eviction TTL Too Short / High Request Concurrency accounts for 100% of the 94 % reading at Static + Tool Schema First without secondary effects.",
+            "It shows Prompt Prefix Cache Hit Rate stayed completely invariant across all intervals between 4 and 94 %.",
+            "It isolates how Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks shifts Prompt Prefix Cache Hit Rate across operational states rather than defaulting to Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+            "It demonstrates that abandoning baseline Prompt Prefix Cache Hit Rate tracking eliminates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Prompt Prefix Cache Hit Rate trajectory directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks instead of stopping at the plausible confounder (Provider Cache Eviction TTL Too Short / High Request Concurrency)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Provider Cache Eviction TTL Too Short / High Request Concurrency the sole valid interpretation.",
+            "Treating LINE-1 TIMESTAMP ≠ FREE METADATA as an equality lets teams skip quantitative verification at Static + Tool Schema First.",
+            "Raising the Prompt Prefix Cache Hit Rate threshold far above 94 % resolves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 80 % threshold separates Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 80 % benchmark with discriminating signals distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Provider Cache Eviction TTL Too Short / High Request Concurrency alone explains the Prompt Prefix Cache Hit Rate shift and proves Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Provider Cache Eviction TTL Too Short / High Request Concurrency is the misleading diagnostic shortcut; the quantitative evidence points directly to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-702",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The One-Second Timestamp That Broke Prompt Caching\", contrasting Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks against Provider Cache Eviction TTL Too Short / High Request Concurrency across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks",
+        "summary": "LLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it. Recognizable by threshold crossing in Prompt Prefix Cache Hit Rate around 80 %.",
+        "key_points": [
+          "Peaks sharply at Static + Tool Schema First (94 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Provider Cache Eviction TTL Too Short",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "LINE-1 TIMESTAMP ≠ FREE METADATA: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-702",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "94 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Dynamic Prefix Mutation Inva",
+          "Provider Cache Eviction TTL Too Short"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Static + Tool Schema First",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks",
+        "definition": "Primary structural driver in AI-702 responsible for pushing Prompt Prefix Cache Hit Rate past 80 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Prompt Prefix Cache Hit Rate behaved at Static + Tool Schema First versus post-mitigation (94 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from Provider Cache Eviction TTL Too Short / High Request Concurrency in AI?",
+        "options": [
+          "A sharp threshold crossing in Prompt Prefix Cache Hit Rate at Static + Tool Schema First paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 80 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"LINE-1 TIMESTAMP ≠ FREE METADATA\" matter when designing safeguards for AI-702?",
+        "options": [
+          "Because Provider Cache Eviction TTL Too Short / High Request Concurrency always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks silently erodes structural margins.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 1,
+        "explanation": "\"LINE-1 TIMESTAMP ≠ FREE METADATA\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks evade initial proxy dashboards in \"The One-Second Timestamp That Broke Prompt Caching\"—and what structural guardrail keeps Prompt Prefix Cache Hit Rate safely controlled?",
+    "application_and_learning": "Translate \"LINE-1 TIMESTAMP ≠ FREE METADATA\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Static + Tool Schema First reading (94 %) directly against the 80 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The One-Second Timestamp That Broke Prompt Caching (6 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks in AI-702, or is Provider Cache Eviction TTL Too Short the simpler answer?",
+      "body": "I just walked through The One-Second Timestamp That Broke Prompt Caching. On the surface, Provider Cache Eviction TTL Too Short / High Request Concurrency feels like the simplest explanation for Prompt Prefix Cache Hit Rate jumping to 94 % at Static + Tool Schema First. Convince me with hard evidence from the records why we actually need structural changes targeting Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks.",
+      "upvotes": 36
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 37,
+        "body": "Hold on—before blaming Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks exclusively, are we sure Provider Cache Eviction TTL Too Short / High Request Concurrency wasn't quietly amplifying the Static + Tool Schema First reading of 94 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks directly, Prompt Prefix Cache Hit Rate recovered toward 94 %, whereas patching Provider Cache Eviction TTL Too Short / High Request Concurrency barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 21,
+        "body": "Both points matter for practice: Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks clearly drove the 80 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks directly, Prompt Prefix Cache Hit Rate recovered toward 94 %, whereas patching Provider Cache Eviction TTL Too Short / High Request Concurrency barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 43,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Prompt Prefix Cache Hit Rate hits 94 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks directly, Prompt Prefix Cache Hit Rate recovered toward 94 %, whereas patching Provider Cache Eviction TTL Too Short / High Request Concurrency barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The One-Second Timestamp That Broke Prompt Caching\" resolve the opening debate between Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks and Provider Cache Eviction TTL Too Short / High Request Concurrency?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Prompt Prefix Cache Hit Rate dips below 94 %.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Provider Cache Eviction TTL Too Short / High Request Concurrency caused the entire 94 % excursion.",
+        "The thread resolves that Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks explains the paired anomalies and recovery toward 94 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 94 % to confirm Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The One-Second Timestamp That Broke Prompt Caching\" dossier (AI-702), what is the primary root cause of the 94 % spike in Prompt Prefix Cache Hit Rate?",
+        "options": [
+          "Provider Cache Eviction TTL Too Short / High Request Concurrency",
+          "Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks uniquely accounts for both the timing at Static + Tool Schema First and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The One-Second Timestamp That Broke Prompt Caching\" teaches across AI?",
+        "options": [
+          "LINE-1 TIMESTAMP ≠ FREE METADATA — One dynamic character at token 5 invalidates 12,000 cached prefix tokens downstream.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Provider Cache Eviction TTL Too Short / High Request Concurrency should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"LINE-1 TIMESTAMP ≠ FREE METADATA\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Provider Cache Eviction TTL Too Short / High Request Concurrency?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from AI-702.",
+          "Because Prompt Prefix Cache Hit Rate never exceeded 80 % during the incident.",
+          "Because Provider Cache Eviction TTL Too Short / High Request Concurrency directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Prompt Prefix Cache Hit Rate reach its most extreme reading (94 %)?",
+        "options": [
+          "Timestamp Line 1 (the initial baseline reference point before stress onset).",
+          "Static + Tool Schema First — highlighting the exact regime where Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 94 % excursion squarely at Static + Tool Schema First."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+          "They proved that Prompt Prefix Cache Hit Rate sensors were offline throughout Static + Tool Schema First.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 0,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Prompt Prefix Cache Hit Rate) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Provider Cache Eviction TTL Too Short / High Request Concurrency will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 4 %.",
+          "The underlying coupling driving Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-702 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Prompt Prefix Cache Hit Rate stays controlled relative to 80 %.",
+          "Remove the 80 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching Timestamp Line 1."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does lLM KV-cache reuse requires byte-identical tokens from position 0 onward; a single changing timestamp at the start invalidates every token after it?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because AI systems behave linearly across every possible scale."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-702 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Static + Tool Schema First outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (80 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Provider Cache Eviction TTL Too Short / High Request Concurrency.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The One-Second Timestamp That Broke Prompt Caching\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 94 % excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Provider Cache Eviction TTL Too Short / High Request Concurrency while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Dynamic Prefix Mutation Invalidating Autoregressive KV-Cache Blocks with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
