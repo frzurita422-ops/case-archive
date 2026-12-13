@@ -1,0 +1,1227 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING FIELD BRIEFING",
+    "domain": "Engineering",
+    "subject_type": "Mechanical Design",
+    "rotation_label": "Engineering · Brief",
+    "case_code": "ENG-1301",
+    "difficulty": "Introductory",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · ENG-1301 · CONVERSATIONAL",
+    "title": "Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size",
+    "subtitle": "Applying mechanical power conservation ($P = \\tau \\cdot \\omega$) and planetary gear-reduction impedance matching to maximize actuator torque density without overheating copper windings",
+    "vignette": "A robotics team tried lifting a 15 kg arm with a bulky direct-drive motor that stalled and burned out at 40 amps; swapping in a palm-sized high-speed brushless motor behind a 36:1 planetary reducer lifted the load effortlessly while staying cool.",
+    "objective": "Relate motor electromagnetic torque ($\\tau = K_t I$) and copper resistive heating ($I^2 R$) to gear-ratio torque multiplication ($\\tau_{\\text{out}} = \\eta N \\tau_{\\text{in}}$), noting reflected rotor inertia ($N^2 J_m$) trade-offs for backdrivable legs.",
+    "why_this_matters": "Electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia.",
+    "tags": [
+      "Engineering",
+      "Mechanical Design",
+      "Gears & Actuators",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE",
+    "plate_subtitle": "Match gear reduction N to balance copper heat savings against N² reflected inertia and backdrivability",
+    "plate_caption": "Five-slide conceptual briefing for Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-1301 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Power Law",
+        "value": "P = Torque × Speed (constant minus ~5% gear friction)"
+      },
+      {
+        "label": "Heat Math",
+        "value": "10x gear ratio cuts motor current 10x -> cuts I²R winding heat by 100x!!"
+      },
+      {
+        "label": "Hidden Cost",
+        "value": "Reflected rotor inertia scales as N² -> 100:1 gears feel like bricks on impact"
+      },
+      {
+        "label": "Sweet Spot",
+        "value": "Legged robots use ~6:1–12:1 Quasi-Direct Drive for shock-absorbing backdrivability"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE",
+        "subtitle": "Match gear reduction N to balance copper heat savings against N² reflected inertia and backdrivability",
+        "body": "A robotics team tried lifting a 15 kg arm with a bulky direct-drive motor that stalled and burned out at 40 amps; swapping in a palm-sized high-speed brushless motor behind a 36:1 planetary reducer lifted the load effortlessly while staying cool. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Higher Lithium Battery Pack Voltage Alone\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity. Yet paired evidence across Direct-Drive (1:1, Overheats), Low 3:1 Spur Gear, Quasi-Direct Drive (9:1 Backdrivable), Planetary 36:1 Reducer, Strain-Wave Harmonic 100:1 (Max Torque) shows why that shortcut fails to explain the sharp shift at Strain-Wave Harmonic 100:1 (Max Torque).",
+        "takeaway": "Falsify Higher Lithium Battery Pack Voltage Alone with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia. Once Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) crosses 20 Nm/kg, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 20 Nm/kg boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 58 Nm/kg peak at Strain-Wave Harmonic 100:1 (Max Torque) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Relate motor electromagnetic torque ($\\tau = K_t I$) and copper resistive heating ($I^2 R$) to gear-ratio torque multiplication ($\\tau_{\\text{out}} = \\eta N \\tau_{\\text{in}}$), noting reflected rotor inertia ($N^2 J_m$) trade-offs for backdrivable legs. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity produce a flawed diagnosis in \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\"?",
+      "options": [
+        "It assumes 20 Nm/kg thresholds apply identically to unrelated domains.",
+        "It ignores that Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) was never measured across Direct-Drive (1:1, Overheats)–Low 3:1 Spur Gear–Quasi-Direct Drive (9:1 Backdrivable)–Planetary 36:1 Reducer–Strain-Wave Harmonic 100:1 (Max Torque).",
+        "It mistakes surface correlation (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity) for the structural driver (Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses) that actually governs Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg).",
+        "It overestimates the importance of baseline clipboard measurements in Engineering."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity overlooks Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses, which governs both the Strain-Wave Harmonic 100:1 (Max Torque) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-1301 · Verified Telemetry",
+      "headline": "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) diverged sharply at Strain-Wave Harmonic 100:1 (Max Torque), crossing the 20 Nm/kg reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-1301 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "⚙️",
+              "label": "PEAK READING",
+              "value": "58 Nm/kg",
+              "delta": "at Strain-Wave Harmonic 100:1 (Max Torque)",
+              "tone": "warning",
+              "detail": "Primary Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "20 Nm/kg",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "20 Nm/kg",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "58 Nm/kg",
+              "delta": "Strain-Wave Harmonic 100:1 (Max Torque)",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of ENG-1301: A robotics team tried lifting a 15 kg arm with a bulky direct-drive motor that stalled and burned out at 40 amps; swapping in a palm-sized high-speed brushless motor behind a 36:1 planetary reducer lifted the load effortlessly while staying cool.",
+            "Across the five tracked regimes (Direct-Drive (1:1, Overheats), Low 3:1 Spur Gear, Quasi-Direct Drive (9:1 Backdrivable), Planetary 36:1 Reducer, Strain-Wave Harmonic 100:1 (Max Torque)), Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) moved from 4.2 Nm/kg to a peak of 58 Nm/kg at Strain-Wave Harmonic 100:1 (Max Torque). Comparing this trajectory against the steady baseline (20 Nm/kg) immediately flags Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "CONTINUOUS LIFTING TORQUE PER KILOGRAM OF ACTUATOR MASS (N·M/KG) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (Nm/kg)",
+          "y_label": "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) (Nm/kg)",
+          "labels": [
+            "Direct-Drive (1:1, Overheats)",
+            "Low 3:1 Spur Gear",
+            "Quasi-Direct Drive (9:1 Backdrivable)",
+            "Planetary 36:1 Reducer",
+            "Strain-Wave Harmonic 100:1 (Max Torque)"
+          ],
+          "series": [
+            {
+              "name": "Observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)",
+              "type": "bar",
+              "values": [
+                4.2,
+                11.5,
+                24,
+                42,
+                58
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                20,
+                20,
+                20,
+                20,
+                20
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 20,
+            "label": "Threshold 20 Nm/kg"
+          },
+          "caption": "Observe the divergence around Strain-Wave Harmonic 100:1 (Max Torque) relative to the 20 Nm/kg threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED CONTINUOUS LIFTING TORQUE PER KILOGRAM OF ACTUATOR MASS (N·M/KG) LOG",
+          "subtitle": "Measured in Nm/kg",
+          "columns": [
+            "Regime / Interval",
+            "Observed (Nm/kg)",
+            "Baseline (Nm/kg)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Direct-Drive (1:1, Overheats)",
+                "4.2",
+                "20",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Low 3:1 Spur Gear",
+                "11.5",
+                "20",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Quasi-Direct Drive (9:1 Backdrivable)",
+                "24",
+                "20",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Planetary 36:1 Reducer",
+                "42",
+                "20",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Strain-Wave Harmonic 100:1 (Max Torque)",
+                "58",
+                "20",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 20 Nm/kg for ENG-1301."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stayed completely invariant across all intervals between 4.2 and 58 Nm/kg.",
+            "It isolates how Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) across operational states rather than defaulting to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+            "It demonstrates that abandoning baseline Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) tracking eliminates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses automatically.",
+            "It proves Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity accounts for 100% of the 58 Nm/kg reading at Strain-Wave Harmonic 100:1 (Max Torque) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) trajectory directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses instead of stopping at the plausible confounder (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 20 Nm/kg benchmark and evidence in \"Primary Signal Profile: Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) makes Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 20 Nm/kg threshold separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from surface-level confounders.",
+            "Treating GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE as an equality lets teams skip quantitative verification at Strain-Wave Harmonic 100:1 (Max Torque).",
+            "Raising the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) threshold far above 58 Nm/kg resolves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 20 Nm/kg benchmark with discriminating signals distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg), paired measurements of Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) (reaching 58 Nm/kg at Strain-Wave Harmonic 100:1 (Max Torque)) support diagnosing Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses while ruling out Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) behavior against baseline expectations and ruled-out confounders confirms Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses as the primary driver in ENG-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Gear-Reduction Mechanical Impedance Matching",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-1301 · Technical Artifact",
+      "headline": "Tracing where Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within P = Torque × Speed (constant minus ~5% gear friction).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Strain-Wave Harmonic 100:1 (Max Torque).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) registers 58 Nm/kg.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "1",
+          "5": "3",
+          "6": "0",
+          "7": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "MECHATRONICS LEAD",
+          "quote": "A brushless motor’s size is set by torque, not power—ten-to-one gear reduction lets a motor one-tenth as heavy run cool at one-hundredth the copper heating."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia.",
+          "establishes": "Pinpoints Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity?",
+          "concepts": [
+            "Engineering",
+            "Mechanical Design",
+            "Gears & Actuators",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) across operational states rather than defaulting to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+            "It demonstrates that abandoning baseline Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) tracking eliminates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses automatically.",
+            "It proves Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity accounts for 100% of the 58 Nm/kg reading at Strain-Wave Harmonic 100:1 (Max Torque) without secondary effects.",
+            "It shows Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stayed completely invariant across all intervals between 4.2 and 58 Nm/kg."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) trajectory directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses instead of stopping at the plausible confounder (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 20 Nm/kg benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity the sole valid interpretation.",
+            "Treating GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE as an equality lets teams skip quantitative verification at Strain-Wave Harmonic 100:1 (Max Torque).",
+            "Raising the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) threshold far above 58 Nm/kg resolves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 20 Nm/kg threshold separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 20 Nm/kg benchmark with discriminating signals distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) (reaching 58 Nm/kg at Strain-Wave Harmonic 100:1 (Max Torque)) support diagnosing Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses while ruling out Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) behavior against baseline expectations and ruled-out confounders confirms Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses as the primary driver in ENG-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-1301 · Longitudinal Trace",
+      "headline": "How ENG-1301 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Engineering · ENG-1301",
+          "center_value": "58Nm/kg",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Gear-Reduction Mechanical ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (4.2 Nm/kg at Direct-Drive (1:1, Overheats)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses crosses the 20 Nm/kg tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) peaks at 58 Nm/kg (Strain-Wave Harmonic 100:1 (Max Torque)), prompting misdirected fixes aimed at Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses and moves readings toward 58 Nm/kg.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+            "From a conversational perspective, the critical mistake analysts make when first opening ENG-1301 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses against Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity accounts for 100% of the 58 Nm/kg reading at Strain-Wave Harmonic 100:1 (Max Torque) without secondary effects.",
+            "It demonstrates that abandoning baseline Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) tracking eliminates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses automatically.",
+            "It isolates how Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) across operational states rather than defaulting to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+            "It shows Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stayed completely invariant across all intervals between 4.2 and 58 Nm/kg."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) trajectory directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses instead of stopping at the plausible confounder (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 20 Nm/kg benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity the sole valid interpretation.",
+            "Treating GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE as an equality lets teams skip quantitative verification at Strain-Wave Harmonic 100:1 (Max Torque).",
+            "Cross-checking the multi-axis chart and timeline sequence against the 20 Nm/kg threshold separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from surface-level confounders.",
+            "Raising the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) threshold far above 58 Nm/kg resolves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 20 Nm/kg benchmark with discriminating signals distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) (reaching 58 Nm/kg at Strain-Wave Harmonic 100:1 (Max Torque)) support diagnosing Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses while ruling out Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) behavior against baseline expectations and ruled-out confounders confirms Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses as the primary driver in ENG-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-1301 · Confounder Audit",
+      "headline": "Why Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Higher Lithium Battery Pack Voltage Alone",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stays well within 20 Nm/kg",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Gear-Reduction Mechanical Impedanc (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Strain-Wave Harmonic 100:1 (Max Torque) spike (58 Nm/kg)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Gear-Reduction Mechanical Impedanc",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Strain-Wave Harmonic 100:1 (Max Torque) (58 Nm/kg)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Higher Lithium Battery Pack Voltage Alone",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Low 3:1 Spur Gear—ruling out chronic miscalibration.",
+            "Control metrics outside the Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses pathway remained stable throughout the peak window.",
+            "Interventions targeting only Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity produced negligible improvement in Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) tracking eliminates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses automatically.",
+            "It proves Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity accounts for 100% of the 58 Nm/kg reading at Strain-Wave Harmonic 100:1 (Max Torque) without secondary effects.",
+            "It shows Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stayed completely invariant across all intervals between 4.2 and 58 Nm/kg.",
+            "It isolates how Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) across operational states rather than defaulting to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) trajectory directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses instead of stopping at the plausible confounder (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 20 Nm/kg benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE as an equality lets teams skip quantitative verification at Strain-Wave Harmonic 100:1 (Max Torque).",
+            "Raising the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) threshold far above 58 Nm/kg resolves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 20 Nm/kg threshold separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 20 Nm/kg benchmark with discriminating signals distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity alone explains the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) shift and proves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity is the misleading diagnostic shortcut; the quantitative evidence points directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "ENG-1301 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 20 Nm/kg",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-1301",
+          "marker_value": "58 Nm/kg",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Strain-Wave Harmonic 100:1 (Max Torque), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 20 Nm/kg",
+          "items": [
+            {
+              "name": "Continuous Lifting Tor",
+              "subtitle": "Peak observed",
+              "actual": 58,
+              "target": 20,
+              "ranges": [
+                23,
+                44,
+                67
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 58,
+              "target": 20,
+              "ranges": [
+                23,
+                44,
+                67
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 20,
+              "target": 20,
+              "ranges": [
+                23,
+                44,
+                67
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Power Law",
+              "value": "P = Torque × Speed (constant minus ~5% gear friction)"
+            },
+            {
+              "label": "Heat Math",
+              "value": "10x gear ratio cuts motor current 10x -> cuts I²R winding heat by 100x!!"
+            },
+            {
+              "label": "Hidden Cost",
+              "value": "Reflected rotor inertia scales as N² -> 100:1 gears feel like bricks on impact"
+            },
+            {
+              "label": "Sweet Spot",
+              "value": "Legged robots use ~6:1–12:1 Quasi-Direct Drive for shock-absorbing backdrivability"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses directly—moving Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Relate motor electromagnetic torque ($\\tau = K_t I$) and copper resistive heating ($I^2 R$) to gear-ratio torque multiplication ($\\tau_{\\text{out}} = \\eta N \\tau_{\\text{in}}$), noting reflected rotor inertia ($N^2 J_m$) trade-offs for backdrivable legs. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity accounts for 100% of the 58 Nm/kg reading at Strain-Wave Harmonic 100:1 (Max Torque) without secondary effects.",
+            "It shows Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stayed completely invariant across all intervals between 4.2 and 58 Nm/kg.",
+            "It demonstrates that abandoning baseline Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) tracking eliminates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses automatically.",
+            "It isolates how Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses shifts Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) across operational states rather than defaulting to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) trajectory directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses instead of stopping at the plausible confounder (Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 20 Nm/kg benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) threshold far above 58 Nm/kg resolves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses without altering the underlying system.",
+            "Treating GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE as an equality lets teams skip quantitative verification at Strain-Wave Harmonic 100:1 (Max Torque).",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 20 Nm/kg threshold separates Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 20 Nm/kg benchmark with discriminating signals distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity alone explains the Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) shift and proves Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity is the misleading diagnostic shortcut; the quantitative evidence points directly to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-1301",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\", contrasting Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses against Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses",
+        "summary": "Electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia. Recognizable by threshold crossing in Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) around 20 Nm/kg.",
+        "key_points": [
+          "Peaks sharply at Strain-Wave Harmonic 100:1 (Max Torque) (58 Nm/kg) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Higher Lithium Battery Pack Voltage Alone",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-1301",
+        "subtitle": "Comparative reference profile (Nm/kg)",
+        "y_label": "Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) (Nm/kg)",
+        "labels": [
+          "Direct-Drive (1:1, Overheats)",
+          "Low 3:1 Spur Gear",
+          "Quasi-Direct Drive (9:1 Backdrivable)",
+          "Planetary 36:1 Reducer",
+          "Strain-Wave Harmonic 100:1 (Max Torque)"
+        ],
+        "series": [
+          {
+            "name": "Observed Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)",
+            "type": "bar",
+            "values": [
+              4.2,
+              11.5,
+              24,
+              42,
+              58
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 20,
+          "label": "Threshold 20 Nm/kg"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "58 Nm/kg",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Gear-Reduction Mechanical Im",
+          "Higher Lithium Battery Pack Voltage Alone"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Strain-Wave Harmonic 100:1 (Max Torque)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses",
+        "definition": "Primary structural driver in ENG-1301 responsible for pushing Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) past 20 Nm/kg."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) behaved at Strain-Wave Harmonic 100:1 (Max Torque) versus post-mitigation (58 Nm/kg) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity in Engineering?",
+        "options": [
+          "A sharp threshold crossing in Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) at Strain-Wave Harmonic 100:1 (Max Torque) paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 20 Nm/kg alert line until historical warnings disappear."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE\" matter when designing safeguards for ENG-1301?",
+        "options": [
+          "Because Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses evade initial proxy dashboards in \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\"—and what structural guardrail keeps Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) safely controlled?",
+    "application_and_learning": "Translate \"GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the Strain-Wave Harmonic 100:1 (Max Torque) reading (58 Nm/kg) directly against the 20 Nm/kg threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size (4 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses in ENG-1301, or is Higher Lithium Battery Pack Voltage Alone the simpler answer?",
+      "body": "I just walked through Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size. On the surface, Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity feels like the simplest explanation for Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) jumping to 58 Nm/kg at Strain-Wave Harmonic 100:1 (Max Torque). Convince me with hard evidence from the records why we actually need structural changes targeting Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses.",
+      "upvotes": 49
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 48,
+        "body": "Hold on—before blaming Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses exclusively, are we sure Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity wasn't quietly amplifying the Strain-Wave Harmonic 100:1 (Max Torque) reading of 58 Nm/kg?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 35,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses directly, Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) recovered toward 58 Nm/kg, whereas patching Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 32,
+        "body": "Both points matter for practice: Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses clearly drove the 20 Nm/kg breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses directly, Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) recovered toward 58 Nm/kg, whereas patching Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\" resolve the opening debate between Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses and Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity caused the entire 58 Nm/kg excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) dips below 58 Nm/kg.",
+        "The thread resolves that Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses explains the paired anomalies and recovery toward 58 Nm/kg, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 58 Nm/kg to confirm Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\" dossier (ENG-1301), what is the primary root cause of the 58 Nm/kg spike in Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error",
+          "Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity",
+          "Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses uniquely accounts for both the timing at Strain-Wave Harmonic 100:1 (Max Torque) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\" teaches across Engineering?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE — Match gear reduction N to balance copper heat savings against N² reflected inertia and backdrivability.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 1,
+        "explanation": "\"GEARS DON’T CREATE POWER—THEY TRADE EXCESS SPEED FOR COOL, COMPACT TORQUE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity?",
+        "options": [
+          "Because Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) never exceeded 20 Nm/kg during the incident.",
+          "Because clipboard baseline parameters were completely missing from ENG-1301.",
+          "Because Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) reach its most extreme reading (58 Nm/kg)?",
+        "options": [
+          "Direct-Drive (1:1, Overheats) (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Strain-Wave Harmonic 100:1 (Max Torque) — highlighting the exact regime where Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 58 Nm/kg excursion squarely at Strain-Wave Harmonic 100:1 (Max Torque)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+          "They proved that Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) sensors were offline throughout Strain-Wave Harmonic 100:1 (Max Torque)."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 4.2 Nm/kg.",
+          "The underlying coupling driving Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-1301 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Direct-Drive (1:1, Overheats).",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Continuous Lifting Torque per Kilogram of Actuator Mass (N·m/kg) stays controlled relative to 20 Nm/kg.",
+          "Remove the 20 Nm/kg reference line from dashboards."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does electric motors are torque-limited by magnetic saturation and copper heat, yet spin fast effortlessly; matching gear ratio $N$ to load speed converts cheap speed into huge torque—while overly high $N$ destroys backdrivability via $N^2$ inertia?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Engineering systems behave linearly across every possible scale."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-1301 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity.",
+          "Post-hoc excuses dismissing the Strain-Wave Harmonic 100:1 (Max Torque) outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (20 Nm/kg), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why a Tiny 200-Watt High-RPM Motor Out-Lifted a Heavy Direct-Drive Motor Five Times Its Size\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Gear-Reduction Mechanical Impedance Matching Reducing Copper $I^2 R$ Thermal Losses with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Higher Lithium Battery Pack Voltage Alone / Aluminum Frame Rigidity while leaving Stage-03 coupling unchanged.",
+          "Accept 58 Nm/kg excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

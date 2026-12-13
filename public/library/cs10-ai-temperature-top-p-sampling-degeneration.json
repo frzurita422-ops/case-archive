@@ -1,0 +1,1226 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FIELD BRIEFING",
+    "domain": "AI",
+    "subject_type": "Decoding",
+    "rotation_label": "AI · Brief",
+    "case_code": "AI-1301",
+    "difficulty": "Introductory",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · AI-1301 · CONVERSATIONAL",
+    "title": "Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad",
+    "subtitle": "Understanding softmax temperature rescaling ($p_i \\propto e^{z_i/T}$), Nucleus Top-p truncation, and Min-P dynamic probability filtering in LLM text generation",
+    "vignette": "Setting `temperature = 0` caused a story generator to repeat the same phrase endlessly, while raising `temperature = 1.6` with wide Top-k let low-probability garbage tokens slip in and derail reasoning.",
+    "objective": "Compare greedy decoding, Top-k, Nucleus Top-p, and Min-P sampling across peaked vs. flat token probability distributions, showing why Min-P adapts gracefully to both deterministic math steps and creative prose.",
+    "why_this_matters": "Half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations.",
+    "tags": [
+      "AI",
+      "Decoding",
+      "Sampling & Min-P",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE",
+    "plate_subtitle": "Nucleus Top-p and Min-P cut off junk tail tokens dynamically as token entropy changes",
+    "plate_caption": "Five-slide conceptual briefing for Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-1301 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Greedy Trap",
+        "value": "Always picking max-prob token traps models in repetitive local loops"
+      },
+      {
+        "label": "Top-k Flaw",
+        "value": "When 1 token has 99% prob, Top-k=50 still keeps 49 terrible tokens!"
+      },
+      {
+        "label": "Top-p / Min-P",
+        "value": "Min-P drops any token < p_base × p_max -> shrinks to 1 token on confident steps"
+      },
+      {
+        "label": "Task Split",
+        "value": "Use T=0–0.2 for SQL/JSON/code; T=0.7–1.0 + Min-P for brainstorming"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE",
+        "subtitle": "Nucleus Top-p and Min-P cut off junk tail tokens dynamically as token entropy changes",
+        "body": "Setting `temperature = 0` caused a story generator to repeat the same phrase endlessly, while raising `temperature = 1.6` with wide Top-k let low-probability garbage tokens slip in and derail reasoning. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Pretraining Vocabulary Size Alone\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Pretraining Vocabulary Size Alone / Context Window Length Limit. Yet paired evidence across Greedy (T=0, Loops), High Temp T=1.6 (No Filter), Fixed Top-k=50 (Rigid), Nucleus Top-p=0.9 (T=0.8), Dynamic Min-P=0.05 (T=0.9) shows why that shortcut fails to explain the sharp shift at Dynamic Min-P=0.05 (T=0.9).",
+        "takeaway": "Falsify Pretraining Vocabulary Size Alone with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations. Once Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) crosses 80 score, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 80 score boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 92 score peak at Dynamic Min-P=0.05 (T=0.9) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Compare greedy decoding, Top-k, Nucleus Top-p, and Min-P sampling across peaked vs. flat token probability distributions, showing why Min-P adapts gracefully to both deterministic math steps and creative prose. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Pretraining Vocabulary Size Alone / Context Window Length Limit produce a flawed diagnosis in \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\"?",
+      "options": [
+        "It ignores that Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) was never measured across Greedy (T=0, Loops)–High Temp T=1.6 (No Filter)–Fixed Top-k=50 (Rigid)–Nucleus Top-p=0.9 (T=0.8)–Dynamic Min-P=0.05 (T=0.9).",
+        "It assumes 80 score thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It mistakes surface correlation (Pretraining Vocabulary Size Alone / Context Window Length Limit) for the structural driver (Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding) that actually governs Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Pretraining Vocabulary Size Alone / Context Window Length Limit overlooks Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding, which governs both the Dynamic Min-P=0.05 (T=0.9) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-1301 · Verified Telemetry",
+      "headline": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) diverged sharply at Dynamic Min-P=0.05 (T=0.9), crossing the 80 score reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-1301 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🌡️",
+              "label": "PEAK READING",
+              "value": "92 score",
+              "delta": "at Dynamic Min-P=0.05 (T=0.9)",
+              "tone": "warning",
+              "detail": "Primary Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "80 score",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "80 score",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "92 score",
+              "delta": "Dynamic Min-P=0.05 (T=0.9)",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of AI-1301: Setting `temperature = 0` caused a story generator to repeat the same phrase endlessly, while raising `temperature = 1.6` with wide Top-k let low-probability garbage tokens slip in and derail reasoning.",
+            "Across the five tracked regimes (Greedy (T=0, Loops), High Temp T=1.6 (No Filter), Fixed Top-k=50 (Rigid), Nucleus Top-p=0.9 (T=0.8), Dynamic Min-P=0.05 (T=0.9)), Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) moved from 54 score to a peak of 92 score at Dynamic Min-P=0.05 (T=0.9). Comparing this trajectory against the steady baseline (80 score) immediately flags Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "COHERENCE-BALANCED DIVERSITY SCORE ACROSS CREATIVE & TECHNICAL PROMPTS (0–100) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (score)",
+          "y_label": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (score)",
+          "labels": [
+            "Greedy (T=0, Loops)",
+            "High Temp T=1.6 (No Filter)",
+            "Fixed Top-k=50 (Rigid)",
+            "Nucleus Top-p=0.9 (T=0.8)",
+            "Dynamic Min-P=0.05 (T=0.9)"
+          ],
+          "series": [
+            {
+              "name": "Observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)",
+              "type": "bar",
+              "values": [
+                54,
+                38,
+                69,
+                86,
+                92
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                80,
+                80,
+                80,
+                80,
+                80
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 80,
+            "label": "Threshold 80 score"
+          },
+          "caption": "Observe the divergence around Dynamic Min-P=0.05 (T=0.9) relative to the 80 score threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED COHERENCE-BALANCED DIVERSITY SCORE ACROSS CREATIVE & TECHNICAL PROMPTS (0–100) LOG",
+          "subtitle": "Measured in score",
+          "columns": [
+            "Regime / Interval",
+            "Observed (score)",
+            "Baseline (score)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Greedy (T=0, Loops)",
+                "54",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "High Temp T=1.6 (No Filter)",
+                "38",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Fixed Top-k=50 (Rigid)",
+                "69",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Nucleus Top-p=0.9 (T=0.8)",
+                "86",
+                "80",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Dynamic Min-P=0.05 (T=0.9)",
+                "92",
+                "80",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 80 score for AI-1301."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Pretraining Vocabulary Size Alone / Context Window Length Limit from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) tracking eliminates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding automatically.",
+            "It shows Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stayed completely invariant across all intervals between 38 and 92 score.",
+            "It proves Pretraining Vocabulary Size Alone / Context Window Length Limit accounts for 100% of the 92 score reading at Dynamic Min-P=0.05 (T=0.9) without secondary effects.",
+            "It isolates how Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) across operational states rather than defaulting to Pretraining Vocabulary Size Alone / Context Window Length Limit."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) trajectory directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding instead of stopping at the plausible confounder (Pretraining Vocabulary Size Alone / Context Window Length Limit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 score benchmark and evidence in \"Primary Signal Profile: Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) threshold far above 92 score resolves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding without altering the underlying system.",
+            "Treating ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE as an equality lets teams skip quantitative verification at Dynamic Min-P=0.05 (T=0.9).",
+            "Ignoring pertinent absent features in Primary Signal Profile: Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) makes Pretraining Vocabulary Size Alone / Context Window Length Limit the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 80 score threshold separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 80 score benchmark with discriminating signals distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) confirms that Pretraining Vocabulary Size Alone / Context Window Length Limit alone explains the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) shift and proves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Pretraining Vocabulary Size Alone / Context Window Length Limit is the misleading diagnostic shortcut; the quantitative evidence points directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Softmax Entropy Rescaling and Tail-Truncatio",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-1301 · Technical Artifact",
+      "headline": "Tracing where Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Always picking max-prob token traps models in repetitive local loops.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Dynamic Min-P=0.05 (T=0.9).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) registers 92 score.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "1",
+          "4": "3",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "LLM SERVING ENGINEER",
+          "quote": "Top-k assumes every word in English has exactly 50 reasonable next choices—Min-P respects the fact that after \"2 + 2 =\", there is only one right answer, while after \"Once upon a\", there are hundreds."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations.",
+          "establishes": "Pinpoints Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit?",
+          "concepts": [
+            "AI",
+            "Decoding",
+            "Sampling & Min-P",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Pretraining Vocabulary Size Alone / Context Window Length Limit accounts for 100% of the 92 score reading at Dynamic Min-P=0.05 (T=0.9) without secondary effects.",
+            "It shows Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stayed completely invariant across all intervals between 38 and 92 score.",
+            "It isolates how Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) across operational states rather than defaulting to Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+            "It demonstrates that abandoning baseline Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) tracking eliminates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) trajectory directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding instead of stopping at the plausible confounder (Pretraining Vocabulary Size Alone / Context Window Length Limit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 score benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) threshold far above 92 score resolves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 80 score threshold separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Pretraining Vocabulary Size Alone / Context Window Length Limit the sole valid interpretation.",
+            "Treating ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE as an equality lets teams skip quantitative verification at Dynamic Min-P=0.05 (T=0.9)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 score benchmark with discriminating signals distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (reaching 92 score at Dynamic Min-P=0.05 (T=0.9)) support diagnosing Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding while ruling out Pretraining Vocabulary Size Alone / Context Window Length Limit as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) behavior against baseline expectations and ruled-out confounders confirms Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding as the primary driver in AI-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-1301 · Longitudinal Trace",
+      "headline": "How AI-1301 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "AI · AI-1301",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (54 score at Greedy (T=0, Loops)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding crosses the 80 score tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) peaks at 92 score (Dynamic Min-P=0.05 (T=0.9)), prompting misdirected fixes aimed at Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding and moves readings toward 92 score.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+            "From a conversational perspective, the critical mistake analysts make when first opening AI-1301 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding against Pretraining Vocabulary Size Alone / Context Window Length Limit using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Pretraining Vocabulary Size Alone / Context Window Length Limit accounts for 100% of the 92 score reading at Dynamic Min-P=0.05 (T=0.9) without secondary effects.",
+            "It isolates how Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) across operational states rather than defaulting to Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+            "It demonstrates that abandoning baseline Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) tracking eliminates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding automatically.",
+            "It shows Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stayed completely invariant across all intervals between 38 and 92 score."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) trajectory directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding instead of stopping at the plausible confounder (Pretraining Vocabulary Size Alone / Context Window Length Limit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 score benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) threshold far above 92 score resolves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 80 score threshold separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Pretraining Vocabulary Size Alone / Context Window Length Limit the sole valid interpretation.",
+            "Treating ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE as an equality lets teams skip quantitative verification at Dynamic Min-P=0.05 (T=0.9)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 80 score benchmark with discriminating signals distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (reaching 92 score at Dynamic Min-P=0.05 (T=0.9)) support diagnosing Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding while ruling out Pretraining Vocabulary Size Alone / Context Window Length Limit as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) behavior against baseline expectations and ruled-out confounders confirms Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding as the primary driver in AI-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-1301 · Confounder Audit",
+      "headline": "Why Pretraining Vocabulary Size Alone / Context Window Length Limit fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Pretraining Vocabulary Size Alone",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stays well within 80 score",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Softmax Entropy Rescaling and Tail (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Dynamic Min-P=0.05 (T=0.9) spike (92 score)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Softmax Entropy Rescaling and Tail",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Dynamic Min-P=0.05 (T=0.9) (92 score)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Pretraining Vocabulary Size Alone",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to High Temp T=1.6 (No Filter)—ruling out chronic miscalibration.",
+            "Control metrics outside the Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding pathway remained stable throughout the peak window.",
+            "Interventions targeting only Pretraining Vocabulary Size Alone / Context Window Length Limit produced negligible improvement in Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) across operational states rather than defaulting to Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+            "It shows Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stayed completely invariant across all intervals between 38 and 92 score.",
+            "It demonstrates that abandoning baseline Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) tracking eliminates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding automatically.",
+            "It proves Pretraining Vocabulary Size Alone / Context Window Length Limit accounts for 100% of the 92 score reading at Dynamic Min-P=0.05 (T=0.9) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) trajectory directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding instead of stopping at the plausible confounder (Pretraining Vocabulary Size Alone / Context Window Length Limit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 score benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 80 score threshold separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Pretraining Vocabulary Size Alone / Context Window Length Limit the sole valid interpretation.",
+            "Treating ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE as an equality lets teams skip quantitative verification at Dynamic Min-P=0.05 (T=0.9).",
+            "Raising the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) threshold far above 92 score resolves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 score benchmark with discriminating signals distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (reaching 92 score at Dynamic Min-P=0.05 (T=0.9)) support diagnosing Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding while ruling out Pretraining Vocabulary Size Alone / Context Window Length Limit as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) behavior against baseline expectations and ruled-out confounders confirms Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding as the primary driver in AI-1301."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "AI-1301 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 80 score",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-1301",
+          "marker_value": "92 score",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Dynamic Min-P=0.05 (T=0.9), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 80 score",
+          "y_label": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (score)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 32.3,
+              "q1": 76,
+              "median": 80,
+              "q3": 86.4,
+              "max": 96
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 38,
+              "q1": 56.9,
+              "median": 73.1,
+              "q3": 84.4,
+              "max": 92
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 64,
+              "q1": 73.60000000000001,
+              "median": 81.6,
+              "q3": 89.60000000000001,
+              "max": 100
+            }
+          ],
+          "threshold": {
+            "value": 80,
+            "label": "Threshold 80 score"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Greedy Trap",
+              "value": "Always picking max-prob token traps models in repetitive local loops"
+            },
+            {
+              "label": "Top-k Flaw",
+              "value": "When 1 token has 99% prob, Top-k=50 still keeps 49 terrible tokens!"
+            },
+            {
+              "label": "Top-p / Min-P",
+              "value": "Min-P drops any token < p_base × p_max -> shrinks to 1 token on confident steps"
+            },
+            {
+              "label": "Task Split",
+              "value": "Use T=0–0.2 for SQL/JSON/code; T=0.7–1.0 + Min-P for brainstorming"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding directly—moving Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Compare greedy decoding, Top-k, Nucleus Top-p, and Min-P sampling across peaked vs. flat token probability distributions, showing why Min-P adapts gracefully to both deterministic math steps and creative prose. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding shifts Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) across operational states rather than defaulting to Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+            "It proves Pretraining Vocabulary Size Alone / Context Window Length Limit accounts for 100% of the 92 score reading at Dynamic Min-P=0.05 (T=0.9) without secondary effects.",
+            "It shows Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stayed completely invariant across all intervals between 38 and 92 score.",
+            "It demonstrates that abandoning baseline Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) tracking eliminates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) trajectory directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding instead of stopping at the plausible confounder (Pretraining Vocabulary Size Alone / Context Window Length Limit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 80 score benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 80 score threshold separates Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from surface-level confounders.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Pretraining Vocabulary Size Alone / Context Window Length Limit the sole valid interpretation.",
+            "Treating ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE as an equality lets teams skip quantitative verification at Dynamic Min-P=0.05 (T=0.9).",
+            "Raising the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) threshold far above 92 score resolves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 80 score benchmark with discriminating signals distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Pretraining Vocabulary Size Alone / Context Window Length Limit alone explains the Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) shift and proves Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Pretraining Vocabulary Size Alone / Context Window Length Limit is the misleading diagnostic shortcut; the quantitative evidence points directly to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-1301",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\", contrasting Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding against Pretraining Vocabulary Size Alone / Context Window Length Limit across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding",
+        "summary": "Half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations. Recognizable by threshold crossing in Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) around 80 score.",
+        "key_points": [
+          "Peaks sharply at Dynamic Min-P=0.05 (T=0.9) (92 score) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Pretraining Vocabulary Size Alone",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-1301",
+        "subtitle": "Comparative reference profile (score)",
+        "y_label": "Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) (score)",
+        "labels": [
+          "Greedy (T=0, Loops)",
+          "High Temp T=1.6 (No Filter)",
+          "Fixed Top-k=50 (Rigid)",
+          "Nucleus Top-p=0.9 (T=0.8)",
+          "Dynamic Min-P=0.05 (T=0.9)"
+        ],
+        "series": [
+          {
+            "name": "Observed Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)",
+            "type": "bar",
+            "values": [
+              54,
+              38,
+              69,
+              86,
+              92
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              80,
+              80,
+              80,
+              80,
+              80
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 80,
+          "label": "Threshold 80 score"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "92 score",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Softmax Entropy Rescaling an",
+          "Pretraining Vocabulary Size Alone"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Dynamic Min-P=0.05 (T=0.9)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding",
+        "definition": "Primary structural driver in AI-1301 responsible for pushing Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) past 80 score."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) behaved at Dynamic Min-P=0.05 (T=0.9) versus post-mitigation (92 score) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from Pretraining Vocabulary Size Alone / Context Window Length Limit in AI?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) at Dynamic Min-P=0.05 (T=0.9) paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 80 score alert line until historical warnings disappear."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE\" matter when designing safeguards for AI-1301?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding silently erodes structural margins.",
+          "Because Pretraining Vocabulary Size Alone / Context Window Length Limit always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding evade initial proxy dashboards in \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\"—and what structural guardrail keeps Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) safely controlled?",
+    "application_and_learning": "Translate \"ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Dynamic Min-P=0.05 (T=0.9) reading (92 score) directly against the 80 score threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad (4 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding in AI-1301, or is Pretraining Vocabulary Size Alone the simpler answer?",
+      "body": "I just walked through Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad. On the surface, Pretraining Vocabulary Size Alone / Context Window Length Limit feels like the simplest explanation for Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) jumping to 92 score at Dynamic Min-P=0.05 (T=0.9). Convince me with hard evidence from the records why we actually need structural changes targeting Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding.",
+      "upvotes": 35
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 26,
+        "body": "Hold on—before blaming Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding exclusively, are we sure Pretraining Vocabulary Size Alone / Context Window Length Limit wasn't quietly amplifying the Dynamic Min-P=0.05 (T=0.9) reading of 92 score?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding directly, Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) recovered toward 92 score, whereas patching Pretraining Vocabulary Size Alone / Context Window Length Limit barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 48,
+        "body": "Both points matter for practice: Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding clearly drove the 80 score breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding directly, Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) recovered toward 92 score, whereas patching Pretraining Vocabulary Size Alone / Context Window Length Limit barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\" resolve the opening debate between Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding and Pretraining Vocabulary Size Alone / Context Window Length Limit?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) dips below 92 score.",
+        "The thread resolves that Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding explains the paired anomalies and recovery toward 92 score, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Pretraining Vocabulary Size Alone / Context Window Length Limit caused the entire 92 score excursion."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 92 score to confirm Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\" dossier (AI-1301), what is the primary root cause of the 92 score spike in Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Pretraining Vocabulary Size Alone / Context Window Length Limit",
+          "Random white noise independent of operating regime",
+          "Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding uniquely accounts for both the timing at Dynamic Min-P=0.05 (T=0.9) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\" teaches across AI?",
+        "options": [
+          "Pretraining Vocabulary Size Alone / Context Window Length Limit should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE — Nucleus Top-p and Min-P cut off junk tail tokens dynamically as token entropy changes.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 2,
+        "explanation": "\"ONE FLAT TEMPERATURE CANNOT FIT BOTH FACTUAL CODE AND CREATIVE PROSE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Pretraining Vocabulary Size Alone / Context Window Length Limit?",
+        "options": [
+          "Because Pretraining Vocabulary Size Alone / Context Window Length Limit directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from AI-1301.",
+          "Because Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) never exceeded 80 score during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) reach its most extreme reading (92 score)?",
+        "options": [
+          "Dynamic Min-P=0.05 (T=0.9) — highlighting the exact regime where Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding peaked.",
+          "Greedy (T=0, Loops) (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 92 score excursion squarely at Dynamic Min-P=0.05 (T=0.9)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+          "They proved that Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) sensors were offline throughout Dynamic Min-P=0.05 (T=0.9).",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 54 score.",
+          "The underlying coupling driving Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding stays intact and will re-trigger under the next peak load.",
+          "Pretraining Vocabulary Size Alone / Context Window Length Limit will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-1301 genuinely works?",
+        "options": [
+          "Remove the 80 score reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Coherence-Balanced Diversity Score Across Creative & Technical Prompts (0–100) stays controlled relative to 80 score.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching Greedy (T=0, Loops)."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does half of real-world LLM output flakiness comes from decoding hyperparameters rather than weights; matching sampling strategy to task entropy fixes both boring loops and wild hallucinations?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because AI systems behave linearly across every possible scale."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-1301 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (80 score), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the Dynamic Min-P=0.05 (T=0.9) outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Pretraining Vocabulary Size Alone / Context Window Length Limit.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why Greedy Decoding Looped Forever While Temperature 1.8 Spoke Word Salad\" over the long term?",
+        "options": [
+          "Optimize solely for Pretraining Vocabulary Size Alone / Context Window Length Limit while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Softmax Entropy Rescaling and Tail-Truncation Trade-Offs in Autoregressive Decoding with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 92 score excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

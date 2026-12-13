@@ -1,0 +1,1929 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI RESEARCH MONOGRAPH",
+    "domain": "AI",
+    "subject_type": "Reasoning Models",
+    "rotation_label": "AI · Long",
+    "case_code": "AI-1305",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · AI-1305 · ACADEMIC / FORMAL",
+    "title": "When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly",
+    "subtitle": "Comparing pretraining compute scaling against Test-Time Compute scaling (Best-of-N, Process Reward Models, and tree search) where inference FLOPs trade off directly against model size",
+    "vignette": "On Olympiad math benchmarks, a 7B model allowed to generate 64 candidate solution paths scored step-by-step by a Process Reward Model outperformed a single-pass 100B model using less total serving cost.",
+    "objective": "Contrast Outcome Reward Models (scoring only the final answer) against Process Reward Models (catching the exact intermediate step where algebra goes wrong) and map the optimal compute allocation frontier across easy vs. hard prompts.",
+    "why_this_matters": "AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation.",
+    "tags": [
+      "AI",
+      "Reasoning Models",
+      "Test-Time Compute",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER",
+    "plate_subtitle": "Process-guided test-time search lets compact models solve hard problems that stump giant one-shot passes",
+    "plate_caption": "Five-slide conceptual briefing for When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-1305 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Core Asymmetry",
+        "value": "Checking a proof or running unit tests is far easier than inventing the proof"
+      },
+      {
+        "label": "ORM vs PRM",
+        "value": "Outcome scorer misses lucky wrong reasoning; Process scorer prunes bad steps early"
+      },
+      {
+        "label": "Adaptive Routing",
+        "value": "Easy prompts -> 1 fast pass; hard prompts -> deep tree search / CoT"
+      },
+      {
+        "label": "Limit",
+        "value": "Test-time scaling plateaus when no reliable verifier exists (open-ended taste)"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER",
+        "subtitle": "Process-guided test-time search lets compact models solve hard problems that stump giant one-shot passes",
+        "body": "On Olympiad math benchmarks, a 7B model allowed to generate 64 candidate solution paths scored step-by-step by a Process Reward Model outperformed a single-pass 100B model using less total serving cost. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Memorized Benchmark Leakage Into Small Model\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone. Yet paired evidence across 7B Single-Shot Pass@1, 100B Single-Shot Pass@1, 7B Majority Vote (Self-Consistency 64), 7B + Outcome Reward Model (64), 7B + Process-Reward Beam Search (64) shows why that shortcut fails to explain the sharp shift at 7B + Process-Reward Beam Search (64).",
+        "takeaway": "Falsify Memorized Benchmark Leakage Into Small Model with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation. Once Competition Math Solve Rate at Equal Total Serving Cost (%) crosses 65 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 65 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 77 % peak at 7B + Process-Reward Beam Search (64) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Contrast Outcome Reward Models (scoring only the final answer) against Process Reward Models (catching the exact intermediate step where algebra goes wrong) and map the optimal compute allocation frontier across easy vs. hard prompts. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone produce a flawed diagnosis in \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\"?",
+      "options": [
+        "It mistakes surface correlation (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone) for the structural driver (Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)) that actually governs Competition Math Solve Rate at Equal Total Serving Cost (%).",
+        "It assumes 65 % thresholds apply identically to unrelated domains.",
+        "It ignores that Competition Math Solve Rate at Equal Total Serving Cost (%) was never measured across 7B Single-Shot Pass@1–100B Single-Shot Pass@1–7B Majority Vote (Self-Consistency 64)–7B + Outcome Reward Model (64)–7B + Process-Reward Beam Search (64).",
+        "It overestimates the importance of baseline clipboard measurements in AI."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone overlooks Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry), which governs both the 7B + Process-Reward Beam Search (64) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Competition Math Solve Rate at Equal Total Serving Cost (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-1305 · Verified Telemetry",
+      "headline": "Competition Math Solve Rate at Equal Total Serving Cost (%) diverged sharply at 7B + Process-Reward Beam Search (64), crossing the 65 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-1305 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "♟️",
+              "label": "PEAK READING",
+              "value": "77 %",
+              "delta": "at 7B + Process-Reward Beam Search (64)",
+              "tone": "warning",
+              "detail": "Primary Competition Math Solve Rate at Equal Total Serving Cost (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "65 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "65 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "77 %",
+              "delta": "7B + Process-Reward Beam Search (64)",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (AI-1305). On Olympiad math benchmarks, a 7B model allowed to generate 64 candidate solution paths scored step-by-step by a Process Reward Model outperformed a single-pass 100B model using less total serving cost.",
+            "Across the five tracked regimes (7B Single-Shot Pass@1, 100B Single-Shot Pass@1, 7B Majority Vote (Self-Consistency 64), 7B + Outcome Reward Model (64), 7B + Process-Reward Beam Search (64)), Competition Math Solve Rate at Equal Total Serving Cost (%) moved from 29 % to a peak of 77 % at 7B + Process-Reward Beam Search (64). Comparing this trajectory against the steady baseline (65 %) immediately flags Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "COMPETITION MATH SOLVE RATE AT EQUAL TOTAL SERVING COST (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Competition Math Solve Rate at Equal Total Serving Cost (%) (%)",
+          "labels": [
+            "7B Single-Shot Pass@1",
+            "100B Single-Shot Pass@1",
+            "7B Majority Vote (Self-Consistency 64)",
+            "7B + Outcome Reward Model (64)",
+            "7B + Process-Reward Beam Search (64)"
+          ],
+          "series": [
+            {
+              "name": "Observed Competition Math Solve Rate at Equal Total Serving Cost (%)",
+              "type": "bar",
+              "values": [
+                29,
+                54,
+                61,
+                68,
+                77
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                65,
+                65,
+                65,
+                65,
+                65
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 65,
+            "label": "Threshold 65 %"
+          },
+          "caption": "Observe the divergence around 7B + Process-Reward Beam Search (64) relative to the 65 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED COMPETITION MATH SOLVE RATE AT EQUAL TOTAL SERVING COST (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "7B Single-Shot Pass@1",
+                "29",
+                "65",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "100B Single-Shot Pass@1",
+                "54",
+                "65",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "7B Majority Vote (Self-Consistency 64)",
+                "61",
+                "65",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "7B + Outcome Reward Model (64)",
+                "68",
+                "65",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "7B + Process-Reward Beam Search (64)",
+                "77",
+                "65",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 65 % for AI-1305."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Competition Math Solve Rate at Equal Total Serving Cost (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Primary Signal Profile: Competition Math Solve Rate at Equal Total Serving Cost (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Competition Math Solve Rate at Equal Total Serving Cost (%) makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Competition Math Solve Rate at Equal Total Serving Cost (%) confirms that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone alone explains the Competition Math Solve Rate at Equal Total Serving Cost (%) shift and proves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Adaptive Test-Time Search Guided by Step-Lev",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-1305 · Technical Artifact",
+      "headline": "Tracing where Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Checking a proof or running unit tests is far easier than inventing the proof.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 7B + Process-Reward Beam Search (64).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Competition Math Solve Rate at Equal Total Serving Cost (%) registers 77 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "1",
+          "4": "3",
+          "5": "0",
+          "6": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "REASONING SYSTEMS RESEARCHER",
+          "quote": "Humans don’t grow a bigger brain for a hard chess move—they stop and think for two minutes. Test-time compute finally gives neural networks that exact same gear."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation.",
+          "establishes": "Pinpoints Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone?",
+          "concepts": [
+            "AI",
+            "Reasoning Models",
+            "Test-Time Compute",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Cross-checking the causal process flow and technical artifact against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Competition Math Solve Rate at Equal Total Serving Cost (%) (reaching 77 % at 7B + Process-Reward Beam Search (64)) support diagnosing Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while ruling out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Competition Math Solve Rate at Equal Total Serving Cost (%) behavior against baseline expectations and ruled-out confounders confirms Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the primary driver in AI-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-1305 · Longitudinal Trace",
+      "headline": "How AI-1305 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "AI · AI-1305",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (29 % at 7B Single-Shot Pass@1) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) crosses the 65 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Competition Math Solve Rate at Equal Total Serving Cost (%) peaks at 77 % (7B + Process-Reward Beam Search (64)), prompting misdirected fixes aimed at Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) and moves readings toward 77 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) against Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Competition Math Solve Rate at Equal Total Serving Cost (%) (reaching 77 % at 7B + Process-Reward Beam Search (64)) support diagnosing Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while ruling out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Competition Math Solve Rate at Equal Total Serving Cost (%) behavior against baseline expectations and ruled-out confounders confirms Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the primary driver in AI-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-1305 · Confounder Audit",
+      "headline": "Why Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Memorized Benchmark Leakage Into Small Model",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Competition Math Solve Rate at Equal Total Serving Cost (%) stays well within 65 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Adaptive Test-Time Search Guided b (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 7B + Process-Reward Beam Search (64) spike (77 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Adaptive Test-Time Search Guided b",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 7B + Process-Reward Beam Search (64) (77 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Memorized Benchmark Leakage Into Small Model",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 100B Single-Shot Pass@1—ruling out chronic miscalibration.",
+            "Control metrics outside the Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) pathway remained stable throughout the peak window.",
+            "Interventions targeting only Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone produced negligible improvement in Competition Math Solve Rate at Equal Total Serving Cost (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone alone explains the Competition Math Solve Rate at Equal Total Serving Cost (%) shift and proves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "AI-1305 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 65 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-1305",
+          "marker_value": "77 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 7B + Process-Reward Beam Search (64), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 65 %",
+          "y_label": "Competition Math Solve Rate at Equal Total Serving Cost (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 24.65,
+              "q1": 61.75,
+              "median": 65,
+              "q3": 70.2,
+              "max": 78
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 29,
+              "q1": 45.8,
+              "median": 60.2,
+              "q3": 70.3,
+              "max": 77
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 52,
+              "q1": 59.800000000000004,
+              "median": 66.3,
+              "q3": 72.80000000000001,
+              "max": 81.25
+            }
+          ],
+          "threshold": {
+            "value": 65,
+            "label": "Threshold 65 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Competition Math Solve Rate at Equal Total Serving Cost (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Core Asymmetry",
+              "value": "Checking a proof or running unit tests is far easier than inventing the proof"
+            },
+            {
+              "label": "ORM vs PRM",
+              "value": "Outcome scorer misses lucky wrong reasoning; Process scorer prunes bad steps early"
+            },
+            {
+              "label": "Adaptive Routing",
+              "value": "Easy prompts -> 1 fast pass; hard prompts -> deep tree search / CoT"
+            },
+            {
+              "label": "Limit",
+              "value": "Test-time scaling plateaus when no reliable verifier exists (open-ended taste)"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly—moving Competition Math Solve Rate at Equal Total Serving Cost (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Contrast Outcome Reward Models (scoring only the final answer) against Process Reward Models (catching the exact intermediate step where algebra goes wrong) and map the optimal compute allocation frontier across easy vs. hard prompts. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Competition Math Solve Rate at Equal Total Serving Cost (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Ignoring pertinent absent features in Severity Calibration makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone alone explains the Competition Math Solve Rate at Equal Total Serving Cost (%) shift and proves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "AI-1305 · Stress Matrix",
+      "headline": "Mapping how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Competition Math Solve Rate at Equal Total Serving Cost (%)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "7B Single-Shot Pass@1",
+            "100B Single-Shot Pass@1",
+            "7B Majority Vote (Self-Consistency 64)",
+            "7B + Outcome Reward Model (64)"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              26,
+              30,
+              32,
+              40
+            ],
+            [
+              32,
+              37,
+              58,
+              68
+            ],
+            [
+              30,
+              55,
+              63,
+              70
+            ],
+            [
+              38,
+              72,
+              72,
+              77
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Competition Math Solve Rate at Equal Total Serving Cost (%) comfortably below 65 %. Only when two realistic field stressors overlapped simultaneously did Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "29 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "54 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (7B + Process-Reward Beam Search (64))",
+                "77 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "77 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Cross-checking the two-factor sensitivity matrix against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone alone explains the Competition Math Solve Rate at Equal Total Serving Cost (%) shift and proves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "AI-1305 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Competition Math Solve Rate at Equal Total Serving Cost (%)",
+          "center_value": "77%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Adaptive Test-Time Search ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 77 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying AI-1305 by exposure regime immediately separates resilient units from the exact pocket suffering Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry).",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Competition Math Solve Rate at Equal Total Serving Cost (%) (reaching 77 % at 7B + Process-Reward Beam Search (64)) support diagnosing Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while ruling out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Competition Math Solve Rate at Equal Total Serving Cost (%) behavior against baseline expectations and ruled-out confounders confirms Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the primary driver in AI-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "AI-1305 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Competition Math Solve Rate at Equal Total Serving Cost (%) well below 65 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for AI-1305 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry).",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly rather than cosmetically masking Competition Math Solve Rate at Equal Total Serving Cost (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Competition Math Solve Rate at Equal Total Serving Cost (%) (reaching 77 % at 7B + Process-Reward Beam Search (64)) support diagnosing Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while ruling out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Competition Math Solve Rate at Equal Total Serving Cost (%) behavior against baseline expectations and ruled-out confounders confirms Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the primary driver in AI-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "AI-1305 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "77 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across AI-1305",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Cross-checking the verification scorecard and residual risk limits against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders.",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone alone explains the Competition Math Solve Rate at Equal Total Serving Cost (%) shift and proves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "AI-1305 · Capstone Record",
+      "headline": "Generalizing \"VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER\" beyond AI-1305",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from AI-1305, the lasting lesson is universal: VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future AI work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening AI-1305 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (29 → 54 → 61 → 68 → 77 %) against the expected reference (65, 65, 65, 65, 65 %) reveals a clean inflection window. Notice how Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) in a brand-new system before Competition Math Solve Rate at Equal Total Serving Cost (%) spikes?",
+          "concepts": [
+            "AI",
+            "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone accounts for 100% of the 77 % reading at 7B + Process-Reward Beam Search (64) without secondary effects.",
+            "It demonstrates that abandoning baseline Competition Math Solve Rate at Equal Total Serving Cost (%) tracking eliminates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) automatically.",
+            "It shows Competition Math Solve Rate at Equal Total Serving Cost (%) stayed completely invariant across all intervals between 29 and 77 %.",
+            "It isolates how Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) shifts Competition Math Solve Rate at Equal Total Serving Cost (%) across operational states rather than defaulting to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Competition Math Solve Rate at Equal Total Serving Cost (%) trajectory directly to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) instead of stopping at the plausible confounder (Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 65 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone the sole valid interpretation.",
+            "Treating VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER as an equality lets teams skip quantitative verification at 7B + Process-Reward Beam Search (64).",
+            "Raising the Competition Math Solve Rate at Equal Total Serving Cost (%) threshold far above 77 % resolves Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 65 % threshold separates Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 65 % benchmark with discriminating signals distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Competition Math Solve Rate at Equal Total Serving Cost (%) (reaching 77 % at 7B + Process-Reward Beam Search (64)) support diagnosing Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while ruling out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Competition Math Solve Rate at Equal Total Serving Cost (%) behavior against baseline expectations and ruled-out confounders confirms Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) as the primary driver in AI-1305."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-1305",
+    "orientation": "This reference guide synthesizes the governing principles behind \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\", contrasting Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) against Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)",
+        "summary": "AI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation. Recognizable by threshold crossing in Competition Math Solve Rate at Equal Total Serving Cost (%) around 65 %.",
+        "key_points": [
+          "Peaks sharply at 7B + Process-Reward Beam Search (64) (77 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Memorized Benchmark Leakage Into Small Model",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-1305",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Competition Math Solve Rate at Equal Total Serving Cost (%) (%)",
+        "labels": [
+          "7B Single-Shot Pass@1",
+          "100B Single-Shot Pass@1",
+          "7B Majority Vote (Self-Consistency 64)",
+          "7B + Outcome Reward Model (64)",
+          "7B + Process-Reward Beam Search (64)"
+        ],
+        "series": [
+          {
+            "name": "Observed Competition Math Solve Rate at Equal Total Serving Cost (%)",
+            "type": "bar",
+            "values": [
+              29,
+              54,
+              61,
+              68,
+              77
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              65,
+              65,
+              65,
+              65,
+              65
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 65,
+          "label": "Threshold 65 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "77 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Adaptive Test-Time Search Gu",
+          "Memorized Benchmark Leakage Into Small Model"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 7B + Process-Reward Beam Search (64)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)",
+        "definition": "Primary structural driver in AI-1305 responsible for pushing Competition Math Solve Rate at Equal Total Serving Cost (%) past 65 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Competition Math Solve Rate at Equal Total Serving Cost (%) behaved at 7B + Process-Reward Beam Search (64) versus post-mitigation (77 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone in AI?",
+        "options": [
+          "Raising the 65 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Competition Math Solve Rate at Equal Total Serving Cost (%) at 7B + Process-Reward Beam Search (64) paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER\" matter when designing safeguards for AI-1305?",
+        "options": [
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 2,
+        "explanation": "\"VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)?",
+        "options": [
+          "Single-variable tests automatically detect Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone without baseline controls.",
+          "Single-variable tests eliminate the need to track 65 % limits.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests always exaggerate Competition Math Solve Rate at Equal Total Serving Cost (%) above observed field peaks."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Competition Math Solve Rate at Equal Total Serving Cost (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for AI-1305 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from 7B Single-Shot Pass@1.",
+          "Disabling alerts whenever Competition Math Solve Rate at Equal Total Serving Cost (%) approaches 65 %.",
+          "Independent post-intervention stress testing showing Competition Math Solve Rate at Equal Total Serving Cost (%) remains controlled under coupled peak conditions.",
+          "A single unverified anecdote confirming subjective improvement after rollout."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) evade initial proxy dashboards in \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\"—and what structural guardrail keeps Competition Math Solve Rate at Equal Total Serving Cost (%) safely controlled?",
+    "application_and_learning": "Translate \"VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the 7B + Process-Reward Beam Search (64) reading (77 %) directly against the 65 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly (10 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) in AI-1305, or is Memorized Benchmark Leakage Into Small Model the simpler answer?",
+      "body": "I just walked through When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly. On the surface, Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone feels like the simplest explanation for Competition Math Solve Rate at Equal Total Serving Cost (%) jumping to 77 % at 7B + Process-Reward Beam Search (64). Convince me with hard evidence from the records why we actually need structural changes targeting Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry).",
+      "upvotes": 39
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 16,
+        "body": "Hold on—before blaming Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) exclusively, are we sure Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone wasn't quietly amplifying the 7B + Process-Reward Beam Search (64) reading of 77 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly, Competition Math Solve Rate at Equal Total Serving Cost (%) recovered toward 77 %, whereas patching Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 38,
+        "body": "Both points matter for practice: Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) clearly drove the 65 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly, Competition Math Solve Rate at Equal Total Serving Cost (%) recovered toward 77 %, whereas patching Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 22,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Competition Math Solve Rate at Equal Total Serving Cost (%) hits 77 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly, Competition Math Solve Rate at Equal Total Serving Cost (%) recovered toward 77 %, whereas patching Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 44,
+        "body": "Hold on—before blaming Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) exclusively, are we sure Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone wasn't quietly amplifying the 7B + Process-Reward Beam Search (64) reading of 77 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly, Competition Math Solve Rate at Equal Total Serving Cost (%) recovered toward 77 %, whereas patching Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 28,
+        "body": "Hold on—before blaming Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) exclusively, are we sure Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone wasn't quietly amplifying the 7B + Process-Reward Beam Search (64) reading of 77 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) directly, Competition Math Solve Rate at Equal Total Serving Cost (%) recovered toward 77 %, whereas patching Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\" resolve the opening debate between Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) and Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Competition Math Solve Rate at Equal Total Serving Cost (%) dips below 77 %.",
+        "Participants unanimously agreed that Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone caused the entire 77 % excursion.",
+        "The thread resolves that Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) explains the paired anomalies and recovery toward 77 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 77 % to confirm Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\" dossier (AI-1305), what is the primary root cause of the 77 % spike in Competition Math Solve Rate at Equal Total Serving Cost (%)?",
+        "options": [
+          "Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) uniquely accounts for both the timing at 7B + Process-Reward Beam Search (64) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\" teaches across AI?",
+        "options": [
+          "Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER — Process-guided test-time search lets compact models solve hard problems that stump giant one-shot passes.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 2,
+        "explanation": "\"VERIFICATION IS EASIER THAN GENERATION—SO THINKING LONGER BEATS BEING BIGGER\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone?",
+        "options": [
+          "Because Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from AI-1305.",
+          "Because Competition Math Solve Rate at Equal Total Serving Cost (%) never exceeded 65 % during the incident."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Competition Math Solve Rate at Equal Total Serving Cost (%) reach its most extreme reading (77 %)?",
+        "options": [
+          "7B + Process-Reward Beam Search (64) — highlighting the exact regime where Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "7B Single-Shot Pass@1 (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 77 % excursion squarely at 7B + Process-Reward Beam Search (64)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+          "They proved that Competition Math Solve Rate at Equal Total Serving Cost (%) sensors were offline throughout 7B + Process-Reward Beam Search (64)."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Competition Math Solve Rate at Equal Total Serving Cost (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 29 %.",
+          "The underlying coupling driving Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) stays intact and will re-trigger under the next peak load.",
+          "Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-1305 genuinely works?",
+        "options": [
+          "Remove the 65 % reference line from dashboards.",
+          "Test only under zero-load idle conditions matching 7B Single-Shot Pass@1.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Competition Math Solve Rate at Equal Total Serving Cost (%) stays controlled relative to 65 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry)."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does aI progress now runs on TWO scaling curves—training bigger models upfront AND spending adaptive test-time compute only on hard problems where verification is cheaper than generation?",
+        "options": [
+          "Because AI systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-1305 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the 7B + Process-Reward Beam Search (64) outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (65 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"When a Smaller Model Thinking for 30 Seconds Beat a 14× Larger Model Answering Instantly\" over the long term?",
+        "options": [
+          "Optimize solely for Memorized Benchmark Leakage Into Small Model / Higher Sampling Temperature Alone while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 77 % excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Adaptive Test-Time Search Guided by Step-Level Verification (PRM / Verifier Asymmetry) with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

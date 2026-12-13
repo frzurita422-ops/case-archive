@@ -1,0 +1,1262 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING FORENSIC DOSSIER",
+    "domain": "Engineering",
+    "subject_type": "Fracture Mechanics",
+    "rotation_label": "Engineering · Normal",
+    "case_code": "ENG-1303",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · ENG-1303 · INVESTIGATIVE",
+    "title": "Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives",
+    "subtitle": "Calculating Inglis/Peterson geometric stress concentration factors ($K_t = 1 + 2\\sqrt{a/\\rho}$) behind the 1954 de Havilland Comet cabin failures and everyday fillet design",
+    "vignette": "In 1954, two pressurised de Havilland Comet jetliners broke apart mysteriously at cruise altitude; full-fuselage water-tank testing revealed fatigue cracks originating right at the sharp rectangular corners of the ADF navigation window where local stress spiked 4× above nominal skin stress.",
+    "objective": "Compute local peak stress at sharp corners vs. generous circular/oval fillets ($\\sigma_{\\max} = K_t \\sigma_{\\text{nom}}$), connecting geometric stress raisers to rapid cyclic fatigue crack initiation under cabin pressurization cycles.",
+    "why_this_matters": "Stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×.",
+    "tags": [
+      "Engineering",
+      "Fracture Mechanics",
+      "Stress Concentration",
+      "Normal",
+      "Normal"
+    ],
+    "plate_title": "SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS",
+    "plate_subtitle": "Generous corner fillets smooth stress flow lines and multiply cyclic fatigue lifetime by 100×",
+    "plate_caption": "Five-slide conceptual briefing for Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-1303 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Formula",
+        "value": "K_t ≈ 1 + 2·sqrt(a / ρ) -> as corner radius ρ -> 0, stress spikes to infinity!"
+      },
+      {
+        "label": "1954 Comet",
+        "value": "Pressurizing cabin every flight cycled sharp window corners -> explosive tear"
+      },
+      {
+        "label": "Fatigue Math",
+        "value": "Cutting peak stress by 2x extends S-N fatigue life by ~50x–100x!"
+      },
+      {
+        "label": "CAD Habit",
+        "value": "Never leave sharp internal 90° steps on shafts, brackets, or 3D-printed parts"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS",
+        "subtitle": "Generous corner fillets smooth stress flow lines and multiply cyclic fatigue lifetime by 100×",
+        "body": "In 1954, two pressurised de Havilland Comet jetliners broke apart mysteriously at cruise altitude; full-fuselage water-tank testing revealed fatigue cracks originating right at the sharp rectangular corners of the ADF navigation window where local stress spiked 4× above nominal skin stress. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Jet Engine Turbine Blade Uncontained Burst\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload. Yet paired evidence across Sharp Micro-Notch / Scratch, Square Window (Tiny r/W=0.02), Tight Corner Radius (r/W=0.08), Generous Rounded Rectangle, Smooth Oval / Circular Cabin Window shows why that shortcut fails to explain the sharp shift at Sharp Micro-Notch / Scratch.",
+        "takeaway": "Falsify Jet Engine Turbine Blade Uncontained Burst with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×. Once Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) crosses 2.2 Kt, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 2.2 Kt boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 7.8 Kt peak at Sharp Micro-Notch / Scratch against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Compute local peak stress at sharp corners vs. generous circular/oval fillets ($\\sigma_{\\max} = K_t \\sigma_{\\text{nom}}$), connecting geometric stress raisers to rapid cyclic fatigue crack initiation under cabin pressurization cycles. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload produce a flawed diagnosis in \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\"?",
+      "options": [
+        "It ignores that Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) was never measured across Sharp Micro-Notch / Scratch–Square Window (Tiny r/W=0.02)–Tight Corner Radius (r/W=0.08)–Generous Rounded Rectangle–Smooth Oval / Circular Cabin Window.",
+        "It mistakes surface correlation (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload) for the structural driver (Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation) that actually governs Peak Local Corner Stress Concentration Factor (Kt — Lower Safer).",
+        "It assumes 2.2 Kt thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in Engineering."
+      ],
+      "correct_index": 1,
+      "explanation": "Blaming Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload overlooks Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation, which governs both the Sharp Micro-Notch / Scratch spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-1303 · Verified Telemetry",
+      "headline": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) diverged sharply at Sharp Micro-Notch / Scratch, crossing the 2.2 Kt reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-1303 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "✈️",
+              "label": "PEAK READING",
+              "value": "7.8 Kt",
+              "delta": "at Sharp Micro-Notch / Scratch",
+              "tone": "warning",
+              "detail": "Primary Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "2.2 Kt",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "2.2 Kt",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "1.5 Kt",
+              "delta": "Smooth Oval / Circular Cabin Window",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened ENG-1303 after Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) broke away from baseline expectations. In 1954, two pressurised de Havilland Comet jetliners broke apart mysteriously at cruise altitude; full-fuselage water-tank testing revealed fatigue cracks originating right at the sharp rectangular corners of the ADF navigation window where local stress spiked 4× above nominal skin stress.",
+            "Across the five tracked regimes (Sharp Micro-Notch / Scratch, Square Window (Tiny r/W=0.02), Tight Corner Radius (r/W=0.08), Generous Rounded Rectangle, Smooth Oval / Circular Cabin Window), Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) moved from 7.8 Kt to a peak of 7.8 Kt at Sharp Micro-Notch / Scratch. Comparing this trajectory against the steady baseline (2.2 Kt) immediately flags Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-1303 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "PEAK LOCAL CORNER STRESS CONCENTRATION FACTOR (KT — LOWER SAFER) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (Kt)",
+          "y_label": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (Kt)",
+          "labels": [
+            "Sharp Micro-Notch / Scratch",
+            "Square Window (Tiny r/W=0.02)",
+            "Tight Corner Radius (r/W=0.08)",
+            "Generous Rounded Rectangle",
+            "Smooth Oval / Circular Cabin Window"
+          ],
+          "series": [
+            {
+              "name": "Observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)",
+              "type": "bar",
+              "values": [
+                7.8,
+                4.9,
+                3.1,
+                2.1,
+                1.5
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                2.2,
+                2.2,
+                2.2,
+                2.2,
+                2.2
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 2.2,
+            "label": "Threshold 2.2 Kt"
+          },
+          "caption": "Observe the divergence around Sharp Micro-Notch / Scratch relative to the 2.2 Kt threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED PEAK LOCAL CORNER STRESS CONCENTRATION FACTOR (KT — LOWER SAFER) LOG",
+          "subtitle": "Measured in Kt",
+          "columns": [
+            "Regime / Interval",
+            "Observed (Kt)",
+            "Baseline (Kt)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Sharp Micro-Notch / Scratch",
+                "7.8",
+                "2.2",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Square Window (Tiny r/W=0.02)",
+                "4.9",
+                "2.2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Tight Corner Radius (r/W=0.08)",
+                "3.1",
+                "2.2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Generous Rounded Rectangle",
+                "2.1",
+                "2.2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Smooth Oval / Circular Cabin Window",
+                "1.5",
+                "2.2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 2.2 Kt for ENG-1303."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload accounts for 100% of the 7.8 Kt reading at Sharp Micro-Notch / Scratch without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) tracking eliminates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation automatically.",
+            "It shows Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stayed completely invariant across all intervals between 1.5 and 7.8 Kt.",
+            "It isolates how Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) across operational states rather than defaulting to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) trajectory directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation instead of stopping at the plausible confounder (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2.2 Kt benchmark and evidence in \"Primary Signal Profile: Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 2.2 Kt threshold separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from surface-level confounders.",
+            "Raising the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) threshold far above 7.8 Kt resolves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation without altering the underlying system.",
+            "Treating SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS as an equality lets teams skip quantitative verification at Sharp Micro-Notch / Scratch.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) makes Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2.2 Kt benchmark with discriminating signals distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Peak Local Corner Stress Concentration Factor (Kt — Lower Safer), paired measurements of Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (reaching 7.8 Kt at Sharp Micro-Notch / Scratch) support diagnosing Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation while ruling out Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) behavior against baseline expectations and ruled-out confounders confirms Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation as the primary driver in ENG-1303."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Geometric Sharp-Corner Stress Concentration ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-1303 · Technical Artifact",
+      "headline": "Tracing where Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within K_t ≈ 1 + 2·sqrt(a / ρ) -> as corner radius ρ -> 0, stress spikes to infinity!.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Sharp Micro-Notch / Scratch.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) registers 7.8 Kt.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-1303 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "1",
+          "5": "3",
+          "6": "0",
+          "7": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AEROSPACE STRUCTURES PROFESSOR",
+          "quote": "Whenever you look out a rounded airplane window at 35,000 feet, you are looking directly at a monument to the 1954 Comet investigation."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×.",
+          "establishes": "Pinpoints Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload?",
+          "concepts": [
+            "Engineering",
+            "Fracture Mechanics",
+            "Stress Concentration",
+            "Normal"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stayed completely invariant across all intervals between 1.5 and 7.8 Kt.",
+            "It proves Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload accounts for 100% of the 7.8 Kt reading at Sharp Micro-Notch / Scratch without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) tracking eliminates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation automatically.",
+            "It isolates how Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) across operational states rather than defaulting to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) trajectory directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation instead of stopping at the plausible confounder (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2.2 Kt benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload the sole valid interpretation.",
+            "Raising the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) threshold far above 7.8 Kt resolves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation without altering the underlying system.",
+            "Treating SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS as an equality lets teams skip quantitative verification at Sharp Micro-Notch / Scratch.",
+            "Cross-checking the causal process flow and technical artifact against the 2.2 Kt threshold separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2.2 Kt benchmark with discriminating signals distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (reaching 7.8 Kt at Sharp Micro-Notch / Scratch) support diagnosing Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation while ruling out Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) behavior against baseline expectations and ruled-out confounders confirms Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation as the primary driver in ENG-1303."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-1303 · Longitudinal Trace",
+      "headline": "How ENG-1303 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Engineering · ENG-1303",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (7.8 Kt at Sharp Micro-Notch / Scratch) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation crosses the 2.2 Kt tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) peaks at 7.8 Kt (Sharp Micro-Notch / Scratch), prompting misdirected fixes aimed at Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation and moves readings toward 1.5 Kt.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-1303 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation against Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) across operational states rather than defaulting to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+            "It proves Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload accounts for 100% of the 7.8 Kt reading at Sharp Micro-Notch / Scratch without secondary effects.",
+            "It shows Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stayed completely invariant across all intervals between 1.5 and 7.8 Kt.",
+            "It demonstrates that abandoning baseline Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) tracking eliminates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) trajectory directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation instead of stopping at the plausible confounder (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2.2 Kt benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 2.2 Kt threshold separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload the sole valid interpretation.",
+            "Raising the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) threshold far above 7.8 Kt resolves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation without altering the underlying system.",
+            "Treating SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS as an equality lets teams skip quantitative verification at Sharp Micro-Notch / Scratch."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2.2 Kt benchmark with discriminating signals distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload alone explains the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) shift and proves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload is the misleading diagnostic shortcut; the quantitative evidence points directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-1303 · Confounder Audit",
+      "headline": "Why Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Jet Engine Turbine Blade Uncontained Burst",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stays well within 2.2 Kt",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Geometric Sharp-Corner Stress Conc (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Sharp Micro-Notch / Scratch spike (7.8 Kt)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Geometric Sharp-Corner Stress Conc",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Sharp Micro-Notch / Scratch (7.8 Kt)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Jet Engine Turbine Blade Uncontained Burst",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Square Window (Tiny r/W=0.02)—ruling out chronic miscalibration.",
+            "Control metrics outside the Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation pathway remained stable throughout the peak window.",
+            "Interventions targeting only Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload produced negligible improvement in Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-1303 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload accounts for 100% of the 7.8 Kt reading at Sharp Micro-Notch / Scratch without secondary effects.",
+            "It isolates how Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) across operational states rather than defaulting to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+            "It demonstrates that abandoning baseline Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) tracking eliminates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation automatically.",
+            "It shows Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stayed completely invariant across all intervals between 1.5 and 7.8 Kt."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) trajectory directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation instead of stopping at the plausible confounder (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2.2 Kt benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) threshold far above 7.8 Kt resolves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload the sole valid interpretation.",
+            "Treating SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS as an equality lets teams skip quantitative verification at Sharp Micro-Notch / Scratch.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 2.2 Kt threshold separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2.2 Kt benchmark with discriminating signals distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (reaching 7.8 Kt at Sharp Micro-Notch / Scratch) support diagnosing Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation while ruling out Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) behavior against baseline expectations and ruled-out confounders confirms Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation as the primary driver in ENG-1303."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "ENG-1303 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 2.2 Kt",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-1303",
+          "marker_value": "7.8 Kt",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Sharp Micro-Notch / Scratch, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 2.2 Kt",
+          "y_label": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (Kt)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 1.275,
+              "q1": 2.09,
+              "median": 2.2,
+              "q3": 2.3760000000000003,
+              "max": 2.64
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1.5,
+              "q1": 3.7,
+              "median": 5.6,
+              "q3": 6.9,
+              "max": 7.8
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 1.7600000000000002,
+              "q1": 2.0240000000000005,
+              "median": 2.244,
+              "q3": 2.4640000000000004,
+              "max": 2.75
+            }
+          ],
+          "threshold": {
+            "value": 2.2,
+            "label": "Threshold 2.2 Kt"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Formula",
+              "value": "K_t ≈ 1 + 2·sqrt(a / ρ) -> as corner radius ρ -> 0, stress spikes to infinity!"
+            },
+            {
+              "label": "1954 Comet",
+              "value": "Pressurizing cabin every flight cycled sharp window corners -> explosive tear"
+            },
+            {
+              "label": "Fatigue Math",
+              "value": "Cutting peak stress by 2x extends S-N fatigue life by ~50x–100x!"
+            },
+            {
+              "label": "CAD Habit",
+              "value": "Never leave sharp internal 90° steps on shafts, brackets, or 3D-printed parts"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation directly—moving Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Compute local peak stress at sharp corners vs. generous circular/oval fillets ($\\sigma_{\\max} = K_t \\sigma_{\\text{nom}}$), connecting geometric stress raisers to rapid cyclic fatigue crack initiation under cabin pressurization cycles. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-1303 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) tracking eliminates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation automatically.",
+            "It proves Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload accounts for 100% of the 7.8 Kt reading at Sharp Micro-Notch / Scratch without secondary effects.",
+            "It isolates how Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation shifts Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) across operational states rather than defaulting to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+            "It shows Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stayed completely invariant across all intervals between 1.5 and 7.8 Kt."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) trajectory directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation instead of stopping at the plausible confounder (Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2.2 Kt benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload the sole valid interpretation.",
+            "Treating SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS as an equality lets teams skip quantitative verification at Sharp Micro-Notch / Scratch.",
+            "Raising the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) threshold far above 7.8 Kt resolves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 2.2 Kt threshold separates Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2.2 Kt benchmark with discriminating signals distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload alone explains the Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) shift and proves Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload is the misleading diagnostic shortcut; the quantitative evidence points directly to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-1303",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\", contrasting Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation against Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation",
+        "summary": "Stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×. Recognizable by threshold crossing in Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) around 2.2 Kt.",
+        "key_points": [
+          "Peaks sharply at Sharp Micro-Notch / Scratch (7.8 Kt) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Jet Engine Turbine Blade Uncontained Burst",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-1303",
+        "subtitle": "Comparative reference profile (Kt)",
+        "y_label": "Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) (Kt)",
+        "labels": [
+          "Sharp Micro-Notch / Scratch",
+          "Square Window (Tiny r/W=0.02)",
+          "Tight Corner Radius (r/W=0.08)",
+          "Generous Rounded Rectangle",
+          "Smooth Oval / Circular Cabin Window"
+        ],
+        "series": [
+          {
+            "name": "Observed Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)",
+            "type": "bar",
+            "values": [
+              7.8,
+              4.9,
+              3.1,
+              2.1,
+              1.5
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              2.2,
+              2.2,
+              2.2,
+              2.2,
+              2.2
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 2.2,
+          "label": "Threshold 2.2 Kt"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "1.5 Kt",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Geometric Sharp-Corner Stres",
+          "Jet Engine Turbine Blade Uncontained Burst"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Sharp Micro-Notch / Scratch",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation",
+        "definition": "Primary structural driver in ENG-1303 responsible for pushing Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) past 2.2 Kt."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) behaved at Sharp Micro-Notch / Scratch versus post-mitigation (1.5 Kt) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload in Engineering?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 2.2 Kt alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) at Sharp Micro-Notch / Scratch paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS\" matter when designing safeguards for ENG-1303?",
+        "options": [
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation silently erodes structural margins.",
+          "Because Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 1,
+        "explanation": "\"SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation evade initial proxy dashboards in \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\"—and what structural guardrail keeps Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) safely controlled?",
+    "application_and_learning": "Translate \"SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the Sharp Micro-Notch / Scratch reading (7.8 Kt) directly against the 2.2 Kt threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives (6 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation in ENG-1303, or is Jet Engine Turbine Blade Uncontained Burst the simpler answer?",
+      "body": "I just walked through Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives. On the surface, Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload feels like the simplest explanation for Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) jumping to 7.8 Kt at Sharp Micro-Notch / Scratch. Convince me with hard evidence from the records why we actually need structural changes targeting Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation.",
+      "upvotes": 51
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 24,
+        "body": "Hold on—before blaming Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation exclusively, are we sure Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload wasn't quietly amplifying the Sharp Micro-Notch / Scratch reading of 7.8 Kt?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation directly, Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) recovered toward 1.5 Kt, whereas patching Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 46,
+        "body": "Both points matter for practice: Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation clearly drove the 2.2 Kt breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation directly, Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) recovered toward 1.5 Kt, whereas patching Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 30,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) hits 7.8 Kt?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation directly, Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) recovered toward 1.5 Kt, whereas patching Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\" resolve the opening debate between Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation and Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload?",
+      "options": [
+        "Participants unanimously agreed that Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload caused the entire 7.8 Kt excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) dips below 7.8 Kt.",
+        "The thread resolves that Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation explains the paired anomalies and recovery toward 1.5 Kt, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 1.5 Kt to confirm Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\" dossier (ENG-1303), what is the primary root cause of the 7.8 Kt spike in Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload",
+          "Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation uniquely accounts for both the timing at Sharp Micro-Notch / Scratch and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\" teaches across Engineering?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload should always be patched first before collecting baseline data.",
+          "SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS — Generous corner fillets smooth stress flow lines and multiply cyclic fatigue lifetime by 100×."
+        ],
+        "correct_index": 3,
+        "explanation": "\"SHARP INTERNAL CORNERS MULTIPLY LOCAL STRESS LIKE A MAGNIFYING GLASS\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from ENG-1303.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload directly predicted the exact recovery curve seen after mitigation.",
+          "Because Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) never exceeded 2.2 Kt during the incident."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) reach its most extreme reading (7.8 Kt)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "Sharp Micro-Notch / Scratch (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Sharp Micro-Notch / Scratch — highlighting the exact regime where Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 7.8 Kt excursion squarely at Sharp Micro-Notch / Scratch."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) sensors were offline throughout Sharp Micro-Notch / Scratch.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Peak Local Corner Stress Concentration Factor (Kt — Lower Safer)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 7.8 Kt.",
+          "System observability will double without adding telemetry instrumentation.",
+          "Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-1303 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Peak Local Corner Stress Concentration Factor (Kt — Lower Safer) stays controlled relative to 2.2 Kt.",
+          "Remove the 2.2 Kt reference line from dashboards.",
+          "Test only under zero-load idle conditions matching Sharp Micro-Notch / Scratch."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does stress flows through solid structures like water in a river: sharp 90° internal corners force stress streamlines to pile up dramatically—one generous fillet radius cuts peak stress in half and multiplies fatigue life 100×?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Engineering systems behave linearly across every possible scale."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-1303 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Sharp Micro-Notch / Scratch outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload.",
+          "Baseline clipboard constraints, operating thresholds (2.2 Kt), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why Square Airplane Windows Tore Apart the First Jetliners—and Why Rounded Corners Save Lives\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 7.8 Kt excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Jet Engine Turbine Blade Uncontained Burst / Clear-Air Turbulence Gust Overload while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Geometric Sharp-Corner Stress Concentration ($K_t$) Accelerating Cyclic Fatigue Initiation with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

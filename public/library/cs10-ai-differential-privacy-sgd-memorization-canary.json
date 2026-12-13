@@ -1,0 +1,1986 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FORENSIC DOSSIER",
+    "domain": "AI",
+    "subject_type": "Privacy ML",
+    "rotation_label": "AI · Very Long",
+    "case_code": "AI-1306",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · AI-1306 · INVESTIGATIVE",
+    "title": "Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD",
+    "subtitle": "Measuring unintended verbatim memorization via Secret-Sharer canary exposure and applying Abadi’s DP-SGD (per-sample gradient clipping + calibrated Gaussian noise) without destroying utility",
+    "vignette": "Fine-tuning a customer-support LLM on raw chat logs caused it to autocomplete a real customer’s unique phone number and order note verbatim when prompted with the first four words—even though that record appeared only twice in 500,000 rows.",
+    "objective": "Quantify Carlini’s canary exposure metric ($\\log_2 |R| - \\log_2 \\text{rank}$), explain why rare outlier records produce giant gradients that memorize fast, and implement per-example gradient norm clipping + Gaussian noise (DP-SGD) + PII deduplication.",
+    "why_this_matters": "Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically.",
+    "tags": [
+      "AI",
+      "Privacy ML",
+      "DP-SGD & Memorization",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST",
+    "plate_subtitle": "Per-sample gradient clipping plus Gaussian noise (DP-SGD) mathematically blocks secret regurgitation",
+    "plate_caption": "Five-slide conceptual briefing for Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-1306 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Shock Fact",
+        "value": "Even 1 single epoch can memorize a rare unique string with high exposure"
+      },
+      {
+        "label": "Why Clipping",
+        "value": "Per-sample norm clip C caps max influence ANY single person can have on weights"
+      },
+      {
+        "label": "Noise Step",
+        "value": "Add Gaussian noise σ·C to summed batch gradient -> provable (ε,δ)-DP"
+      },
+      {
+        "label": "Utility Trick",
+        "value": "Start from public pretrained weights + LoRA + huge batch sizes -> tiny accuracy drop!"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST",
+        "subtitle": "Per-sample gradient clipping plus Gaussian noise (DP-SGD) mathematically blocks secret regurgitation",
+        "body": "Fine-tuning a customer-support LLM on raw chat logs caused it to autocomplete a real customer’s unique phone number and order note verbatim when prompted with the first four words—even though that record appeared only twice in 500,000 rows. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Retrieval-Augmented Vector Store Permission Bug\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting. Yet paired evidence across Standard Fine-Tune (3 Epochs), Standard Fine-Tune (1 Epoch Only), Regex PII Scrubber Only (Misses Novel), DP-SGD (ε = 8.0, Large Batch), DP-SGD (ε = 3.0) + Deduplication + Scrub shows why that shortcut fails to explain the sharp shift at Standard Fine-Tune (3 Epochs).",
+        "takeaway": "Falsify Retrieval-Augmented Vector Store Permission Bug with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically. Once Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) crosses 2 bits, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 2 bits boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 18.4 bits peak at Standard Fine-Tune (3 Epochs) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Quantify Carlini’s canary exposure metric ($\\log_2 |R| - \\log_2 \\text{rank}$), explain why rare outlier records produce giant gradients that memorize fast, and implement per-example gradient norm clipping + Gaussian noise (DP-SGD) + PII deduplication. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting produce a flawed diagnosis in \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\"?",
+      "options": [
+        "It assumes 2 bits thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It mistakes surface correlation (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting) for the structural driver (Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD) that actually governs Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe).",
+        "It ignores that Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) was never measured across Standard Fine-Tune (3 Epochs)–Standard Fine-Tune (1 Epoch Only)–Regex PII Scrubber Only (Misses Novel)–DP-SGD (ε = 8.0, Large Batch)–DP-SGD (ε = 3.0) + Deduplication + Scrub."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting overlooks Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD, which governs both the Standard Fine-Tune (3 Epochs) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-1306 · Verified Telemetry",
+      "headline": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) diverged sharply at Standard Fine-Tune (3 Epochs), crossing the 2 bits reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-1306 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🔐",
+              "label": "PEAK READING",
+              "value": "18.4 bits",
+              "delta": "at Standard Fine-Tune (3 Epochs)",
+              "tone": "warning",
+              "detail": "Primary Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "2 bits",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "2 bits",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0.3 bits",
+              "delta": "DP-SGD (ε = 3.0) + Deduplication + Scrub",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened AI-1306 after Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) broke away from baseline expectations. Fine-tuning a customer-support LLM on raw chat logs caused it to autocomplete a real customer’s unique phone number and order note verbatim when prompted with the first four words—even though that record appeared only twice in 500,000 rows.",
+            "Across the five tracked regimes (Standard Fine-Tune (3 Epochs), Standard Fine-Tune (1 Epoch Only), Regex PII Scrubber Only (Misses Novel), DP-SGD (ε = 8.0, Large Batch), DP-SGD (ε = 3.0) + Deduplication + Scrub), Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) moved from 18.4 bits to a peak of 18.4 bits at Standard Fine-Tune (3 Epochs). Comparing this trajectory against the steady baseline (2 bits) immediately flags Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "SECRET-SHARER CANARY EXTRACTION EXPOSURE SCORE (BITS — LOWER SAFER, 0 = SAFE) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (bits)",
+          "y_label": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (bits)",
+          "labels": [
+            "Standard Fine-Tune (3 Epochs)",
+            "Standard Fine-Tune (1 Epoch Only)",
+            "Regex PII Scrubber Only (Misses Novel)",
+            "DP-SGD (ε = 8.0, Large Batch)",
+            "DP-SGD (ε = 3.0) + Deduplication + Scrub"
+          ],
+          "series": [
+            {
+              "name": "Observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)",
+              "type": "bar",
+              "values": [
+                18.4,
+                11.2,
+                6.8,
+                1.4,
+                0.3
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 2,
+            "label": "Threshold 2 bits"
+          },
+          "caption": "Observe the divergence around Standard Fine-Tune (3 Epochs) relative to the 2 bits threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED SECRET-SHARER CANARY EXTRACTION EXPOSURE SCORE (BITS — LOWER SAFER, 0 = SAFE) LOG",
+          "subtitle": "Measured in bits",
+          "columns": [
+            "Regime / Interval",
+            "Observed (bits)",
+            "Baseline (bits)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Standard Fine-Tune (3 Epochs)",
+                "18.4",
+                "2",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Standard Fine-Tune (1 Epoch Only)",
+                "11.2",
+                "2",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Regex PII Scrubber Only (Misses Novel)",
+                "6.8",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "DP-SGD (ε = 8.0, Large Batch)",
+                "1.4",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "DP-SGD (ε = 3.0) + Deduplication + Scrub",
+                "0.3",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 2 bits for AI-1306."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Primary Signal Profile: Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe), paired measurements of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (reaching 18.4 bits at Standard Fine-Tune (3 Epochs)) support diagnosing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while ruling out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behavior against baseline expectations and ruled-out confounders confirms Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the primary driver in AI-1306."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Unbounded Outlier Gradient Memorization Elim",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-1306 · Technical Artifact",
+      "headline": "Tracing where Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Even 1 single epoch can memorize a rare unique string with high exposure.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Standard Fine-Tune (3 Epochs).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) registers 18.4 bits.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "1",
+          "4": "3",
+          "5": "0",
+          "6": "6",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "PRIVACY-PRESERVING ML LEAD",
+          "quote": "Deduplication and regex scrubbers are great seatbelts, but DP-SGD is the only method that gives you a mathematical theorem proving no single customer’s chat can dominate a gradient step."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically.",
+          "establishes": "Pinpoints Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting?",
+          "concepts": [
+            "AI",
+            "Privacy ML",
+            "DP-SGD & Memorization",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting alone explains the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) shift and proves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-1306 · Longitudinal Trace",
+      "headline": "How AI-1306 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "AI · AI-1306",
+          "center_value": "18.4bits",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Unbounded Outlier Gradient",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (18.4 bits at Standard Fine-Tune (3 Epochs)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD crosses the 2 bits tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) peaks at 18.4 bits (Standard Fine-Tune (3 Epochs)), prompting misdirected fixes aimed at Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD and moves readings toward 0.3 bits.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD against Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting alone explains the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) shift and proves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-1306 · Confounder Audit",
+      "headline": "Why Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Retrieval-Augmented Vector Store Permission Bug",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stays well within 2 bits",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Unbounded Outlier Gradient Memoriz (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Standard Fine-Tune (3 Epochs) spike (18.4 bits)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Unbounded Outlier Gradient Memoriz",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Standard Fine-Tune (3 Epochs) (18.4 bits)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Retrieval-Augmented Vector Store Permission Bug",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Standard Fine-Tune (1 Epoch Only)—ruling out chronic miscalibration.",
+            "Control metrics outside the Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD pathway remained stable throughout the peak window.",
+            "Interventions targeting only Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting produced negligible improvement in Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting alone explains the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) shift and proves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "AI-1306 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 2 bits",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-1306",
+          "marker_value": "18.4 bits",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Standard Fine-Tune (3 Epochs), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 2 bits",
+          "x_label": "System Stress Index",
+          "y_label": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (bits)",
+          "points": [
+            {
+              "x": 18,
+              "y": 18.4,
+              "r": 10,
+              "label": "Standard Fine-Tune (3 Epochs)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 11.2,
+              "r": 14,
+              "label": "Standard Fine-Tune (1 Epoch Only)",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 6.8,
+              "r": 20,
+              "label": "Regex PII Scrubber Only (Misses Novel)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 1.4,
+              "r": 26,
+              "label": "DP-SGD (ε = 8.0, Large Batch)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 0.3,
+              "r": 16,
+              "label": "DP-SGD (ε = 3.0) + Deduplication + Scrub",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Shock Fact",
+              "value": "Even 1 single epoch can memorize a rare unique string with high exposure"
+            },
+            {
+              "label": "Why Clipping",
+              "value": "Per-sample norm clip C caps max influence ANY single person can have on weights"
+            },
+            {
+              "label": "Noise Step",
+              "value": "Add Gaussian noise σ·C to summed batch gradient -> provable (ε,δ)-DP"
+            },
+            {
+              "label": "Utility Trick",
+              "value": "Start from public pretrained weights + LoRA + huge batch sizes -> tiny accuracy drop!"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly—moving Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Quantify Carlini’s canary exposure metric ($\\log_2 |R| - \\log_2 \\text{rank}$), explain why rare outlier records produce giant gradients that memorize fast, and implement per-example gradient norm clipping + Gaussian noise (DP-SGD) + PII deduplication. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Ignoring pertinent absent features in Severity Calibration makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (reaching 18.4 bits at Standard Fine-Tune (3 Epochs)) support diagnosing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while ruling out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behavior against baseline expectations and ruled-out confounders confirms Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the primary driver in AI-1306."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "AI-1306 · Stress Matrix",
+      "headline": "Mapping how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Standard Fine-Tune (3 Epochs)",
+            "Standard Fine-Tune (1 Epoch Only)",
+            "Regex PII Scrubber Only (Misses Novel)",
+            "DP-SGD (ε = 8.0, Large Batch)"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              0,
+              0,
+              6,
+              7
+            ],
+            [
+              0,
+              7,
+              10,
+              12
+            ],
+            [
+              5,
+              10,
+              15,
+              17
+            ],
+            [
+              7,
+              13,
+              17,
+              18
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) comfortably below 2 bits. Only when two realistic field stressors overlapped simultaneously did Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "18.4 bits",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "11.2 bits",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Standard Fine-Tune (3 Epochs))",
+                "18.4 bits",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "0.3 bits",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting alone explains the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) shift and proves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "AI-1306 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)",
+          "y_label": "Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (bits)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0.255,
+              "q1": 1.9,
+              "median": 2,
+              "q3": 2.16,
+              "max": 2.4
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0.3,
+              "q1": 6.6,
+              "median": 12.1,
+              "q3": 15.9,
+              "max": 18.4
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 1.6,
+              "q1": 1.84,
+              "median": 2.04,
+              "q3": 2.24,
+              "max": 2.5
+            }
+          ],
+          "threshold": {
+            "value": 2,
+            "label": "Threshold 2 bits"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 18.4 bits",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying AI-1306 by exposure regime immediately separates resilient units from the exact pocket suffering Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Cross-checking the stratified subgroup distributions against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (reaching 18.4 bits at Standard Fine-Tune (3 Epochs)) support diagnosing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while ruling out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behavior against baseline expectations and ruled-out confounders confirms Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the primary driver in AI-1306."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "AI-1306 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) well below 2 bits.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for AI-1306 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly rather than cosmetically masking Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (reaching 18.4 bits at Standard Fine-Tune (3 Epochs)) support diagnosing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while ruling out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behavior against baseline expectations and ruled-out confounders confirms Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the primary driver in AI-1306."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "AI-1306 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "0.3 bits",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across AI-1306",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects.",
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs).",
+            "Cross-checking the verification scorecard and residual risk limits against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) (reaching 18.4 bits at Standard Fine-Tune (3 Epochs)) support diagnosing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while ruling out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behavior against baseline expectations and ruled-out confounders confirms Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD as the primary driver in AI-1306."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "AI-1306 · Capstone Record",
+      "headline": "Generalizing \"RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST\" beyond AI-1306",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from AI-1306, the lasting lesson is universal: RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future AI work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1306 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.4 → 11.2 → 6.8 → 1.4 → 0.3 bits) against the expected reference (2, 2, 2, 2, 2 bits) reveals a clean inflection window. Notice how Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across AI, teams that patched symptoms without addressing Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD repeatedly saw Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD in a brand-new system before Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) spikes?",
+          "concepts": [
+            "AI",
+            "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stayed completely invariant across all intervals between 0.3 and 18.4 bits.",
+            "It isolates how Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD shifts Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) across operational states rather than defaulting to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+            "It demonstrates that abandoning baseline Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) tracking eliminates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD automatically.",
+            "It proves Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting accounts for 100% of the 18.4 bits reading at Standard Fine-Tune (3 Epochs) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) trajectory directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD instead of stopping at the plausible confounder (Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 bits benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) threshold far above 18.4 bits resolves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 2 bits threshold separates Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from surface-level confounders.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting the sole valid interpretation.",
+            "Treating RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST as an equality lets teams skip quantitative verification at Standard Fine-Tune (3 Epochs)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 2 bits benchmark with discriminating signals distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting alone explains the Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) shift and proves Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting is the misleading diagnostic shortcut; the quantitative evidence points directly to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-1306",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\", contrasting Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD against Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD",
+        "summary": "Standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically. Recognizable by threshold crossing in Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) around 2 bits.",
+        "key_points": [
+          "Peaks sharply at Standard Fine-Tune (3 Epochs) (18.4 bits) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Retrieval-Augmented Vector Store Permission Bug",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-1306",
+        "subtitle": "Comparative reference profile (bits)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0.3 bits",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Unbounded Outlier Gradient M",
+          "Retrieval-Augmented Vector Store Permission Bug"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Standard Fine-Tune (3 Epochs)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD",
+        "definition": "Primary structural driver in AI-1306 responsible for pushing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) past 2 bits."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) behaved at Standard Fine-Tune (3 Epochs) versus post-mitigation (0.3 bits) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting in AI?",
+        "options": [
+          "Raising the 2 bits alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) at Standard Fine-Tune (3 Epochs) paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST\" matter when designing safeguards for AI-1306?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD silently erodes structural margins.",
+          "Because Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 2 bits limits.",
+          "Single-variable tests always exaggerate Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) above observed field peaks.",
+          "Single-variable tests automatically detect Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting without baseline controls."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for AI-1306 is genuinely durable?",
+        "options": [
+          "Disabling alerts whenever Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) approaches 2 bits.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Re-running only the low-stress baseline condition from Standard Fine-Tune (3 Epochs).",
+          "Independent post-intervention stress testing showing Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) remains controlled under coupled peak conditions."
+        ],
+        "correct_index": 3,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD evade initial proxy dashboards in \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\"—and what structural guardrail keeps Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) safely controlled?",
+    "application_and_learning": "Translate \"RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Standard Fine-Tune (3 Epochs) reading (18.4 bits) directly against the 2 bits threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD (14 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD in AI-1306, or is Retrieval-Augmented Vector Store Permission Bug the simpler answer?",
+      "body": "I just walked through Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD. On the surface, Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting feels like the simplest explanation for Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) jumping to 18.4 bits at Standard Fine-Tune (3 Epochs). Convince me with hard evidence from the records why we actually need structural changes targeting Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD.",
+      "upvotes": 40
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 23,
+        "body": "Hold on—before blaming Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD exclusively, are we sure Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting wasn't quietly amplifying the Standard Fine-Tune (3 Epochs) reading of 18.4 bits?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 45,
+        "body": "Both points matter for practice: Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD clearly drove the 2 bits breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 29,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) hits 18.4 bits?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 51,
+        "body": "Hold on—before blaming Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD exclusively, are we sure Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting wasn't quietly amplifying the Standard Fine-Tune (3 Epochs) reading of 18.4 bits?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 35,
+        "body": "Hold on—before blaming Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD exclusively, are we sure Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting wasn't quietly amplifying the Standard Fine-Tune (3 Epochs) reading of 18.4 bits?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 19,
+        "body": "Both points matter for practice: Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD clearly drove the 2 bits breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 41,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) hits 18.4 bits?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD directly, Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) recovered toward 0.3 bits, whereas patching Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\" resolve the opening debate between Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD and Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) dips below 18.4 bits.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting caused the entire 18.4 bits excursion.",
+        "The thread resolves that Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD explains the paired anomalies and recovery toward 0.3 bits, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0.3 bits to confirm Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\" dossier (AI-1306), what is the primary root cause of the 18.4 bits spike in Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error",
+          "Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting",
+          "Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD uniquely accounts for both the timing at Standard Fine-Tune (3 Epochs) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\" teaches across AI?",
+        "options": [
+          "Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST — Per-sample gradient clipping plus Gaussian noise (DP-SGD) mathematically blocks secret regurgitation.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 2,
+        "explanation": "\"RARE SECRETS HAVE HUGE GRADIENTS—SO MODELS MEMORIZE THEM FIRST\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting?",
+        "options": [
+          "Because Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) never exceeded 2 bits during the incident.",
+          "Because clipboard baseline parameters were completely missing from AI-1306."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) reach its most extreme reading (18.4 bits)?",
+        "options": [
+          "Standard Fine-Tune (3 Epochs) (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Standard Fine-Tune (3 Epochs) — highlighting the exact regime where Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD peaked.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 18.4 bits excursion squarely at Standard Fine-Tune (3 Epochs)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) sensors were offline throughout Standard Fine-Tune (3 Epochs).",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 18.4 bits."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-1306 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Secret-Sharer Canary Extraction Exposure Score (Bits — Lower Safer, 0 = Safe) stays controlled relative to 2 bits.",
+          "Test only under zero-load idle conditions matching Standard Fine-Tune (3 Epochs).",
+          "Remove the 2 bits reference line from dashboards."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does standard weight decay and stopping after 1 epoch do NOT prevent verbatim memorization of rare secrets; formal DP-SGD bounds any single user’s influence mathematically?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because AI systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-1306 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Standard Fine-Tune (3 Epochs) outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (2 bits), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Extracting Real Credit-Card Numbers From a Fine-Tuned Model—and Stopping It With DP-SGD\" over the long term?",
+        "options": [
+          "Optimize solely for Retrieval-Augmented Vector Store Permission Bug / Training Loss Underfitting while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Unbounded Outlier Gradient Memorization Eliminated by Per-Sample Clipped DP-SGD with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 18.4 bits excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

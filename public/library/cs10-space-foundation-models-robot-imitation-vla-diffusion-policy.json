@@ -1,0 +1,1986 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS RESEARCH MONOGRAPH",
+    "domain": "Space & Robotics",
+    "subject_type": "Embodied AI",
+    "rotation_label": "Space & Robotics · Very Long",
+    "case_code": "SPC-1305",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · SPC-1305 · ACADEMIC / FORMAL",
+    "title": "Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action",
+    "subtitle": "Solving behavioral-cloning mode-averaging and compounding covariate shift with Action-Chunking Diffusion Policies and Vision-Language-Action (VLA) foundation models",
+    "vignette": "Half of human teleoperators steered a robot arm around the LEFT of a mug and half steered around the RIGHT; a standard MSE neural policy averaged both valid trajectories and drove straight into the middle of the mug—until predicting action chunks via denoising diffusion captured every mode cleanly.",
+    "objective": "Explain why L2/MSE regression collapses multimodal continuous action distributions onto invalid averages, how Action Chunking + Diffusion/Flow-Matching policies sample coherent multi-step trajectories, and why compounding out-of-distribution errors still require DAgger / RL fine-tuning.",
+    "why_this_matters": "Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills.",
+    "tags": [
+      "Space & Robotics",
+      "Embodied AI",
+      "Diffusion Policy & VLAs",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE",
+    "plate_subtitle": "Denoising Diffusion Policies and Action Chunking sample crisp multimodal robot trajectories cleanly",
+    "plate_caption": "Five-slide conceptual briefing for Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-1305 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Mode-Avg Bug",
+        "value": "Mean of (+1 left) and (-1 right) = 0 (crash!) -> L2 regression fails multimodal skills!"
+      },
+      {
+        "label": "Diffusion Fix",
+        "value": "Iterative denoising samples ONE crisp trajectory from the true multimodal distribution"
+      },
+      {
+        "label": "Action Chunking",
+        "value": "Predicting next 16–32 steps together kills jerky jitter & reduces compounding drift"
+      },
+      {
+        "label": "Remaining Gap",
+        "value": "Pure imitation struggles off-distribution -> pair VLA prior with real-world RL/DAgger"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE",
+        "subtitle": "Denoising Diffusion Policies and Action Chunking sample crisp multimodal robot trajectories cleanly",
+        "body": "Half of human teleoperators steered a robot arm around the LEFT of a mug and half steered around the RIGHT; a standard MSE neural policy averaged both valid trajectories and drove straight into the middle of the mug—until predicting action chunks via denoising diffusion captured every mode cleanly. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Low RGB Wrist-Camera Frame Rate Alone\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise. Yet paired evidence across Standard Single-Step MSE Behavioral Cloning, Gaussian Mixture Policy (No Chunking), ACT Transformer Action Chunking, Visual Diffusion Policy (Action Chunks), Pretrained VLA + Diffusion + Online RL Finetune shows why that shortcut fails to explain the sharp shift at Pretrained VLA + Diffusion + Online RL Finetune.",
+        "takeaway": "Falsify Low RGB Wrist-Camera Frame Rate Alone with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills. Once Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) crosses 75 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 75 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 92 % peak at Pretrained VLA + Diffusion + Online RL Finetune against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain why L2/MSE regression collapses multimodal continuous action distributions onto invalid averages, how Action Chunking + Diffusion/Flow-Matching policies sample coherent multi-step trajectories, and why compounding out-of-distribution errors still require DAgger / RL fine-tuning. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise produce a flawed diagnosis in \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\"?",
+      "options": [
+        "It mistakes surface correlation (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise) for the structural driver (Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies) that actually governs Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%).",
+        "It assumes 75 % thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It ignores that Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) was never measured across Standard Single-Step MSE Behavioral Cloning–Gaussian Mixture Policy (No Chunking)–ACT Transformer Action Chunking–Visual Diffusion Policy (Action Chunks)–Pretrained VLA + Diffusion + Online RL Finetune."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise overlooks Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies, which governs both the Pretrained VLA + Diffusion + Online RL Finetune spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-1305 · Verified Telemetry",
+      "headline": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) diverged sharply at Pretrained VLA + Diffusion + Online RL Finetune, crossing the 75 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-1305 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🦾",
+              "label": "PEAK READING",
+              "value": "92 %",
+              "delta": "at Pretrained VLA + Diffusion + Online RL Finetune",
+              "tone": "warning",
+              "detail": "Primary Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "75 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "75 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "92 %",
+              "delta": "Pretrained VLA + Diffusion + Online RL Finetune",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (SPC-1305). Half of human teleoperators steered a robot arm around the LEFT of a mug and half steered around the RIGHT; a standard MSE neural policy averaged both valid trajectories and drove straight into the middle of the mug—until predicting action chunks via denoising diffusion captured every mode cleanly.",
+            "Across the five tracked regimes (Standard Single-Step MSE Behavioral Cloning, Gaussian Mixture Policy (No Chunking), ACT Transformer Action Chunking, Visual Diffusion Policy (Action Chunks), Pretrained VLA + Diffusion + Online RL Finetune), Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) moved from 24 % to a peak of 92 % at Pretrained VLA + Diffusion + Online RL Finetune. Comparing this trajectory against the steady baseline (75 %) immediately flags Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "MULTI-STEP DEXTEROUS MANIPULATION TASK SUCCESS RATE ACROSS 50 DEMOS (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (%)",
+          "labels": [
+            "Standard Single-Step MSE Behavioral Cloning",
+            "Gaussian Mixture Policy (No Chunking)",
+            "ACT Transformer Action Chunking",
+            "Visual Diffusion Policy (Action Chunks)",
+            "Pretrained VLA + Diffusion + Online RL Finetune"
+          ],
+          "series": [
+            {
+              "name": "Observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)",
+              "type": "bar",
+              "values": [
+                24,
+                49,
+                76,
+                84,
+                92
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                75,
+                75,
+                75,
+                75,
+                75
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 75,
+            "label": "Threshold 75 %"
+          },
+          "caption": "Observe the divergence around Pretrained VLA + Diffusion + Online RL Finetune relative to the 75 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED MULTI-STEP DEXTEROUS MANIPULATION TASK SUCCESS RATE ACROSS 50 DEMOS (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Standard Single-Step MSE Behavioral Cloning",
+                "24",
+                "75",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Gaussian Mixture Policy (No Chunking)",
+                "49",
+                "75",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "ACT Transformer Action Chunking",
+                "76",
+                "75",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Visual Diffusion Policy (Action Chunks)",
+                "84",
+                "75",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Pretrained VLA + Diffusion + Online RL Finetune",
+                "92",
+                "75",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 75 % for SPC-1305."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Primary Signal Profile: Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Cross-checking the primary signal chart and table against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%), paired measurements of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (reaching 92 % at Pretrained VLA + Diffusion + Online RL Finetune) support diagnosing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while ruling out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behavior against baseline expectations and ruled-out confounders confirms Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the primary driver in SPC-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Multimodal Action-Distribution Mode Averagin",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-1305 · Technical Artifact",
+      "headline": "Tracing where Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Mean of (+1 left) and (-1 right) = 0 (crash!) -> L2 regression fails multimodal skills!.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Pretrained VLA + Diffusion + Online RL Finetune.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) registers 92 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "1",
+          "5": "3",
+          "6": "0",
+          "7": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "EMBODIED AI RESEARCHER",
+          "quote": "For twenty years imitation learning looked hopelessly jerky because MSE kept averaging two valid human habits into one terrible robot collision—Diffusion Policy let the robot commit to one clean move."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills.",
+          "establishes": "Pinpoints Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise?",
+          "concepts": [
+            "Space & Robotics",
+            "Embodied AI",
+            "Diffusion Policy & VLAs",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise alone explains the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) shift and proves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise is the misleading diagnostic shortcut; the quantitative evidence points directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-1305 · Longitudinal Trace",
+      "headline": "How SPC-1305 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Space & Robotics · SPC-1305",
+          "center_value": "92%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Multimodal Action-Distribu",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (24 % at Standard Single-Step MSE Behavioral Cloning) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies crosses the 75 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) peaks at 92 % (Pretrained VLA + Diffusion + Online RL Finetune), prompting misdirected fixes aimed at Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies and moves readings toward 92 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies against Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (reaching 92 % at Pretrained VLA + Diffusion + Online RL Finetune) support diagnosing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while ruling out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behavior against baseline expectations and ruled-out confounders confirms Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the primary driver in SPC-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-1305 · Confounder Audit",
+      "headline": "Why Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Low RGB Wrist-Camera Frame Rate Alone",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stays well within 75 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Multimodal Action-Distribution Mod (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Pretrained VLA + Diffusion + Online RL Finetune spike (92 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Multimodal Action-Distribution Mod",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Pretrained VLA + Diffusion + Online RL Finetune (92 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Low RGB Wrist-Camera Frame Rate Alone",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Gaussian Mixture Policy (No Chunking)—ruling out chronic miscalibration.",
+            "Control metrics outside the Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies pathway remained stable throughout the peak window.",
+            "Interventions targeting only Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise produced negligible improvement in Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (reaching 92 % at Pretrained VLA + Diffusion + Online RL Finetune) support diagnosing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while ruling out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behavior against baseline expectations and ruled-out confounders confirms Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the primary driver in SPC-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "SPC-1305 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 75 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-1305",
+          "marker_value": "92 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Pretrained VLA + Diffusion + Online RL Finetune, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 75 %",
+          "items": [
+            {
+              "name": "Multi-Step Dexterous M",
+              "subtitle": "Peak observed",
+              "actual": 92,
+              "target": 75,
+              "ranges": [
+                37,
+                69,
+                106
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 92,
+              "target": 75,
+              "ranges": [
+                37,
+                69,
+                106
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 75,
+              "target": 75,
+              "ranges": [
+                37,
+                69,
+                106
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Mode-Avg Bug",
+              "value": "Mean of (+1 left) and (-1 right) = 0 (crash!) -> L2 regression fails multimodal skills!"
+            },
+            {
+              "label": "Diffusion Fix",
+              "value": "Iterative denoising samples ONE crisp trajectory from the true multimodal distribution"
+            },
+            {
+              "label": "Action Chunking",
+              "value": "Predicting next 16–32 steps together kills jerky jitter & reduces compounding drift"
+            },
+            {
+              "label": "Remaining Gap",
+              "value": "Pure imitation struggles off-distribution -> pair VLA prior with real-world RL/DAgger"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly—moving Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain why L2/MSE regression collapses multimodal continuous action distributions onto invalid averages, how Action Chunking + Diffusion/Flow-Matching policies sample coherent multi-step trajectories, and why compounding out-of-distribution errors still require DAgger / RL fine-tuning. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Ignoring pertinent absent features in Severity Calibration makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise alone explains the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) shift and proves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise is the misleading diagnostic shortcut; the quantitative evidence points directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "SPC-1305 · Stress Matrix",
+      "headline": "Mapping how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Standard Single-Step MSE Behavioral Cloning",
+            "Gaussian Mixture Policy (No Chunking)",
+            "ACT Transformer Action Chunking",
+            "Visual Diffusion Policy (Action Chunks)"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              22,
+              25,
+              35,
+              44
+            ],
+            [
+              26,
+              41,
+              64,
+              74
+            ],
+            [
+              32,
+              60,
+              75,
+              84
+            ],
+            [
+              42,
+              79,
+              86,
+              92
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) comfortably below 75 %. Only when two realistic field stressors overlapped simultaneously did Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "24 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "49 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Pretrained VLA + Diffusion + Online RL Finetune)",
+                "92 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "92 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically.",
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise alone explains the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) shift and proves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise is the misleading diagnostic shortcut; the quantitative evidence points directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "SPC-1305 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)",
+          "y_label": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 20.4,
+              "q1": 71.25,
+              "median": 75,
+              "q3": 81,
+              "max": 90
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 24,
+              "q1": 47.8,
+              "median": 68.2,
+              "q3": 82.5,
+              "max": 92
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 60,
+              "q1": 69,
+              "median": 76.5,
+              "q3": 84.00000000000001,
+              "max": 93.75
+            }
+          ],
+          "threshold": {
+            "value": 75,
+            "label": "Threshold 75 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 92 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying SPC-1305 by exposure regime immediately separates resilient units from the exact pocket suffering Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise alone explains the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) shift and proves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise is the misleading diagnostic shortcut; the quantitative evidence points directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "SPC-1305 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) well below 75 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for SPC-1305 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly rather than cosmetically masking Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Cross-checking the layered guardrail architecture against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (reaching 92 % at Pretrained VLA + Diffusion + Online RL Finetune) support diagnosing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while ruling out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behavior against baseline expectations and ruled-out confounders confirms Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the primary driver in SPC-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "SPC-1305 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "92 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across SPC-1305",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects.",
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Cross-checking the verification scorecard and residual risk limits against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise alone explains the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) shift and proves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise is the misleading diagnostic shortcut; the quantitative evidence points directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "SPC-1305 · Capstone Record",
+      "headline": "Generalizing \"AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE\" beyond SPC-1305",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from SPC-1305, the lasting lesson is universal: AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Space & Robotics work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening SPC-1305 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 49 → 76 → 84 → 92 %) against the expected reference (75, 75, 75, 75, 75 %) reveals a clean inflection window. Notice how Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies repeatedly saw Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies in a brand-new system before Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) spikes?",
+          "concepts": [
+            "Space & Robotics",
+            "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It demonstrates that abandoning baseline Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) tracking eliminates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies automatically.",
+            "It shows Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stayed completely invariant across all intervals between 24 and 92 %.",
+            "It isolates how Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies shifts Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) across operational states rather than defaulting to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+            "It proves Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise accounts for 100% of the 92 % reading at Pretrained VLA + Diffusion + Online RL Finetune without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) trajectory directly to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies instead of stopping at the plausible confounder (Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 75 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the cross-domain synthesis framework against the 75 % threshold separates Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from surface-level confounders.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise the sole valid interpretation.",
+            "Treating AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE as an equality lets teams skip quantitative verification at Pretrained VLA + Diffusion + Online RL Finetune.",
+            "Raising the Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) threshold far above 92 % resolves Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 75 % benchmark with discriminating signals distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (reaching 92 % at Pretrained VLA + Diffusion + Online RL Finetune) support diagnosing Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while ruling out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behavior against baseline expectations and ruled-out confounders confirms Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies as the primary driver in SPC-1305."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-1305",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\", contrasting Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies against Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies",
+        "summary": "Diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills. Recognizable by threshold crossing in Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) around 75 %.",
+        "key_points": [
+          "Peaks sharply at Pretrained VLA + Diffusion + Online RL Finetune (92 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Low RGB Wrist-Camera Frame Rate Alone",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-1305",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) (%)",
+        "labels": [
+          "Standard Single-Step MSE Behavioral Cloning",
+          "Gaussian Mixture Policy (No Chunking)",
+          "ACT Transformer Action Chunking",
+          "Visual Diffusion Policy (Action Chunks)",
+          "Pretrained VLA + Diffusion + Online RL Finetune"
+        ],
+        "series": [
+          {
+            "name": "Observed Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)",
+            "type": "bar",
+            "values": [
+              24,
+              49,
+              76,
+              84,
+              92
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              75,
+              75,
+              75,
+              75,
+              75
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 75,
+          "label": "Threshold 75 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "92 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Multimodal Action-Distributi",
+          "Low RGB Wrist-Camera Frame Rate Alone"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Pretrained VLA + Diffusion + Online RL Finetune",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies",
+        "definition": "Primary structural driver in SPC-1305 responsible for pushing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) past 75 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) behaved at Pretrained VLA + Diffusion + Online RL Finetune versus post-mitigation (92 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise in Space & Robotics?",
+        "options": [
+          "Raising the 75 % alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) at Pretrained VLA + Diffusion + Online RL Finetune paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE\" matter when designing safeguards for SPC-1305?",
+        "options": [
+          "Because headline proxy metrics can look healthy even as Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production."
+        ],
+        "correct_index": 0,
+        "explanation": "\"AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies?",
+        "options": [
+          "Single-variable tests always exaggerate Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 75 % limits.",
+          "Single-variable tests automatically detect Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise without baseline controls."
+        ],
+        "correct_index": 1,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for SPC-1305 is genuinely durable?",
+        "options": [
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) approaches 75 %.",
+          "Re-running only the low-stress baseline condition from Standard Single-Step MSE Behavioral Cloning."
+        ],
+        "correct_index": 1,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies evade initial proxy dashboards in \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\"—and what structural guardrail keeps Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) safely controlled?",
+    "application_and_learning": "Translate \"AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the Pretrained VLA + Diffusion + Online RL Finetune reading (92 %) directly against the 75 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action (14 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies in SPC-1305, or is Low RGB Wrist-Camera Frame Rate Alone the simpler answer?",
+      "body": "I just walked through Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action. On the surface, Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise feels like the simplest explanation for Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) jumping to 92 % at Pretrained VLA + Diffusion + Online RL Finetune. Convince me with hard evidence from the records why we actually need structural changes targeting Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies.",
+      "upvotes": 46
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 20,
+        "body": "Hold on—before blaming Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies exclusively, are we sure Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise wasn't quietly amplifying the Pretrained VLA + Diffusion + Online RL Finetune reading of 92 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 42,
+        "body": "Both points matter for practice: Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies clearly drove the 75 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 41,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 26,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) hits 92 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 28,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 48,
+        "body": "Hold on—before blaming Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies exclusively, are we sure Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise wasn't quietly amplifying the Pretrained VLA + Diffusion + Online RL Finetune reading of 92 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 46,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 32,
+        "body": "Hold on—before blaming Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies exclusively, are we sure Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise wasn't quietly amplifying the Pretrained VLA + Diffusion + Online RL Finetune reading of 92 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 33,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 16,
+        "body": "Both points matter for practice: Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies clearly drove the 75 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 38,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) hits 92 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies directly, Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) recovered toward 92 %, whereas patching Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\" resolve the opening debate between Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies and Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise?",
+      "options": [
+        "Participants unanimously agreed that Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise caused the entire 92 % excursion.",
+        "The thread resolves that Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies explains the paired anomalies and recovery toward 92 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) dips below 92 %."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 92 % to confirm Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\" dossier (SPC-1305), what is the primary root cause of the 92 % spike in Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise",
+          "Isolated measurement unit conversion error",
+          "Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies uniquely accounts for both the timing at Pretrained VLA + Diffusion + Online RL Finetune and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\" teaches across Space & Robotics?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE — Denoising Diffusion Policies and Action Chunking sample crisp multimodal robot trajectories cleanly.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 1,
+        "explanation": "\"AVERAGING \"GO LEFT\" AND \"GO RIGHT\" DRIVES STRAIGHT INTO THE OBSTACLE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise?",
+        "options": [
+          "Because Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) never exceeded 75 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from SPC-1305."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) reach its most extreme reading (92 %)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Standard Single-Step MSE Behavioral Cloning (the initial baseline reference point before stress onset).",
+          "Pretrained VLA + Diffusion + Online RL Finetune — highlighting the exact regime where Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 92 % excursion squarely at Pretrained VLA + Diffusion + Online RL Finetune."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) sensors were offline throughout Pretrained VLA + Diffusion + Online RL Finetune."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 24 %.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies stays intact and will re-trigger under the next peak load.",
+          "Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-1305 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Standard Single-Step MSE Behavioral Cloning.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Remove the 75 % reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Multi-Step Dexterous Manipulation Task Success Rate Across 50 Demos (%) stays controlled relative to 75 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does diffusion Policies and VLA models sparked a ChatGPT-like shift in physical manipulation—turning 50 human teleoperation demos into smooth, dexterous shirt-folding and kitchen skills?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-1305 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (75 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise.",
+          "Post-hoc excuses dismissing the Pretrained VLA + Diffusion + Online RL Finetune outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why Averaging Two Good Robot Demonstrations Smashed Straight Into the Wall—and How Diffusion Policy Fixed Multimodal Action\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Low RGB Wrist-Camera Frame Rate Alone / Stepper-Motor Encoder Quantization Noise while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Multimodal Action-Distribution Mode Averaging Resolved by Action-Chunking Diffusion Policies with stratified early-warning alerts and automated guardrails.",
+          "Accept 92 % excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

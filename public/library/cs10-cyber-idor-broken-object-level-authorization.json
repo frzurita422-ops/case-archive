@@ -1,0 +1,1223 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CYBERSECURITY FORENSIC DOSSIER",
+    "domain": "Cybersecurity",
+    "subject_type": "API Security",
+    "rotation_label": "Cybersecurity · Brief",
+    "case_code": "CYB-1302",
+    "difficulty": "Introductory",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CYB-1302 · INVESTIGATIVE",
+    "title": "Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks",
+    "subtitle": "Why switching to random UUIDs only hides—never fixes—missing tenant ownership checks, and how centralized policy middleware (`WHERE id = $1 AND tenant_id = $2`) eliminates IDOR permanently",
+    "vignette": "A SaaS billing API verified that the caller had a valid JWT login token—yet never verified that the requested invoice belonged to the caller’s organization, exposing 180,000 customer PDFs to a 3-line `for` loop.",
+    "objective": "Distinguish Authentication (\"Who are you?\") from Object-Level Authorization (\"Do you own THIS specific row?\"), explain why UUIDs are defense-in-depth rather than access control, and enforce PostgreSQL Row-Level Security (RLS).",
+    "why_this_matters": "BOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause.",
+    "tags": [
+      "Cybersecurity",
+      "API Security",
+      "IDOR & Row-Level Security",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092",
+    "plate_subtitle": "Enforce tenant ownership at the query and database Row-Level Security layer—never rely on hidden IDs alone",
+    "plate_caption": "Five-slide conceptual briefing for Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "CYBERSECURITY BASELINE CLIPBOARD",
+    "subheader": "CYB-1302 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "OWASP #1",
+        "value": "BOLA (Broken Object-Level Authorization) = #1 API vulnerability worldwide"
+      },
+      {
+        "label": "UUID Myth",
+        "value": "UUIDs stop blind counting, NOT leaks from shared URLs, logs, or search APIs"
+      },
+      {
+        "label": "Structural Cure",
+        "value": "Enforce tenant_id inside Postgres Row-Level Security (RLS) so forgot-check is impossible"
+      },
+      {
+        "label": "Test Habit",
+        "value": "Write automated 2-user CI tests: User B must ALWAYS get 403/404 on User A’s IDs"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CYBERSECURITY",
+        "headline": "BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092",
+        "subtitle": "Enforce tenant ownership at the query and database Row-Level Security layer—never rely on hidden IDs alone",
+        "body": "A SaaS billing API verified that the caller had a valid JWT login token—yet never verified that the requested invoice belonged to the caller’s organization, exposing 180,000 customer PDFs to a 3-line `for` loop. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Weak Password Complexity Policy\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Weak Password Complexity Policy / Expired API Rate-Limiter Quota. Yet paired evidence across Sequential Integer IDs + Auth Only, Random UUIDv4 + Auth Only (Leaks via Logs), Manual Controller If-Checks (Forgotten on 2 Routes), Centralized Policy Layer (ABAC/RBAC), UUIDs + Centralized Policy + Postgres RLS shows why that shortcut fails to explain the sharp shift at Sequential Integer IDs + Auth Only.",
+        "takeaway": "Falsify Weak Password Complexity Policy with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "BOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause. Once Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints crosses 1 leaks, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 1 leaks boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 18 leaks peak at Sequential Integer IDs + Auth Only against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Distinguish Authentication (\"Who are you?\") from Object-Level Authorization (\"Do you own THIS specific row?\"), explain why UUIDs are defense-in-depth rather than access control, and enforce PostgreSQL Row-Level Security (RLS). Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Weak Password Complexity Policy / Expired API Rate-Limiter Quota produce a flawed diagnosis in \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Cybersecurity.",
+        "It ignores that Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints was never measured across Sequential Integer IDs + Auth Only–Random UUIDv4 + Auth Only (Leaks via Logs)–Manual Controller If-Checks (Forgotten on 2 Routes)–Centralized Policy Layer (ABAC/RBAC)–UUIDs + Centralized Policy + Postgres RLS.",
+        "It mistakes surface correlation (Weak Password Complexity Policy / Expired API Rate-Limiter Quota) for the structural driver (Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)) that actually governs Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints.",
+        "It assumes 1 leaks thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Weak Password Complexity Policy / Expired API Rate-Limiter Quota overlooks Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR), which governs both the Sequential Integer IDs + Auth Only spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CYB-1302 · Verified Telemetry",
+      "headline": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints diverged sharply at Sequential Integer IDs + Auth Only, crossing the 1 leaks reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CYB-1302 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🚪",
+              "label": "PEAK READING",
+              "value": "18 leaks",
+              "delta": "at Sequential Integer IDs + Auth Only",
+              "tone": "warning",
+              "detail": "Primary Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "1 leaks",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "1 leaks",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0 leaks",
+              "delta": "UUIDs + Centralized Policy + Postgres RLS",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CYB-1302 after Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints broke away from baseline expectations. A SaaS billing API verified that the caller had a valid JWT login token—yet never verified that the requested invoice belonged to the caller’s organization, exposing 180,000 customer PDFs to a 3-line `for` loop.",
+            "Across the five tracked regimes (Sequential Integer IDs + Auth Only, Random UUIDv4 + Auth Only (Leaks via Logs), Manual Controller If-Checks (Forgotten on 2 Routes), Centralized Policy Layer (ABAC/RBAC), UUIDs + Centralized Policy + Postgres RLS), Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints moved from 18 leaks to a peak of 18 leaks at Sequential Integer IDs + Auth Only. Comparing this trajectory against the steady baseline (1 leaks) immediately flags Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "CROSS-TENANT DATA ACCESS LEAKS ACROSS 30 REST/GRAPHQL ENDPOINTS ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (leaks)",
+          "y_label": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (leaks)",
+          "labels": [
+            "Sequential Integer IDs + Auth Only",
+            "Random UUIDv4 + Auth Only (Leaks via Logs)",
+            "Manual Controller If-Checks (Forgotten on 2 Routes)",
+            "Centralized Policy Layer (ABAC/RBAC)",
+            "UUIDs + Centralized Policy + Postgres RLS"
+          ],
+          "series": [
+            {
+              "name": "Observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints",
+              "type": "bar",
+              "values": [
+                18,
+                9,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 1,
+            "label": "Threshold 1 leaks"
+          },
+          "caption": "Observe the divergence around Sequential Integer IDs + Auth Only relative to the 1 leaks threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED CROSS-TENANT DATA ACCESS LEAKS ACROSS 30 REST/GRAPHQL ENDPOINTS LOG",
+          "subtitle": "Measured in leaks",
+          "columns": [
+            "Regime / Interval",
+            "Observed (leaks)",
+            "Baseline (leaks)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Sequential Integer IDs + Auth Only",
+                "18",
+                "1",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Random UUIDv4 + Auth Only (Leaks via Logs)",
+                "9",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Manual Controller If-Checks (Forgotten on 2 Routes)",
+                "2",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Centralized Policy Layer (ABAC/RBAC)",
+                "0",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "UUIDs + Centralized Policy + Postgres RLS",
+                "0",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 1 leaks for CYB-1302."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Weak Password Complexity Policy / Expired API Rate-Limiter Quota from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints tracking eliminates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) automatically.",
+            "It proves Weak Password Complexity Policy / Expired API Rate-Limiter Quota accounts for 100% of the 18 leaks reading at Sequential Integer IDs + Auth Only without secondary effects.",
+            "It shows Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stayed completely invariant across all intervals between 0 and 18 leaks.",
+            "It isolates how Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints across operational states rather than defaulting to Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints trajectory directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) instead of stopping at the plausible confounder (Weak Password Complexity Policy / Expired API Rate-Limiter Quota)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 leaks benchmark and evidence in \"Primary Signal Profile: Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints threshold far above 18 leaks resolves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 1 leaks threshold separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints makes Weak Password Complexity Policy / Expired API Rate-Limiter Quota the sole valid interpretation.",
+            "Treating BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 as an equality lets teams skip quantitative verification at Sequential Integer IDs + Auth Only."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 1 leaks benchmark with discriminating signals distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints, paired measurements of Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (reaching 18 leaks at Sequential Integer IDs + Auth Only) support diagnosing Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) while ruling out Weak Password Complexity Policy / Expired API Rate-Limiter Quota as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints behavior against baseline expectations and ruled-out confounders confirms Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) as the primary driver in CYB-1302."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Missing Per-Object Ownership Verification Al",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CYB-1302 · Technical Artifact",
+      "headline": "Tracing where Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within BOLA (Broken Object-Level Authorization) = #1 API vulnerability worldwide.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Sequential Integer IDs + Auth Only.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints registers 18 leaks.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, BOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "Y",
+          "2": "B",
+          "3": "-",
+          "4": "1",
+          "5": "3",
+          "6": "0",
+          "7": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "API PENETRATION TESTER",
+          "quote": "Nine out of ten times I don’t need a fancy exploit—I just create two free accounts, copy Account A’s object ID, paste it into Account B’s request, and watch the database hand it over."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "BOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause.",
+          "establishes": "Pinpoints Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota?",
+          "concepts": [
+            "Cybersecurity",
+            "API Security",
+            "IDOR & Row-Level Security",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints tracking eliminates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) automatically.",
+            "It shows Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stayed completely invariant across all intervals between 0 and 18 leaks.",
+            "It proves Weak Password Complexity Policy / Expired API Rate-Limiter Quota accounts for 100% of the 18 leaks reading at Sequential Integer IDs + Auth Only without secondary effects.",
+            "It isolates how Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints across operational states rather than defaulting to Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints trajectory directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) instead of stopping at the plausible confounder (Weak Password Complexity Policy / Expired API Rate-Limiter Quota)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 leaks benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 as an equality lets teams skip quantitative verification at Sequential Integer IDs + Auth Only.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Weak Password Complexity Policy / Expired API Rate-Limiter Quota the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 1 leaks threshold separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from surface-level confounders.",
+            "Raising the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints threshold far above 18 leaks resolves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 1 leaks benchmark with discriminating signals distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Weak Password Complexity Policy / Expired API Rate-Limiter Quota alone explains the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints shift and proves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Weak Password Complexity Policy / Expired API Rate-Limiter Quota is the misleading diagnostic shortcut; the quantitative evidence points directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CYB-1302 · Longitudinal Trace",
+      "headline": "How CYB-1302 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Cybersecurity · CYB-1302",
+          "center_value": "18leaks",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Missing Per-Object Ownersh",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (18 leaks at Sequential Integer IDs + Auth Only) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) crosses the 1 leaks tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints peaks at 18 leaks (Sequential Integer IDs + Auth Only), prompting misdirected fixes aimed at Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) and moves readings toward 0 leaks.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1302 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) against Weak Password Complexity Policy / Expired API Rate-Limiter Quota using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints across operational states rather than defaulting to Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+            "It shows Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stayed completely invariant across all intervals between 0 and 18 leaks.",
+            "It proves Weak Password Complexity Policy / Expired API Rate-Limiter Quota accounts for 100% of the 18 leaks reading at Sequential Integer IDs + Auth Only without secondary effects.",
+            "It demonstrates that abandoning baseline Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints tracking eliminates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints trajectory directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) instead of stopping at the plausible confounder (Weak Password Complexity Policy / Expired API Rate-Limiter Quota)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 leaks benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints threshold far above 18 leaks resolves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Weak Password Complexity Policy / Expired API Rate-Limiter Quota the sole valid interpretation.",
+            "Treating BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 as an equality lets teams skip quantitative verification at Sequential Integer IDs + Auth Only.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 1 leaks threshold separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 1 leaks benchmark with discriminating signals distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Weak Password Complexity Policy / Expired API Rate-Limiter Quota alone explains the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints shift and proves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Weak Password Complexity Policy / Expired API Rate-Limiter Quota is the misleading diagnostic shortcut; the quantitative evidence points directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CYB-1302 · Confounder Audit",
+      "headline": "Why Weak Password Complexity Policy / Expired API Rate-Limiter Quota fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Weak Password Complexity Policy",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stays well within 1 leaks",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Missing Per-Object Ownership Verif (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Sequential Integer IDs + Auth Only spike (18 leaks)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Missing Per-Object Ownership Verif",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Sequential Integer IDs + Auth Only (18 leaks)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Weak Password Complexity Policy",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Random UUIDv4 + Auth Only (Leaks via Logs)—ruling out chronic miscalibration.",
+            "Control metrics outside the Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) pathway remained stable throughout the peak window.",
+            "Interventions targeting only Weak Password Complexity Policy / Expired API Rate-Limiter Quota produced negligible improvement in Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints across operational states rather than defaulting to Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+            "It proves Weak Password Complexity Policy / Expired API Rate-Limiter Quota accounts for 100% of the 18 leaks reading at Sequential Integer IDs + Auth Only without secondary effects.",
+            "It shows Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stayed completely invariant across all intervals between 0 and 18 leaks.",
+            "It demonstrates that abandoning baseline Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints tracking eliminates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints trajectory directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) instead of stopping at the plausible confounder (Weak Password Complexity Policy / Expired API Rate-Limiter Quota)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 leaks benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Weak Password Complexity Policy / Expired API Rate-Limiter Quota the sole valid interpretation.",
+            "Raising the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints threshold far above 18 leaks resolves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 1 leaks threshold separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from surface-level confounders.",
+            "Treating BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 as an equality lets teams skip quantitative verification at Sequential Integer IDs + Auth Only."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 1 leaks benchmark with discriminating signals distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (reaching 18 leaks at Sequential Integer IDs + Auth Only) support diagnosing Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) while ruling out Weak Password Complexity Policy / Expired API Rate-Limiter Quota as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints behavior against baseline expectations and ruled-out confounders confirms Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) as the primary driver in CYB-1302."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "CYB-1302 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 1 leaks",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CYBERSECURITY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CYB-1302",
+          "marker_value": "18 leaks",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Sequential Integer IDs + Auth Only, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 1 leaks",
+          "y_label": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (leaks)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 0.95,
+              "median": 1,
+              "q3": 1.08,
+              "max": 1.2
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 6.3,
+              "median": 11.7,
+              "q3": 15.5,
+              "max": 18
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 0.8,
+              "q1": 0.92,
+              "median": 1.02,
+              "q3": 1.12,
+              "max": 1.25
+            }
+          ],
+          "threshold": {
+            "value": 1,
+            "label": "Threshold 1 leaks"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "OWASP #1",
+              "value": "BOLA (Broken Object-Level Authorization) = #1 API vulnerability worldwide"
+            },
+            {
+              "label": "UUID Myth",
+              "value": "UUIDs stop blind counting, NOT leaks from shared URLs, logs, or search APIs"
+            },
+            {
+              "label": "Structural Cure",
+              "value": "Enforce tenant_id inside Postgres Row-Level Security (RLS) so forgot-check is impossible"
+            },
+            {
+              "label": "Test Habit",
+              "value": "Write automated 2-user CI tests: User B must ALWAYS get 403/404 on User A’s IDs"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) directly—moving Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Distinguish Authentication (\"Who are you?\") from Object-Level Authorization (\"Do you own THIS specific row?\"), explain why UUIDs are defense-in-depth rather than access control, and enforce PostgreSQL Row-Level Security (RLS). Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Cybersecurity"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) shifts Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints across operational states rather than defaulting to Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+            "It proves Weak Password Complexity Policy / Expired API Rate-Limiter Quota accounts for 100% of the 18 leaks reading at Sequential Integer IDs + Auth Only without secondary effects.",
+            "It demonstrates that abandoning baseline Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints tracking eliminates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) automatically.",
+            "It shows Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stayed completely invariant across all intervals between 0 and 18 leaks."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints trajectory directly to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) instead of stopping at the plausible confounder (Weak Password Complexity Policy / Expired API Rate-Limiter Quota)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 leaks benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 as an equality lets teams skip quantitative verification at Sequential Integer IDs + Auth Only.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Weak Password Complexity Policy / Expired API Rate-Limiter Quota the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 1 leaks threshold separates Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from surface-level confounders.",
+            "Raising the Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints threshold far above 18 leaks resolves Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 1 leaks benchmark with discriminating signals distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (reaching 18 leaks at Sequential Integer IDs + Auth Only) support diagnosing Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) while ruling out Weak Password Complexity Policy / Expired API Rate-Limiter Quota as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints behavior against baseline expectations and ruled-out confounders confirms Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) as the primary driver in CYB-1302."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CYBERSECURITY REFERENCE ATLAS",
+    "title": "Cybersecurity Conceptual Atlas · CYB-1302",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\", contrasting Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) against Weak Password Complexity Policy / Expired API Rate-Limiter Quota across recent Cybersecurity research.",
+    "systems_and_structures": [
+      {
+        "title": "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)",
+        "summary": "BOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause. Recognizable by threshold crossing in Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints around 1 leaks.",
+        "key_points": [
+          "Peaks sharply at Sequential Integer IDs + Auth Only (18 leaks) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Weak Password Complexity Policy",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Cybersecurity.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · CYB-1302",
+        "subtitle": "Comparative reference profile (leaks)",
+        "y_label": "Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints (leaks)",
+        "labels": [
+          "Sequential Integer IDs + Auth Only",
+          "Random UUIDv4 + Auth Only (Leaks via Logs)",
+          "Manual Controller If-Checks (Forgotten on 2 Routes)",
+          "Centralized Policy Layer (ABAC/RBAC)",
+          "UUIDs + Centralized Policy + Postgres RLS"
+        ],
+        "series": [
+          {
+            "name": "Observed Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints",
+            "type": "bar",
+            "values": [
+              18,
+              9,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 1,
+          "label": "Threshold 1 leaks"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0 leaks",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Missing Per-Object Ownership",
+          "Weak Password Complexity Policy"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Sequential Integer IDs + Auth Only",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Cybersecurity; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)",
+        "definition": "Primary structural driver in CYB-1302 responsible for pushing Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints past 1 leaks."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints behaved at Sequential Integer IDs + Auth Only versus post-mitigation (0 leaks) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from Weak Password Complexity Policy / Expired API Rate-Limiter Quota in Cybersecurity?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints at Sequential Integer IDs + Auth Only paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 1 leaks alert line until historical warnings disappear."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092\" matter when designing safeguards for CYB-1302?",
+        "options": [
+          "Because quantitative baselines in Cybersecurity are inherently unmeasurable in production.",
+          "Because Weak Password Complexity Policy / Expired API Rate-Limiter Quota always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 2,
+        "explanation": "\"BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) evade initial proxy dashboards in \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\"—and what structural guardrail keeps Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints safely controlled?",
+    "application_and_learning": "Translate \"BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092\" into one concrete checklist item you can apply in your own Cybersecurity work.",
+    "nudges": [
+      "Compare the Sequential Integer IDs + Auth Only reading (18 leaks) directly against the 1 leaks threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks (4 peer comments)",
+    "channel": "#cybersecurity-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Cybersecurity Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) in CYB-1302, or is Weak Password Complexity Policy the simpler answer?",
+      "body": "I just walked through Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks. On the surface, Weak Password Complexity Policy / Expired API Rate-Limiter Quota feels like the simplest explanation for Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints jumping to 18 leaks at Sequential Integer IDs + Auth Only. Convince me with hard evidence from the records why we actually need structural changes targeting Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR).",
+      "upvotes": 43
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 44,
+        "body": "Hold on—before blaming Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) exclusively, are we sure Weak Password Complexity Policy / Expired API Rate-Limiter Quota wasn't quietly amplifying the Sequential Integer IDs + Auth Only reading of 18 leaks?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) directly, Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints recovered toward 0 leaks, whereas patching Weak Password Complexity Policy / Expired API Rate-Limiter Quota barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 28,
+        "body": "Both points matter for practice: Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) clearly drove the 1 leaks breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) directly, Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints recovered toward 0 leaks, whereas patching Weak Password Complexity Policy / Expired API Rate-Limiter Quota barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\" resolve the opening debate between Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) and Weak Password Complexity Policy / Expired API Rate-Limiter Quota?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints dips below 18 leaks.",
+        "Participants unanimously agreed that Weak Password Complexity Policy / Expired API Rate-Limiter Quota caused the entire 18 leaks excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) explains the paired anomalies and recovery toward 0 leaks, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0 leaks to confirm Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\" dossier (CYB-1302), what is the primary root cause of the 18 leaks spike in Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints?",
+        "options": [
+          "Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)",
+          "Weak Password Complexity Policy / Expired API Rate-Limiter Quota",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) uniquely accounts for both the timing at Sequential Integer IDs + Auth Only and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\" teaches across Cybersecurity?",
+        "options": [
+          "Weak Password Complexity Policy / Expired API Rate-Limiter Quota should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092 — Enforce tenant ownership at the query and database Row-Level Security layer—never rely on hidden IDs alone."
+        ],
+        "correct_index": 3,
+        "explanation": "\"BEING LOGGED IN DOES NOT MEAN YOU OWN RECORD NUMBER 4092\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Weak Password Complexity Policy / Expired API Rate-Limiter Quota?",
+        "options": [
+          "Because Weak Password Complexity Policy / Expired API Rate-Limiter Quota directly predicted the exact recovery curve seen after mitigation.",
+          "Because Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints never exceeded 1 leaks during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from CYB-1302."
+        ],
+        "correct_index": 2,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints reach its most extreme reading (18 leaks)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Sequential Integer IDs + Auth Only — highlighting the exact regime where Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) peaked.",
+          "Sequential Integer IDs + Auth Only (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 18 leaks excursion squarely at Sequential Integer IDs + Auth Only."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints sensors were offline throughout Sequential Integer IDs + Auth Only.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Weak Password Complexity Policy / Expired API Rate-Limiter Quota."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 18 leaks.",
+          "Weak Password Complexity Policy / Expired API Rate-Limiter Quota will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CYB-1302 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Sequential Integer IDs + Auth Only.",
+          "Remove the 1 leaks reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Cross-Tenant Data Access Leaks Across 30 REST/GraphQL Endpoints stays controlled relative to 1 leaks.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR)."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does bOLA/IDOR is the #1 API data-breach class globally because static code scanners rarely spot a missing `AND org_id = user.org_id` ownership clause?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Cybersecurity systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CYB-1302 to a future Cybersecurity project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (1 leaks), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the Sequential Integer IDs + Auth Only outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Weak Password Complexity Policy / Expired API Rate-Limiter Quota.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Changing `invoice_id=4091` to `4092`: Why Broken Object-Level Authorization Tops OWASP API Risks\" over the long term?",
+        "options": [
+          "Optimize solely for Weak Password Complexity Policy / Expired API Rate-Limiter Quota while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 18 leaks excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Missing Per-Object Ownership Verification Allowing Horizontal Privilege Escalation (BOLA/IDOR) with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

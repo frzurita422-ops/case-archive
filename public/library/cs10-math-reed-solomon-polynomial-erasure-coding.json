@@ -1,0 +1,1945 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MATH RESEARCH MONOGRAPH",
+    "domain": "Math",
+    "subject_type": "Coding Theory",
+    "rotation_label": "Math · Long",
+    "case_code": "MTH-1305",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · MTH-1305 · ACADEMIC / FORMAL",
+    "title": "How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials",
+    "subtitle": "Using finite-field ($GF(2^8)$) polynomial interpolation—any $k$ points uniquely determine a degree-$(k-1)$ curve—to reconstruct lost disk drives and corrupted bytes with minimal storage overhead",
+    "vignette": "Storing 3 full copies of petabytes in cloud object storage wastes 200% extra disks; encoding 10 data shards into 14 Reed-Solomon finite-field evaluations cuts storage overhead from 3× down to 1.4× while surviving ANY four simultaneous drive deaths.",
+    "objective": "Construct a $GF(2^8)$ polynomial over $k$ data bytes, prove that evaluating it at $n = k + m$ points tolerates up to $m$ known erasures (or $\\lfloor m/2 \\rfloor$ unknown errors), and compare 3× replication vs. RS(10,4) cloud durability.",
+    "why_this_matters": "A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth.",
+    "tags": [
+      "Math",
+      "Coding Theory",
+      "Reed-Solomon",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES",
+    "plate_subtitle": "Reed-Solomon finite-field coding delivers 11-nines cloud durability at half the storage cost of triple copies",
+    "plate_caption": "Five-slide conceptual briefing for How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "MATH BASELINE CLIPBOARD",
+    "subheader": "MTH-1305 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Algebra Magic",
+        "value": "2 points fix a line, k points fix a degree-(k-1) curve -> evaluate at k+m points!"
+      },
+      {
+        "label": "Exact Bound",
+        "value": "Singleton-optimal (MDS): m extra shards recover ANY m erasures or m/2 silent errors"
+      },
+      {
+        "label": "Why GF(2^8)",
+        "value": "Exact 8-bit arithmetic with ZERO floating-point rounding & clean byte alignment"
+      },
+      {
+        "label": "Everywhere",
+        "value": "QR codes (up to 30% torn off!), Voyager 2, RAID-6, AWS S3 & Backblaze Vaults"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MATH",
+        "headline": "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES",
+        "subtitle": "Reed-Solomon finite-field coding delivers 11-nines cloud durability at half the storage cost of triple copies",
+        "body": "Storing 3 full copies of petabytes in cloud object storage wastes 200% extra disks; encoding 10 data shards into 14 Reed-Solomon finite-field evaluations cuts storage overhead from 3× down to 1.4× while surviving ANY four simultaneous drive deaths. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"RAID-0 Disk Striping Throughput Alone\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio. Yet paired evidence across 5-Way Full Replication (400% Extra!), 3-Way Replication (Only Survives 2!), RAID-6 Dual Parity (Only Survives 2), Reed-Solomon RS(6,4) Coding, Reed-Solomon RS(10,4) Cloud Object Store shows why that shortcut fails to explain the sharp shift at 5-Way Full Replication (400% Extra!).",
+        "takeaway": "Falsify RAID-0 Disk Striping Throughput Alone with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth. Once Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) crosses 60 % extra, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 60 % extra boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 400 % extra peak at 5-Way Full Replication (400% Extra!) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Construct a $GF(2^8)$ polynomial over $k$ data bytes, prove that evaluating it at $n = k + m$ points tolerates up to $m$ known erasures (or $\\lfloor m/2 \\rfloor$ unknown errors), and compare 3× replication vs. RS(10,4) cloud durability. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio produce a flawed diagnosis in \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\"?",
+      "options": [
+        "It ignores that Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) was never measured across 5-Way Full Replication (400% Extra!)–3-Way Replication (Only Survives 2!)–RAID-6 Dual Parity (Only Survives 2)–Reed-Solomon RS(6,4) Coding–Reed-Solomon RS(10,4) Cloud Object Store.",
+        "It overestimates the importance of baseline clipboard measurements in Math.",
+        "It assumes 60 % extra thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio) for the structural driver (Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery) that actually governs Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio overlooks Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery, which governs both the 5-Way Full Replication (400% Extra!) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MTH-1305 · Verified Telemetry",
+      "headline": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) diverged sharply at 5-Way Full Replication (400% Extra!), crossing the 60 % extra reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MTH-1305 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "💿",
+              "label": "PEAK READING",
+              "value": "400 % extra",
+              "delta": "at 5-Way Full Replication (400% Extra!)",
+              "tone": "warning",
+              "detail": "Primary Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "60 % extra",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "60 % extra",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "40 % extra",
+              "delta": "Reed-Solomon RS(10,4) Cloud Object Store",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (MTH-1305). Storing 3 full copies of petabytes in cloud object storage wastes 200% extra disks; encoding 10 data shards into 14 Reed-Solomon finite-field evaluations cuts storage overhead from 3× down to 1.4× while surviving ANY four simultaneous drive deaths.",
+            "Across the five tracked regimes (5-Way Full Replication (400% Extra!), 3-Way Replication (Only Survives 2!), RAID-6 Dual Parity (Only Survives 2), Reed-Solomon RS(6,4) Coding, Reed-Solomon RS(10,4) Cloud Object Store), Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) moved from 400 % extra to a peak of 400 % extra at 5-Way Full Replication (400% Extra!). Comparing this trajectory against the steady baseline (60 % extra) immediately flags Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "STORAGE CAPACITY OVERHEAD REQUIRED TO SURVIVE ANY 4 SIMULTANEOUS DISK FAILURES (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (% extra)",
+          "y_label": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (% extra)",
+          "labels": [
+            "5-Way Full Replication (400% Extra!)",
+            "3-Way Replication (Only Survives 2!)",
+            "RAID-6 Dual Parity (Only Survives 2)",
+            "Reed-Solomon RS(6,4) Coding",
+            "Reed-Solomon RS(10,4) Cloud Object Store"
+          ],
+          "series": [
+            {
+              "name": "Observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)",
+              "type": "bar",
+              "values": [
+                400,
+                200,
+                25,
+                67,
+                40
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                60,
+                60,
+                60,
+                60,
+                60
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 60,
+            "label": "Threshold 60 % extra"
+          },
+          "caption": "Observe the divergence around 5-Way Full Replication (400% Extra!) relative to the 60 % extra threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED STORAGE CAPACITY OVERHEAD REQUIRED TO SURVIVE ANY 4 SIMULTANEOUS DISK FAILURES (%) LOG",
+          "subtitle": "Measured in % extra",
+          "columns": [
+            "Regime / Interval",
+            "Observed (% extra)",
+            "Baseline (% extra)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "5-Way Full Replication (400% Extra!)",
+                "400",
+                "60",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "3-Way Replication (Only Survives 2!)",
+                "200",
+                "60",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "RAID-6 Dual Parity (Only Survives 2)",
+                "25",
+                "60",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Reed-Solomon RS(6,4) Coding",
+                "67",
+                "60",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Reed-Solomon RS(10,4) Cloud Object Store",
+                "40",
+                "60",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 60 % extra for MTH-1305."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Primary Signal Profile: Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%), paired measurements of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (reaching 400 % extra at 5-Way Full Replication (400% Extra!)) support diagnosing Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while ruling out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behavior against baseline expectations and ruled-out confounders confirms Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the primary driver in MTH-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Finite-Field $GF(2^8)$ Polynomial Oversampli",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MTH-1305 · Technical Artifact",
+      "headline": "Tracing where Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 2 points fix a line, k points fix a degree-(k-1) curve -> evaluate at k+m points!.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 5-Way Full Replication (400% Extra!).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) registers 400 % extra.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "T",
+          "2": "H",
+          "3": "-",
+          "4": "1",
+          "5": "3",
+          "6": "0",
+          "7": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "CODING THEORY ENGINEER",
+          "quote": "Every time you scan a coffee-stained QR code on a crumpled concert ticket, your phone is solving a finite-field polynomial interpolation system in two milliseconds."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth.",
+          "establishes": "Pinpoints Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio?",
+          "concepts": [
+            "Math",
+            "Coding Theory",
+            "Reed-Solomon",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Ignoring pertinent absent features in Mechanism Audit makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio alone explains the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) shift and proves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio is the misleading diagnostic shortcut; the quantitative evidence points directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MTH-1305 · Longitudinal Trace",
+      "headline": "How MTH-1305 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Math · MTH-1305",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (400 % extra at 5-Way Full Replication (400% Extra!)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery crosses the 60 % extra tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) peaks at 400 % extra (5-Way Full Replication (400% Extra!)), prompting misdirected fixes aimed at RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery and moves readings toward 40 % extra.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery against RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Cross-checking the multi-axis chart and timeline sequence against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio alone explains the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) shift and proves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio is the misleading diagnostic shortcut; the quantitative evidence points directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MTH-1305 · Confounder Audit",
+      "headline": "Why RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure RAID-0 Disk Striping Throughput Alone",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stays well within 60 % extra",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Finite-Field $GF(2^8)$ Polynomial  (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 5-Way Full Replication (400% Extra!) spike (400 % extra)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Finite-Field $GF(2^8)$ Polynomial ",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 5-Way Full Replication (400% Extra!) (400 % extra)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "RAID-0 Disk Striping Throughput Alone",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 3-Way Replication (Only Survives 2!)—ruling out chronic miscalibration.",
+            "Control metrics outside the Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery pathway remained stable throughout the peak window.",
+            "Interventions targeting only RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio produced negligible improvement in Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio alone explains the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) shift and proves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio is the misleading diagnostic shortcut; the quantitative evidence points directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "MTH-1305 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 60 % extra",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MATH RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MTH-1305",
+          "marker_value": "400 % extra",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 5-Way Full Replication (400% Extra!), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 60 % extra",
+          "x_label": "System Stress Index",
+          "y_label": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (% extra)",
+          "points": [
+            {
+              "x": 18,
+              "y": 400,
+              "r": 10,
+              "label": "5-Way Full Replication (400% Extra!)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 200,
+              "r": 14,
+              "label": "3-Way Replication (Only Survives 2!)",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 25,
+              "r": 20,
+              "label": "RAID-6 Dual Parity (Only Survives 2)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 67,
+              "r": 26,
+              "label": "Reed-Solomon RS(6,4) Coding",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 40,
+              "r": 16,
+              "label": "Reed-Solomon RS(10,4) Cloud Object Store",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Algebra Magic",
+              "value": "2 points fix a line, k points fix a degree-(k-1) curve -> evaluate at k+m points!"
+            },
+            {
+              "label": "Exact Bound",
+              "value": "Singleton-optimal (MDS): m extra shards recover ANY m erasures or m/2 silent errors"
+            },
+            {
+              "label": "Why GF(2^8)",
+              "value": "Exact 8-bit arithmetic with ZERO floating-point rounding & clean byte alignment"
+            },
+            {
+              "label": "Everywhere",
+              "value": "QR codes (up to 30% torn off!), Voyager 2, RAID-6, AWS S3 & Backblaze Vaults"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly—moving Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Construct a $GF(2^8)$ polynomial over $k$ data bytes, prove that evaluating it at $n = k + m$ points tolerates up to $m$ known erasures (or $\\lfloor m/2 \\rfloor$ unknown errors), and compare 3× replication vs. RS(10,4) cloud durability. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Math"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Ignoring pertinent absent features in Severity Calibration makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (reaching 400 % extra at 5-Way Full Replication (400% Extra!)) support diagnosing Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while ruling out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behavior against baseline expectations and ruled-out confounders confirms Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the primary driver in MTH-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "MTH-1305 · Stress Matrix",
+      "headline": "Mapping how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "5-Way Full Replication (400% Extra!)",
+            "3-Way Replication (Only Survives 2!)",
+            "RAID-6 Dual Parity (Only Survives 2)",
+            "Reed-Solomon RS(6,4) Coding"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              23,
+              26,
+              128,
+              162
+            ],
+            [
+              28,
+              149,
+              234,
+              272
+            ],
+            [
+              119,
+              221,
+              328,
+              364
+            ],
+            [
+              153,
+              289,
+              376,
+              400
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) comfortably below 60 % extra. Only when two realistic field stressors overlapped simultaneously did Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "400 % extra",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "200 % extra",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (5-Way Full Replication (400% Extra!))",
+                "400 % extra",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "40 % extra",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio alone explains the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) shift and proves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio is the misleading diagnostic shortcut; the quantitative evidence points directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "MTH-1305 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)",
+          "y_label": "Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (% extra)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 21.25,
+              "q1": 57,
+              "median": 60,
+              "q3": 64.80000000000001,
+              "max": 72
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 25,
+              "q1": 156.3,
+              "median": 268.8,
+              "q3": 347.5,
+              "max": 400
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 48,
+              "q1": 55.2,
+              "median": 61.2,
+              "q3": 67.2,
+              "max": 75
+            }
+          ],
+          "threshold": {
+            "value": 60,
+            "label": "Threshold 60 % extra"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 400 % extra",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying MTH-1305 by exposure regime immediately separates resilient units from the exact pocket suffering Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (reaching 400 % extra at 5-Way Full Replication (400% Extra!)) support diagnosing Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while ruling out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behavior against baseline expectations and ruled-out confounders confirms Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the primary driver in MTH-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "MTH-1305 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) well below 60 % extra.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for MTH-1305 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly rather than cosmetically masking Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (reaching 400 % extra at 5-Way Full Replication (400% Extra!)) support diagnosing Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while ruling out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behavior against baseline expectations and ruled-out confounders confirms Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the primary driver in MTH-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "MTH-1305 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "40 % extra",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across MTH-1305",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!).",
+            "Cross-checking the verification scorecard and residual risk limits against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) (reaching 400 % extra at 5-Way Full Replication (400% Extra!)) support diagnosing Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while ruling out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behavior against baseline expectations and ruled-out confounders confirms Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery as the primary driver in MTH-1305."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "MTH-1305 · Capstone Record",
+      "headline": "Generalizing \"EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES\" beyond MTH-1305",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from MTH-1305, the lasting lesson is universal: EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Math work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening MTH-1305 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (400 → 200 → 25 → 67 → 40 % extra) against the expected reference (60, 60, 60, 60, 60 % extra) reveals a clean inflection window. Notice how RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery in a brand-new system before Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) spikes?",
+          "concepts": [
+            "Math",
+            "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery shifts Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) across operational states rather than defaulting to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+            "It shows Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stayed completely invariant across all intervals between 25 and 400 % extra.",
+            "It proves RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio accounts for 100% of the 400 % extra reading at 5-Way Full Replication (400% Extra!) without secondary effects.",
+            "It demonstrates that abandoning baseline Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) tracking eliminates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) trajectory directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery instead of stopping at the plausible confounder (RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 60 % extra benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the cross-domain synthesis framework against the 60 % extra threshold separates Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from surface-level confounders.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio the sole valid interpretation.",
+            "Raising the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) threshold far above 400 % extra resolves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without altering the underlying system.",
+            "Treating EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES as an equality lets teams skip quantitative verification at 5-Way Full Replication (400% Extra!)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 60 % extra benchmark with discriminating signals distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio alone explains the Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) shift and proves Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio is the misleading diagnostic shortcut; the quantitative evidence points directly to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MATH REFERENCE ATLAS",
+    "title": "Math Conceptual Atlas · MTH-1305",
+    "orientation": "This reference guide synthesizes the governing principles behind \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\", contrasting Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery against RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio across recent Math research.",
+    "systems_and_structures": [
+      {
+        "title": "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery",
+        "summary": "A single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth. Recognizable by threshold crossing in Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) around 60 % extra.",
+        "key_points": [
+          "Peaks sharply at 5-Way Full Replication (400% Extra!) (400 % extra) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: RAID-0 Disk Striping Throughput Alone",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Math.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · MTH-1305",
+        "subtitle": "Comparative reference profile (% extra)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "40 % extra",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Finite-Field $GF(2^8)$ Polyn",
+          "RAID-0 Disk Striping Throughput Alone"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 5-Way Full Replication (400% Extra!)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Math; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery",
+        "definition": "Primary structural driver in MTH-1305 responsible for pushing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) past 60 % extra."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) behaved at 5-Way Full Replication (400% Extra!) versus post-mitigation (40 % extra) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio in Math?",
+        "options": [
+          "A sharp threshold crossing in Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) at 5-Way Full Replication (400% Extra!) paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 60 % extra alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES\" matter when designing safeguards for MTH-1305?",
+        "options": [
+          "Because quantitative baselines in Math are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery?",
+        "options": [
+          "Single-variable tests always exaggerate Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) above observed field peaks.",
+          "Single-variable tests eliminate the need to track 60 % extra limits.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio without baseline controls."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for MTH-1305 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from 5-Way Full Replication (400% Extra!).",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) approaches 60 % extra."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery evade initial proxy dashboards in \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\"—and what structural guardrail keeps Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) safely controlled?",
+    "application_and_learning": "Translate \"EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES\" into one concrete checklist item you can apply in your own Math work.",
+    "nudges": [
+      "Compare the 5-Way Full Replication (400% Extra!) reading (400 % extra) directly against the 60 % extra threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials (10 peer comments)",
+    "channel": "#math-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Math Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery in MTH-1305, or is RAID-0 Disk Striping Throughput Alone the simpler answer?",
+      "body": "I just walked through How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials. On the surface, RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio feels like the simplest explanation for Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) jumping to 400 % extra at 5-Way Full Replication (400% Extra!). Convince me with hard evidence from the records why we actually need structural changes targeting Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery.",
+      "upvotes": 35
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 49,
+        "body": "Hold on—before blaming Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery exclusively, are we sure RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio wasn't quietly amplifying the 5-Way Full Replication (400% Extra!) reading of 400 % extra?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 28,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly, Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) recovered toward 40 % extra, whereas patching RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 33,
+        "body": "Both points matter for practice: Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery clearly drove the 60 % extra breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 46,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly, Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) recovered toward 40 % extra, whereas patching RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 17,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) hits 400 % extra?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 33,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly, Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) recovered toward 40 % extra, whereas patching RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 39,
+        "body": "Hold on—before blaming Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery exclusively, are we sure RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio wasn't quietly amplifying the 5-Way Full Replication (400% Extra!) reading of 400 % extra?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly, Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) recovered toward 40 % extra, whereas patching RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 23,
+        "body": "Hold on—before blaming Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery exclusively, are we sure RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio wasn't quietly amplifying the 5-Way Full Replication (400% Extra!) reading of 400 % extra?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery directly, Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) recovered toward 40 % extra, whereas patching RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\" resolve the opening debate between Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery and RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio?",
+      "options": [
+        "The thread resolves that Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery explains the paired anomalies and recovery toward 40 % extra, while warning that ongoing stratified monitoring remains essential.",
+        "Commenters concluded that headline averages alone are sufficient once Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) dips below 400 % extra.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio caused the entire 400 % extra excursion."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 40 % extra to confirm Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\" dossier (MTH-1305), what is the primary root cause of the 400 % extra spike in Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)?",
+        "options": [
+          "RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio",
+          "Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery uniquely accounts for both the timing at 5-Way Full Replication (400% Extra!) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\" teaches across Math?",
+        "options": [
+          "RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES — Reed-Solomon finite-field coding delivers 11-nines cloud durability at half the storage cost of triple copies.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 2,
+        "explanation": "\"EVALUATING ONE POLYNOMIAL AT EXTRA POINTS LETS YOU LOSE ANY FOUR DRIVES\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from MTH-1305.",
+          "Because Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) never exceeded 60 % extra during the incident."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) reach its most extreme reading (400 % extra)?",
+        "options": [
+          "5-Way Full Replication (400% Extra!) (the initial baseline reference point before stress onset).",
+          "5-Way Full Replication (400% Extra!) — highlighting the exact regime where Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 400 % extra excursion squarely at 5-Way Full Replication (400% Extra!)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) sensors were offline throughout 5-Way Full Replication (400% Extra!)."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 400 % extra.",
+          "RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MTH-1305 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Storage Capacity Overhead Required to Survive Any 4 Simultaneous Disk Failures (%) stays controlled relative to 60 % extra.",
+          "Test only under zero-load idle conditions matching 5-Way Full Replication (400% Extra!).",
+          "Remove the 60 % extra reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does a single 1960 algebraic theorem about polynomials over finite fields quietly protects every QR code, Blu-ray disc, 5G packet, Voyager downlink, and cloud storage bucket on Earth?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Math systems behave linearly across every possible scale.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MTH-1305 to a future Math project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the 5-Way Full Replication (400% Extra!) outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (60 % extra), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"How a Scratched QR Code, a Deep-Space Probe, and AWS S3 Survive Missing Data: Reed-Solomon Polynomials\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Finite-Field $GF(2^8)$ Polynomial Oversampling Enabling Optimal MDS Erasure Recovery with stratified early-warning alerts and automated guardrails.",
+          "Accept 400 % extra excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for RAID-0 Disk Striping Throughput Alone / LZ4 Lossless Data Compression Ratio while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
