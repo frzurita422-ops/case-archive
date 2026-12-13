@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import '@/components/landing.css';
@@ -12,7 +12,6 @@ import {
 } from '@/lib/globalTheme';
 import {
   applyDocumentTheme,
-  isValidThemeId,
   pickRandomTheme,
   THEMES,
 } from '@/lib/themeManager';
@@ -116,6 +115,8 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
 export function LandingHub() {
   const router = useRouter();
   const [theme, setTheme] = useState<ThemeId>('clinical-sage');
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     // Rotates to a fresh random theme if starting a new session OR returning from an active studio
@@ -134,10 +135,29 @@ export function LandingHub() {
     return () => window.clearTimeout(t);
   }, [router]);
 
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (themeMenuRef.current && !themeMenuRef.current.contains(e.target as Node)) {
+        setThemeMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setThemeMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [themeMenuOpen]);
+
   const handleSelectTheme = (nextTheme: ThemeId) => {
     setTheme(nextTheme);
     applyDocumentTheme(nextTheme);
     saveGlobalTheme(nextTheme);
+    setThemeMenuOpen(false);
   };
 
   const handleRandomTheme = () => {
@@ -145,30 +165,76 @@ export function LandingHub() {
     handleSelectTheme(nextTheme);
   };
 
+  const activeThemeDef = THEMES.find((t) => t.id === theme) || THEMES[0];
+
   return (
     <main className="home-shell landing-shell">
       <header className="home-topbar">
         <BrandWordmark title="CASE ARCHIVE" subtitle="MODULAR LEARNING SUITE" />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <select
-            className="theme-select-compact"
-            aria-label="Color theme"
-            value={theme}
-            onChange={(e) => {
-              if (isValidThemeId(e.target.value)) handleSelectTheme(e.target.value);
-            }}
-          >
-            {THEMES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.isDark ? `🌙 ${t.name}` : t.name}
-              </option>
-            ))}
-          </select>
+        <div className="landing-theme-controls">
+          <div className="landing-theme-dropdown" ref={themeMenuRef}>
+            <button
+              type="button"
+              className={`landing-theme-trigger ${themeMenuOpen ? 'is-open' : ''}`}
+              aria-haspopup="listbox"
+              aria-expanded={themeMenuOpen}
+              aria-label={`Color theme: ${activeThemeDef.name}`}
+              onClick={() => setThemeMenuOpen((prev) => !prev)}
+            >
+              <span className="landing-theme-dots" aria-hidden="true">
+                <span style={{ background: activeThemeDef.swatches[0] }} />
+                <span style={{ background: activeThemeDef.swatches[2] }} />
+              </span>
+              <span className="landing-theme-trigger-label">
+                {activeThemeDef.isDark ? `🌙 ${activeThemeDef.name}` : activeThemeDef.name}
+              </span>
+              <span className="landing-theme-chevron" aria-hidden="true">
+                {themeMenuOpen ? '▴' : '▾'}
+              </span>
+            </button>
+
+            {themeMenuOpen && (
+              <div
+                className="landing-theme-menu"
+                role="listbox"
+                aria-label="Choose a color theme"
+              >
+                {THEMES.map((t) => {
+                  const isActive = t.id === theme;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      className={`landing-theme-option ${isActive ? 'is-active' : ''}`}
+                      onClick={() => handleSelectTheme(t.id)}
+                    >
+                      <span className="landing-theme-swatches" aria-hidden="true">
+                        {t.swatches.slice(0, 3).map((hex, i) => (
+                          <span key={i} style={{ background: hex }} />
+                        ))}
+                      </span>
+                      <span className="landing-theme-option-name">
+                        {t.isDark ? `🌙 ${t.name}` : t.name}
+                      </span>
+                      {isActive && (
+                        <span className="landing-theme-check" aria-hidden="true">
+                          ✓
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={handleRandomTheme}
-            title="Pick a random color theme from all 20 themes"
+            title={`Pick a random color theme from all ${THEMES.length} themes`}
           >
             🎲 Random
           </button>

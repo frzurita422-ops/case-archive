@@ -22,7 +22,27 @@ export type ThemeId =
   | 'espresso-noir'
   | 'abyssal-cobalt'
   | 'amethyst-dusk'
-  | 'copper-foundry';
+  | 'copper-foundry'
+  | 'verdigris-patina'
+  | 'sakura-washi'
+  | 'sunlit-olive'
+  | 'glacier-mint'
+  | 'tuscan-linen'
+  | 'royal-sapphire'
+  | 'spiced-saffron'
+  | 'plum-folio'
+  | 'eucalyptus-mist'
+  | 'cedar-library'
+  | 'arctic-silver'
+  | 'coral-sand'
+  | 'moss-botanical'
+  | 'crimson-velvet'
+  | 'arctic-midnight'
+  | 'jade-temple'
+  | 'volcanic-ash'
+  | 'nordic-spruce'
+  | 'royal-obsidian'
+  | 'sepia-darkroom';
 
 export interface QuizQuestion {
   type?: 'mcq' | 'true_false';
