@@ -33,6 +33,18 @@ interface StudioPortalCard {
 const STUDIO_PORTALS: readonly StudioPortalCard[] = [
   {
     number: 'STUDIO 01',
+    title: 'Demo Library',
+    tag: `${TOTAL_LIBRARY_DEMOS} READY DEMOS`,
+    emoji: '📚',
+    href: '/library',
+    accentHex: '#3f6212',
+    description:
+      `Skip setup and explore ${TOTAL_LIBRARY_DEMOS} schema-verified JSON demos (${TOTAL_CASE_STUDIES} Case Studies & ${TOTAL_SLIDE_DECKS} Slide Decks) spanning AI, cybersecurity, engineering, medicine, climate, space, law, economics, and A0–C1 languages.`,
+    features: [`${TOTAL_LIBRARY_DEMOS} Validated JSONs`, `${TOTAL_CASE_STUDIES} Case Studies`, 'Offline Ready'],
+    cta: 'Browse Demo Library →',
+  },
+  {
+    number: 'STUDIO 02',
     title: 'Case Investigation Studio',
     tag: 'FORENSIC DOSSIER',
     emoji: '🔎',
@@ -44,7 +56,7 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
     cta: 'Open Case Studio →',
   },
   {
-    number: 'STUDIO 02',
+    number: 'STUDIO 03',
     title: 'Slide Studio',
     tag: 'PRESENTATIONS & PDF',
     emoji: '📊',
@@ -56,7 +68,7 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
     cta: 'Open Slide Studio →',
   },
   {
-    number: 'STUDIO 03',
+    number: 'STUDIO 04',
     title: 'Career Path Builder',
     tag: 'CURRICULUM ROADMAP',
     emoji: '🧭',
@@ -68,7 +80,7 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
     cta: 'Open Career Path →',
   },
   {
-    number: 'STUDIO 04',
+    number: 'STUDIO 05',
     title: 'Social Media Simulator',
     tag: 'THREADED TIMELINE',
     emoji: '💬',
@@ -80,7 +92,7 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
     cta: 'Open Social Media →',
   },
   {
-    number: 'STUDIO 05',
+    number: 'STUDIO 06',
     title: 'CueDeck Video Studio',
     tag: 'YOUTUBE & SHORTS',
     emoji: '🎬',
@@ -90,18 +102,6 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
       'Stage and record crisp 16:9 YouTube explainers or 9:16 Shorts without timeline burnout—featuring 8 visual stage modes, slide transitions, Ken Burns motion, and live canvas annotations.',
     features: ['16:9 & 9:16 Stage', 'Slide Transitions', 'Canvas Annotations'],
     cta: 'Open CueDeck →',
-  },
-  {
-    number: 'STUDIO 06',
-    title: 'Demo Library',
-    tag: `${TOTAL_LIBRARY_DEMOS} READY DEMOS`,
-    emoji: '📚',
-    href: '/library',
-    accentHex: '#3f6212',
-    description:
-      `Skip setup and explore ${TOTAL_LIBRARY_DEMOS} schema-verified JSON demos (${TOTAL_CASE_STUDIES} Case Studies & ${TOTAL_SLIDE_DECKS} Slide Decks) spanning AI, cybersecurity, engineering, medicine, climate, space, law, economics, and A0–C1 languages.`,
-    features: [`${TOTAL_LIBRARY_DEMOS} Validated JSONs`, `${TOTAL_CASE_STUDIES} Case Studies`, 'Offline Ready'],
-    cta: 'Browse Demo Library →',
   },
 ];
 

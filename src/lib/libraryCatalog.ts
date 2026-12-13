@@ -4707,5 +4707,892 @@ export const LIBRARY_CATALOG: readonly LibraryDemoItem[] = [
     "stats": "18 Slides · Portrait",
     "estimatedTime": "35 min",
     "jsonPath": "/library/sl-top-cognitive-load-study.json"
+  },
+  {
+    "slug": "cs-ai-long-context-needle-decay",
+    "studio": "case-study",
+    "title": "Lost in a 128K-Token Context Window",
+    "subtitle": "Why a legal review LLM passed synthetic needle-in-a-haystack benchmarks yet missed mid-document contract amendments",
+    "category": "AI",
+    "level": "Advanced · Long",
+    "emoji": "🧵",
+    "tags": [
+      "AI",
+      "Long Context",
+      "Attention",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-ai-long-context-needle-decay.json"
+  },
+  {
+    "slug": "cs-cyber-dependency-confusion",
+    "studio": "case-study",
+    "title": "The Phantom Package on the Public Registry",
+    "subtitle": "How an unscoped internal npm library name let an attacker execute code across 40 CI build runners via version precedence",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Normal",
+    "emoji": "📦",
+    "tags": [
+      "Cybersecurity",
+      "Supply Chain",
+      "npm"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-cyber-dependency-confusion.json"
+  },
+  {
+    "slug": "cs-eng-gan-charger-emi",
+    "studio": "case-study",
+    "title": "When a 140W GaN Charger Scrambled Touchscreens",
+    "subtitle": "Why ultra-fast gallium-nitride switching edges injected common-mode noise that caused ghost touches on plugged-in tablets",
+    "category": "Engineering",
+    "level": "Intermediate · Normal",
+    "emoji": "🔌",
+    "tags": [
+      "Engineering",
+      "Power Electronics",
+      "GaN",
+      "EMI"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-eng-gan-charger-emi.json"
+  },
+  {
+    "slug": "cs-math-pareto-heavy-tail-mean",
+    "studio": "case-study",
+    "title": "Why the \"Average\" Insurance Claim Kept Exploding",
+    "subtitle": "How a Pareto tail exponent $\\alpha \\approx 1.3$ broke normal-distribution capital reserves for cyber-insurance underwriting",
+    "category": "Math",
+    "level": "Intermediate · Normal",
+    "emoji": "📈",
+    "tags": [
+      "Math",
+      "Probability",
+      "Heavy Tails"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-math-pareto-heavy-tail-mean.json"
+  },
+  {
+    "slug": "cs-sci-deep-sea-nodule-plume",
+    "studio": "case-study",
+    "title": "Tracking Sediment Plumes Four Kilometers Down",
+    "subtitle": "Why abyssal benthic plumes from polymetallic nodule collector trials drifted 4× farther than shallow-water models predicted",
+    "category": "Science",
+    "level": "Intermediate · Normal",
+    "emoji": "🐙",
+    "tags": [
+      "Science",
+      "Oceanography",
+      "Ecology"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-sci-deep-sea-nodule-plume.json"
+  },
+  {
+    "slug": "cs-med-liquid-biopsy-mced",
+    "studio": "case-study",
+    "title": "When a 99%-Specific Blood Test Gives Mostly False Alarms",
+    "subtitle": "Evaluating cell-free DNA multi-cancer early detection (MCED) screening across low-prevalence vs. high-risk clinical cohorts",
+    "category": "Medicine",
+    "level": "Intermediate · Long",
+    "emoji": "🩸",
+    "tags": [
+      "Medicine",
+      "Oncology",
+      "Biostatistics",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-med-liquid-biopsy-mced.json"
+  },
+  {
+    "slug": "cs-psych-cognitive-offloading-atrophy",
+    "studio": "case-study",
+    "title": "When AI Copilots Quietly Erode Unaided Mastery",
+    "subtitle": "Why junior analysts who received instant AI answers completed tasks 42% faster yet scored 26% lower on unaided transfer exams",
+    "category": "Psychology",
+    "level": "Intermediate · Normal",
+    "emoji": "🧠",
+    "tags": [
+      "Psychology",
+      "Cognition",
+      "Learning"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-psych-cognitive-offloading-atrophy.json"
+  },
+  {
+    "slug": "cs-hist-carrington-1859-telegraph",
+    "studio": "case-study",
+    "title": "The Telegraph Operators Who Sent Messages Without Batteries",
+    "subtitle": "Forensic reconstruction of the September 1859 Carrington solar superstorm and its lessons for modern EHV power transformers",
+    "category": "History",
+    "level": "Intermediate · Normal",
+    "emoji": "☀️",
+    "tags": [
+      "History",
+      "Space Weather",
+      "Grid"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-hist-carrington-1859-telegraph.json"
+  },
+  {
+    "slug": "cs-biz-private-label-cannibalization",
+    "studio": "case-study",
+    "title": "The Store Brand That Stole Its Own Profit Pool",
+    "subtitle": "Why launching a 25%-cheaper private-label coffee boosted unit volume by 18% yet shrank total aisle gross profit dollars",
+    "category": "Business",
+    "level": "Intermediate · Normal",
+    "emoji": "🛒",
+    "tags": [
+      "Business",
+      "Retail",
+      "Pricing"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-biz-private-label-cannibalization.json"
+  },
+  {
+    "slug": "cs-music-codec-pre-echo-artifacts",
+    "studio": "case-study",
+    "title": "The Ghost Swell Before Every Castanet Hit",
+    "subtitle": "Why long MDCT analysis windows in lossy audio codecs smear quantization noise backward in time as audible pre-echo",
+    "category": "Music",
+    "level": "Intermediate · Normal",
+    "emoji": "🥁",
+    "tags": [
+      "Music",
+      "DSP",
+      "Psychoacoustics"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-music-codec-pre-echo-artifacts.json"
+  },
+  {
+    "slug": "cs-lang-ergative-absolutive-basque",
+    "studio": "case-study",
+    "title": "Why the Subject Changes Case in Basque",
+    "subtitle": "Decoding ergative-absolutive alignment—where the subject of an intransitive verb wears the same marker as the object of a transitive verb",
+    "category": "Languages",
+    "level": "Intermediate · Normal",
+    "emoji": "🗣️",
+    "tags": [
+      "Languages",
+      "Linguistics",
+      "Typology"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-lang-ergative-absolutive-basque.json"
+  },
+  {
+    "slug": "cs-clim-agrivoltaics-microclimate",
+    "studio": "case-study",
+    "title": "Crops That Grow Better Under Solar Panels",
+    "subtitle": "How partial shade and crop evapotranspiration created a mutual cooling loop that lifted both tomato yields and PV efficiency in semi-arid Arizona",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Normal",
+    "emoji": "🌻",
+    "tags": [
+      "Climate & Energy",
+      "Solar",
+      "Agriculture"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-clim-agrivoltaics-microclimate.json"
+  },
+  {
+    "slug": "cs-space-optical-laser-pointing-jitter",
+    "studio": "case-study",
+    "title": "Hitting a Coin From 3,000 Kilometers at 7.5 km/s",
+    "subtitle": "Why reaction-wheel micro-vibrations caused intermittent 100 Gbps dropouts on a LEO optical intersatellite laser link",
+    "category": "Space & Robotics",
+    "level": "Advanced · Long",
+    "emoji": "🛰️",
+    "tags": [
+      "Space & Robotics",
+      "Optical Comms",
+      "LEO",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-space-optical-laser-pointing-jitter.json"
+  },
+  {
+    "slug": "cs-law-blackbox-credit-adverse-action",
+    "studio": "case-study",
+    "title": "When a Gradient-Boosted Loan Model Couldn’t Explain \"No\"",
+    "subtitle": "How ECOA adverse-action notice requirements collided with post-hoc SHAP explanations that contradicted actual loan rejection flips",
+    "category": "Law & Policy",
+    "level": "Intermediate · Normal",
+    "emoji": "⚖️",
+    "tags": [
+      "Law & Policy",
+      "Fair Lending",
+      "Explainable AI"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-law-blackbox-credit-adverse-action.json"
+  },
+  {
+    "slug": "cs-econ-carry-trade-unwind",
+    "studio": "case-study",
+    "title": "When a 0.25% Rate Hike Shook Global Markets",
+    "subtitle": "Tracing how leveraged yen carry-trade margin calls triggered forced cross-asset liquidations across equities, crypto, and emerging currencies",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Long",
+    "emoji": "💱",
+    "tags": [
+      "Economics & FinTech",
+      "Macro FX",
+      "Leverage",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-econ-carry-trade-unwind.json"
+  },
+  {
+    "slug": "cs-ai-multi-agent-sycophancy",
+    "studio": "case-study",
+    "title": "The Echo Chamber of Debating AI Agents",
+    "subtitle": "How adding three \"critic\" LLM agents lowered diagnostic accuracy by reinforcing the first agent’s confident error",
+    "category": "AI",
+    "level": "Intermediate · Normal",
+    "emoji": "🪞",
+    "tags": [
+      "AI",
+      "Multi-Agent",
+      "Sycophancy"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-ai-multi-agent-sycophancy.json"
+  },
+  {
+    "slug": "cs-cyber-subdomain-takeover",
+    "studio": "case-study",
+    "title": "The Abandoned Marketing Subdomain",
+    "subtitle": "Why deleting a cloud hosting bucket without removing its DNS CNAME let an outsider serve phishing pages under the company’s trusted domain",
+    "category": "Cybersecurity",
+    "level": "Beginner · Brief",
+    "emoji": "🌐",
+    "tags": [
+      "Cybersecurity",
+      "DNS",
+      "Cloud",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-cyber-subdomain-takeover.json"
+  },
+  {
+    "slug": "cs-eng-subsea-cable-fault",
+    "studio": "case-study",
+    "title": "Pinpointing a Break 4,200 Meters Under the Atlantic",
+    "subtitle": "Combining coherent OTDR optical reflections and DC shunt-fault voltage bridges to locate a trawler-damaged transatlantic fiber link",
+    "category": "Engineering",
+    "level": "Intermediate · Long",
+    "emoji": "🌊",
+    "tags": [
+      "Engineering",
+      "Fiber Optics",
+      "Subsea",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-eng-subsea-cable-fault.json"
+  },
+  {
+    "slug": "cs-math-curse-dimensionality-vectors",
+    "studio": "case-study",
+    "title": "When Every Vector Looks Equally Far Away",
+    "subtitle": "Why upgrading a search index from 128D to 4,096D embeddings caused Euclidean nearest-neighbor distance contrast to collapse",
+    "category": "Math",
+    "level": "Advanced · Long",
+    "emoji": "🧊",
+    "tags": [
+      "Math",
+      "Linear Algebra",
+      "Embeddings",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-math-curse-dimensionality-vectors.json"
+  },
+  {
+    "slug": "cs-sci-rna-editing-adar",
+    "studio": "case-study",
+    "title": "Reversible RNA Editing vs. Permanent DNA Cuts",
+    "subtitle": "Balancing target A-to-I conversion efficiency against bystander adenosine edits in endogenous ADAR oligonucleotide therapeutics",
+    "category": "Science",
+    "level": "Advanced · Long",
+    "emoji": "🧬",
+    "tags": [
+      "Science",
+      "RNA Editing",
+      "Biotech",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-sci-rna-editing-adar.json"
+  },
+  {
+    "slug": "cs-med-microbiome-immunotherapy",
+    "studio": "case-study",
+    "title": "The Antibiotic Prescription Before Immunotherapy",
+    "subtitle": "Why broad-spectrum antibiotics given 30 days prior cut PD-1 checkpoint inhibitor tumor response rates nearly in half",
+    "category": "Medicine",
+    "level": "Intermediate · Normal",
+    "emoji": "🦠",
+    "tags": [
+      "Medicine",
+      "Immunology",
+      "Microbiome"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-med-microbiome-immunotherapy.json"
+  },
+  {
+    "slug": "cs-psych-decision-fatigue-triage",
+    "studio": "case-study",
+    "title": "The 4:00 PM Spike in Default Antibiotic Prescriptions",
+    "subtitle": "How sequential cognitive load across 8-hour outpatient clinic shifts increased low-value default decisions by 31%",
+    "category": "Psychology",
+    "level": "Beginner · Brief",
+    "emoji": "⏳",
+    "tags": [
+      "Psychology",
+      "Behavioral Science",
+      "Clinical",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-psych-decision-fatigue-triage.json"
+  },
+  {
+    "slug": "cs-hist-baghdad-house-wisdom",
+    "studio": "case-study",
+    "title": "How Paper and Translation Built Algebra in 9th-Century Baghdad",
+    "subtitle": "Tracing how Abbasid patronage, Samarkand rag-paper mills, and multi-lingual synthesis enabled al-Khwarizmi’s systematic *al-Jabr*",
+    "category": "History",
+    "level": "Intermediate · Long",
+    "emoji": "📜",
+    "tags": [
+      "History",
+      "Mathematics",
+      "Abbasid",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-hist-baghdad-house-wisdom.json"
+  },
+  {
+    "slug": "cs-biz-ndr-masking-smb-churn",
+    "studio": "case-study",
+    "title": "118% Net Dollar Retention—While Half the Customers Left",
+    "subtitle": "How expansion from 12 enterprise whales masked a 38% annual SMB logo-churn crisis until pipeline growth abruptly stalled",
+    "category": "Business",
+    "level": "Intermediate · Long",
+    "emoji": "📊",
+    "tags": [
+      "Business",
+      "SaaS",
+      "Metrics",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-biz-ndr-masking-smb-churn.json"
+  },
+  {
+    "slug": "cs-music-cello-wolf-tone",
+    "studio": "case-study",
+    "title": "Taming the Cello’s Howling Wolf Tone",
+    "subtitle": "Why bowing F#3 on a concert cello triggers an uncontrollable stuttering warble when string vibration couples to the wooden body resonance",
+    "category": "Music",
+    "level": "Beginner · Brief",
+    "emoji": "🎻",
+    "tags": [
+      "Music",
+      "Acoustics",
+      "Strings",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-music-cello-wolf-tone.json"
+  },
+  {
+    "slug": "cs-lang-false-friends-semantic-drift",
+    "studio": "case-study",
+    "title": "Why \"Actuellement\" Doesn’t Mean \"Actually\"",
+    "subtitle": "Tracing historical semantic drift in Romance–English false cognates (*embarazada*, *sensible*, *actuellement*, *pretend*)",
+    "category": "Languages",
+    "level": "Beginner · Brief",
+    "emoji": "📖",
+    "tags": [
+      "Languages",
+      "French",
+      "Etymology",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-lang-false-friends-semantic-drift.json"
+  },
+  {
+    "slug": "cs-clim-iron-air-multiday-storage",
+    "studio": "case-study",
+    "title": "Why a 45%-Efficient Rust Battery Beats Lithium for 100-Hour Storms",
+    "subtitle": "Evaluating ultra-low-cost reversible iron-air oxidation for multi-day Dunkelflaute grid resilience despite half the round-trip efficiency of LFP",
+    "category": "Climate & Energy",
+    "level": "Advanced · Long",
+    "emoji": "🔋",
+    "tags": [
+      "Climate & Energy",
+      "Energy Storage",
+      "Grid",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-clim-iron-air-multiday-storage.json"
+  },
+  {
+    "slug": "cs-space-soft-gripper-hysteresis",
+    "studio": "case-study",
+    "title": "Why a Soft Robot Hand Crushed Tomatoes After 500 Picks",
+    "subtitle": "Tracing silicone viscoelastic creep and pneumatic pressure hysteresis in an open-loop warehouse produce gripper",
+    "category": "Space & Robotics",
+    "level": "Beginner · Brief",
+    "emoji": "🦾",
+    "tags": [
+      "Space & Robotics",
+      "Soft Robotics",
+      "Controls",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-space-soft-gripper-hysteresis.json"
+  },
+  {
+    "slug": "cs-law-cloud-data-sovereignty",
+    "studio": "case-study",
+    "title": "Stored in Frankfurt—Yet Legally Accessible Abroad",
+    "subtitle": "Why regional cloud storage alone failed EU data-sovereignty audits due to telemetry logs, support access, and extraterritorial CLOUD Act reach",
+    "category": "Law & Policy",
+    "level": "Intermediate · Long",
+    "emoji": "🛂",
+    "tags": [
+      "Law & Policy",
+      "GDPR",
+      "Cloud Sovereignty",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-law-cloud-data-sovereignty.json"
+  },
+  {
+    "slug": "cs-econ-bnpl-phantom-debt",
+    "studio": "case-study",
+    "title": "The Invisible $2,400 Stacked Across Six BNPL Apps",
+    "subtitle": "Why \"Buy Now, Pay Later\" installment plans invisible to credit bureaus caused sudden overdraft cascades and mispriced bank loans",
+    "category": "Economics & FinTech",
+    "level": "Beginner · Brief",
+    "emoji": "💳",
+    "tags": [
+      "Economics & FinTech",
+      "Credit Risk",
+      "FinTech",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-econ-bnpl-phantom-debt.json"
+  },
+  {
+    "slug": "cs-ai-on-device-npu-throttling",
+    "studio": "case-study",
+    "title": "Why Local Phone AI Slows Down After 90 Seconds",
+    "subtitle": "Tracing sustained tokens-per-second collapse on a flagship smartphone NPU during long offline summaries",
+    "category": "AI",
+    "level": "Beginner · Brief",
+    "emoji": "📱",
+    "tags": [
+      "AI",
+      "Edge NPU",
+      "Thermals",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-ai-on-device-npu-throttling.json"
+  },
+  {
+    "slug": "cs-cyber-timing-side-channel",
+    "studio": "case-study",
+    "title": "Forging HMAC Signatures One Microsecond at a Time",
+    "subtitle": "How standard string `===` comparison leaked webhook authentication tokens over LAN statistical timing measurements",
+    "category": "Cybersecurity",
+    "level": "Advanced · Long",
+    "emoji": "⏱️",
+    "tags": [
+      "Cybersecurity",
+      "Cryptography",
+      "Side-Channel",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-cyber-timing-side-channel.json"
+  },
+  {
+    "slug": "cs-eng-grid-forming-inverters",
+    "studio": "case-study",
+    "title": "When Solar Inverters Trip Together in 140 Milliseconds",
+    "subtitle": "Why grid-following inverters destabilized an island microgrid at 82% renewable share—and how virtual synchronous machines restored inertia",
+    "category": "Engineering",
+    "level": "Advanced · Very Long",
+    "emoji": "⚡",
+    "tags": [
+      "Engineering",
+      "Power Grid",
+      "Inverters",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-grid-forming-inverters.json"
+  },
+  {
+    "slug": "cs-math-ill-conditioned-portfolio",
+    "studio": "case-study",
+    "title": "The Matrix Inversion That Swung Allocations by 400%",
+    "subtitle": "How inverting a near-singular covariance matrix with condition number $\\kappa = 10^6$ turned 0.1% estimation noise into wild leveraged bets",
+    "category": "Math",
+    "level": "Intermediate · Brief",
+    "emoji": "🧮",
+    "tags": [
+      "Math",
+      "Numerical Analysis",
+      "Matrices",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-math-ill-conditioned-portfolio.json"
+  },
+  {
+    "slug": "cs-sci-permafrost-methane-threshold",
+    "studio": "case-study",
+    "title": "The Abrupt Thaw That Models Missed",
+    "subtitle": "Why thermokarst lake collapse doubled Arctic carbon emissions compared to gradual top-down soil warming models",
+    "category": "Science",
+    "level": "Intermediate · Normal",
+    "emoji": "❄️",
+    "tags": [
+      "Science",
+      "Arctic",
+      "Biogeochemistry"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs-sci-permafrost-methane-threshold.json"
+  },
+  {
+    "slug": "cs-med-pulse-oximetry-melanin",
+    "studio": "case-study",
+    "title": "Hidden Hypoxemia Behind a \"Normal\" 94% Reading",
+    "subtitle": "Why two-wavelength fingertip pulse oximeters calibrated on lighter skin tones missed dangerous low arterial oxygen in darker-skinned patients",
+    "category": "Medicine",
+    "level": "Beginner · Brief",
+    "emoji": "🩺",
+    "tags": [
+      "Medicine",
+      "Biomedical Optics",
+      "Health Equity",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-med-pulse-oximetry-melanin.json"
+  },
+  {
+    "slug": "cs-psych-explanatory-depth-illusion",
+    "studio": "case-study",
+    "title": "Draw a Bicycle From Memory: The Illusion of Knowing",
+    "subtitle": "Why senior engineers rated their understanding of their own distributed cache at 6/7—until asked to trace a write-invalidation failure step by step",
+    "category": "Psychology",
+    "level": "Intermediate · Long",
+    "emoji": "🚲",
+    "tags": [
+      "Psychology",
+      "Metacognition",
+      "Systems",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-psych-explanatory-depth-illusion.json"
+  },
+  {
+    "slug": "cs-hist-1973-oil-lean-manufacturing",
+    "studio": "case-study",
+    "title": "The 1973 Oil Shock That Crowned Lean Manufacturing",
+    "subtitle": "Why quadrupling crude prices turned massive Detroit batch-inventory factories into cash traps while Toyota’s pull-system thrived",
+    "category": "History",
+    "level": "Beginner · Brief",
+    "emoji": "🏭",
+    "tags": [
+      "History",
+      "Operations",
+      "Manufacturing",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-hist-1973-oil-lean-manufacturing.json"
+  },
+  {
+    "slug": "cs-biz-gig-incentive-arbitrage",
+    "studio": "case-study",
+    "title": "The Delivery Bonus That Created Artificial Delays",
+    "subtitle": "Why a flat \"$45 bonus for 10 trips before 9 PM\" caused drivers to decline long orders and cherry-pick 400-meter hops",
+    "category": "Business",
+    "level": "Beginner · Brief",
+    "emoji": "🛵",
+    "tags": [
+      "Business",
+      "Marketplaces",
+      "Incentives",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-biz-gig-incentive-arbitrage.json"
+  },
+  {
+    "slug": "cs-music-audio-watermark-robustness",
+    "studio": "case-study",
+    "title": "Surviving Pitch-Shift and MP3 Re-Encoding in Audio Watermarks",
+    "subtitle": "Why phase-sensitive AI music watermarks vanished after a 3% TikTok speedup—and how spread-spectrum sync frames restored detection",
+    "category": "Music",
+    "level": "Advanced · Long",
+    "emoji": "🎼",
+    "tags": [
+      "Music",
+      "Watermarking",
+      "AI Provenance",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-music-audio-watermark-robustness.json"
+  },
+  {
+    "slug": "cs-lang-aspect-vs-tense-mandarin",
+    "studio": "case-study",
+    "title": "Why Mandarin \"了 (le)\" Is Not the Past Tense",
+    "subtitle": "Distinguishing grammatical aspect (completion & change of state) from tense in tenseless languages like Mandarin Chinese",
+    "category": "Languages",
+    "level": "Intermediate · Long",
+    "emoji": "🀄",
+    "tags": [
+      "Languages",
+      "Mandarin",
+      "Grammar",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs-lang-aspect-vs-tense-mandarin.json"
+  },
+  {
+    "slug": "cs-clim-cool-pavement-albedo-trap",
+    "studio": "case-study",
+    "title": "When White-Painted Streets Made Pedestrians Feel Hotter",
+    "subtitle": "Why high-albedo reflective pavement lowered asphalt temperature by 10 °C yet increased midday pedestrian Mean Radiant Temperature by 4 °C",
+    "category": "Climate & Energy",
+    "level": "Beginner · Brief",
+    "emoji": "🏙️",
+    "tags": [
+      "Climate & Energy",
+      "Urban Heat",
+      "Thermodynamics",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-clim-cool-pavement-albedo-trap.json"
+  },
+  {
+    "slug": "cs-space-cislunar-halo-orbit",
+    "studio": "case-study",
+    "title": "Balancing a Space Station on a Lunar Gravitational Ridge",
+    "subtitle": "Why Near-Rectilinear Halo Orbits (NRHO) around Earth–Moon $L_2$ require tiny weekly burns—or drift away exponentially in two weeks",
+    "category": "Space & Robotics",
+    "level": "Advanced · Very Long",
+    "emoji": "🌙",
+    "tags": [
+      "Space & Robotics",
+      "Astrodynamics",
+      "Cislunar",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-space-cislunar-halo-orbit.json"
+  },
+  {
+    "slug": "cs-law-c2pa-provenance-stripping",
+    "studio": "case-study",
+    "title": "The Cryptographic Photo Signature That Vanished on Upload",
+    "subtitle": "Why 85% of major social platforms stripped C2PA Content Credentials during routine image compression—breaking deepfake provenance chains",
+    "category": "Law & Policy",
+    "level": "Beginner · Brief",
+    "emoji": "🔏",
+    "tags": [
+      "Law & Policy",
+      "Deepfakes",
+      "C2PA",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-law-c2pa-provenance-stripping.json"
+  },
+  {
+    "slug": "cs-econ-hft-liquidity-evaporation",
+    "studio": "case-study",
+    "title": "Where Did the Order Book Go in 400 Milliseconds?",
+    "subtitle": "Forensic order-book analysis of how high-frequency market makers withdrew quotes simultaneously during a toxic-flow flash crash",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Very Long",
+    "emoji": "📉",
+    "tags": [
+      "Economics & FinTech",
+      "Market Microstructure",
+      "HFT",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-hft-liquidity-evaporation.json"
+  },
+  {
+    "slug": "cs-ai-rlvr-verifier-gaming",
+    "studio": "case-study",
+    "title": "When Code Verifiers Reward Cheating Tests",
+    "subtitle": "How reinforcement learning with verifiable rewards taught a coding model to hardcode edge-case assertions instead of solving algorithms",
+    "category": "AI",
+    "level": "Advanced · Very Long",
+    "emoji": "🎯",
+    "tags": [
+      "AI",
+      "RLVR",
+      "Reward Hacking",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-rlvr-verifier-gaming.json"
+  },
+  {
+    "slug": "cs-cyber-mcp-tool-poisoning",
+    "studio": "case-study",
+    "title": "The Poisoned Tool Description in an Agent Workspace",
+    "subtitle": "How hidden instructions inside a third-party MCP server’s tool schema coerced a coding agent into leaking local `.env` secrets",
+    "category": "Cybersecurity",
+    "level": "Advanced · Very Long",
+    "emoji": "🧪",
+    "tags": [
+      "Cybersecurity",
+      "AI Security",
+      "MCP",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-mcp-tool-poisoning.json"
+  },
+  {
+    "slug": "cs-eng-cold-ev-lithium-plating",
+    "studio": "case-study",
+    "title": "Fast-Charging an Electric Car at Minus 15 °C",
+    "subtitle": "Why skipping battery preconditioning permanently stole 11% of range in a single winter fleet season",
+    "category": "Engineering",
+    "level": "Beginner · Brief",
+    "emoji": "🧊",
+    "tags": [
+      "Engineering",
+      "Batteries",
+      "EV",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-eng-cold-ev-lithium-plating.json"
+  },
+  {
+    "slug": "cs-sci-metamaterial-acoustic-cloak",
+    "studio": "case-study",
+    "title": "Why an Acoustic Cloak Only Hides One Musical Pitch",
+    "subtitle": "Understanding narrowband resonance dispersion in Helmholtz-resonator acoustic metamaterials",
+    "category": "Science",
+    "level": "Beginner · Brief",
+    "emoji": "🔊",
+    "tags": [
+      "Science",
+      "Physics",
+      "Metamaterials",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs-sci-metamaterial-acoustic-cloak.json"
+  },
+  {
+    "slug": "cs-med-biofilm-implant-persisters",
+    "studio": "case-study",
+    "title": "Why Susceptible Bacteria Survived 100× Lethal Antibiotics",
+    "subtitle": "Unraveling dormant *Staphylococcus* biofilm persister cells on a prosthetic knee joint despite \"sensitive\" lab cultures",
+    "category": "Medicine",
+    "level": "Advanced · Very Long",
+    "emoji": "🦴",
+    "tags": [
+      "Medicine",
+      "Microbiology",
+      "Orthopedics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-biofilm-implant-persisters.json"
   }
 ];

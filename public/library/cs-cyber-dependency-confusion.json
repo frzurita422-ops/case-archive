@@ -1,0 +1,1246 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CYBERSECURITY FORENSIC DOSSIER",
+    "domain": "Cybersecurity",
+    "subject_type": "Supply Chain",
+    "rotation_label": "Cybersecurity · Normal",
+    "case_code": "CYB-601",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CYB-601 · INVESTIGATIVE",
+    "title": "The Phantom Package on the Public Registry",
+    "subtitle": "How an unscoped internal npm library name let an attacker execute code across 40 CI build runners via version precedence",
+    "vignette": "No developer merged malicious code—yet overnight, 40 automated build pipelines began exfiltrating environment variables during `npm install`.",
+    "objective": "Trace package-manager resolution priority between private mirrors and public registries, then enforce scoped namespaces and lockfile integrity hashes.",
+    "why_this_matters": "Default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured.",
+    "tags": [
+      "Cybersecurity",
+      "Supply Chain",
+      "npm",
+      "Normal"
+    ],
+    "plate_title": "PRIVATE REGISTRY ≠ ISOLATED NAMESPACE",
+    "plate_subtitle": "A higher version number on public npm silently hijacks unscoped internal packages",
+    "plate_caption": "Five-slide conceptual briefing for The Phantom Package on the Public Registry (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "CYBERSECURITY BASELINE CLIPBOARD",
+    "subheader": "CYB-601 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Internal Name",
+        "value": "corp-auth-utils@1.4.2 (unscoped)"
+      },
+      {
+        "label": "Attacker Upload",
+        "value": "corp-auth-utils@99.9.9 on public npm"
+      },
+      {
+        "label": "Trigger",
+        "value": "postinstall script in CI runners"
+      },
+      {
+        "label": "Fix",
+        "value": "@corp/ reserved scope + strict lockfile + egress firewall"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "PRIVATE REGISTRY ≠ ISOLATED NAMESPACE",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CYBERSECURITY",
+        "headline": "PRIVATE REGISTRY ≠ ISOLATED NAMESPACE",
+        "subtitle": "A higher version number on public npm silently hijacks unscoped internal packages",
+        "body": "No developer merged malicious code—yet overnight, 40 automated build pipelines began exfiltrating environment variables during `npm install`. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Unscoped Internal Package Hijack via Public Registry SemVer Precedence directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Compromised Developer SSH Key\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Compromised Developer SSH Key / Rogue GitHub Action Commit. Yet paired evidence across Day 1 (Clean), Day 2 (v99.0.1 Pub), Day 3 (Peak), Scoped @corp/, Lockfile + Egress Deny shows why that shortcut fails to explain the sharp shift at Day 3 (Peak).",
+        "takeaway": "Falsify Compromised Developer SSH Key with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Unscoped Internal Package Hijack via Public Registry SemVer Precedence",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured. Once Unauthorized Build Outbound Calls crosses 0 runs, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 0 runs boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 40 runs peak at Day 3 (Peak) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace package-manager resolution priority between private mirrors and public registries, then enforce scoped namespaces and lockfile integrity hashes. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Unscoped Internal Package Hijack via Public Registry SemVer Precedence structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Compromised Developer SSH Key / Rogue GitHub Action Commit produce a flawed diagnosis in \"The Phantom Package on the Public Registry\"?",
+      "options": [
+        "It ignores that Unauthorized Build Outbound Calls was never measured across Day 1 (Clean)–Day 2 (v99.0.1 Pub)–Day 3 (Peak)–Scoped @corp/–Lockfile + Egress Deny.",
+        "It overestimates the importance of baseline clipboard measurements in Cybersecurity.",
+        "It assumes 0 runs thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Compromised Developer SSH Key / Rogue GitHub Action Commit) for the structural driver (Unscoped Internal Package Hijack via Public Registry SemVer Precedence) that actually governs Unauthorized Build Outbound Calls."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Compromised Developer SSH Key / Rogue GitHub Action Commit overlooks Unscoped Internal Package Hijack via Public Registry SemVer Precedence, which governs both the Day 3 (Peak) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Unauthorized Build Outbound Calls",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CYB-601 · Verified Telemetry",
+      "headline": "Unauthorized Build Outbound Calls diverged sharply at Day 3 (Peak), crossing the 0 runs reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CYB-601 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "📦",
+              "label": "PEAK READING",
+              "value": "40 runs",
+              "delta": "at Day 3 (Peak)",
+              "tone": "warning",
+              "detail": "Primary Unauthorized Build Outbound Calls excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "0 runs",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "0 runs",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0 runs",
+              "delta": "Lockfile + Egress Deny",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CYB-601 after Unauthorized Build Outbound Calls broke away from baseline expectations. No developer merged malicious code—yet overnight, 40 automated build pipelines began exfiltrating environment variables during `npm install`.",
+            "Across the five tracked regimes (Day 1 (Clean), Day 2 (v99.0.1 Pub), Day 3 (Peak), Scoped @corp/, Lockfile + Egress Deny), Unauthorized Build Outbound Calls moved from 0 runs to a peak of 40 runs at Day 3 (Peak). Comparing this trajectory against the steady baseline (0 runs) immediately flags Unscoped Internal Package Hijack via Public Registry SemVer Precedence as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-601 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Unscoped Internal Package Hijack via Public Registry SemVer Precedence activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "UNAUTHORIZED BUILD OUTBOUND CALLS ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (runs)",
+          "y_label": "Unauthorized Build Outbound Calls (runs)",
+          "labels": [
+            "Day 1 (Clean)",
+            "Day 2 (v99.0.1 Pub)",
+            "Day 3 (Peak)",
+            "Scoped @corp/",
+            "Lockfile + Egress Deny"
+          ],
+          "series": [
+            {
+              "name": "Observed Unauthorized Build Outbound Calls",
+              "type": "bar",
+              "values": [
+                0,
+                14,
+                40,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 0,
+            "label": "Threshold 0 runs"
+          },
+          "caption": "Observe the divergence around Day 3 (Peak) relative to the 0 runs threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED UNAUTHORIZED BUILD OUTBOUND CALLS LOG",
+          "subtitle": "Measured in runs",
+          "columns": [
+            "Regime / Interval",
+            "Observed (runs)",
+            "Baseline (runs)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Day 1 (Clean)",
+                "0",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Day 2 (v99.0.1 Pub)",
+                "14",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Day 3 (Peak)",
+                "40",
+                "0",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Scoped @corp/",
+                "2",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Lockfile + Egress Deny",
+                "0",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 0 runs for CYB-601."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Compromised Developer SSH Key / Rogue GitHub Action Commit from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Unauthorized Build Outbound Calls\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Compromised Developer SSH Key / Rogue GitHub Action Commit accounts for 100% of the 40 runs reading at Day 3 (Peak) without secondary effects.",
+            "It shows Unauthorized Build Outbound Calls stayed completely invariant across all intervals between 0 and 40 runs.",
+            "It isolates how Unscoped Internal Package Hijack via Public Registry SemVer Precedence shifts Unauthorized Build Outbound Calls across operational states rather than defaulting to Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+            "It demonstrates that abandoning baseline Unauthorized Build Outbound Calls tracking eliminates Unscoped Internal Package Hijack via Public Registry SemVer Precedence automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Unauthorized Build Outbound Calls trajectory directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence instead of stopping at the plausible confounder (Compromised Developer SSH Key / Rogue GitHub Action Commit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 runs benchmark and evidence in \"Primary Signal Profile: Unauthorized Build Outbound Calls\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 0 runs threshold separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from surface-level confounders.",
+            "Raising the Unauthorized Build Outbound Calls threshold far above 40 runs resolves Unscoped Internal Package Hijack via Public Registry SemVer Precedence without altering the underlying system.",
+            "Treating PRIVATE REGISTRY ≠ ISOLATED NAMESPACE as an equality lets teams skip quantitative verification at Day 3 (Peak).",
+            "Ignoring pertinent absent features in Primary Signal Profile: Unauthorized Build Outbound Calls makes Compromised Developer SSH Key / Rogue GitHub Action Commit the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0 runs benchmark with discriminating signals distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Unauthorized Build Outbound Calls, paired measurements of Unauthorized Build Outbound Calls (reaching 40 runs at Day 3 (Peak)) support diagnosing Unscoped Internal Package Hijack via Public Registry SemVer Precedence while ruling out Compromised Developer SSH Key / Rogue GitHub Action Commit as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Unauthorized Build Outbound Calls behavior against baseline expectations and ruled-out confounders confirms Unscoped Internal Package Hijack via Public Registry SemVer Precedence as the primary driver in CYB-601."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Unscoped Internal Package Hijack via Public ",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CYB-601 · Technical Artifact",
+      "headline": "Tracing where Unscoped Internal Package Hijack via Public Registry SemVer Precedence concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within corp-auth-utils@1.4.2 (unscoped).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Day 3 (Peak).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Unscoped Internal Package Hijack via Public Registry SemVer Precedence triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Unauthorized Build Outbound Calls registers 40 runs.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Unscoped Internal Package Hijack via Public Registry SemVer Precedence engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-601 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Unscoped Internal Package Hijack via Public Registry SemVer Precedence activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "Y",
+          "2": "B",
+          "3": "-",
+          "4": "6",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "APPSEC RESPONDER",
+          "quote": "Our internal registry was never breached—the build runner politely asked the public internet if anyone had a newer version, and an attacker said yes."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured.",
+          "establishes": "Pinpoints Unscoped Internal Package Hijack via Public Registry SemVer Precedence as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit?",
+          "concepts": [
+            "Cybersecurity",
+            "Supply Chain",
+            "npm"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Unauthorized Build Outbound Calls stayed completely invariant across all intervals between 0 and 40 runs.",
+            "It proves Compromised Developer SSH Key / Rogue GitHub Action Commit accounts for 100% of the 40 runs reading at Day 3 (Peak) without secondary effects.",
+            "It demonstrates that abandoning baseline Unauthorized Build Outbound Calls tracking eliminates Unscoped Internal Package Hijack via Public Registry SemVer Precedence automatically.",
+            "It isolates how Unscoped Internal Package Hijack via Public Registry SemVer Precedence shifts Unauthorized Build Outbound Calls across operational states rather than defaulting to Compromised Developer SSH Key / Rogue GitHub Action Commit."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Unauthorized Build Outbound Calls trajectory directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence instead of stopping at the plausible confounder (Compromised Developer SSH Key / Rogue GitHub Action Commit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 runs benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Compromised Developer SSH Key / Rogue GitHub Action Commit the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 0 runs threshold separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from surface-level confounders.",
+            "Treating PRIVATE REGISTRY ≠ ISOLATED NAMESPACE as an equality lets teams skip quantitative verification at Day 3 (Peak).",
+            "Raising the Unauthorized Build Outbound Calls threshold far above 40 runs resolves Unscoped Internal Package Hijack via Public Registry SemVer Precedence without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0 runs benchmark with discriminating signals distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Compromised Developer SSH Key / Rogue GitHub Action Commit alone explains the Unauthorized Build Outbound Calls shift and proves Unscoped Internal Package Hijack via Public Registry SemVer Precedence plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Developer SSH Key / Rogue GitHub Action Commit is the misleading diagnostic shortcut; the quantitative evidence points directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CYB-601 · Longitudinal Trace",
+      "headline": "How CYB-601 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Cybersecurity · CYB-601",
+          "center_value": "40runs",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Unscoped Internal Package ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Unscoped Internal Package Hijack via Public Registry SemVer Precedence immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (0 runs at Day 1 (Clean)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Unscoped Internal Package Hijack via Public Registry SemVer Precedence crosses the 0 runs tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Unauthorized Build Outbound Calls peaks at 40 runs (Day 3 (Peak)), prompting misdirected fixes aimed at Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Unscoped Internal Package Hijack via Public Registry SemVer Precedence and moves readings toward 0 runs.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Unscoped Internal Package Hijack via Public Registry SemVer Precedence is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-601 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Unscoped Internal Package Hijack via Public Registry SemVer Precedence activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Unscoped Internal Package Hijack via Public Registry SemVer Precedence against Compromised Developer SSH Key / Rogue GitHub Action Commit using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Unauthorized Build Outbound Calls tracking eliminates Unscoped Internal Package Hijack via Public Registry SemVer Precedence automatically.",
+            "It isolates how Unscoped Internal Package Hijack via Public Registry SemVer Precedence shifts Unauthorized Build Outbound Calls across operational states rather than defaulting to Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+            "It shows Unauthorized Build Outbound Calls stayed completely invariant across all intervals between 0 and 40 runs.",
+            "It proves Compromised Developer SSH Key / Rogue GitHub Action Commit accounts for 100% of the 40 runs reading at Day 3 (Peak) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Unauthorized Build Outbound Calls trajectory directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence instead of stopping at the plausible confounder (Compromised Developer SSH Key / Rogue GitHub Action Commit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 runs benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Unauthorized Build Outbound Calls threshold far above 40 runs resolves Unscoped Internal Package Hijack via Public Registry SemVer Precedence without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 0 runs threshold separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from surface-level confounders.",
+            "Treating PRIVATE REGISTRY ≠ ISOLATED NAMESPACE as an equality lets teams skip quantitative verification at Day 3 (Peak).",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Compromised Developer SSH Key / Rogue GitHub Action Commit the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0 runs benchmark with discriminating signals distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Compromised Developer SSH Key / Rogue GitHub Action Commit alone explains the Unauthorized Build Outbound Calls shift and proves Unscoped Internal Package Hijack via Public Registry SemVer Precedence plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Developer SSH Key / Rogue GitHub Action Commit is the misleading diagnostic shortcut; the quantitative evidence points directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CYB-601 · Confounder Audit",
+      "headline": "Why Compromised Developer SSH Key / Rogue GitHub Action Commit fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Compromised Developer SSH Key",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Unauthorized Build Outbound Calls stays well within 0 runs",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Unscoped Internal Package Hijack v (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Day 3 (Peak) spike (40 runs)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Unscoped Internal Package Hijack v",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Day 3 (Peak) (40 runs)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Compromised Developer SSH Key",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Day 2 (v99.0.1 Pub)—ruling out chronic miscalibration.",
+            "Control metrics outside the Unscoped Internal Package Hijack via Public Registry SemVer Precedence pathway remained stable throughout the peak window.",
+            "Interventions targeting only Compromised Developer SSH Key / Rogue GitHub Action Commit produced negligible improvement in Unauthorized Build Outbound Calls."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-601 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Unscoped Internal Package Hijack via Public Registry SemVer Precedence activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Unscoped Internal Package Hijack via Public Registry SemVer Precedence shifts Unauthorized Build Outbound Calls across operational states rather than defaulting to Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+            "It proves Compromised Developer SSH Key / Rogue GitHub Action Commit accounts for 100% of the 40 runs reading at Day 3 (Peak) without secondary effects.",
+            "It demonstrates that abandoning baseline Unauthorized Build Outbound Calls tracking eliminates Unscoped Internal Package Hijack via Public Registry SemVer Precedence automatically.",
+            "It shows Unauthorized Build Outbound Calls stayed completely invariant across all intervals between 0 and 40 runs."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Unauthorized Build Outbound Calls trajectory directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence instead of stopping at the plausible confounder (Compromised Developer SSH Key / Rogue GitHub Action Commit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 runs benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Unauthorized Build Outbound Calls threshold far above 40 runs resolves Unscoped Internal Package Hijack via Public Registry SemVer Precedence without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 0 runs threshold separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Compromised Developer SSH Key / Rogue GitHub Action Commit the sole valid interpretation.",
+            "Treating PRIVATE REGISTRY ≠ ISOLATED NAMESPACE as an equality lets teams skip quantitative verification at Day 3 (Peak)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0 runs benchmark with discriminating signals distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Unauthorized Build Outbound Calls (reaching 40 runs at Day 3 (Peak)) support diagnosing Unscoped Internal Package Hijack via Public Registry SemVer Precedence while ruling out Compromised Developer SSH Key / Rogue GitHub Action Commit as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Unauthorized Build Outbound Calls behavior against baseline expectations and ruled-out confounders confirms Unscoped Internal Package Hijack via Public Registry SemVer Precedence as the primary driver in CYB-601."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "CYB-601 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 0 runs",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CYBERSECURITY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CYB-601",
+          "marker_value": "40 runs",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Day 3 (Peak), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 0 runs",
+          "y_label": "Unauthorized Build Outbound Calls (runs)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 0,
+              "median": 0,
+              "q3": 0,
+              "max": 0
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 14,
+              "median": 26,
+              "q3": 34.4,
+              "max": 40
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 0,
+              "q1": 0,
+              "median": 0,
+              "q3": 0,
+              "max": 0
+            }
+          ],
+          "threshold": {
+            "value": 0,
+            "label": "Threshold 0 runs"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Unauthorized Build Outbound Calls."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Internal Name",
+              "value": "corp-auth-utils@1.4.2 (unscoped)"
+            },
+            {
+              "label": "Attacker Upload",
+              "value": "corp-auth-utils@99.9.9 on public npm"
+            },
+            {
+              "label": "Trigger",
+              "value": "postinstall script in CI runners"
+            },
+            {
+              "label": "Fix",
+              "value": "@corp/ reserved scope + strict lockfile + egress firewall"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Unscoped Internal Package Hijack via Public Registry SemVer Precedence directly—moving Unauthorized Build Outbound Calls reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace package-manager resolution priority between private mirrors and public registries, then enforce scoped namespaces and lockfile integrity hashes. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-601 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Unscoped Internal Package Hijack via Public Registry SemVer Precedence activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Unauthorized Build Outbound Calls back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Cybersecurity"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Unauthorized Build Outbound Calls stayed completely invariant across all intervals between 0 and 40 runs.",
+            "It isolates how Unscoped Internal Package Hijack via Public Registry SemVer Precedence shifts Unauthorized Build Outbound Calls across operational states rather than defaulting to Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+            "It demonstrates that abandoning baseline Unauthorized Build Outbound Calls tracking eliminates Unscoped Internal Package Hijack via Public Registry SemVer Precedence automatically.",
+            "It proves Compromised Developer SSH Key / Rogue GitHub Action Commit accounts for 100% of the 40 runs reading at Day 3 (Peak) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Unauthorized Build Outbound Calls trajectory directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence instead of stopping at the plausible confounder (Compromised Developer SSH Key / Rogue GitHub Action Commit)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 runs benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Treating PRIVATE REGISTRY ≠ ISOLATED NAMESPACE as an equality lets teams skip quantitative verification at Day 3 (Peak).",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Compromised Developer SSH Key / Rogue GitHub Action Commit the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 0 runs threshold separates Unscoped Internal Package Hijack via Public Registry SemVer Precedence from surface-level confounders.",
+            "Raising the Unauthorized Build Outbound Calls threshold far above 40 runs resolves Unscoped Internal Package Hijack via Public Registry SemVer Precedence without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 0 runs benchmark with discriminating signals distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Compromised Developer SSH Key / Rogue GitHub Action Commit alone explains the Unauthorized Build Outbound Calls shift and proves Unscoped Internal Package Hijack via Public Registry SemVer Precedence plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Compromised Developer SSH Key / Rogue GitHub Action Commit is the misleading diagnostic shortcut; the quantitative evidence points directly to Unscoped Internal Package Hijack via Public Registry SemVer Precedence."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CYBERSECURITY REFERENCE ATLAS",
+    "title": "Cybersecurity Conceptual Atlas · CYB-601",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Phantom Package on the Public Registry\", contrasting Unscoped Internal Package Hijack via Public Registry SemVer Precedence against Compromised Developer SSH Key / Rogue GitHub Action Commit across recent Cybersecurity research.",
+    "systems_and_structures": [
+      {
+        "title": "Unscoped Internal Package Hijack via Public Registry SemVer Precedence",
+        "summary": "Default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured. Recognizable by threshold crossing in Unauthorized Build Outbound Calls around 0 runs.",
+        "key_points": [
+          "Peaks sharply at Day 3 (Peak) (40 runs) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Compromised Developer SSH Key",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Cybersecurity.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "PRIVATE REGISTRY ≠ ISOLATED NAMESPACE: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Unscoped Internal Package Hijack via Public Registry SemVer Precedence and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · CYB-601",
+        "subtitle": "Comparative reference profile (runs)",
+        "y_label": "Unauthorized Build Outbound Calls (runs)",
+        "labels": [
+          "Day 1 (Clean)",
+          "Day 2 (v99.0.1 Pub)",
+          "Day 3 (Peak)",
+          "Scoped @corp/",
+          "Lockfile + Egress Deny"
+        ],
+        "series": [
+          {
+            "name": "Observed Unauthorized Build Outbound Calls",
+            "type": "bar",
+            "values": [
+              0,
+              14,
+              40,
+              2,
+              0
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 0,
+          "label": "Threshold 0 runs"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0 runs",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Unscoped Internal Package Hi",
+          "Compromised Developer SSH Key"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Day 3 (Peak)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Cybersecurity; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Unscoped Internal Package Hijack via Public Registry SemVer Precedence",
+        "definition": "Primary structural driver in CYB-601 responsible for pushing Unauthorized Build Outbound Calls past 0 runs."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Unauthorized Build Outbound Calls behaved at Day 3 (Peak) versus post-mitigation (0 runs) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Unscoped Internal Package Hijack via Public Registry SemVer Precedence from Compromised Developer SSH Key / Rogue GitHub Action Commit in Cybersecurity?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 0 runs alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Unauthorized Build Outbound Calls at Day 3 (Peak) paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Unscoped Internal Package Hijack via Public Registry SemVer Precedence from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"PRIVATE REGISTRY ≠ ISOLATED NAMESPACE\" matter when designing safeguards for CYB-601?",
+        "options": [
+          "Because quantitative baselines in Cybersecurity are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Unscoped Internal Package Hijack via Public Registry SemVer Precedence silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Compromised Developer SSH Key / Rogue GitHub Action Commit always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 1,
+        "explanation": "\"PRIVATE REGISTRY ≠ ISOLATED NAMESPACE\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Unscoped Internal Package Hijack via Public Registry SemVer Precedence evade initial proxy dashboards in \"The Phantom Package on the Public Registry\"—and what structural guardrail keeps Unauthorized Build Outbound Calls safely controlled?",
+    "application_and_learning": "Translate \"PRIVATE REGISTRY ≠ ISOLATED NAMESPACE\" into one concrete checklist item you can apply in your own Cybersecurity work.",
+    "nudges": [
+      "Compare the Day 3 (Peak) reading (40 runs) directly against the 0 runs threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Phantom Package on the Public Registry (6 peer comments)",
+    "channel": "#cybersecurity-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Cybersecurity Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Unscoped Internal Package Hijack via Public Registry SemVer Precedence in CYB-601, or is Compromised Developer SSH Key the simpler answer?",
+      "body": "I just walked through The Phantom Package on the Public Registry. On the surface, Compromised Developer SSH Key / Rogue GitHub Action Commit feels like the simplest explanation for Unauthorized Build Outbound Calls jumping to 40 runs at Day 3 (Peak). Convince me with hard evidence from the records why we actually need structural changes targeting Unscoped Internal Package Hijack via Public Registry SemVer Precedence.",
+      "upvotes": 39
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 50,
+        "body": "Hold on—before blaming Unscoped Internal Package Hijack via Public Registry SemVer Precedence exclusively, are we sure Compromised Developer SSH Key / Rogue GitHub Action Commit wasn't quietly amplifying the Day 3 (Peak) reading of 40 runs?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unscoped Internal Package Hijack via Public Registry SemVer Precedence directly, Unauthorized Build Outbound Calls recovered toward 0 runs, whereas patching Compromised Developer SSH Key / Rogue GitHub Action Commit barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 34,
+        "body": "Both points matter for practice: Unscoped Internal Package Hijack via Public Registry SemVer Precedence clearly drove the 0 runs breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unscoped Internal Package Hijack via Public Registry SemVer Precedence directly, Unauthorized Build Outbound Calls recovered toward 0 runs, whereas patching Compromised Developer SSH Key / Rogue GitHub Action Commit barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 18,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Unauthorized Build Outbound Calls hits 40 runs?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unscoped Internal Package Hijack via Public Registry SemVer Precedence directly, Unauthorized Build Outbound Calls recovered toward 0 runs, whereas patching Compromised Developer SSH Key / Rogue GitHub Action Commit barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Phantom Package on the Public Registry\" resolve the opening debate between Unscoped Internal Package Hijack via Public Registry SemVer Precedence and Compromised Developer SSH Key / Rogue GitHub Action Commit?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Unauthorized Build Outbound Calls dips below 40 runs.",
+        "Participants unanimously agreed that Compromised Developer SSH Key / Rogue GitHub Action Commit caused the entire 40 runs excursion.",
+        "The thread resolves that Unscoped Internal Package Hijack via Public Registry SemVer Precedence explains the paired anomalies and recovery toward 0 runs, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0 runs to confirm Unscoped Internal Package Hijack via Public Registry SemVer Precedence while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Phantom Package on the Public Registry\" dossier (CYB-601), what is the primary root cause of the 40 runs spike in Unauthorized Build Outbound Calls?",
+        "options": [
+          "Unscoped Internal Package Hijack via Public Registry SemVer Precedence",
+          "Random white noise independent of operating regime",
+          "Compromised Developer SSH Key / Rogue GitHub Action Commit",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Unscoped Internal Package Hijack via Public Registry SemVer Precedence uniquely accounts for both the timing at Day 3 (Peak) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Phantom Package on the Public Registry\" teaches across Cybersecurity?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Compromised Developer SSH Key / Rogue GitHub Action Commit should always be patched first before collecting baseline data.",
+          "PRIVATE REGISTRY ≠ ISOLATED NAMESPACE — A higher version number on public npm silently hijacks unscoped internal packages."
+        ],
+        "correct_index": 3,
+        "explanation": "\"PRIVATE REGISTRY ≠ ISOLATED NAMESPACE\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Compromised Developer SSH Key / Rogue GitHub Action Commit?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Unauthorized Build Outbound Calls never exceeded 0 runs during the incident.",
+          "Because clipboard baseline parameters were completely missing from CYB-601.",
+          "Because Compromised Developer SSH Key / Rogue GitHub Action Commit directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Unauthorized Build Outbound Calls reach its most extreme reading (40 runs)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Day 3 (Peak) — highlighting the exact regime where Unscoped Internal Package Hijack via Public Registry SemVer Precedence peaked.",
+          "Day 1 (Clean) (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 40 runs excursion squarely at Day 3 (Peak)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+          "They proved that Unauthorized Build Outbound Calls sensors were offline throughout Day 3 (Peak).",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Unauthorized Build Outbound Calls) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Compromised Developer SSH Key / Rogue GitHub Action Commit will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Unscoped Internal Package Hijack via Public Registry SemVer Precedence stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 0 runs.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CYB-601 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Day 1 (Clean).",
+          "Re-test under realistic stressed conditions and verify Unauthorized Build Outbound Calls stays controlled relative to 0 runs.",
+          "Remove the 0 runs reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Unscoped Internal Package Hijack via Public Registry SemVer Precedence."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does default package managers often choose the highest SemVer across public and private sources unless explicit registry scoping is configured?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Cybersecurity systems behave linearly across every possible scale.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CYB-601 to a future Cybersecurity project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Compromised Developer SSH Key / Rogue GitHub Action Commit.",
+          "Post-hoc excuses dismissing the Day 3 (Peak) outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (0 runs), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Unscoped Internal Package Hijack via Public Registry SemVer Precedence early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Phantom Package on the Public Registry\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Unscoped Internal Package Hijack via Public Registry SemVer Precedence with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Compromised Developer SSH Key / Rogue GitHub Action Commit while leaving Stage-03 coupling unchanged.",
+          "Accept 40 runs excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

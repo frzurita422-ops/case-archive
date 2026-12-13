@@ -1,0 +1,1229 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "BUSINESS FIELD BRIEFING",
+    "domain": "Business",
+    "subject_type": "Marketplaces",
+    "rotation_label": "Business · Brief",
+    "case_code": "BIZ-603",
+    "difficulty": "Beginner",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · BIZ-603 · CONVERSATIONAL",
+    "title": "The Delivery Bonus That Created Artificial Delays",
+    "subtitle": "Why a flat \"$45 bonus for 10 trips before 9 PM\" caused drivers to decline long orders and cherry-pick 400-meter hops",
+    "vignette": "A meal-delivery app rolled out a trip-count quest to clear Friday dinner backlog—yet average wait times for orders over 3 miles doubled to 64 minutes.",
+    "objective": "Analyze threshold-quest incentive distortion in two-sided marketplaces and redesign effort-weighted payouts aligned with delivery distance and prep wait.",
+    "why_this_matters": "Whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand.",
+    "tags": [
+      "Business",
+      "Marketplaces",
+      "Incentives",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "COUNT BONUSES ≠ FASTER NETWORK",
+    "plate_subtitle": "Flat trip quests make long deliveries unprofitable relative to chasing quick short hops",
+    "plate_caption": "Five-slide conceptual briefing for The Delivery Bonus That Created Artificial Delays (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "BUSINESS BASELINE CLIPBOARD",
+    "subheader": "BIZ-603 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Quest Rule",
+        "value": "$45 for 10 trips (any distance)"
+      },
+      {
+        "label": "Driver Strategy",
+        "value": "Decline >2 mi trips to finish quest fast"
+      },
+      {
+        "label": "Long-Trip SLA",
+        "value": "Collapsed from 84% to 52%"
+      },
+      {
+        "label": "Fix",
+        "value": "Distance-and-time weighted points instead of raw trip counts"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "COUNT BONUSES ≠ FASTER NETWORK",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · BUSINESS",
+        "headline": "COUNT BONUSES ≠ FASTER NETWORK",
+        "subtitle": "Flat trip quests make long deliveries unprofitable relative to chasing quick short hops",
+        "body": "A meal-delivery app rolled out a trip-count quest to clear Friday dinner backlog—yet average wait times for orders over 3 miles doubled to 64 minutes. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Friday Rainstorm Traffic\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing. Yet paired evidence across No Quest, Flat 10-Trip Quest, High 15-Trip Quest, Points-Per-Mile, Dynamic Effort Bonus shows why that shortcut fails to explain the sharp shift at Dynamic Effort Bonus.",
+        "takeaway": "Falsify Friday Rainstorm Traffic with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand. Once Long-Trip (>3 mi) On-Time Rate crosses 85 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 85 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 92 % peak at Dynamic Effort Bonus against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Analyze threshold-quest incentive distortion in two-sided marketplaces and redesign effort-weighted payouts aligned with delivery distance and prep wait. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Friday Rainstorm Traffic / Restaurant Kitchen Understaffing produce a flawed diagnosis in \"The Delivery Bonus That Created Artificial Delays\"?",
+      "options": [
+        "It ignores that Long-Trip (>3 mi) On-Time Rate was never measured across No Quest–Flat 10-Trip Quest–High 15-Trip Quest–Points-Per-Mile–Dynamic Effort Bonus.",
+        "It mistakes surface correlation (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing) for the structural driver (Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking) that actually governs Long-Trip (>3 mi) On-Time Rate.",
+        "It overestimates the importance of baseline clipboard measurements in Business.",
+        "It assumes 85 % thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 1,
+      "explanation": "Blaming Friday Rainstorm Traffic / Restaurant Kitchen Understaffing overlooks Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking, which governs both the Dynamic Effort Bonus spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Long-Trip (>3 mi) On-Time Rate",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "BIZ-603 · Verified Telemetry",
+      "headline": "Long-Trip (>3 mi) On-Time Rate diverged sharply at Dynamic Effort Bonus, crossing the 85 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "BIZ-603 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🛵",
+              "label": "PEAK READING",
+              "value": "92 %",
+              "delta": "at Dynamic Effort Bonus",
+              "tone": "warning",
+              "detail": "Primary Long-Trip (>3 mi) On-Time Rate excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "85 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "85 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "92 %",
+              "delta": "Dynamic Effort Bonus",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of BIZ-603: A meal-delivery app rolled out a trip-count quest to clear Friday dinner backlog—yet average wait times for orders over 3 miles doubled to 64 minutes.",
+            "Across the five tracked regimes (No Quest, Flat 10-Trip Quest, High 15-Trip Quest, Points-Per-Mile, Dynamic Effort Bonus), Long-Trip (>3 mi) On-Time Rate moved from 84 % to a peak of 92 % at Dynamic Effort Bonus. Comparing this trajectory against the steady baseline (85 %) immediately flags Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "LONG-TRIP (>3 MI) ON-TIME RATE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Long-Trip (>3 mi) On-Time Rate (%)",
+          "labels": [
+            "No Quest",
+            "Flat 10-Trip Quest",
+            "High 15-Trip Quest",
+            "Points-Per-Mile",
+            "Dynamic Effort Bonus"
+          ],
+          "series": [
+            {
+              "name": "Observed Long-Trip (>3 mi) On-Time Rate",
+              "type": "line",
+              "values": [
+                84,
+                52,
+                41,
+                86,
+                92
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                85,
+                85,
+                85,
+                85,
+                85
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 85,
+            "label": "Threshold 85 %"
+          },
+          "caption": "Observe the divergence around Dynamic Effort Bonus relative to the 85 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED LONG-TRIP (>3 MI) ON-TIME RATE LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "No Quest",
+                "84",
+                "85",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Flat 10-Trip Quest",
+                "52",
+                "85",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "High 15-Trip Quest",
+                "41",
+                "85",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Points-Per-Mile",
+                "86",
+                "85",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Dynamic Effort Bonus",
+                "92",
+                "85",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 85 % for BIZ-603."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Long-Trip (>3 mi) On-Time Rate\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Long-Trip (>3 mi) On-Time Rate stayed completely invariant across all intervals between 41 and 92 %.",
+            "It isolates how Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking shifts Long-Trip (>3 mi) On-Time Rate across operational states rather than defaulting to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+            "It proves Friday Rainstorm Traffic / Restaurant Kitchen Understaffing accounts for 100% of the 92 % reading at Dynamic Effort Bonus without secondary effects.",
+            "It demonstrates that abandoning baseline Long-Trip (>3 mi) On-Time Rate tracking eliminates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Long-Trip (>3 mi) On-Time Rate trajectory directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking instead of stopping at the plausible confounder (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 85 % benchmark and evidence in \"Primary Signal Profile: Long-Trip (>3 mi) On-Time Rate\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Long-Trip (>3 mi) On-Time Rate makes Friday Rainstorm Traffic / Restaurant Kitchen Understaffing the sole valid interpretation.",
+            "Treating COUNT BONUSES ≠ FASTER NETWORK as an equality lets teams skip quantitative verification at Dynamic Effort Bonus.",
+            "Cross-checking the primary signal chart and table against the 85 % threshold separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from surface-level confounders.",
+            "Raising the Long-Trip (>3 mi) On-Time Rate threshold far above 92 % resolves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 85 % benchmark with discriminating signals distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Long-Trip (>3 mi) On-Time Rate, paired measurements of Long-Trip (>3 mi) On-Time Rate (reaching 92 % at Dynamic Effort Bonus) support diagnosing Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking while ruling out Friday Rainstorm Traffic / Restaurant Kitchen Understaffing as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Long-Trip (>3 mi) On-Time Rate behavior against baseline expectations and ruled-out confounders confirms Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking as the primary driver in BIZ-603."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Step-Function Trip-Count Quest Driving Ratio",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "BIZ-603 · Technical Artifact",
+      "headline": "Tracing where Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within $45 for 10 trips (any distance).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Dynamic Effort Bonus.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Long-Trip (>3 mi) On-Time Rate registers 92 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "B",
+          "1": "I",
+          "2": "Z",
+          "3": "-",
+          "4": "6",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "MARKETPLACE ECONOMIST",
+          "quote": "We paid for trip counts and got trip counts—the drivers simply did the math faster than our product team did."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand.",
+          "establishes": "Pinpoints Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing?",
+          "concepts": [
+            "Business",
+            "Marketplaces",
+            "Incentives",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking shifts Long-Trip (>3 mi) On-Time Rate across operational states rather than defaulting to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+            "It demonstrates that abandoning baseline Long-Trip (>3 mi) On-Time Rate tracking eliminates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking automatically.",
+            "It shows Long-Trip (>3 mi) On-Time Rate stayed completely invariant across all intervals between 41 and 92 %.",
+            "It proves Friday Rainstorm Traffic / Restaurant Kitchen Understaffing accounts for 100% of the 92 % reading at Dynamic Effort Bonus without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Long-Trip (>3 mi) On-Time Rate trajectory directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking instead of stopping at the plausible confounder (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 85 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating COUNT BONUSES ≠ FASTER NETWORK as an equality lets teams skip quantitative verification at Dynamic Effort Bonus.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Friday Rainstorm Traffic / Restaurant Kitchen Understaffing the sole valid interpretation.",
+            "Raising the Long-Trip (>3 mi) On-Time Rate threshold far above 92 % resolves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 85 % threshold separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 85 % benchmark with discriminating signals distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Friday Rainstorm Traffic / Restaurant Kitchen Understaffing alone explains the Long-Trip (>3 mi) On-Time Rate shift and proves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Friday Rainstorm Traffic / Restaurant Kitchen Understaffing is the misleading diagnostic shortcut; the quantitative evidence points directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "BIZ-603 · Longitudinal Trace",
+      "headline": "How BIZ-603 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Business · BIZ-603",
+          "center_value": "92%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Step-Function Trip-Count Q",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (84 % at No Quest) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking crosses the 85 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Long-Trip (>3 mi) On-Time Rate peaks at 92 % (Dynamic Effort Bonus), prompting misdirected fixes aimed at Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking and moves readings toward 92 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+            "From a conversational perspective, the critical mistake analysts make when first opening BIZ-603 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking against Friday Rainstorm Traffic / Restaurant Kitchen Understaffing using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Long-Trip (>3 mi) On-Time Rate tracking eliminates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking automatically.",
+            "It shows Long-Trip (>3 mi) On-Time Rate stayed completely invariant across all intervals between 41 and 92 %.",
+            "It proves Friday Rainstorm Traffic / Restaurant Kitchen Understaffing accounts for 100% of the 92 % reading at Dynamic Effort Bonus without secondary effects.",
+            "It isolates how Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking shifts Long-Trip (>3 mi) On-Time Rate across operational states rather than defaulting to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Long-Trip (>3 mi) On-Time Rate trajectory directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking instead of stopping at the plausible confounder (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 85 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Long-Trip (>3 mi) On-Time Rate threshold far above 92 % resolves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Friday Rainstorm Traffic / Restaurant Kitchen Understaffing the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 85 % threshold separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from surface-level confounders.",
+            "Treating COUNT BONUSES ≠ FASTER NETWORK as an equality lets teams skip quantitative verification at Dynamic Effort Bonus."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 85 % benchmark with discriminating signals distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Long-Trip (>3 mi) On-Time Rate (reaching 92 % at Dynamic Effort Bonus) support diagnosing Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking while ruling out Friday Rainstorm Traffic / Restaurant Kitchen Understaffing as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Long-Trip (>3 mi) On-Time Rate behavior against baseline expectations and ruled-out confounders confirms Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking as the primary driver in BIZ-603."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "BIZ-603 · Confounder Audit",
+      "headline": "Why Friday Rainstorm Traffic / Restaurant Kitchen Understaffing fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Friday Rainstorm Traffic",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Long-Trip (>3 mi) On-Time Rate stays well within 85 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Step-Function Trip-Count Quest Dri (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Dynamic Effort Bonus spike (92 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Step-Function Trip-Count Quest Dri",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Dynamic Effort Bonus (92 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Friday Rainstorm Traffic",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Flat 10-Trip Quest—ruling out chronic miscalibration.",
+            "Control metrics outside the Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking pathway remained stable throughout the peak window.",
+            "Interventions targeting only Friday Rainstorm Traffic / Restaurant Kitchen Understaffing produced negligible improvement in Long-Trip (>3 mi) On-Time Rate."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Friday Rainstorm Traffic / Restaurant Kitchen Understaffing accounts for 100% of the 92 % reading at Dynamic Effort Bonus without secondary effects.",
+            "It isolates how Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking shifts Long-Trip (>3 mi) On-Time Rate across operational states rather than defaulting to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+            "It shows Long-Trip (>3 mi) On-Time Rate stayed completely invariant across all intervals between 41 and 92 %.",
+            "It demonstrates that abandoning baseline Long-Trip (>3 mi) On-Time Rate tracking eliminates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Long-Trip (>3 mi) On-Time Rate trajectory directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking instead of stopping at the plausible confounder (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 85 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Long-Trip (>3 mi) On-Time Rate threshold far above 92 % resolves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Friday Rainstorm Traffic / Restaurant Kitchen Understaffing the sole valid interpretation.",
+            "Treating COUNT BONUSES ≠ FASTER NETWORK as an equality lets teams skip quantitative verification at Dynamic Effort Bonus.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 85 % threshold separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 85 % benchmark with discriminating signals distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Long-Trip (>3 mi) On-Time Rate (reaching 92 % at Dynamic Effort Bonus) support diagnosing Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking while ruling out Friday Rainstorm Traffic / Restaurant Kitchen Understaffing as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Long-Trip (>3 mi) On-Time Rate behavior against baseline expectations and ruled-out confounders confirms Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking as the primary driver in BIZ-603."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "BIZ-603 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 85 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "BUSINESS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak BIZ-603",
+          "marker_value": "92 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Dynamic Effort Bonus, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 85 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "No Quest",
+            "Flat 10-Trip Quest",
+            "High 15-Trip Quest",
+            "Points-Per-Mile"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              37,
+              43,
+              40,
+              51
+            ],
+            [
+              45,
+              47,
+              73,
+              85
+            ],
+            [
+              37,
+              69,
+              75,
+              84
+            ],
+            [
+              48,
+              90,
+              86,
+              92
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Long-Trip (>3 mi) On-Time Rate."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Quest Rule",
+              "value": "$45 for 10 trips (any distance)"
+            },
+            {
+              "label": "Driver Strategy",
+              "value": "Decline >2 mi trips to finish quest fast"
+            },
+            {
+              "label": "Long-Trip SLA",
+              "value": "Collapsed from 84% to 52%"
+            },
+            {
+              "label": "Fix",
+              "value": "Distance-and-time weighted points instead of raw trip counts"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking directly—moving Long-Trip (>3 mi) On-Time Rate reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Analyze threshold-quest incentive distortion in two-sided marketplaces and redesign effort-weighted payouts aligned with delivery distance and prep wait. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Long-Trip (>3 mi) On-Time Rate back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Business"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Long-Trip (>3 mi) On-Time Rate stayed completely invariant across all intervals between 41 and 92 %.",
+            "It proves Friday Rainstorm Traffic / Restaurant Kitchen Understaffing accounts for 100% of the 92 % reading at Dynamic Effort Bonus without secondary effects.",
+            "It demonstrates that abandoning baseline Long-Trip (>3 mi) On-Time Rate tracking eliminates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking automatically.",
+            "It isolates how Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking shifts Long-Trip (>3 mi) On-Time Rate across operational states rather than defaulting to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Long-Trip (>3 mi) On-Time Rate trajectory directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking instead of stopping at the plausible confounder (Friday Rainstorm Traffic / Restaurant Kitchen Understaffing)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 85 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Friday Rainstorm Traffic / Restaurant Kitchen Understaffing the sole valid interpretation.",
+            "Raising the Long-Trip (>3 mi) On-Time Rate threshold far above 92 % resolves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking without altering the underlying system.",
+            "Treating COUNT BONUSES ≠ FASTER NETWORK as an equality lets teams skip quantitative verification at Dynamic Effort Bonus.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 85 % threshold separates Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 85 % benchmark with discriminating signals distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mitigation & Safeguards confirms that Friday Rainstorm Traffic / Restaurant Kitchen Understaffing alone explains the Long-Trip (>3 mi) On-Time Rate shift and proves Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Friday Rainstorm Traffic / Restaurant Kitchen Understaffing is the misleading diagnostic shortcut; the quantitative evidence points directly to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "BUSINESS REFERENCE ATLAS",
+    "title": "Business Conceptual Atlas · BIZ-603",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Delivery Bonus That Created Artificial Delays\", contrasting Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking against Friday Rainstorm Traffic / Restaurant Kitchen Understaffing across recent Business research.",
+    "systems_and_structures": [
+      {
+        "title": "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking",
+        "summary": "Whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand. Recognizable by threshold crossing in Long-Trip (>3 mi) On-Time Rate around 85 %.",
+        "key_points": [
+          "Peaks sharply at Dynamic Effort Bonus (92 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Friday Rainstorm Traffic",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Business.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "COUNT BONUSES ≠ FASTER NETWORK: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · BIZ-603",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "92 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Step-Function Trip-Count Que",
+          "Friday Rainstorm Traffic"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Dynamic Effort Bonus",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Business; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking",
+        "definition": "Primary structural driver in BIZ-603 responsible for pushing Long-Trip (>3 mi) On-Time Rate past 85 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Long-Trip (>3 mi) On-Time Rate behaved at Dynamic Effort Bonus versus post-mitigation (92 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from Friday Rainstorm Traffic / Restaurant Kitchen Understaffing in Business?",
+        "options": [
+          "A sharp threshold crossing in Long-Trip (>3 mi) On-Time Rate at Dynamic Effort Bonus paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 85 % alert line until historical warnings disappear."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"COUNT BONUSES ≠ FASTER NETWORK\" matter when designing safeguards for BIZ-603?",
+        "options": [
+          "Because quantitative baselines in Business are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking silently erodes structural margins.",
+          "Because Friday Rainstorm Traffic / Restaurant Kitchen Understaffing always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"COUNT BONUSES ≠ FASTER NETWORK\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking evade initial proxy dashboards in \"The Delivery Bonus That Created Artificial Delays\"—and what structural guardrail keeps Long-Trip (>3 mi) On-Time Rate safely controlled?",
+    "application_and_learning": "Translate \"COUNT BONUSES ≠ FASTER NETWORK\" into one concrete checklist item you can apply in your own Business work.",
+    "nudges": [
+      "Compare the Dynamic Effort Bonus reading (92 %) directly against the 85 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Delivery Bonus That Created Artificial Delays (4 peer comments)",
+    "channel": "#business-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Business Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking in BIZ-603, or is Friday Rainstorm Traffic the simpler answer?",
+      "body": "I just walked through The Delivery Bonus That Created Artificial Delays. On the surface, Friday Rainstorm Traffic / Restaurant Kitchen Understaffing feels like the simplest explanation for Long-Trip (>3 mi) On-Time Rate jumping to 92 % at Dynamic Effort Bonus. Convince me with hard evidence from the records why we actually need structural changes targeting Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking.",
+      "upvotes": 41
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 49,
+        "body": "Hold on—before blaming Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking exclusively, are we sure Friday Rainstorm Traffic / Restaurant Kitchen Understaffing wasn't quietly amplifying the Dynamic Effort Bonus reading of 92 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking directly, Long-Trip (>3 mi) On-Time Rate recovered toward 92 %, whereas patching Friday Rainstorm Traffic / Restaurant Kitchen Understaffing barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 33,
+        "body": "Both points matter for practice: Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking clearly drove the 85 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking directly, Long-Trip (>3 mi) On-Time Rate recovered toward 92 %, whereas patching Friday Rainstorm Traffic / Restaurant Kitchen Understaffing barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Delivery Bonus That Created Artificial Delays\" resolve the opening debate between Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking and Friday Rainstorm Traffic / Restaurant Kitchen Understaffing?",
+      "options": [
+        "The thread resolves that Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking explains the paired anomalies and recovery toward 92 %, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Friday Rainstorm Traffic / Restaurant Kitchen Understaffing caused the entire 92 % excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Long-Trip (>3 mi) On-Time Rate dips below 92 %.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 92 % to confirm Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Delivery Bonus That Created Artificial Delays\" dossier (BIZ-603), what is the primary root cause of the 92 % spike in Long-Trip (>3 mi) On-Time Rate?",
+        "options": [
+          "Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Friday Rainstorm Traffic / Restaurant Kitchen Understaffing"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking uniquely accounts for both the timing at Dynamic Effort Bonus and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Delivery Bonus That Created Artificial Delays\" teaches across Business?",
+        "options": [
+          "Friday Rainstorm Traffic / Restaurant Kitchen Understaffing should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "COUNT BONUSES ≠ FASTER NETWORK — Flat trip quests make long deliveries unprofitable relative to chasing quick short hops."
+        ],
+        "correct_index": 3,
+        "explanation": "\"COUNT BONUSES ≠ FASTER NETWORK\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Friday Rainstorm Traffic / Restaurant Kitchen Understaffing?",
+        "options": [
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Friday Rainstorm Traffic / Restaurant Kitchen Understaffing directly predicted the exact recovery curve seen after mitigation.",
+          "Because Long-Trip (>3 mi) On-Time Rate never exceeded 85 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from BIZ-603."
+        ],
+        "correct_index": 0,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Long-Trip (>3 mi) On-Time Rate reach its most extreme reading (92 %)?",
+        "options": [
+          "No Quest (the initial baseline reference point before stress onset).",
+          "Dynamic Effort Bonus — highlighting the exact regime where Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking peaked.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 92 % excursion squarely at Dynamic Effort Bonus."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+          "They proved that Long-Trip (>3 mi) On-Time Rate sensors were offline throughout Dynamic Effort Bonus.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Long-Trip (>3 mi) On-Time Rate) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Friday Rainstorm Traffic / Restaurant Kitchen Understaffing will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 84 %.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for BIZ-603 genuinely works?",
+        "options": [
+          "Remove the 85 % reference line from dashboards.",
+          "Test only under zero-load idle conditions matching No Quest.",
+          "Re-test under realistic stressed conditions and verify Long-Trip (>3 mi) On-Time Rate stays controlled relative to 85 %.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does whenever rewards pay per count rather than per effort, rational workers optimize for the shortest possible unit and abandon high-effort demand?",
+        "options": [
+          "Because Business systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from BIZ-603 to a future Business project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Friday Rainstorm Traffic / Restaurant Kitchen Understaffing.",
+          "Post-hoc excuses dismissing the Dynamic Effort Bonus outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (85 %), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Delivery Bonus That Created Artificial Delays\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Friday Rainstorm Traffic / Restaurant Kitchen Understaffing while leaving Stage-03 coupling unchanged.",
+          "Accept 92 % excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Step-Function Trip-Count Quest Driving Rational Short-Order Cherry-Picking with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1945 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS FORENSIC DOSSIER",
+    "domain": "Space & Robotics",
+    "subject_type": "Optical Comms",
+    "rotation_label": "Space & Robotics · Long",
+    "case_code": "SPC-601",
+    "difficulty": "Advanced",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · SPC-601 · INVESTIGATIVE",
+    "title": "Hitting a Coin From 3,000 Kilometers at 7.5 km/s",
+    "subtitle": "Why reaction-wheel micro-vibrations caused intermittent 100 Gbps dropouts on a LEO optical intersatellite laser link",
+    "vignette": "Two LEO constellation satellites locked a 1,550 nm laser link cleanly during quiet coasting—yet lost carrier sync for 200 ms every time reaction wheels crossed 1,800 RPM.",
+    "objective": "Calculate diffraction-limited laser beamwidth ($\\theta \\approx 1.22\\lambda/D$), compute point-ahead angle ($2v/c$), and diagnose structural vibration modes requiring fast-steering mirrors.",
+    "why_this_matters": "Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width.",
+    "tags": [
+      "Space & Robotics",
+      "Optical Comms",
+      "LEO",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "BRIGHT LASER ≠ LOCKED LINK",
+    "plate_subtitle": "Microradian optical beams require isolated fast-steering mirrors to cancel reaction-wheel jitter",
+    "plate_caption": "Five-slide conceptual briefing for Hitting a Coin From 3,000 Kilometers at 7.5 km/s (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-601 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Link Distance",
+        "value": "3,200 km at 100 Gbps"
+      },
+      {
+        "label": "Beam Divergence",
+        "value": "18 µrad (~57 m spot at 3,200 km)"
+      },
+      {
+        "label": "Point-Ahead",
+        "value": "~48 µrad relativistic lead angle"
+      },
+      {
+        "label": "Fix",
+        "value": "Elastomer wheel isolators + 2 kHz fine-steering mirror"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "BRIGHT LASER ≠ LOCKED LINK",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "BRIGHT LASER ≠ LOCKED LINK",
+        "subtitle": "Microradian optical beams require isolated fast-steering mirrors to cancel reaction-wheel jitter",
+        "body": "Two LEO constellation satellites locked a 1,550 nm laser link cleanly during quiet coasting—yet lost carrier sync for 200 ms every time reaction wheels crossed 1,800 RPM. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Upper-Atmosphere Cloud Scattering\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Upper-Atmosphere Cloud Scattering / Solar Background Photons. Yet paired evidence across Coarse Gimbal, Wheel Crossing 1800, Passive Isolator, 1kHz FSM Loop, Isolator + 2kHz FSM shows why that shortcut fails to explain the sharp shift at Coarse Gimbal.",
+        "takeaway": "Falsify Upper-Atmosphere Cloud Scattering with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width. Once RMS Pointing Jitter (µrad) crosses 3 µrad, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 3 µrad boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 24 µrad peak at Coarse Gimbal against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Calculate diffraction-limited laser beamwidth ($\\theta \\approx 1.22\\lambda/D$), compute point-ahead angle ($2v/c$), and diagnose structural vibration modes requiring fast-steering mirrors. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Upper-Atmosphere Cloud Scattering / Solar Background Photons produce a flawed diagnosis in \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\"?",
+      "options": [
+        "It ignores that RMS Pointing Jitter (µrad) was never measured across Coarse Gimbal–Wheel Crossing 1800–Passive Isolator–1kHz FSM Loop–Isolator + 2kHz FSM.",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It assumes 3 µrad thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Upper-Atmosphere Cloud Scattering / Solar Background Photons) for the structural driver (Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth) that actually governs RMS Pointing Jitter (µrad)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Upper-Atmosphere Cloud Scattering / Solar Background Photons overlooks Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth, which governs both the Coarse Gimbal spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: RMS Pointing Jitter (µrad)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-601 · Verified Telemetry",
+      "headline": "RMS Pointing Jitter (µrad) diverged sharply at Coarse Gimbal, crossing the 3 µrad reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-601 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "🛰️",
+              "label": "PEAK READING",
+              "value": "24 µrad",
+              "delta": "at Coarse Gimbal",
+              "tone": "warning",
+              "detail": "Primary RMS Pointing Jitter (µrad) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "3 µrad",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "3 µrad",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "1.1 µrad",
+              "delta": "Isolator + 2kHz FSM",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened SPC-601 after RMS Pointing Jitter (µrad) broke away from baseline expectations. Two LEO constellation satellites locked a 1,550 nm laser link cleanly during quiet coasting—yet lost carrier sync for 200 ms every time reaction wheels crossed 1,800 RPM.",
+            "Across the five tracked regimes (Coarse Gimbal, Wheel Crossing 1800, Passive Isolator, 1kHz FSM Loop, Isolator + 2kHz FSM), RMS Pointing Jitter (µrad) moved from 24 µrad to a peak of 24 µrad at Coarse Gimbal. Comparing this trajectory against the steady baseline (3 µrad) immediately flags Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "RMS POINTING JITTER (ΜRAD) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (µrad)",
+          "y_label": "RMS Pointing Jitter (µrad) (µrad)",
+          "labels": [
+            "Coarse Gimbal",
+            "Wheel Crossing 1800",
+            "Passive Isolator",
+            "1kHz FSM Loop",
+            "Isolator + 2kHz FSM"
+          ],
+          "series": [
+            {
+              "name": "Observed RMS Pointing Jitter (µrad)",
+              "type": "bar",
+              "values": [
+                24,
+                14.5,
+                6.2,
+                2.8,
+                1.1
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 3,
+            "label": "Threshold 3 µrad"
+          },
+          "caption": "Observe the divergence around Coarse Gimbal relative to the 3 µrad threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED RMS POINTING JITTER (ΜRAD) LOG",
+          "subtitle": "Measured in µrad",
+          "columns": [
+            "Regime / Interval",
+            "Observed (µrad)",
+            "Baseline (µrad)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Coarse Gimbal",
+                "24",
+                "3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Wheel Crossing 1800",
+                "14.5",
+                "3",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Passive Isolator",
+                "6.2",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "1kHz FSM Loop",
+                "2.8",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Isolator + 2kHz FSM",
+                "1.1",
+                "3",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 3 µrad for SPC-601."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Upper-Atmosphere Cloud Scattering / Solar Background Photons from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: RMS Pointing Jitter (µrad)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Primary Signal Profile: RMS Pointing Jitter (µrad)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Ignoring pertinent absent features in Primary Signal Profile: RMS Pointing Jitter (µrad) makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: RMS Pointing Jitter (µrad) confirms that Upper-Atmosphere Cloud Scattering / Solar Background Photons alone explains the RMS Pointing Jitter (µrad) shift and proves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Upper-Atmosphere Cloud Scattering / Solar Background Photons is the misleading diagnostic shortcut; the quantitative evidence points directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Reaction-Wheel Harmonic Micro-Vibration Exce",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-601 · Technical Artifact",
+      "headline": "Tracing where Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 3,200 km at 100 Gbps.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Coarse Gimbal.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "RMS Pointing Jitter (µrad) registers 24 µrad.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "6",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "SPACE PHOTONICS LEAD",
+          "quote": "Spinning a reaction wheel at 1,800 RPM felt invisible to the attitude sensors—to a 15-microradian laser, it was an earthquake."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width.",
+          "establishes": "Pinpoints Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons?",
+          "concepts": [
+            "Space & Robotics",
+            "Optical Comms",
+            "LEO",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Upper-Atmosphere Cloud Scattering / Solar Background Photons alone explains the RMS Pointing Jitter (µrad) shift and proves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Upper-Atmosphere Cloud Scattering / Solar Background Photons is the misleading diagnostic shortcut; the quantitative evidence points directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-601 · Longitudinal Trace",
+      "headline": "How SPC-601 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Space & Robotics · SPC-601",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (24 µrad at Coarse Gimbal) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth crosses the 3 µrad tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "RMS Pointing Jitter (µrad) peaks at 24 µrad (Coarse Gimbal), prompting misdirected fixes aimed at Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth and moves readings toward 1.1 µrad.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth against Upper-Atmosphere Cloud Scattering / Solar Background Photons using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of RMS Pointing Jitter (µrad) (reaching 24 µrad at Coarse Gimbal) support diagnosing Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while ruling out Upper-Atmosphere Cloud Scattering / Solar Background Photons as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing RMS Pointing Jitter (µrad) behavior against baseline expectations and ruled-out confounders confirms Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the primary driver in SPC-601."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-601 · Confounder Audit",
+      "headline": "Why Upper-Atmosphere Cloud Scattering / Solar Background Photons fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Upper-Atmosphere Cloud Scattering",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "RMS Pointing Jitter (µrad) stays well within 3 µrad",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Reaction-Wheel Harmonic Micro-Vibr (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Coarse Gimbal spike (24 µrad)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Reaction-Wheel Harmonic Micro-Vibr",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Coarse Gimbal (24 µrad)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Upper-Atmosphere Cloud Scattering",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Wheel Crossing 1800—ruling out chronic miscalibration.",
+            "Control metrics outside the Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth pathway remained stable throughout the peak window.",
+            "Interventions targeting only Upper-Atmosphere Cloud Scattering / Solar Background Photons produced negligible improvement in RMS Pointing Jitter (µrad)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Upper-Atmosphere Cloud Scattering / Solar Background Photons alone explains the RMS Pointing Jitter (µrad) shift and proves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Upper-Atmosphere Cloud Scattering / Solar Background Photons is the misleading diagnostic shortcut; the quantitative evidence points directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "SPC-601 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 3 µrad",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-601",
+          "marker_value": "24 µrad",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Coarse Gimbal, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 3 µrad",
+          "x_label": "System Stress Index",
+          "y_label": "RMS Pointing Jitter (µrad) (µrad)",
+          "points": [
+            {
+              "x": 18,
+              "y": 24,
+              "r": 10,
+              "label": "Coarse Gimbal",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 14.5,
+              "r": 14,
+              "label": "Wheel Crossing 1800",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 6.2,
+              "r": 20,
+              "label": "Passive Isolator",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 2.8,
+              "r": 26,
+              "label": "1kHz FSM Loop",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 1.1,
+              "r": 16,
+              "label": "Isolator + 2kHz FSM",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across RMS Pointing Jitter (µrad)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Link Distance",
+              "value": "3,200 km at 100 Gbps"
+            },
+            {
+              "label": "Beam Divergence",
+              "value": "18 µrad (~57 m spot at 3,200 km)"
+            },
+            {
+              "label": "Point-Ahead",
+              "value": "~48 µrad relativistic lead angle"
+            },
+            {
+              "label": "Fix",
+              "value": "Elastomer wheel isolators + 2 kHz fine-steering mirror"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly—moving RMS Pointing Jitter (µrad) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Calculate diffraction-limited laser beamwidth ($\\theta \\approx 1.22\\lambda/D$), compute point-ahead angle ($2v/c$), and diagnose structural vibration modes requiring fast-steering mirrors. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts RMS Pointing Jitter (µrad) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Ignoring pertinent absent features in Severity Calibration makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of RMS Pointing Jitter (µrad) (reaching 24 µrad at Coarse Gimbal) support diagnosing Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while ruling out Upper-Atmosphere Cloud Scattering / Solar Background Photons as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing RMS Pointing Jitter (µrad) behavior against baseline expectations and ruled-out confounders confirms Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the primary driver in SPC-601."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "SPC-601 · Stress Matrix",
+      "headline": "Mapping how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across RMS Pointing Jitter (µrad)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Coarse Gimbal",
+            "Wheel Crossing 1800",
+            "Passive Isolator",
+            "1kHz FSM Loop"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              1,
+              1,
+              8,
+              10
+            ],
+            [
+              1,
+              9,
+              14,
+              16
+            ],
+            [
+              7,
+              13,
+              20,
+              22
+            ],
+            [
+              9,
+              17,
+              23,
+              24
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept RMS Pointing Jitter (µrad) comfortably below 3 µrad. Only when two realistic field stressors overlapped simultaneously did Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "24 µrad",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "14.5 µrad",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Coarse Gimbal)",
+                "24 µrad",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "1.1 µrad",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Cross-checking the two-factor sensitivity matrix against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of RMS Pointing Jitter (µrad) (reaching 24 µrad at Coarse Gimbal) support diagnosing Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while ruling out Upper-Atmosphere Cloud Scattering / Solar Background Photons as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing RMS Pointing Jitter (µrad) behavior against baseline expectations and ruled-out confounders confirms Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the primary driver in SPC-601."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "SPC-601 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across RMS Pointing Jitter (µrad)",
+          "y_label": "RMS Pointing Jitter (µrad) (µrad)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0.935,
+              "q1": 2.8499999999999996,
+              "median": 3,
+              "q3": 3.24,
+              "max": 3.5999999999999996
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1.1,
+              "q1": 9.1,
+              "median": 16,
+              "q3": 20.8,
+              "max": 24
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 2.4000000000000004,
+              "q1": 2.7600000000000002,
+              "median": 3.06,
+              "q3": 3.3600000000000003,
+              "max": 3.75
+            }
+          ],
+          "threshold": {
+            "value": 3,
+            "label": "Threshold 3 µrad"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 24 µrad",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying SPC-601 by exposure regime immediately separates resilient units from the exact pocket suffering Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the stratified subgroup distributions against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Upper-Atmosphere Cloud Scattering / Solar Background Photons alone explains the RMS Pointing Jitter (µrad) shift and proves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Upper-Atmosphere Cloud Scattering / Solar Background Photons is the misleading diagnostic shortcut; the quantitative evidence points directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "SPC-601 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of RMS Pointing Jitter (µrad) well below 3 µrad.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for SPC-601 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly rather than cosmetically masking RMS Pointing Jitter (µrad).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Cross-checking the layered guardrail architecture against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of RMS Pointing Jitter (µrad) (reaching 24 µrad at Coarse Gimbal) support diagnosing Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while ruling out Upper-Atmosphere Cloud Scattering / Solar Background Photons as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing RMS Pointing Jitter (µrad) behavior against baseline expectations and ruled-out confounders confirms Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the primary driver in SPC-601."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "SPC-601 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "1.1 µrad",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across SPC-601",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Upper-Atmosphere Cloud Scattering / Solar Background Photons alone explains the RMS Pointing Jitter (µrad) shift and proves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Upper-Atmosphere Cloud Scattering / Solar Background Photons is the misleading diagnostic shortcut; the quantitative evidence points directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "SPC-601 · Capstone Record",
+      "headline": "Generalizing \"BRIGHT LASER ≠ LOCKED LINK\" beyond SPC-601",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "BRIGHT LASER ≠ LOCKED LINK governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from SPC-601, the lasting lesson is universal: BRIGHT LASER ≠ LOCKED LINK. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Space & Robotics work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Upper-Atmosphere Cloud Scattering / Solar Background Photons, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-601 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (24 → 14.5 → 6.2 → 2.8 → 1.1 µrad) against the expected reference (3, 3, 3, 3, 3 µrad) reveals a clean inflection window. Notice how Upper-Atmosphere Cloud Scattering / Solar Background Photons would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth in a brand-new system before RMS Pointing Jitter (µrad) spikes?",
+          "concepts": [
+            "Space & Robotics",
+            "BRIGHT LASER ≠ LOCKED LINK",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth shifts RMS Pointing Jitter (µrad) across operational states rather than defaulting to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+            "It demonstrates that abandoning baseline RMS Pointing Jitter (µrad) tracking eliminates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth automatically.",
+            "It proves Upper-Atmosphere Cloud Scattering / Solar Background Photons accounts for 100% of the 24 µrad reading at Coarse Gimbal without secondary effects.",
+            "It shows RMS Pointing Jitter (µrad) stayed completely invariant across all intervals between 1.1 and 24 µrad."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed RMS Pointing Jitter (µrad) trajectory directly to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth instead of stopping at the plausible confounder (Upper-Atmosphere Cloud Scattering / Solar Background Photons)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 3 µrad benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the RMS Pointing Jitter (µrad) threshold far above 24 µrad resolves Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without altering the underlying system.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Upper-Atmosphere Cloud Scattering / Solar Background Photons the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 3 µrad threshold separates Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from surface-level confounders.",
+            "Treating BRIGHT LASER ≠ LOCKED LINK as an equality lets teams skip quantitative verification at Coarse Gimbal."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 3 µrad benchmark with discriminating signals distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of RMS Pointing Jitter (µrad) (reaching 24 µrad at Coarse Gimbal) support diagnosing Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while ruling out Upper-Atmosphere Cloud Scattering / Solar Background Photons as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing RMS Pointing Jitter (µrad) behavior against baseline expectations and ruled-out confounders confirms Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth as the primary driver in SPC-601."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-601",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\", contrasting Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth against Upper-Atmosphere Cloud Scattering / Solar Background Photons across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth",
+        "summary": "Laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width. Recognizable by threshold crossing in RMS Pointing Jitter (µrad) around 3 µrad.",
+        "key_points": [
+          "Peaks sharply at Coarse Gimbal (24 µrad) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Upper-Atmosphere Cloud Scattering",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "BRIGHT LASER ≠ LOCKED LINK: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-601",
+        "subtitle": "Comparative reference profile (µrad)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "1.1 µrad",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Reaction-Wheel Harmonic Micr",
+          "Upper-Atmosphere Cloud Scattering"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Coarse Gimbal",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth",
+        "definition": "Primary structural driver in SPC-601 responsible for pushing RMS Pointing Jitter (µrad) past 3 µrad."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how RMS Pointing Jitter (µrad) behaved at Coarse Gimbal versus post-mitigation (1.1 µrad) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from Upper-Atmosphere Cloud Scattering / Solar Background Photons in Space & Robotics?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in RMS Pointing Jitter (µrad) at Coarse Gimbal paired with stable control metrics outside the coupled pathway.",
+          "Raising the 3 µrad alert line until historical warnings disappear."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"BRIGHT LASER ≠ LOCKED LINK\" matter when designing safeguards for SPC-601?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production.",
+          "Because Upper-Atmosphere Cloud Scattering / Solar Background Photons always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"BRIGHT LASER ≠ LOCKED LINK\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Upper-Atmosphere Cloud Scattering / Solar Background Photons without baseline controls.",
+          "Single-variable tests always exaggerate RMS Pointing Jitter (µrad) above observed field peaks.",
+          "Single-variable tests eliminate the need to track 3 µrad limits."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying RMS Pointing Jitter (µrad) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for SPC-601 is genuinely durable?",
+        "options": [
+          "Disabling alerts whenever RMS Pointing Jitter (µrad) approaches 3 µrad.",
+          "Re-running only the low-stress baseline condition from Coarse Gimbal.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing RMS Pointing Jitter (µrad) remains controlled under coupled peak conditions."
+        ],
+        "correct_index": 3,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth evade initial proxy dashboards in \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\"—and what structural guardrail keeps RMS Pointing Jitter (µrad) safely controlled?",
+    "application_and_learning": "Translate \"BRIGHT LASER ≠ LOCKED LINK\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the Coarse Gimbal reading (24 µrad) directly against the 3 µrad threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Hitting a Coin From 3,000 Kilometers at 7.5 km/s (10 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth in SPC-601, or is Upper-Atmosphere Cloud Scattering the simpler answer?",
+      "body": "I just walked through Hitting a Coin From 3,000 Kilometers at 7.5 km/s. On the surface, Upper-Atmosphere Cloud Scattering / Solar Background Photons feels like the simplest explanation for RMS Pointing Jitter (µrad) jumping to 24 µrad at Coarse Gimbal. Convince me with hard evidence from the records why we actually need structural changes targeting Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth.",
+      "upvotes": 51
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 43,
+        "body": "Hold on—before blaming Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth exclusively, are we sure Upper-Atmosphere Cloud Scattering / Solar Background Photons wasn't quietly amplifying the Coarse Gimbal reading of 24 µrad?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly, RMS Pointing Jitter (µrad) recovered toward 1.1 µrad, whereas patching Upper-Atmosphere Cloud Scattering / Solar Background Photons barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 27,
+        "body": "Both points matter for practice: Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth clearly drove the 3 µrad breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly, RMS Pointing Jitter (µrad) recovered toward 1.1 µrad, whereas patching Upper-Atmosphere Cloud Scattering / Solar Background Photons barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 49,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before RMS Pointing Jitter (µrad) hits 24 µrad?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly, RMS Pointing Jitter (µrad) recovered toward 1.1 µrad, whereas patching Upper-Atmosphere Cloud Scattering / Solar Background Photons barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 33,
+        "body": "Hold on—before blaming Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth exclusively, are we sure Upper-Atmosphere Cloud Scattering / Solar Background Photons wasn't quietly amplifying the Coarse Gimbal reading of 24 µrad?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly, RMS Pointing Jitter (µrad) recovered toward 1.1 µrad, whereas patching Upper-Atmosphere Cloud Scattering / Solar Background Photons barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 17,
+        "body": "Hold on—before blaming Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth exclusively, are we sure Upper-Atmosphere Cloud Scattering / Solar Background Photons wasn't quietly amplifying the Coarse Gimbal reading of 24 µrad?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth directly, RMS Pointing Jitter (µrad) recovered toward 1.1 µrad, whereas patching Upper-Atmosphere Cloud Scattering / Solar Background Photons barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\" resolve the opening debate between Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth and Upper-Atmosphere Cloud Scattering / Solar Background Photons?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once RMS Pointing Jitter (µrad) dips below 24 µrad.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth explains the paired anomalies and recovery toward 1.1 µrad, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Upper-Atmosphere Cloud Scattering / Solar Background Photons caused the entire 24 µrad excursion."
+      ],
+      "correct_index": 2,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 1.1 µrad to confirm Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\" dossier (SPC-601), what is the primary root cause of the 24 µrad spike in RMS Pointing Jitter (µrad)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Upper-Atmosphere Cloud Scattering / Solar Background Photons",
+          "Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth uniquely accounts for both the timing at Coarse Gimbal and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\" teaches across Space & Robotics?",
+        "options": [
+          "BRIGHT LASER ≠ LOCKED LINK — Microradian optical beams require isolated fast-steering mirrors to cancel reaction-wheel jitter.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Upper-Atmosphere Cloud Scattering / Solar Background Photons should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"BRIGHT LASER ≠ LOCKED LINK\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Upper-Atmosphere Cloud Scattering / Solar Background Photons?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from SPC-601.",
+          "Because Upper-Atmosphere Cloud Scattering / Solar Background Photons directly predicted the exact recovery curve seen after mitigation.",
+          "Because RMS Pointing Jitter (µrad) never exceeded 3 µrad during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did RMS Pointing Jitter (µrad) reach its most extreme reading (24 µrad)?",
+        "options": [
+          "Coarse Gimbal (the initial baseline reference point before stress onset).",
+          "Coarse Gimbal — highlighting the exact regime where Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 24 µrad excursion squarely at Coarse Gimbal."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that RMS Pointing Jitter (µrad) sensors were offline throughout Coarse Gimbal.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+          "They replaced the need for any quantitative threshold comparisons."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (RMS Pointing Jitter (µrad)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Upper-Atmosphere Cloud Scattering / Solar Background Photons will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 24 µrad.",
+          "The underlying coupling driving Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-601 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify RMS Pointing Jitter (µrad) stays controlled relative to 3 µrad.",
+          "Remove the 3 µrad reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching Coarse Gimbal."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does laser links deliver 100× the bandwidth of RF with zero spectrum licensing—but a 15-microradian beam misses its target entirely if the spacecraft shivers by a hair’s width?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-601 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Upper-Atmosphere Cloud Scattering / Solar Background Photons.",
+          "Post-hoc excuses dismissing the Coarse Gimbal outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (3 µrad), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Hitting a Coin From 3,000 Kilometers at 7.5 km/s\" over the long term?",
+        "options": [
+          "Accept 24 µrad excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Reaction-Wheel Harmonic Micro-Vibration Exceeding Fine-Steering Mirror Bandwidth with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Upper-Atmosphere Cloud Scattering / Solar Background Photons while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
