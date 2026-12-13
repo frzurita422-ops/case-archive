@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ThemeId } from '@/types/case';
 import type { SocialComment, SocialFeedDictionary, SocialPost } from '@/types/socialMedia';
 import {
   countAllFeedComments,
@@ -11,11 +10,9 @@ import {
 } from '@/lib/socialMediaParser';
 import { renderSocialPresetMemeSvg } from '@/lib/socialMediaMemes';
 import { renderMathInElement } from '@/lib/mathRenderer';
-import { THEMES } from '@/lib/themeManager';
 
 interface SocialFeedViewProps {
   feed: SocialFeedDictionary;
-  activeTheme: ThemeId;
   selectedPostId: string | null;
   likedIds: Set<string>;
   retweetedIds: Set<string>;
@@ -28,7 +25,6 @@ interface SocialFeedViewProps {
   onToggleBookmark: (postId: string) => void;
   onToggleRead: (postId: string) => void;
   onAddReply: (postId: string, text: string) => void;
-  onSelectTheme: (themeId: ThemeId) => void;
   onOpenMemeLibrary: () => void;
   onBackToSetup: () => void;
   onClearFeed: () => void;
@@ -162,7 +158,6 @@ function CommentNode({
 
 export function SocialFeedView({
   feed,
-  activeTheme,
   selectedPostId,
   likedIds,
   retweetedIds,
@@ -175,7 +170,6 @@ export function SocialFeedView({
   onToggleBookmark,
   onToggleRead,
   onAddReply,
-  onSelectTheme,
   onOpenMemeLibrary,
   onBackToSetup,
   onClearFeed,
@@ -720,39 +714,6 @@ export function SocialFeedView({
               </div>
             </div>
           )}
-
-          <div className="paper-card social-rail-card">
-            <div className="card-body" style={{ padding: '12px 14px' }}>
-              <details className="career-theme-drawer" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
-                <summary className="career-theme-summary">
-                  <span className="micro-label">
-                    THEME: {THEMES.find((t) => t.id === activeTheme)?.name.toUpperCase() || 'CLINICAL SAGE'}
-                  </span>
-                  <span className="micro-label">CHANGE ▾</span>
-                </summary>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '10px' }}>
-                  {THEMES.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      className={`theme-card ${activeTheme === t.id ? 'active' : ''}`}
-                      style={{ padding: '8px 10px' }}
-                      onClick={() => onSelectTheme(t.id)}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        <span className="theme-name">{t.name}</span>
-                        <div className="theme-swatches">
-                          {t.swatches.map((hex) => (
-                            <span key={hex} className="theme-swatch" style={{ width: '12px', height: '12px', background: hex }} />
-                          ))}
-                        </div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </details>
-            </div>
-          </div>
         </aside>
       </div>
 

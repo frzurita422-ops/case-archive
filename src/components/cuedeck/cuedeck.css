@@ -37,11 +37,11 @@
   --stage-accent-glow: rgba(240, 161, 123, 0.26);
 }
 
-[data-theme="midnight-archive"] .cuedeck-root {
-  --stage-bg: radial-gradient(circle at 25% 20%, #223036 0%, #0d1316 82%);
-  --stage-text: #ece9df;
-  --stage-muted: #93a19b;
-  --stage-accent: #69b595;
+[data-theme-mode="dark"] .cuedeck-root {
+  --stage-bg: radial-gradient(circle at 25% 20%, var(--surface-paper-warm) 0%, var(--bg-sage-edge) 82%);
+  --stage-text: var(--ink-primary);
+  --stage-muted: var(--ink-muted);
+  --stage-accent: var(--accent-green);
   --stage-accent-glow: rgba(105, 181, 149, 0.24);
 }
 
@@ -598,7 +598,7 @@
   --stage-accent: var(--accent-green);
   --stage-accent-glow: rgba(45, 98, 77, 0.16);
 }
-html[data-theme="midnight-archive"] .cuedeck-root .stage-frame.light-slide-bg.force-paper-ink {
+html[data-theme-mode="dark"] .cuedeck-root .stage-frame.light-slide-bg.force-paper-ink {
   --stage-text: #14261f;
   --stage-muted: #5d6e66;
   --stage-accent: #2d624d;

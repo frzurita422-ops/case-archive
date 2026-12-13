@@ -2,28 +2,15 @@
 
 import Link from 'next/link';
 import { BrandWordmark } from '@/components/BrandWordmark';
-import { THEMES } from '@/lib/themeManager';
 
 export function HomeScreen() {
   return (
     <main id="screen-home" className="home-shell">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
           <BrandWordmark title="CASE ARCHIVE" subtitle="CASE INVESTIGATION STUDIO" />
         </Link>
         <div className="career-topbar-actions">
-          <select
-            id="home-theme-select"
-            className="theme-select-compact"
-            aria-label="Color theme"
-            defaultValue="clinical-sage"
-          >
-            {THEMES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
           <Link href="/" className="btn btn-secondary btn-sm">
             ← Home
           </Link>
@@ -140,21 +127,6 @@ export function HomeScreen() {
           <div className="card-body">
             <p id="image-req-note" style={{ margin: '0 0 8px', fontSize: '13.5px', color: 'var(--ink-secondary)' }} />
             <div id="upload-slot-list" className="upload-slot-list" />
-
-            <div className="theme-picker-section">
-              <details
-                className="career-theme-drawer"
-                style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}
-              >
-                <summary className="career-theme-summary">
-                  <span className="micro-label">
-                    STEP 2B · VISUAL THEME: <span id="active-theme-label">CLINICAL SAGE</span>
-                  </span>
-                  <span className="micro-label">CHOOSE THEME ▾</span>
-                </summary>
-                <div id="theme-grid" className="theme-grid" style={{ marginTop: '12px' }} />
-              </details>
-            </div>
 
             <div className="setup-toolbar" style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid var(--border-hairline)' }}>
               <div id="launch-readiness-text" className="micro-label">UPLOAD ALL REQUESTED IMAGES OR DEACTIVATE REQUIREMENT TO LAUNCH</div>

@@ -1,37 +1,7 @@
 import type { CueDeckThemeMeta } from '@/types/cuedeck';
+import { THEMES } from '@/lib/themeManager';
 
-export const CUEDECK_THEMES: readonly CueDeckThemeMeta[] = [
-  {
-    id: 'clinical-sage',
-    name: 'Clinical Sage',
-    desc: 'Mint-sage wash, cream paper, forest & terracotta',
-    swatches: ['#d9e7dd', '#f8f6f0', '#2d624d', '#a73e2c'],
-  },
-  {
-    id: 'judicial-parchment',
-    name: 'Judicial Parchment',
-    desc: 'Warm ivory parchment, navy ink, brass & burgundy',
-    swatches: ['#e6dfd0', '#fbf9f4', '#24477a', '#9b2931'],
-  },
-  {
-    id: 'studio-blueprint',
-    name: 'Technical Blueprint',
-    desc: 'Cool steel slate, crisp white, cobalt & rust',
-    swatches: ['#dce6f1', '#f8fafc', '#1e508f', '#b8451e'],
-  },
-  {
-    id: 'terracotta-press',
-    name: 'Editorial Terracotta',
-    desc: 'Warm blush sand, alabaster, espresso & clay',
-    swatches: ['#eadbd3', '#fcf8f5', '#8e3b2e', '#a37b5a'],
-  },
-  {
-    id: 'midnight-archive',
-    name: 'Midnight Archive',
-    desc: 'Dark obsidian slate, chalk ink, sage & bronze',
-    swatches: ['#141c20', '#1e272c', '#69b595', '#e67c6b'],
-  },
-] as const;
+export const CUEDECK_THEMES: readonly CueDeckThemeMeta[] = THEMES;
 
 export const CUEDECK_GENERATOR_PROMPT = `You are a YouTube Script & Visual Storyboard Producer generating a complete **JSON file** for **CueDeck Studio** (a stateless web teleprompter + 16:9 YouTube & 9:16 Shorts visual recording studio).
 

@@ -1,13 +1,10 @@
+import type { ThemeId } from '@/types/case';
+
 export type CueDeckView = 'setup' | 'media' | 'studio';
 
 export type CueDeckOrientation = 'landscape' | 'portrait';
 
-export type CueDeckThemeId =
-  | 'clinical-sage'
-  | 'judicial-parchment'
-  | 'studio-blueprint'
-  | 'terracotta-press'
-  | 'midnight-archive';
+export type CueDeckThemeId = ThemeId;
 
 export type CueDeckSlideMode =
   | 'kinetic-full'

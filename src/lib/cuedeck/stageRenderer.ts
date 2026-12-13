@@ -1,4 +1,5 @@
 import type { CueDeckSlide, CueDeckSlideMode, CueDeckThemeId } from '@/types/cuedeck';
+import { isDarkTheme } from '@/lib/themeManager';
 import { getMemeSvgById } from '@/lib/cuedeck/memeLibrary';
 import {
   escapeHtml,
@@ -24,7 +25,7 @@ export function isLightBgSlide(slide: CueDeckSlide | undefined, activeTheme: Cue
   const v = slide?.visual;
   const bg = !v?.bgPreset ? 'theme-paper' : v.bgPreset;
   if (bg === 'paper' || bg === 'grid-paper') return true;
-  if (bg === 'theme-paper') return activeTheme !== 'midnight-archive';
+  if (bg === 'theme-paper') return !isDarkTheme(activeTheme);
   if (bg === 'custom' && v?.customBg) {
     const hex = v.customBg.replace('#', '');
     if (hex.length === 6) {

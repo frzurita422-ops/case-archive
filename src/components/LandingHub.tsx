@@ -6,8 +6,16 @@ import { useRouter } from 'next/navigation';
 import '@/components/landing.css';
 import type { ThemeId } from '@/types/case';
 import { BrandWordmark } from '@/components/BrandWordmark';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
-import { isValidThemeId, THEMES } from '@/lib/themeManager';
+import {
+  consumeActivityCycleAndRotateTheme,
+  saveGlobalTheme,
+} from '@/lib/globalTheme';
+import {
+  applyDocumentTheme,
+  isValidThemeId,
+  pickRandomTheme,
+  THEMES,
+} from '@/lib/themeManager';
 import {
   findLibraryItemBySlug,
   getLibraryStudioMeta,
@@ -105,22 +113,13 @@ const STUDIO_PORTALS: readonly StudioPortalCard[] = [
   },
 ];
 
-function applyDocumentTheme(themeId: ThemeId) {
-  if (typeof document === 'undefined') return;
-  if (themeId === 'clinical-sage') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
-}
-
 export function LandingHub() {
   const router = useRouter();
   const [theme, setTheme] = useState<ThemeId>('clinical-sage');
 
   useEffect(() => {
-    const initialTheme = loadGlobalTheme('clinical-sage');
-    applyDocumentTheme(initialTheme);
+    // Rotates to a fresh random theme if starting a new session OR returning from an active studio
+    const initialTheme = consumeActivityCycleAndRotateTheme('clinical-sage');
     const t = window.setTimeout(() => setTheme(initialTheme), 0);
 
     // Gracefully redirect legacy `/?library=<slug>` bookmarks to the studio route
@@ -141,11 +140,16 @@ export function LandingHub() {
     saveGlobalTheme(nextTheme);
   };
 
+  const handleRandomTheme = () => {
+    const nextTheme = pickRandomTheme(theme);
+    handleSelectTheme(nextTheme);
+  };
+
   return (
     <main className="home-shell landing-shell">
       <header className="home-topbar">
         <BrandWordmark title="CASE ARCHIVE" subtitle="MODULAR LEARNING SUITE" />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <select
             className="theme-select-compact"
             aria-label="Color theme"
@@ -156,10 +160,18 @@ export function LandingHub() {
           >
             {THEMES.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.name}
+                {t.isDark ? `🌙 ${t.name}` : t.name}
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={handleRandomTheme}
+            title="Pick a random color theme from all 20 themes"
+          >
+            🎲 Random
+          </button>
         </div>
       </header>
 
@@ -179,7 +191,7 @@ export function LandingHub() {
         <div className="landing-hero-pills">
           <span className="landing-meta-pill">6 Modular Studios</span>
           <span className="landing-meta-pill">{TOTAL_LIBRARY_DEMOS} Built-In Library Demos</span>
-          <span className="landing-meta-pill">5 Synced Editorial Themes</span>
+          <span className="landing-meta-pill">{THEMES.length} Synced Editorial Themes</span>
           <span className="landing-meta-pill">100% Local &amp; Stateless</span>
         </div>
       </section>

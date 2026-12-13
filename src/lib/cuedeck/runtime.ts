@@ -42,9 +42,9 @@ import {
 } from '@/lib/cuedeck/parser';
 import { buildStageHtml, isLightBgSlide, MODE_LABELS } from '@/lib/cuedeck/stageRenderer';
 import { createCueDeckAnnotationController } from '@/lib/cuedeck/annotationEngine';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { loadGlobalTheme, markActivityCycleEntered, saveGlobalTheme } from '@/lib/globalTheme';
+import { applyDocumentTheme } from '@/lib/themeManager';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
-import { createDoubleBackExitGuard } from '@/lib/backGuard';
 
 function createInitialCueDeckState(): CueDeckState {
   const docTheme =
@@ -199,16 +199,6 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
     toastTimer = setTimeout(() => el.classList.remove('show'), durationMs);
   };
 
-  const backGuard = createDoubleBackExitGuard({
-    isActive: () =>
-      Boolean(state.data) && (state.currentView === 'media' || state.currentView === 'studio'),
-    onWarn: (msg, durationMs) => showToast(msg, durationMs),
-    onClearWarn: () => {
-      const el = $('cd-toast');
-      el?.classList.remove('show');
-    },
-  });
-
   const saveSession = () => {
     saveCueDeckSession({
       data: state.data,
@@ -314,8 +304,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       ? (themeId as CueDeckThemeId)
       : 'clinical-sage';
     state.theme = valid;
-    if (valid === 'clinical-sage') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', valid);
+    applyDocumentTheme(valid);
 
     const selTop = $<HTMLSelectElement>('cd-themeSelect');
     const selHome = $<HTMLSelectElement>('cd-homeThemeSelect');
@@ -389,8 +378,10 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       renderStudioAll();
       requestAnimationFrame(() => annotCtrl.resizeAnnotCanvas());
     }
+    if (name === 'media' || name === 'studio') {
+      markActivityCycleEntered();
+    }
     if (persist) saveSession();
-    backGuard.sync();
   };
 
   /* -------------------------------------------------------------------------
@@ -2112,7 +2103,6 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
   void restoreSession();
 
   return () => {
-    backGuard.destroy();
     ac.abort();
     clearRevealTimers();
     clearActiveTransition();

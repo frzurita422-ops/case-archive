@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import type { ThemeId } from '@/types/case';
 import type {
   SlideDeckDictionary,
   SlideDecorationId,
@@ -11,12 +10,9 @@ import type {
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { SLIDE_DECORATIONS } from '@/lib/slideDecorations';
 import { SLIDE_DECK_GENERATOR_PROMPT } from '@/lib/slidePrompts';
-import { THEMES, isValidThemeId } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
 
 interface SlideSetupViewProps {
-  theme: ThemeId;
-  onSelectTheme: (t: ThemeId) => void;
   rawJson: string;
   onRawJsonChange: (val: string) => void;
   deck: SlideDeckDictionary | null;
@@ -41,8 +37,6 @@ interface SlideSetupViewProps {
 }
 
 export function SlideSetupView({
-  theme,
-  onSelectTheme,
   rawJson,
   onRawJsonChange,
   deck,
@@ -82,24 +76,10 @@ export function SlideSetupView({
   return (
     <main className="home-shell no-print">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
           <BrandWordmark title="CASE ARCHIVE" subtitle="SLIDE STUDIO" />
         </Link>
         <div className="career-topbar-actions">
-          <select
-            className="theme-select-compact"
-            aria-label="Color theme"
-            value={theme}
-            onChange={(e) => {
-              if (isValidThemeId(e.target.value)) onSelectTheme(e.target.value);
-            }}
-          >
-            {THEMES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
           <Link href="/" className="btn btn-secondary btn-sm">
             ← Home
           </Link>

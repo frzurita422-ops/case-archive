@@ -8,9 +8,8 @@ import { BrandWordmark } from '@/components/BrandWordmark';
 import { SocialFeedView } from '@/components/SocialFeedView';
 import { SocialMemeLibraryModal } from '@/components/SocialMemeLibraryModal';
 import { SOCIAL_MEDIA_GENERATOR_PROMPT } from '@/lib/socialMediaPrompt';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { loadGlobalTheme, markActivityCycleEntered } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
-import { useDoubleBackExitGuard } from '@/lib/backGuard';
 import {
   countAllFeedComments,
   countVisualSvgPosts,
@@ -24,17 +23,7 @@ import {
   saveSocialState,
   type SocialViewMode,
 } from '@/lib/socialMediaStorage';
-import { isValidThemeId, THEMES } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
-
-function applyDocumentTheme(themeId: ThemeId) {
-  if (typeof document === 'undefined') return;
-  if (themeId === 'clinical-sage') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
-}
 
 export default function SocialMediaPage() {
   const [rawJson, setRawJson] = useState('');
@@ -67,12 +56,15 @@ export default function SocialMediaPage() {
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), durationMs);
   }, []);
 
-  useDoubleBackExitGuard(viewMode === 'feed' && Boolean(feed), showToast);
+  useEffect(() => {
+    if (viewMode === 'feed' && feed) {
+      markActivityCycleEntered();
+    }
+  }, [viewMode, feed]);
 
   useEffect(() => {
     const saved = loadSavedSocialState();
     const initialTheme = loadGlobalTheme(saved.theme);
-    applyDocumentTheme(initialTheme);
 
     const timer = window.setTimeout(() => {
       setTheme(initialTheme);
@@ -177,12 +169,6 @@ export default function SocialMediaPage() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [previewOpen]);
-
-  const handleSelectTheme = (nextTheme: ThemeId) => {
-    setTheme(nextTheme);
-    applyDocumentTheme(nextTheme);
-    saveGlobalTheme(nextTheme);
-  };
 
   const parseAndStageJson = (text: string) => {
     if (!text.trim()) {
@@ -319,25 +305,11 @@ export default function SocialMediaPage() {
 
       <main className="home-shell social-shell">
         <header className="home-topbar">
-          <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+          <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
             <BrandWordmark title="CASE ARCHIVE" subtitle="SOCIAL MEDIA SIMULATOR" />
           </Link>
 
           <div className="career-topbar-actions">
-            <select
-              className="theme-select-compact"
-              aria-label="Color theme"
-              value={theme}
-              onChange={(e) => {
-                if (isValidThemeId(e.target.value)) handleSelectTheme(e.target.value);
-              }}
-            >
-              {THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
             <Link href="/" className="btn btn-secondary btn-sm">
               ← Home
             </Link>
@@ -548,45 +520,7 @@ export default function SocialMediaPage() {
                     </span>
                   </div>
                   <div className="card-body">
-                    <details
-                      className="career-theme-drawer"
-                      style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}
-                    >
-                      <summary className="career-theme-summary">
-                        <span className="micro-label">
-                          VISUAL THEME:{' '}
-                          {THEMES.find((t) => t.id === theme)?.name.toUpperCase() || 'CLINICAL SAGE'}
-                        </span>
-                        <span className="micro-label">CHOOSE THEME ▾</span>
-                      </summary>
-                      <div className="theme-grid" style={{ marginTop: '12px' }}>
-                        {THEMES.map((t) => (
-                          <button
-                            key={t.id}
-                            type="button"
-                            className={`theme-card ${theme === t.id ? 'active' : ''}`}
-                            onClick={() => handleSelectTheme(t.id)}
-                          >
-                            <div className="theme-swatches">
-                              {t.swatches.map((hex) => (
-                                <span key={hex} className="theme-swatch" style={{ background: hex }} />
-                              ))}
-                            </div>
-                            <div className="theme-name">{t.name}</div>
-                            <div className="theme-desc">{t.desc}</div>
-                          </button>
-                        ))}
-                      </div>
-                    </details>
-
-                    <div
-                      className="setup-toolbar"
-                      style={{
-                        marginTop: '16px',
-                        paddingTop: '16px',
-                        borderTop: '1px solid var(--border-hairline)',
-                      }}
-                    >
+                    <div className="setup-toolbar">
                       <div className="micro-label">VALIDATED &amp; READY TO BROWSE</div>
                       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                         <button type="button" className="btn btn-secondary" onClick={handleClear}>
@@ -614,7 +548,6 @@ export default function SocialMediaPage() {
         {viewMode === 'feed' && feed && (
           <SocialFeedView
             feed={feed}
-            activeTheme={theme}
             selectedPostId={selectedPostId}
             likedIds={likedIds}
             retweetedIds={retweetedIds}
@@ -627,7 +560,6 @@ export default function SocialMediaPage() {
             onToggleBookmark={(postId) => toggleSetId(setBookmarkedIds, postId)}
             onToggleRead={(postId) => toggleSetId(setReadPostIds, postId)}
             onAddReply={handleAddReply}
-            onSelectTheme={handleSelectTheme}
             onOpenMemeLibrary={() => setMemeLibraryOpen(true)}
             onBackToSetup={() => setViewMode('setup')}
             onClearFeed={handleClear}

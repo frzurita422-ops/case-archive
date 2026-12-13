@@ -1,9 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { ThemeId } from '@/types/case';
 import type { CareerPathDictionary, CareerTopic } from '@/types/careerPath';
-import { THEMES } from '@/lib/themeManager';
 import { countCareerPathTopics, isCareerPathGuide } from '@/lib/careerPathParser';
 import {
   buildCareerPathMarkdown,
@@ -17,26 +15,22 @@ import { CareerPathTimeline } from '@/components/CareerPathTimeline';
 interface CareerPathDocumentProps {
   careerPath: CareerPathDictionary;
   completedTopics: Set<string>;
-  activeTheme: ThemeId;
   activeSection: string;
   onSelectSection: (sectionId: string) => void;
   onBackToSetup: () => void;
   onClearPath: () => void;
   onToggleTopicComplete: (topicId: string) => void;
-  onSelectTheme: (themeId: ThemeId) => void;
   onToast: (message: string) => void;
 }
 
 export function CareerPathDocument({
   careerPath,
   completedTopics,
-  activeTheme,
   activeSection,
   onSelectSection,
   onBackToSetup,
   onClearPath,
   onToggleTopicComplete,
-  onSelectTheme,
   onToast,
 }: CareerPathDocumentProps) {
   const { path_meta: meta, strategy, phases, capstone } = careerPath;
@@ -196,38 +190,6 @@ export function CareerPathDocument({
               );
             })}
           </nav>
-
-          {/* Compact Theme Switcher */}
-          <details className="career-theme-drawer">
-            <summary className="career-theme-summary">
-              <span className="micro-label">
-                VISUAL THEME: {THEMES.find((t) => t.id === activeTheme)?.name.toUpperCase() || 'CLINICAL SAGE'}
-              </span>
-              <span className="micro-label">CHANGE THEME ▾</span>
-            </summary>
-            <div className="theme-grid" style={{ marginTop: '10px' }}>
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`theme-card ${activeTheme === t.id ? 'active' : ''}`}
-                  onClick={() => onSelectTheme(t.id)}
-                >
-                  <div className="theme-swatches">
-                    {t.swatches.map((hex) => (
-                      <span
-                        key={hex}
-                        className="theme-swatch"
-                        style={{ background: hex }}
-                      />
-                    ))}
-                  </div>
-                  <div className="theme-name">{t.name}</div>
-                  <div className="theme-desc">{t.desc}</div>
-                </button>
-              ))}
-            </div>
-          </details>
         </div>
       </div>
 

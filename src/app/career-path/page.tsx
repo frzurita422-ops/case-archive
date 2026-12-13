@@ -6,9 +6,8 @@ import type { ThemeId } from '@/types/case';
 import type { CareerPathDictionary } from '@/types/careerPath';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import { CareerPathDocument } from '@/components/CareerPathDocument';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { loadGlobalTheme, markActivityCycleEntered } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
-import { useDoubleBackExitGuard } from '@/lib/backGuard';
 import { CAREER_PATH_GENERATOR_PROMPT } from '@/lib/careerPathPrompt';
 import {
   countCareerPathTopics,
@@ -22,17 +21,7 @@ import {
   saveCareerPathState,
   type CareerViewMode,
 } from '@/lib/careerPathStorage';
-import { isValidThemeId, THEMES } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
-
-function applyDocumentTheme(themeId: ThemeId) {
-  if (typeof document === 'undefined') return;
-  if (themeId === 'clinical-sage') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
-}
 
 export default function CareerPathPage() {
   const [rawJson, setRawJson] = useState('');
@@ -62,13 +51,16 @@ export default function CareerPathPage() {
     }, durationMs);
   }, []);
 
-  useDoubleBackExitGuard(viewMode === 'viewer' && Boolean(careerPath), showToast);
+  useEffect(() => {
+    if (viewMode === 'viewer' && careerPath) {
+      markActivityCycleEntered();
+    }
+  }, [viewMode, careerPath]);
 
   // Restore saved Career Path session, screen & shared global theme after hydration
   useEffect(() => {
     const saved = loadSavedCareerPathState();
     const initialTheme = loadGlobalTheme(saved.theme);
-    applyDocumentTheme(initialTheme);
 
     const timer = window.setTimeout(() => {
       setTheme(initialTheme);
@@ -150,12 +142,6 @@ export default function CareerPathPage() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [previewOpen]);
-
-  const handleSelectTheme = (nextTheme: ThemeId) => {
-    setTheme(nextTheme);
-    applyDocumentTheme(nextTheme);
-    saveGlobalTheme(nextTheme);
-  };
 
   /**
    * Validates and stages the Career Path JSON without immediately dumping
@@ -270,27 +256,11 @@ export default function CareerPathPage() {
 
       <main className="home-shell career-shell">
         <header className="home-topbar no-print">
-          <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+          <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
             <BrandWordmark title="CASE ARCHIVE" subtitle="CAREER PATH BUILDER" />
           </Link>
 
           <div className="career-topbar-actions">
-            <select
-              className="theme-select-compact"
-              aria-label="Color theme"
-              value={theme}
-              onChange={(e) => {
-                if (isValidThemeId(e.target.value)) {
-                  handleSelectTheme(e.target.value);
-                }
-              }}
-            >
-              {THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
             <Link href="/" className="btn btn-secondary btn-sm">
               ← Home
             </Link>
@@ -498,49 +468,7 @@ export default function CareerPathPage() {
                     </span>
                   </div>
                   <div className="card-body">
-                    <details
-                      className="career-theme-drawer"
-                      style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}
-                    >
-                      <summary className="career-theme-summary">
-                        <span className="micro-label">
-                          VISUAL THEME:{' '}
-                          {THEMES.find((t) => t.id === theme)?.name.toUpperCase() || 'CLINICAL SAGE'}
-                        </span>
-                        <span className="micro-label">CHOOSE THEME ▾</span>
-                      </summary>
-                      <div className="theme-grid" style={{ marginTop: '12px' }}>
-                        {THEMES.map((t) => (
-                          <button
-                            key={t.id}
-                            type="button"
-                            className={`theme-card ${theme === t.id ? 'active' : ''}`}
-                            onClick={() => handleSelectTheme(t.id)}
-                          >
-                            <div className="theme-swatches">
-                              {t.swatches.map((hex) => (
-                                <span
-                                  key={hex}
-                                  className="theme-swatch"
-                                  style={{ background: hex }}
-                                />
-                              ))}
-                            </div>
-                            <div className="theme-name">{t.name}</div>
-                            <div className="theme-desc">{t.desc}</div>
-                          </button>
-                        ))}
-                      </div>
-                    </details>
-
-                    <div
-                      className="setup-toolbar"
-                      style={{
-                        marginTop: '16px',
-                        paddingTop: '16px',
-                        borderTop: '1px solid var(--border-hairline)',
-                      }}
-                    >
+                    <div className="setup-toolbar">
                       <div className="micro-label">
                         VALIDATED &amp; READY TO LAUNCH
                       </div>
@@ -569,13 +497,11 @@ export default function CareerPathPage() {
           <CareerPathDocument
             careerPath={careerPath}
             completedTopics={completedTopics}
-            activeTheme={theme}
             activeSection={activeSection}
             onSelectSection={setActiveSection}
             onBackToSetup={() => setViewMode('setup')}
             onClearPath={handleClear}
             onToggleTopicComplete={handleToggleTopicComplete}
-            onSelectTheme={handleSelectTheme}
             onToast={showToast}
           />
         )}

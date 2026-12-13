@@ -20,6 +20,8 @@ interface DoubleBackGuardOptions {
 export interface DoubleBackGuardController {
   /** Ensures a single history sentinel is armed if `isActive()` is currently true. */
   sync: () => void;
+  /** Clears any active confirmation window (e.g. after navigating to a new page) and re-arms. */
+  resetAndSync: () => void;
   /** Removes all listeners and cleans up timers. */
   destroy: () => void;
 }
@@ -122,21 +124,31 @@ export function createDoubleBackExitGuard(
     }, confirmWindowMs);
   };
 
+  const resetAndSync = () => {
+    pendingConfirm = false;
+    clearRearmTimer();
+    options.onClearWarn?.();
+    ensureSingleSentinel();
+  };
+
   if (typeof window !== 'undefined') {
     // Capture phase intercepts the 1st sentinel pop BEFORE Next.js App Router's popstate handler.
     window.addEventListener('popstate', onPopState, true);
     window.addEventListener('pointerdown', onUserGesture, { passive: true });
+    window.addEventListener('touchstart', onUserGesture, { passive: true });
     window.addEventListener('keydown', onUserGesture, { passive: true });
   }
 
   return {
     sync: ensureSingleSentinel,
+    resetAndSync,
     destroy: () => {
       pendingConfirm = false;
       clearRearmTimer();
       if (typeof window !== 'undefined') {
         window.removeEventListener('popstate', onPopState, true);
         window.removeEventListener('pointerdown', onUserGesture);
+        window.removeEventListener('touchstart', onUserGesture);
         window.removeEventListener('keydown', onUserGesture);
       }
     },

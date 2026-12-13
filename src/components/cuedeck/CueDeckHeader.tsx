@@ -5,12 +5,10 @@ import Link from 'next/link';
 export function CueDeckHeader() {
   return (
     <header className="cd-app-header hidden" id="cd-appHeader">
-      <button
-        type="button"
-        className="wordmark"
-        data-cd-action="switch-view"
-        data-view="setup"
-        title="Return to main CueDeck setup menu"
+      <Link
+        href="/"
+        className="wordmark wordmark-link"
+        title="Return to Case Archive Landing Page"
       >
         <svg
           className="wordmark-icon"
@@ -28,7 +26,7 @@ export function CueDeckHeader() {
           <span className="wordmark-title">CueDeck Studio</span>
           <span className="wordmark-sub">YouTube &amp; Shorts Stage</span>
         </span>
-      </button>
+      </Link>
 
       <div className="nav-tabs">
         <button
@@ -63,13 +61,6 @@ export function CueDeckHeader() {
       </div>
 
       <div className="toolbar-group">
-        <select className="select-pill" id="cd-themeSelect" title="Visual Design Theme">
-          <option value="clinical-sage">Theme: Clinical Sage</option>
-          <option value="judicial-parchment">Theme: Judicial Parchment</option>
-          <option value="studio-blueprint">Theme: Technical Blueprint</option>
-          <option value="terracotta-press">Theme: Editorial Terracotta</option>
-          <option value="midnight-archive">Theme: Midnight Archive</option>
-        </select>
         <button
           type="button"
           className="btn btn-sm btn-paper"

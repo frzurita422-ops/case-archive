@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import '@/components/slides/slides.css';
 import type { ThemeId } from '@/types/case';
 import type {
@@ -41,20 +42,9 @@ import {
   saveSlideImage,
   saveSlideStudioState,
 } from '@/lib/slideStorage';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
+import { loadGlobalTheme, markActivityCycleEntered } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
-import { useDoubleBackExitGuard } from '@/lib/backGuard';
-import { isValidThemeId, THEMES } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
-
-function applyDocumentTheme(themeId: ThemeId) {
-  if (typeof document === 'undefined') return;
-  if (themeId === 'clinical-sage') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
-}
 
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -99,13 +89,16 @@ export function SlideStudio() {
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), durationMs);
   }, []);
 
-  useDoubleBackExitGuard(viewMode === 'studio' && Boolean(deck), showToast);
+  useEffect(() => {
+    if (viewMode === 'studio' && deck) {
+      markActivityCycleEntered();
+    }
+  }, [viewMode, deck]);
 
   // Hydrate saved studio session + IndexedDB images + shared global theme
   useEffect(() => {
     const saved = loadSavedSlideStudioState();
     const initialTheme = loadGlobalTheme(saved.theme);
-    applyDocumentTheme(initialTheme);
 
     let cancelled = false;
     loadAllSlideImages().then((imgs) => {
@@ -268,12 +261,6 @@ export function SlideStudio() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [viewMode, deck, previewOpen]);
-
-  const handleSelectTheme = (nextTheme: ThemeId) => {
-    setTheme(nextTheme);
-    applyDocumentTheme(nextTheme);
-    saveGlobalTheme(nextTheme);
-  };
 
   const handleParseJson = (text: string) => {
     const parsed = sanitizeAndParseSlideJson(text);
@@ -543,8 +530,6 @@ export function SlideStudio() {
 
       {viewMode === 'setup' || !deck ? (
         <SlideSetupView
-          theme={theme}
-          onSelectTheme={handleSelectTheme}
           rawJson={rawJson}
           onRawJsonChange={setRawJson}
           deck={deck}
@@ -579,14 +564,13 @@ export function SlideStudio() {
           {/* Sticky Studio Top Header */}
           <header className="slides-studio-header no-print">
             <div className="slides-studio-header-left">
-              <button
-                type="button"
-                className="wordmark wordmark-btn"
-                onClick={() => setViewMode('setup')}
-                title="Return to Slide Studio setup & prompt screen"
+              <Link
+                href="/"
+                className="wordmark-link"
+                title="Return to Case Archive Landing Page"
               >
                 <BrandWordmark title="CASE ARCHIVE" subtitle="SLIDE STUDIO" />
-              </button>
+              </Link>
               <div style={{ minWidth: 0 }}>
                 <div
                   style={{
@@ -631,27 +615,16 @@ export function SlideStudio() {
               >
                 🖨 Export PDF
               </button>
-              <select
-                className="theme-select-compact"
-                aria-label="Color theme"
-                value={theme}
-                onChange={(e) => {
-                  if (isValidThemeId(e.target.value)) handleSelectTheme(e.target.value);
-                }}
-              >
-                {THEMES.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
-              </select>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => setViewMode('setup')}
               >
-                ← Back to Slide Studio
+                Setup
               </button>
+              <Link href="/" className="btn btn-secondary btn-sm">
+                ← Home
+              </Link>
             </div>
           </header>
 

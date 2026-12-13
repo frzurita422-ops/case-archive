@@ -27,13 +27,6 @@ export function CueDeckSetupView() {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <select className="select-pill" id="cd-homeThemeSelect" aria-label="Visual Design Theme">
-              <option value="clinical-sage">Clinical Sage</option>
-              <option value="judicial-parchment">Judicial Parchment</option>
-              <option value="studio-blueprint">Technical Blueprint</option>
-              <option value="terracotta-press">Editorial Terracotta</option>
-              <option value="midnight-archive">Midnight Archive</option>
-            </select>
             <button type="button" className="btn btn-sm btn-paper" data-cd-action="open-help">
               Shortcuts &amp; OBS Guide
             </button>
@@ -197,26 +190,6 @@ export function CueDeckSetupView() {
 
               <div id="cd-jsonStatus" className="status-banner" />
               <div id="cd-projectMetrics" className="summary-metrics" />
-
-              <details className="theme-picker-section" id="cd-themePickerDetails">
-                <summary className="theme-picker-summary">
-                  <div>
-                    <span className="micro-label">STEP 1B · VISUAL DESIGN THEME</span>
-                    <strong style={{ display: 'block', fontSize: '14px' }}>
-                      Choose the studio color scheme (matches Case Archive)
-                    </strong>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span className="micro-label" id="cd-activeThemeLabel">
-                      CLINICAL SAGE
-                    </span>
-                    <span className="theme-picker-chevron" aria-hidden="true">
-                      ▸
-                    </span>
-                  </div>
-                </summary>
-                <div id="cd-themeGrid" className="theme-grid" />
-              </details>
 
               <div
                 className="setup-toolbar"

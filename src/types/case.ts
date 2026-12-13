@@ -7,7 +7,22 @@ export type ThemeId =
   | 'judicial-parchment'
   | 'studio-blueprint'
   | 'terracotta-press'
-  | 'midnight-archive';
+  | 'midnight-archive'
+  | 'nordic-frost'
+  | 'oxford-burgundy'
+  | 'kyoto-matcha'
+  | 'sahara-sandstone'
+  | 'coastal-slate'
+  | 'lavender-vellum'
+  | 'golden-amber'
+  | 'rosewood-atelier'
+  | 'alpine-pine'
+  | 'indigo-inkwell'
+  | 'obsidian-emerald'
+  | 'espresso-noir'
+  | 'abyssal-cobalt'
+  | 'amethyst-dusk'
+  | 'copper-foundry';
 
 export interface QuizQuestion {
   type?: 'mcq' | 'true_false';

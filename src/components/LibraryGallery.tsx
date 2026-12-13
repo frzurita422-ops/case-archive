@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import '@/components/library.css';
-import type { ThemeId } from '@/types/case';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import {
   getLibraryStudioMeta,
@@ -12,8 +11,7 @@ import {
   LIBRARY_STUDIOS,
   type LibraryStudioId,
 } from '@/lib/libraryCatalog';
-import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
-import { isValidThemeId, THEMES } from '@/lib/themeManager';
+import { loadGlobalTheme } from '@/lib/globalTheme';
 import {
   getOfflineCacheStatus,
   syncAllOfflineAssets,
@@ -147,17 +145,7 @@ function saveReadSlugs(slugs: Set<string>) {
   }
 }
 
-function applyDocumentTheme(themeId: ThemeId) {
-  if (typeof document === 'undefined') return;
-  if (themeId === 'clinical-sage') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeId);
-  }
-}
-
 export function LibraryGallery() {
-  const [theme, setTheme] = useState<ThemeId>('clinical-sage');
   const [studioFilter, setStudioFilter] = useState<'all' | LibraryStudioId>('all');
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
   const [showTopics, setShowTopics] = useState<boolean>(false);
@@ -181,15 +169,13 @@ export function LibraryGallery() {
   const galleryTopRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const saved = loadGlobalTheme('clinical-sage');
-    applyDocumentTheme(saved);
+    loadGlobalTheme('clinical-sage');
     const savedRead = loadReadSlugs();
     const savedSortOrder = loadSortOrder();
     const savedSeed = loadOrCreateShuffleSeed();
     const savedViewMode = loadViewMode();
     const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
     const t = window.setTimeout(() => {
-      setTheme(saved);
       setReadSlugs(savedRead);
       setSortOrder(savedSortOrder);
       setShuffleSeed(savedSeed);
@@ -237,12 +223,6 @@ export function LibraryGallery() {
     } finally {
       setSyncProgress(null);
     }
-  };
-
-  const handleSelectTheme = (nextTheme: ThemeId) => {
-    setTheme(nextTheme);
-    applyDocumentTheme(nextTheme);
-    saveGlobalTheme(nextTheme);
   };
 
   const studioCounts = useMemo(() => {
@@ -355,24 +335,10 @@ export function LibraryGallery() {
   return (
     <main className="home-shell">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive Hub">
+        <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
           <BrandWordmark title="CASE ARCHIVE" subtitle="DEMO LIBRARY" />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <select
-            className="theme-select-compact"
-            aria-label="Color theme"
-            value={theme}
-            onChange={(e) => {
-              if (isValidThemeId(e.target.value)) handleSelectTheme(e.target.value);
-            }}
-          >
-            {THEMES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
           <Link href="/" className="btn btn-secondary btn-sm">
             ← Home
           </Link>

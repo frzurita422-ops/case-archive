@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   1. DESIGN TOKENS & 5 LIVE THEMES
+   1. DESIGN TOKENS & 20 LIVE EDITORIAL THEMES
    ========================================================================== */
 :root {
   --bg-sage-center: #e8f1eb;
@@ -198,6 +198,586 @@
   --chart-grid: rgba(236, 233, 223, 0.14);
   --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.25);
   --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Theme 6: Nordic Frost (Glacier Ice, Snow Paper & Fjord Steel Blue) */
+[data-theme="nordic-frost"] {
+  --bg-sage-center: #e8f1f6;
+  --bg-sage-mid: #d9e5ec;
+  --bg-sage-edge: #c4d7e3;
+  --surface-paper: #f8fbfd;
+  --surface-paper-warm: #edf4f8;
+  --surface-paper-deep: #dfeaf1;
+  --surface-card-inner: #ffffff;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf5f3;
+  --surface-uploaded: #f1f8fb;
+  --surface-plate-bg: #eef4f7;
+  --surface-teal: #e2f0f5;
+  --border-teal: #b2cfdc;
+  --border-hairline: #cddbe3;
+  --border-strong: #9bb4c4;
+  --border-olive: #68889c;
+  --ink-primary: #102430;
+  --ink-secondary: #2e4959;
+  --ink-muted: #567080;
+  --accent-green: #1d5b79;
+  --accent-green-hover: #14445c;
+  --accent-terracotta: #b84a39;
+  --bg-terracotta: #fcedea;
+  --border-terracotta: #e2b5ae;
+  --accent-amber: #8f5e16;
+  --bg-amber: #fcf3e3;
+  --dock-bg: #102430;
+  --dock-border: #08151d;
+  --dock-text: #dbe7ee;
+  --dock-ready-hover: #e7f0f5;
+  --chart-1: #1d5b79;
+  --chart-2: #b84a39;
+  --chart-3: #3d7d6e;
+  --chart-grid: rgba(16, 36, 48, 0.12);
+}
+
+/* Theme 7: Oxford Burgundy (Library Linen, Ivory Folio & Oxblood Crimson) */
+[data-theme="oxford-burgundy"] {
+  --bg-sage-center: #f3eae9;
+  --bg-sage-mid: #e9dedd;
+  --bg-sage-edge: #dacbc9;
+  --surface-paper: #fbf8f7;
+  --surface-paper-warm: #f2eae8;
+  --surface-paper-deep: #e6dad7;
+  --surface-card-inner: #fffdfd;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf3f4;
+  --surface-uploaded: #faf3f4;
+  --surface-plate-bg: #f5efee;
+  --surface-teal: #f4e6e8;
+  --border-teal: #d7b4ba;
+  --border-hairline: #dad0ce;
+  --border-strong: #b8a5a2;
+  --border-olive: #8f6522;
+  --ink-primary: #271519;
+  --ink-secondary: #4a3137;
+  --ink-muted: #73575e;
+  --accent-green: #7c2434;
+  --accent-green-hover: #5e1825;
+  --accent-terracotta: #a63429;
+  --bg-terracotta: #fbeae8;
+  --border-terracotta: #deb2ae;
+  --accent-amber: #8f6522;
+  --bg-amber: #fbf3e3;
+  --dock-bg: #271519;
+  --dock-border: #15090c;
+  --dock-text: #ebdadd;
+  --dock-ready-hover: #f4eaec;
+  --chart-1: #7c2434;
+  --chart-2: #24477a;
+  --chart-3: #8f6522;
+  --chart-grid: rgba(39, 21, 25, 0.12);
+}
+
+/* Theme 8: Kyoto Matcha (Washi Cream, Ceremonial Matcha & Persimmon) */
+[data-theme="kyoto-matcha"] {
+  --bg-sage-center: #ebf0e3;
+  --bg-sage-mid: #dfe6d4;
+  --bg-sage-edge: #ced8be;
+  --surface-paper: #faf9f2;
+  --surface-paper-warm: #f2f1e4;
+  --surface-paper-deep: #e6e5d2;
+  --surface-card-inner: #fdfdf8;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf5f1;
+  --surface-uploaded: #f4f8ee;
+  --surface-plate-bg: #f4f5ec;
+  --surface-teal: #e9f0df;
+  --border-teal: #c1d1ab;
+  --border-hairline: #d4d6c4;
+  --border-strong: #aeb398;
+  --border-olive: #8a7f4a;
+  --ink-primary: #1d2616;
+  --ink-secondary: #3c4732;
+  --ink-muted: #65705a;
+  --accent-green: #4a6b33;
+  --accent-green-hover: #375125;
+  --accent-terracotta: #b85028;
+  --bg-terracotta: #fcede6;
+  --border-terracotta: #e3b8a6;
+  --accent-amber: #8e6718;
+  --bg-amber: #fcf5e1;
+  --dock-bg: #1d2616;
+  --dock-border: #10160b;
+  --dock-text: #e2e8d9;
+  --dock-ready-hover: #edf2e6;
+  --chart-1: #4a6b33;
+  --chart-2: #b85028;
+  --chart-3: #8e6718;
+  --chart-grid: rgba(29, 38, 22, 0.12);
+}
+
+/* Theme 9: Sahara Sandstone (Desert Sand, Limestone Cream & Burnt Sienna) */
+[data-theme="sahara-sandstone"] {
+  --bg-sage-center: #f6ede2;
+  --bg-sage-mid: #ecdfd0;
+  --bg-sage-edge: #decbb6;
+  --surface-paper: #fcf9f3;
+  --surface-paper-warm: #f4ece0;
+  --surface-paper-deep: #e8dccb;
+  --surface-card-inner: #fffdf9;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf4ef;
+  --surface-uploaded: #faf5ed;
+  --surface-plate-bg: #f6f0e6;
+  --surface-teal: #f5eadf;
+  --border-teal: #dcc0a6;
+  --border-hairline: #dcd1c2;
+  --border-strong: #bca992;
+  --border-olive: #997648;
+  --ink-primary: #2b1e14;
+  --ink-secondary: #4e3b2c;
+  --ink-muted: #786250;
+  --accent-green: #9c5221;
+  --accent-green-hover: #7a3e16;
+  --accent-terracotta: #b03a2e;
+  --bg-terracotta: #fbece9;
+  --border-terracotta: #dfb5ae;
+  --accent-amber: #946212;
+  --bg-amber: #fcf4e1;
+  --dock-bg: #2b1e14;
+  --dock-border: #18100a;
+  --dock-text: #ede2d6;
+  --dock-ready-hover: #f5ede4;
+  --chart-1: #9c5221;
+  --chart-2: #2f6a62;
+  --chart-3: #b03a2e;
+  --chart-grid: rgba(43, 30, 20, 0.12);
+}
+
+/* Theme 10: Coastal Slate (Seafoam Mist, Salt Paper & Atlantic Teal) */
+[data-theme="coastal-slate"] {
+  --bg-sage-center: #e6f1f2;
+  --bg-sage-mid: #d6e6e8;
+  --bg-sage-edge: #c0d8db;
+  --surface-paper: #f6fbfb;
+  --surface-paper-warm: #eaf3f4;
+  --surface-paper-deep: #dce9eb;
+  --surface-card-inner: #ffffff;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf5f3;
+  --surface-uploaded: #eff8f9;
+  --surface-plate-bg: #edf5f5;
+  --surface-teal: #dff0f2;
+  --border-teal: #aad0d6;
+  --border-hairline: #cadade;
+  --border-strong: #97b5bc;
+  --border-olive: #688e92;
+  --ink-primary: #10262a;
+  --ink-secondary: #2c4a50;
+  --ink-muted: #547278;
+  --accent-green: #17616e;
+  --accent-green-hover: #104953;
+  --accent-terracotta: #c04f3b;
+  --bg-terracotta: #fdedea;
+  --border-terracotta: #e4b6ae;
+  --accent-amber: #8f6019;
+  --bg-amber: #fcf4e3;
+  --dock-bg: #10262a;
+  --dock-border: #081518;
+  --dock-text: #dae9ec;
+  --dock-ready-hover: #e7f3f5;
+  --chart-1: #17616e;
+  --chart-2: #c04f3b;
+  --chart-3: #8f6019;
+  --chart-grid: rgba(16, 38, 42, 0.12);
+}
+
+/* Theme 11: Lavender Vellum (Soft Iris Wash, Cotton Paper & Royal Plum) */
+[data-theme="lavender-vellum"] {
+  --bg-sage-center: #efebf7;
+  --bg-sage-mid: #e4dff0;
+  --bg-sage-edge: #d4cce6;
+  --surface-paper: #faf8fd;
+  --surface-paper-warm: #f1edf8;
+  --surface-paper-deep: #e4ddf1;
+  --surface-card-inner: #ffffff;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf3f6;
+  --surface-uploaded: #f5f1fb;
+  --surface-plate-bg: #f3eff9;
+  --surface-teal: #ece6f7;
+  --border-teal: #c6b9e2;
+  --border-hairline: #d6cfe3;
+  --border-strong: #b0a3c7;
+  --border-olive: #8775a6;
+  --ink-primary: #1f1630;
+  --ink-secondary: #403357;
+  --ink-muted: #685b80;
+  --accent-green: #5a3d8a;
+  --accent-green-hover: #442b6b;
+  --accent-terracotta: #b0485e;
+  --bg-terracotta: #fcebef;
+  --border-terracotta: #e2b4bf;
+  --accent-amber: #8f631c;
+  --bg-amber: #fcf4e4;
+  --dock-bg: #1f1630;
+  --dock-border: #110b1c;
+  --dock-text: #e4def0;
+  --dock-ready-hover: #efeaf7;
+  --chart-1: #5a3d8a;
+  --chart-2: #b0485e;
+  --chart-3: #2f6c68;
+  --chart-grid: rgba(31, 22, 48, 0.12);
+}
+
+/* Theme 12: Golden Amber (Honeyed Rag Paper, Warm Ivory & Antique Ochre) */
+[data-theme="golden-amber"] {
+  --bg-sage-center: #f7efe0;
+  --bg-sage-mid: #eee3ca;
+  --bg-sage-edge: #e0d1ae;
+  --surface-paper: #fdfaf2;
+  --surface-paper-warm: #f5eedd;
+  --surface-paper-deep: #eae0c7;
+  --surface-card-inner: #fffefb;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf4ef;
+  --surface-uploaded: #fbf6e8;
+  --surface-plate-bg: #f7f1e3;
+  --surface-teal: #f5ebd4;
+  --border-teal: #dac496;
+  --border-hairline: #ddd4bc;
+  --border-strong: #bdaf8c;
+  --border-olive: #99793a;
+  --ink-primary: #292010;
+  --ink-secondary: #4c3f26;
+  --ink-muted: #756548;
+  --accent-green: #946212;
+  --accent-green-hover: #734b0c;
+  --accent-terracotta: #ad3f2a;
+  --bg-terracotta: #fbece8;
+  --border-terracotta: #dfb5ab;
+  --accent-amber: #8a5a14;
+  --bg-amber: #fbf2db;
+  --dock-bg: #292010;
+  --dock-border: #171107;
+  --dock-text: #eee6d3;
+  --dock-ready-hover: #f6f0e1;
+  --chart-1: #946212;
+  --chart-2: #2f6556;
+  --chart-3: #ad3f2a;
+  --chart-grid: rgba(41, 32, 16, 0.12);
+}
+
+/* Theme 13: Rosewood Atelier (Blush Linen, Alabaster & Dusty Rosewood) */
+[data-theme="rosewood-atelier"] {
+  --bg-sage-center: #f6ecef;
+  --bg-sage-mid: #eedfe3;
+  --bg-sage-edge: #e0cbd1;
+  --surface-paper: #fdf8f9;
+  --surface-paper-warm: #f5ebee;
+  --surface-paper-deep: #eadce0;
+  --surface-card-inner: #fffdfd;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf3f5;
+  --surface-uploaded: #faf2f4;
+  --surface-plate-bg: #f6eef0;
+  --surface-teal: #f5e6eb;
+  --border-teal: #dbb8c4;
+  --border-hairline: #ded0d4;
+  --border-strong: #bfa5ad;
+  --border-olive: #98737f;
+  --ink-primary: #2b161e;
+  --ink-secondary: #4f313c;
+  --ink-muted: #785864;
+  --accent-green: #8f3452;
+  --accent-green-hover: #6e243d;
+  --accent-terracotta: #a63d2f;
+  --bg-terracotta: #fbece9;
+  --border-terracotta: #dfb5ae;
+  --accent-amber: #8f601d;
+  --bg-amber: #fcf4e4;
+  --dock-bg: #2b161e;
+  --dock-border: #170a0f;
+  --dock-text: #eedde3;
+  --dock-ready-hover: #f6eaee;
+  --chart-1: #8f3452;
+  --chart-2: #3d6b59;
+  --chart-3: #8f601d;
+  --chart-grid: rgba(43, 22, 30, 0.12);
+}
+
+/* Theme 14: Alpine Pine (Cool Birch Mist, Mountain Cream & Evergreen Spruce) */
+[data-theme="alpine-pine"] {
+  --bg-sage-center: #e4efe9;
+  --bg-sage-mid: #d4e3dc;
+  --bg-sage-edge: #bed4ca;
+  --surface-paper: #f6faf7;
+  --surface-paper-warm: #eaf2ed;
+  --surface-paper-deep: #dbe7e0;
+  --surface-card-inner: #fcfefd;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf5f2;
+  --surface-uploaded: #eef7f2;
+  --surface-plate-bg: #edf4f0;
+  --surface-teal: #dfeee7;
+  --border-teal: #add0c0;
+  --border-hairline: #cadad2;
+  --border-strong: #97b5a7;
+  --border-olive: #688c7b;
+  --ink-primary: #10241c;
+  --ink-secondary: #2b473b;
+  --ink-muted: #527063;
+  --accent-green: #1c5742;
+  --accent-green-hover: #134030;
+  --accent-terracotta: #a84729;
+  --bg-terracotta: #fcede8;
+  --border-terracotta: #e0b5a6;
+  --accent-amber: #8c5e18;
+  --bg-amber: #fcf3e3;
+  --dock-bg: #10241c;
+  --dock-border: #07140f;
+  --dock-text: #dae8e1;
+  --dock-ready-hover: #e7f2ec;
+  --chart-1: #1c5742;
+  --chart-2: #a84729;
+  --chart-3: #2a5d7c;
+  --chart-grid: rgba(16, 36, 28, 0.12);
+}
+
+/* Theme 15: Indigo Inkwell (Rag Cotton, Pearl Folio & Calligraphic Indigo) */
+[data-theme="indigo-inkwell"] {
+  --bg-sage-center: #eaedf7;
+  --bg-sage-mid: #dce1f0;
+  --bg-sage-edge: #c9d1e8;
+  --surface-paper: #f8f9fd;
+  --surface-paper-warm: #eef0f9;
+  --surface-paper-deep: #dfe4f2;
+  --surface-card-inner: #ffffff;
+  --surface-table: #ffffff;
+  --surface-table-flag: #fdf4f3;
+  --surface-uploaded: #f1f4fc;
+  --surface-plate-bg: #eff2fa;
+  --surface-teal: #e5eaf9;
+  --border-teal: #b6c3ea;
+  --border-hairline: #cfd5e6;
+  --border-strong: #9ea9c9;
+  --border-olive: #6f7da8;
+  --ink-primary: #141a33;
+  --ink-secondary: #313b5e;
+  --ink-muted: #5a6487;
+  --accent-green: #2e3f8f;
+  --accent-green-hover: #212e6e;
+  --accent-terracotta: #b43e2f;
+  --bg-terracotta: #fcebe9;
+  --border-terracotta: #e3b4ae;
+  --accent-amber: #8d6119;
+  --bg-amber: #fcf4e3;
+  --dock-bg: #141a33;
+  --dock-border: #0a0d1c;
+  --dock-text: #dde2f2;
+  --dock-ready-hover: #ebeffa;
+  --chart-1: #2e3f8f;
+  --chart-2: #b43e2f;
+  --chart-3: #2b7068;
+  --chart-grid: rgba(20, 26, 51, 0.12);
+}
+
+/* Theme 16: Obsidian Emerald (Dark Carbon Slate, Chalk & Luminous Emerald) */
+[data-theme="obsidian-emerald"] {
+  --bg-sage-center: #16211e;
+  --bg-sage-mid: #101816;
+  --bg-sage-edge: #0a100e;
+  --surface-paper: #182420;
+  --surface-paper-warm: #20302b;
+  --surface-paper-deep: #293c36;
+  --surface-card-inner: #141e1b;
+  --surface-table: #131c19;
+  --surface-table-flag: #2c1e1d;
+  --surface-uploaded: #162b24;
+  --surface-plate-bg: #121a18;
+  --surface-teal: #17332a;
+  --border-teal: #2d5e4d;
+  --border-hairline: #2d4039;
+  --border-strong: #435e54;
+  --border-olive: #99854c;
+  --ink-primary: #eaf2ee;
+  --ink-secondary: #bfd1c8;
+  --ink-muted: #8aa397;
+  --accent-green: #4cc38a;
+  --accent-green-hover: #3aa874;
+  --accent-terracotta: #e67c6b;
+  --bg-terracotta: #35201e;
+  --border-terracotta: #6e3b36;
+  --accent-amber: #e09f56;
+  --bg-amber: #332718;
+  --dock-bg: #09100e;
+  --dock-border: #2d4039;
+  --dock-text: #d6e4dd;
+  --dock-ready-hover: #293c36;
+  --chart-1: #4cc38a;
+  --chart-2: #e09f56;
+  --chart-3: #e67c6b;
+  --chart-grid: rgba(234, 242, 238, 0.14);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.58);
+}
+
+/* Theme 17: Espresso Noir (Dark Roast Walnut, Warm Cream & Gilded Caramel) */
+[data-theme="espresso-noir"] {
+  --bg-sage-center: #261e1a;
+  --bg-sage-mid: #1c1613;
+  --bg-sage-edge: #120e0c;
+  --surface-paper: #271f1b;
+  --surface-paper-warm: #322823;
+  --surface-paper-deep: #3d312b;
+  --surface-card-inner: #211a16;
+  --surface-table: #1f1815;
+  --surface-table-flag: #341f1c;
+  --surface-uploaded: #2c241b;
+  --surface-plate-bg: #1b1512;
+  --surface-teal: #33271b;
+  --border-teal: #694f32;
+  --border-hairline: #453831;
+  --border-strong: #615046;
+  --border-olive: #a8834d;
+  --ink-primary: #f2ebe1;
+  --ink-secondary: #d4c6b6;
+  --ink-muted: #a69583;
+  --accent-green: #d99b52;
+  --accent-green-hover: #c2853d;
+  --accent-terracotta: #df6d5b;
+  --bg-terracotta: #3b201c;
+  --border-terracotta: #753e36;
+  --accent-amber: #e5b363;
+  --bg-amber: #382c19;
+  --dock-bg: #110d0b;
+  --dock-border: #453831;
+  --dock-text: #e6dacb;
+  --dock-ready-hover: #3d312b;
+  --chart-1: #d99b52;
+  --chart-2: #6db89a;
+  --chart-3: #df6d5b;
+  --chart-grid: rgba(242, 235, 225, 0.14);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.46), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.58);
+}
+
+/* Theme 18: Abyssal Cobalt (Deep Midnight Navy, Silver & Sky Cobalt) */
+[data-theme="abyssal-cobalt"] {
+  --bg-sage-center: #162136;
+  --bg-sage-mid: #101827;
+  --bg-sage-edge: #090e18;
+  --surface-paper: #182338;
+  --surface-paper-warm: #202e47;
+  --surface-paper-deep: #283a59;
+  --surface-card-inner: #131d2e;
+  --surface-table: #121b2b;
+  --surface-table-flag: #2e1e26;
+  --surface-uploaded: #16273f;
+  --surface-plate-bg: #111929;
+  --surface-teal: #182c4a;
+  --border-teal: #33588c;
+  --border-hairline: #2d3e5c;
+  --border-strong: #445b82;
+  --border-olive: #8e8a5c;
+  --ink-primary: #eaf0f8;
+  --ink-secondary: #bfcde0;
+  --ink-muted: #8a9db8;
+  --accent-green: #5fa8f5;
+  --accent-green-hover: #4690de;
+  --accent-terracotta: #eb7a67;
+  --bg-terracotta: #382022;
+  --border-terracotta: #733e40;
+  --accent-amber: #e3b35c;
+  --bg-amber: #332a1a;
+  --dock-bg: #080d17;
+  --dock-border: #2d3e5c;
+  --dock-text: #d7e2f0;
+  --dock-ready-hover: #283a59;
+  --chart-1: #5fa8f5;
+  --chart-2: #eb7a67;
+  --chart-3: #64c2a3;
+  --chart-grid: rgba(234, 240, 248, 0.14);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+/* Theme 19: Amethyst Dusk (Deep Twilight Plum, Pearl Ink & Radiant Orchid) */
+[data-theme="amethyst-dusk"] {
+  --bg-sage-center: #221c33;
+  --bg-sage-mid: #191424;
+  --bg-sage-edge: #100c18;
+  --surface-paper: #231d33;
+  --surface-paper-warm: #2d2540;
+  --surface-paper-deep: #372e4f;
+  --surface-card-inner: #1d182b;
+  --surface-table: #1b1628;
+  --surface-table-flag: #341e29;
+  --surface-uploaded: #251e3b;
+  --surface-plate-bg: #191426;
+  --surface-teal: #2d2247;
+  --border-teal: #574485;
+  --border-hairline: #3e3457;
+  --border-strong: #594b7a;
+  --border-olive: #9c8663;
+  --ink-primary: #f0ecf8;
+  --ink-secondary: #cbc2de;
+  --ink-muted: #9a8eb3;
+  --accent-green: #b388eb;
+  --accent-green-hover: #9a6cd6;
+  --accent-terracotta: #e58a7b;
+  --bg-terracotta: #382126;
+  --border-terracotta: #734048;
+  --accent-amber: #e2b464;
+  --bg-amber: #332a1d;
+  --dock-bg: #0f0b17;
+  --dock-border: #3e3457;
+  --dock-text: #dfd8ed;
+  --dock-ready-hover: #372e4f;
+  --chart-1: #b388eb;
+  --chart-2: #e58a7b;
+  --chart-3: #6cc2a8;
+  --chart-grid: rgba(240, 236, 248, 0.14);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+/* Theme 20: Copper Foundry (Dark Brushed Iron, Warm Cream & Burnished Copper) */
+[data-theme="copper-foundry"] {
+  --bg-sage-center: #242220;
+  --bg-sage-mid: #191817;
+  --bg-sage-edge: #100f0e;
+  --surface-paper: #242220;
+  --surface-paper-warm: #2e2b28;
+  --surface-paper-deep: #393531;
+  --surface-card-inner: #1e1d1b;
+  --surface-table: #1c1b19;
+  --surface-table-flag: #33201c;
+  --surface-uploaded: #2b241e;
+  --surface-plate-bg: #191816;
+  --surface-teal: #33251d;
+  --border-teal: #6e4a36;
+  --border-hairline: #403d39;
+  --border-strong: #5c5751;
+  --border-olive: #9c8256;
+  --ink-primary: #f0ece6;
+  --ink-secondary: #cdc6bc;
+  --ink-muted: #9c9489;
+  --accent-green: #df8552;
+  --accent-green-hover: #c96f3c;
+  --accent-terracotta: #e37062;
+  --bg-terracotta: #38201d;
+  --border-terracotta: #733e38;
+  --accent-amber: #e2b15b;
+  --bg-amber: #332a19;
+  --dock-bg: #0f0e0d;
+  --dock-border: #403d39;
+  --dock-text: #e3ddd5;
+  --dock-ready-hover: #393531;
+  --chart-1: #df8552;
+  --chart-2: #64b89c;
+  --chart-3: #e2b15b;
+  --chart-grid: rgba(240, 236, 230, 0.14);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.6);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -3288,16 +3868,16 @@ mark.case-highlight[data-hl-color="rose"] {
 mark.case-highlight[data-hl-color="blue"] {
   background: rgba(125, 179, 245, 0.42);
 }
-html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="amber"] {
+html[data-theme-mode="dark"] mark.case-highlight[data-hl-color="amber"] {
   background: rgba(245, 194, 66, 0.36);
 }
-html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="mint"] {
+html[data-theme-mode="dark"] mark.case-highlight[data-hl-color="mint"] {
   background: rgba(105, 181, 149, 0.35);
 }
-html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="rose"] {
+html[data-theme-mode="dark"] mark.case-highlight[data-hl-color="rose"] {
   background: rgba(230, 124, 107, 0.35);
 }
-html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
+html[data-theme-mode="dark"] mark.case-highlight[data-hl-color="blue"] {
   background: rgba(122, 173, 240, 0.35);
 }
 
@@ -4033,7 +4613,7 @@ html[data-theme="midnight-archive"] mark.case-highlight[data-hl-color="blue"] {
     font-size: 12px !important;
     line-height: 1.48 !important;
   }
-  html[data-theme="midnight-archive"] {
+  html[data-theme-mode="dark"] {
     --surface-page: #ffffff;
     --surface-paper: #ffffff;
     --surface-paper-warm: #f4f7f5;

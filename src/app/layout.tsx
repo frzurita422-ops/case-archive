@@ -3,6 +3,8 @@ import { DM_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
+import { ThemeInitializer } from "@/components/ThemeInitializer";
+import { GlobalBackGuard } from "@/components/GlobalBackGuard";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -65,7 +67,9 @@ export default function RootLayout({
       className={`${dmSans.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
     >
       <body>
+        <ThemeInitializer />
         {children}
+        <GlobalBackGuard />
         <PwaRegistrar />
       </body>
     </html>
