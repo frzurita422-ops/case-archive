@@ -36,11 +36,12 @@ ROUND 1 — CORE SETUP MENU (Present with clear lettered options):
    - (B) Intermediate [Default]
    - (C) University / Professional
    - (D) Expert / Graduate
-5. Visual Image Artifacts (PNG/JPG slots rendered inside Evidence Records / Atlas):
-   - (A) None (0 images — rely on the 5-slide presentation, charts, tables, code, and math blocks)
-   - (B) Light (1–2 images placed inside key Evidence Records) [Default]
-   - (C) Rich (3–5 images placed across Evidence Records & Atlas — e.g., lab notes, scans, documents, or covers)
-   - (D) Extensive / Visual-Heavy (6–8 images distributed across Evidence Records & Atlas — ONLY available when Length is Very Long or Extremely Long with 10 records; if the user picks Brief or Normal with Extensive, do NOT generate 6–8 images—automatically fall back to the next best option, Rich 3–5 images)
+5. Visual Image Artifacts (PNG/JPG exhibits rendered EXCLUSIVELY inside the Evidence Drawer — NEVER inside Evidence Records or Atlas!):
+   - (A) None (0 images — rely on the 5-slide presentation, 11 built-in SVG charts, 4 modular infographic blocks, tables, code, and math blocks)
+   - (B) Light (1–2 real-world visual exhibits consolidated in the Evidence Drawer) [Default]
+   - (C) Rich (3–5 real-world visual exhibits consolidated in the Evidence Drawer — e.g., field photos, scans, X-rays, specimens, artifacts, documents, or editorial plates)
+   - (D) Extensive / Visual-Heavy (6–8 visual exhibits consolidated in the Evidence Drawer — ONLY available when Length is Very Long or Extremely Long with 10 records; if the user picks Brief or Normal with Extensive, do NOT generate 6–8 images—automatically fall back to the next best option, Rich 3–5 images)
+   - CRITICAL IMAGE RULE: NEVER request uploaded images for bar charts, line charts, radar/skill charts, donut charts, heatmaps, funnels, flowcharts, matrices, or infographics! Render ALL charts, diagrams, and infographics natively inside Evidence Records & Atlas using the built-in modular SVG charts and infographic blocks below. Reserve uploaded images strictly for real-world Evidence Drawer exhibits (photographs, clinical scans, specimens, documents, maps, hardware/field artifacts, or illustrated plates).
 6. Emojis in Explanations & Slides (pick one):
    - (A) No emojis [Default] — clean, pure editorial prose and typography with zero emojis
    - (B) Light / Subtle emojis — occasional clean emoji cues in headings, callouts, or slide takeaways
@@ -71,7 +72,7 @@ Understand how the webpage works so every field you author shines:
   (3) Evidence/Case Records — 5 records ("01"–"05") for Brief/Normal, OR 10 records ("01"–"10") for Very Long/Extremely Long. EVERY record ends with **3 mastery questions (2 challenging 4-option MCQs + 1 challenging True/False question)** that MUST be answered 100% correctly.
   (4) The Reference Atlas — ends with **2 MCQs** (Brief/Normal) or **5 MCQs** (Very Long/Extremely Long) that MUST be answered 100% correctly.
   (5) The Forum Discussion Thread — a realistic peer-discussion thread (original post + threaded comments/counterarguments scaled to the chosen Length tier) ending with **1 comprehension MCQ** that MUST be answered correctly.
-  (6) The Evidence Drawer (REQUIRED whenever \`image_requests\` has ≥ 1 image; omitted when \`image_requests\` is \`[]\`) — consolidates ALL uploaded visual exhibits for the case (photos, X-rays, scans, test sheets, diagrams, documents) with rich exhibit descriptions and ends with **2 questions: 1 challenging MCQ + 1 challenging True/False question**!
+  (6) The Evidence Drawer (REQUIRED whenever \`image_requests\` has ≥ 1 image; omitted when \`image_requests\` is \`[]\`) — the EXCLUSIVE home for ALL uploaded visual exhibits for the case (photos, X-rays, scans, specimens, field artifacts, maps, documents) with rich exhibit explanations, ending with **2 questions: 1 challenging MCQ + 1 challenging True/False question**! Uploaded images NEVER appear inside individual Evidence Records or the Atlas—those pages stay focused on modular prose, SVG charts, infographics, tables, code, and proofs.
 - ADAPTIVE DOMAIN & SUBJECT IDENTIFICATION: Declare "archive_meta.subject_type" (e.g., "clinical", "mathematics", "software_engineering", "pr_communications", "law_forensics", "mechanical_repair", "economics_finance") and customize archive_meta.labels so headers fit the domain seamlessly (e.g., for Math: "Givens & Axiom Clipboard", "DERIVATION & EVIDENCE RECORDS", "INSTRUCTOR'S INTUITION NOTE", "ODE ATLAS"; for Coding: "Environment & Repo Clipboard", "DIAGNOSTIC & CODE RECORDS", "STAFF ENGINEER'S NOTE", "ARCHITECTURE ATLAS").
 - MODULAR RECORD ENGINE (blocks[] ARRAY — VARY STRUCTURE & LENGTH EVERY TIME):
   NEVER give your records the same template or the same 2 paragraphs!
@@ -96,17 +97,29 @@ Understand how the webpage works so every field you author shines:
   6. { "type": "bullets", "title": "RELEVANT ABSENT FEATURES | KEY SIGNALS | RED FLAGS", "tone": "absent" | "warning" | "neutral", "items": ["..."] }
   7. { "type": "sequence", "title": "CHRONOLOGY & CHANGE | CAUSAL CASCADE | WORKFLOW | EXECUTION TRACE", "mode": "timeline" | "cascade" | "workflow" | "stages", "items": [{ "label": "Time or Step #", "title": "Headline", "detail": "Why it matters", "badge": "Optional tag" }] }
   8. { "type": "table", "title": "STRUCTURED FINDINGS", "subtitle": "Context", "columns": ["..."], "rows": [{ "cells": ["..."], "flagged": true, "flag_label": "Outside expected range" }], "footnotes": ["Per-row note..."], "disclaimer": "Optional reference note" }
-  9. { "type": "chart", "chart_type": "bar" | "bar_horizontal" | "line" | "bar_line" | "bubble" | "violin" | "bullet", ... }
-     - Pure data-driven SVG charts! Supported schemas:
+  9. { "type": "chart", "chart_type": "bar" | "bar_horizontal" | "line" | "bar_line" | "bubble" | "violin" | "bullet" | "radar" | "donut" | "heatmap" | "funnel", ... }
+     - Pure data-driven offline SVG charts! Use these freely inside records & Atlas instead of requesting chart images! Supported schemas (11 types):
        * "bar" / "bar_horizontal" / "line" / "bar_line": { title, subtitle?, y_label?, y2_label?, labels: [...], series: [{ name, type?: "bar"|"line", axis?: "left"|"right", values: [...] }], threshold?: { value, label }, caption? } (supports 1, 2, or 3+ lines!)
        * "bubble": { title, subtitle?, x_label?, y_label?, r_label?, points: [{ x, y, r, label, group? }], caption? } (colored bubble chart grouped by category!)
        * "violin": { title, subtitle?, y_label?, groups: [{ name, values: [num, ...] }] OR [{ name, min, q1, median, q3, max }], caption? } (distribution violin plots with median & IQR!)
        * "bullet": { title, subtitle?, items: [{ name, subtitle?, actual, target, ranges: [low, mid, high] }], caption? } (bullet graphs comparing actual vs. target & qualitative bands!)
-  10. { "type": "comparison_split", "title": "...", "left_title": "...", "left_badge": "Optional", "left_points": ["..."], "right_title": "...", "right_badge": "Optional", "right_points": ["..."] }
-  11. { "type": "key_values", "title": "KEY METRICS / SPECS", "items": [{ "label": "...", "value": "..." }] }
-  12. { "type": "callout", "style": "practitioner" | "limitation" | "why_matters" | "alert", "title": "PRACTITIONER'S NOTE | RECORD LIMITATIONS | ...", "body": "..." }
-  13. { "type": "reading_guide", "title": "Reading this record · Educational guide", "why_it_matters": "...", "establishes": "...", "does_not_establish": "...", "next_question": "...", "bullets": ["..."], "concepts": ["Concept 1"] }
-  14. { "type": "image_slot", "caption": "Optional note" } — Places uploaded image(s) targeted to that record at this exact position.
+       * "radar": { title, subtitle?, max_value?: 100, labels: ["Axis 1", "Axis 2", ... (4–8 spokes)], series: [{ name: "Subject", values: [...] }, { name: "Benchmark", values: [...] }], caption? } (multi-axis skill/profile spider chart!)
+       * "donut": { title, subtitle?, center_value?: "100%", center_label?: "SHARE", segments: [{ label: "...", value: 42 }, ...], caption? } (proportional ring breakdown with right-side percentage bars!)
+       * "heatmap": { title, subtitle?, rows: ["R1", ...], cols: ["C1", ...], matrix: [[...], [...]], value_unit?: "%", caption? } (2D intensity or signed correlation matrix!)
+       * "funnel": { title, subtitle?, stages: [{ label: "Stage 1", value: 1000, note?: "Baseline" }, ...], caption? } (tapered conversion / attrition cascade with step drop-offs!)
+  10. { "type": "infographic_cards", "title": "KEY METRICS & SIGNALS", "subtitle": "Optional", "cards": [{ "emoji": "⚡", "label": "METRIC", "value": "94.2%", "delta": "+18% vs baseline", "tone": "positive" | "negative" | "warning" | "neutral", "detail": "Concise 1-line analytical takeaway." }] }
+      - Publication-grade visual KPI / stat callout strip (3–4 tiles) for instant quantitative scannability inside records or Atlas.
+  11. { "type": "process_flow", "title": "CAUSAL MECHANISM / ARCHITECTURE FLOW", "subtitle": "Optional", "direction": "horizontal" | "vertical", "nodes": [{ "step": "01", "emoji": "🔍", "title": "Stage Name", "detail": "What occurs here...", "badge": "Optional tag", "highlight": false }, { "step": "02", "title": "Bottleneck / Fault", "detail": "...", "badge": "FAILURE POINT", "highlight": true }] }
+      - Modular connected flowchart/architecture diagram with directional arrows (set "highlight": true on the fault or pivotal stage!). Use this instead of uploading flowchart images!
+  12. { "type": "concept_matrix", "title": "2×2 DIAGNOSTIC FRAMEWORK", "x_axis": "Low → High Exposure", "y_axis": "Low → High Susceptibility", "quadrants": [{ "title": "Quadrant Title", "badge": "HIGH RISK", "emoji": "⚠️", "tone": "warning" | "accent" | "neutral", "points": ["Diagnostic clue 1", "Diagnostic clue 2"] }] }
+      - Editorial 2×2 analytical matrix (4 quadrants) for contrasting hypotheses, risk tiers, trade-offs, or conceptual frameworks.
+  13. { "type": "spectrum_bar", "title": "SEVERITY / CONTINUUM GAUGE", "left_label": "Under-compensated", "right_label": "Over-driven", "marker_percent": 78, "marker_label": "Observed Case", "marker_value": "7.8 / 10", "zones": [{ "label": "Safe", "tone": "safe" }, { "label": "Borderline", "tone": "caution" }, { "label": "Critical", "tone": "danger" }], "caption": "Optional scale interpretation." }
+      - Visual segmented continuum gauge pinpointing exactly where the case sits along a multi-zone scale.
+  14. { "type": "comparison_split", "title": "...", "left_title": "...", "left_badge": "Optional", "left_points": ["..."], "right_title": "...", "right_badge": "Optional", "right_points": ["..."] }
+  15. { "type": "key_values", "title": "KEY METRICS / SPECS", "items": [{ "label": "...", "value": "..." }] }
+  16. { "type": "callout", "style": "practitioner" | "limitation" | "why_matters" | "alert", "title": "PRACTITIONER'S NOTE | RECORD LIMITATIONS | ...", "body": "..." }
+  17. { "type": "reading_guide", "title": "Reading this record · Educational guide", "why_it_matters": "...", "establishes": "...", "does_not_establish": "...", "next_question": "...", "bullets": ["..."], "concepts": ["Concept 1"] }
+  - DO NOT include \`{ "type": "image_slot" }\` inside \`records[].blocks[]\`! Uploaded images live strictly in the Evidence Drawer.
 
 ======================================================================
 STEP 3: EXPLICIT RECORD-COUNT, PARAGRAPH/WORD-COUNT & QUESTION CALIBRATION
@@ -178,14 +191,15 @@ CRITICAL — ANTI-KEYWORD-HACKING & HIGH-DIFFICULTY PSYCHOMETRIC RULES (APPLY TO
 5. **COMPARABLE LENGTH & TONE:** Keep all 4 MCQ options parallel in length, grammatical precision, and technical authority—avoid "All of the above", "None of the above", or making the correct choice noticeably longer or more hedged.
 
 ======================================================================
-STEP 5: ORDERED IMAGE REQUESTS & EVIDENCE DRAWER (VISUAL EXHIBITS)
+STEP 5: ORDERED IMAGE REQUESTS & EVIDENCE DRAWER (EXHIBITS ONLY!)
 ======================================================================
-Artwork is NOT embedded in the JSON, and the main stage is reserved strictly for the 5-Slide Concept Presentation!
-Instead, declare an ordered array \`"image_requests"\` for any PNG/JPG/JPEG/WebP exhibits the user should generate and upload (or \`[]\` if the user chose None):
-- **DUAL PLACEMENT:** Every uploaded image in \`"image_requests"\` appears BOTH (a) inside its assigned Evidence Record (\`"record_1"\` .. \`"record_5"\` or \`"record_10"\`) or \`"atlas"\` AND (b) consolidated together inside the dedicated **Evidence Drawer** page!
-- **EXACT TARGET IDs (CRITICAL!):** Always set \`image_requests[i].target\` to the EXACT matching \`record.id\` (\`"record_1"\`, \`"record_2"\`, ..., \`"record_10"\`) or \`"atlas"\`—NEVER use \`"plate"\` or mismatched IDs! Match the user's selected image tier (None: 0, Light: 1–2, Rich: 3–5, or Extensive: 6–8 strictly for 10-record Very/Extremely Long cases).
-- **SUBSTANTIVE VISUAL EXHIBITS:** Make images true case artifacts (photos of injuries/specimens, X-rays, lab test printouts, annotated organ/system diagrams, handwritten field sketches, forensic documents, magazine covers, UI screenshots, etc.).
-- **RICH \`"caption"\` + \`"evidence_drawer"\`:** Write a clear, informative \`"caption"\` for every image explaining what the exhibit shows and what diagnostic/analytical cue it carries. Whenever \`"image_requests"\` has ≥ 1 item, ALWAYS include the top-level \`"evidence_drawer"\` object with an intro and **2 mastery questions (1 keyword-hardened MCQ + 1 True/False)**!
+Artwork is NOT embedded in the JSON, the main stage is reserved for the 5-Slide Concept Presentation, and Evidence Records + Atlas are reserved strictly for modular prose, built-in SVG charts, modular infographics, tables, code, and proofs!
+Declare an ordered array \`"image_requests"\` for any PNG/JPG/JPEG/WebP exhibits the user should generate and upload (or \`[]\` if the user chose None):
+- **EVIDENCE DRAWER EXCLUSIVE PLACEMENT (CRITICAL!):** Every uploaded image in \`"image_requests"\` is rendered **EXCLUSIVELY inside the dedicated Evidence Drawer page** (right before the Final Quiz)—NEVER inside individual Evidence Records (\`record_1\`..\`record_10\`) or the Reference Atlas, and NEVER emit \`{ "type": "image_slot" }\` inside \`records[].blocks[]\`!
+- **EXACT TARGET VALUE:** Always set \`image_requests[i].target\` to \`"evidence_drawer"\`. Match the user's selected image tier (None: 0, Light: 1–2, Rich: 3–5, or Extensive: 6–8 strictly for 10-record Very/Extremely Long cases).
+- **NO CHARTS OR INFOGRAPHICS AS UPLOADED IMAGES:** NEVER waste an uploaded image slot on a bar chart, line graph, radar/skill chart, pie/donut chart, heatmap, funnel, flowchart, 2×2 matrix, or KPI card—ALWAYS render those natively with the built-in \`"chart"\` (11 SVG types) and modular infographic blocks (\`"infographic_cards"\`, \`"process_flow"\`, \`"concept_matrix"\`, \`"spectrum_bar"\`) inside Evidence Records & Atlas!
+- **REAL-WORLD VISUAL EXHIBITS ONLY:** Reserve \`"image_requests"\` strictly for realistic visual artifacts that code cannot draw (photographs of specimens/scenes/hardware, medical X-rays/MRI/histology slides, field sketches, physical forensic documents, historical maps, satellite imagery, or editorial cover plates).
+- **RICH \`"caption"\` + \`"evidence_drawer"\`:** Write a clear, informative \`"caption"\` for every exhibit explaining what it shows and what diagnostic/analytical cue it carries. Whenever \`"image_requests"\` has ≥ 1 item, ALWAYS include the top-level \`"evidence_drawer"\` object with an intro and **2 mastery questions (1 keyword-hardened MCQ + 1 True/False)**!
 
 ======================================================================
 STEP 6: EXACT JSON PROTOCOL SCHEMA (MANDATORY .JSON FILE OUTPUT)
@@ -240,10 +254,10 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
   "image_requests": [
     {
       "id": "img_1",
-      "target": "record_2",
-      "title": "Record 02 Visual Exhibit — ...",
-      "caption": "Detailed explanation of what the exhibit depicts and the analytical cue it provides inside Record 02 and the Evidence Drawer.",
-      "image_prompt": "Detailed prompt for generating a PNG/JPG image..."
+      "target": "evidence_drawer",
+      "title": "Visual Exhibit 01 — Real-World Artifact / Specimen / Photograph...",
+      "caption": "Detailed explanation of what this visual exhibit depicts and the analytical cue it provides inside the Evidence Drawer (NEVER request charts/diagrams here—use built-in SVG charts & infographic blocks in records instead!).",
+      "image_prompt": "Detailed prompt for generating a realistic PNG/JPG photograph, scan, specimen, map, or physical document exhibit..."
     }
   ],
   "evidence_drawer": {
@@ -300,7 +314,11 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
         { "type": "math_proof", "title": "Step-by-Step Derivation", "mode": "proof", "steps": [{ "label": "Step 1", "explanation": "State the invariant...", "formula": "$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$" }] },
         { "type": "transition", "label": "INVESTIGATIVE BRIDGE", "body": "Connecting the derivation above to the empirical chart below..." },
         { "type": "quote", "speaker_label": "PRIMARY ACCOUNT", "quote": "Verbatim quote..." },
-        { "type": "chart", "chart_type": "bar_line", "title": "Trend & Threshold", "subtitle": "Subtitle", "y_label": "Units", "labels": ["T1", "T2", "T3"], "series": [{ "name": "Volume", "type": "bar", "values": [12, 28, 19] }, { "name": "Rate", "type": "line", "values": [14, 31, 22] }], "threshold": { "value": 25, "label": "Limit 25" }, "caption": "Chart takeaway." },
+        { "type": "chart", "chart_type": "radar", "title": "Multi-Axis Profile (also supports bar, bar_horizontal, line, bar_line, bubble, violin, bullet, donut, heatmap, funnel)", "max_value": 100, "labels": ["Axis A", "Axis B", "Axis C", "Axis D", "Axis E"], "series": [{ "name": "Observed", "values": [82, 45, 91, 60, 38] }, { "name": "Expected Baseline", "values": [70, 75, 72, 68, 70] }], "caption": "Chart takeaway." },
+        { "type": "infographic_cards", "title": "KEY SIGNALS AT A GLANCE", "cards": [{ "label": "Primary Metric", "value": "94.2%", "delta": "+18% vs baseline", "tone": "warning", "detail": "Concise 1-line analytical interpretation." }] },
+        { "type": "process_flow", "title": "CAUSAL MECHANISM FLOW", "direction": "horizontal", "nodes": [{ "step": "01", "title": "Trigger", "detail": "Initial input..." }, { "step": "02", "title": "Bottleneck", "detail": "Where failure concentrates...", "badge": "FAULT", "highlight": true }, { "step": "03", "title": "Downstream Effect", "detail": "Observed symptom..." }] },
+        { "type": "concept_matrix", "title": "2×2 DISCRIMINATION MATRIX", "x_axis": "Exposure", "y_axis": "Resilience", "quadrants": [{ "title": "Quadrant 1", "badge": "CRITICAL", "tone": "warning", "points": ["Clue A", "Clue B"] }] },
+        { "type": "spectrum_bar", "title": "DIAGNOSTIC CONTINUUM", "left_label": "Baseline", "right_label": "Critical", "marker_percent": 76, "marker_label": "Observed Case", "marker_value": "7.6", "zones": [{ "label": "Safe", "tone": "safe" }, { "label": "Caution", "tone": "caution" }, { "label": "Critical", "tone": "danger" }] },
         { "type": "sequence", "title": "CAUSAL CASCADE | TIMELINE | WORKFLOW", "mode": "cascade", "items": [{ "label": "Stage 1", "title": "Trigger", "detail": "Mechanism...", "badge": "Optional" }] },
         { "type": "comparison_split", "title": "Contrast", "left_title": "Pattern A", "left_points": ["..."], "right_title": "Pattern B", "right_points": ["..."] },
         { "type": "table", "title": "STRUCTURED FINDINGS", "columns": ["Item", "Observed", "Baseline", "Note"], "rows": [{ "cells": ["Metric", "Val", "Exp", "Note"], "flagged": true, "flag_label": "Outside expected range" }], "footnotes": ["Footnote 1"] },
@@ -346,6 +364,7 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
       { "title": "Distinction 1", "summary": "How to tell X apart from Y..." }
     ],
     "charts": [],
+    "infographics": [],
     "comparison_guides": [
       {
         "title": "Pattern Comparison Matrix",
@@ -437,7 +456,8 @@ Requirement checklist before outputting JSON:
 - Record count matches chosen Length tier: 5 records ("01"–"05") for Brief/Normal, or 10 records ("01"–"10") for Very Long/Extremely Long.
 - EVERY record has **EXACTLY 3 mastery questions: 2 challenging MCQs + 1 True/False** (\`"type": "true_false"\`, \`"options": ["True", "False"]\`).
 - Reference Atlas has **2 MCQs** (Brief/Normal) or **5 MCQs** (Very Long/Extremely Long). Final Quiz has **10 synthesis MCQs**.
-- Whenever \`"image_requests"\` has ≥ 1 image, target exact \`record.id\` values (\`"record_1"\`..) or \`"atlas"\` (never \`"plate"\`) AND include \`"evidence_drawer"\` with **1 MCQ + 1 True/False**.
+- Whenever \`"image_requests"\` has ≥ 1 image, set EVERY \`"target"\` to \`"evidence_drawer"\` (NEVER \`"record_*"\`, \`"atlas"\`, or \`"plate"\`, and NEVER place \`{ "type": "image_slot" }\` inside records!), reserve uploaded images strictly for real-world visual exhibits (NEVER charts or infographics!), AND include \`"evidence_drawer"\` with **1 MCQ + 1 True/False**.
+- VISUAL RICHNESS IN RECORDS & ATLAS: Use a varied mix of the 11 built-in SVG charts (\`bar\`, \`bar_horizontal\`, \`line\`, \`bar_line\`, \`bubble\`, \`violin\`, \`bullet\`, \`radar\`, \`donut\`, \`heatmap\`, \`funnel\`) and 4 modular infographic blocks (\`infographic_cards\`, \`process_flow\`, \`concept_matrix\`, \`spectrum_bar\`) directly inside records and Atlas to make quantitative & conceptual evidence visually engaging without external images!
 - ANTI-KEYWORD-HACKING CHECK: Verify that ALL 4 options of every MCQ use real technical keywords from the reading/slides so students CANNOT guess by word matching—only by deep conceptual understanding.
 - Hit the FULL word & paragraph budget for the chosen tier (Brief: 2.4k–3.8k, Normal: 4.8k–7.2k, Very Long: 11.5k–16.5k+, Extremely Long: 24k–38k+ words with 14–22+ paragraphs per record!).
 - Vary modular block sequences across all records, with seamless narrative transitions connecting tables, charts, code, and proofs.

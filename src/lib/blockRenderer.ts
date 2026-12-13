@@ -84,7 +84,6 @@ export function normalizeRecordToBlocks(
       quote: rec.primary_quote.quote,
     });
   }
-  blocks.push({ type: 'image_slot' });
   if (Array.isArray(rec.absent_features) && rec.absent_features.length > 0) {
     blocks.push({
       type: 'bullets',
@@ -366,8 +365,193 @@ export function renderRecordBlock(
     }
 
     case 'image_slot':
+      // Uploaded images live exclusively inside the Evidence Drawer (never inside Case Records).
+      void imgsHtml;
       tracker.imagePlaced = true;
-      return imgsHtml;
+      return '';
+
+    case 'infographic_cards': {
+      const cards = Array.isArray(blk.cards) ? blk.cards : [];
+      if (cards.length === 0) return '';
+      return `
+        <div class="section-block infographic-section">
+          <div class="infographic-head">
+            <span class="micro-label">${esc(blk.title || 'KEY METRICS & SIGNALS')}</span>
+            ${blk.subtitle ? `<span style="font-size:12px; color:var(--ink-muted);">${esc(blk.subtitle)}</span>` : ''}
+          </div>
+          <div class="infographic-cards-grid">
+            ${cards
+              .map((c) => {
+                const toneCls =
+                  c.tone === 'positive'
+                    ? 'tone-positive'
+                    : c.tone === 'negative'
+                      ? 'tone-negative'
+                      : c.tone === 'warning'
+                        ? 'tone-warning'
+                        : 'tone-neutral';
+                return `
+                  <div class="infographic-stat-card ${toneCls}">
+                    <div class="infographic-stat-top">
+                      <span class="micro-label">${esc(c.label)}</span>
+                      ${c.emoji ? `<span class="infographic-emoji" aria-hidden="true">${esc(c.emoji)}</span>` : ''}
+                    </div>
+                    <div class="infographic-stat-value">${esc(c.value)}</div>
+                    ${c.delta ? `<div class="infographic-stat-delta ${toneCls}">${esc(c.delta)}</div>` : ''}
+                    ${c.detail ? `<p class="infographic-stat-detail">${esc(c.detail)}</p>` : ''}
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    case 'process_flow': {
+      const nodes = Array.isArray(blk.nodes) ? blk.nodes : [];
+      if (nodes.length === 0) return '';
+      const isVertical = blk.direction === 'vertical';
+      return `
+        <div class="section-block infographic-section">
+          <div class="infographic-head">
+            <span class="micro-label">${esc(blk.title || 'MECHANISM & PROCESS FLOW')}</span>
+            ${blk.subtitle ? `<span style="font-size:12px; color:var(--ink-muted);">${esc(blk.subtitle)}</span>` : ''}
+          </div>
+          <div class="process-flow ${isVertical ? 'process-flow-vertical' : ''}">
+            ${nodes
+              .map(
+                (n, idx) => `
+              <div class="process-flow-node ${n.highlight ? 'is-highlight' : ''}">
+                <div class="process-node-head">
+                  <span class="process-step-num">${esc(n.step || String(idx + 1).padStart(2, '0'))}</span>
+                  ${n.emoji ? `<span class="process-node-emoji" aria-hidden="true">${esc(n.emoji)}</span>` : ''}
+                  ${n.badge ? `<span class="slot-badge">${esc(n.badge)}</span>` : ''}
+                </div>
+                <div class="process-node-title">${esc(n.title)}</div>
+                ${n.detail ? `<p class="process-node-detail">${esc(n.detail)}</p>` : ''}
+              </div>
+              ${
+                idx < nodes.length - 1
+                  ? `<div class="process-flow-arrow" aria-hidden="true">${isVertical ? '↓' : '→'}</div>`
+                  : ''
+              }
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    case 'concept_matrix': {
+      const quads = Array.isArray(blk.quadrants) ? blk.quadrants : [];
+      if (quads.length === 0) return '';
+      return `
+        <div class="section-block infographic-section">
+          <div class="infographic-head">
+            <span class="micro-label">${esc(blk.title || 'ANALYTICAL 2×2 MATRIX')}</span>
+            ${
+              blk.x_axis || blk.y_axis
+                ? `<span class="matrix-axes-pill">${blk.y_axis ? `Y: ${esc(blk.y_axis)}` : ''}${blk.x_axis && blk.y_axis ? ' · ' : ''}${blk.x_axis ? `X: ${esc(blk.x_axis)}` : ''}</span>`
+                : ''
+            }
+          </div>
+          <div class="concept-matrix-grid">
+            ${quads
+              .map((q) => {
+                const toneCls =
+                  q.tone === 'accent'
+                    ? 'tone-accent'
+                    : q.tone === 'warning'
+                      ? 'tone-warning'
+                      : 'tone-neutral';
+                return `
+                  <div class="matrix-quadrant ${toneCls}">
+                    <div class="matrix-quad-head">
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        ${q.emoji ? `<span aria-hidden="true">${esc(q.emoji)}</span>` : ''}
+                        <strong class="matrix-quad-title">${esc(q.title)}</strong>
+                      </div>
+                      ${q.badge ? `<span class="slot-badge">${esc(q.badge)}</span>` : ''}
+                    </div>
+                    ${
+                      Array.isArray(q.points) && q.points.length > 0
+                        ? `<ul class="bullet-list" style="margin-top:8px;">${q.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>`
+                        : ''
+                    }
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    case 'spectrum_bar': {
+      const pct = Math.max(2, Math.min(98, Number.isFinite(Number(blk.marker_percent)) ? Number(blk.marker_percent) : 50));
+      const zones =
+        Array.isArray(blk.zones) && blk.zones.length > 0
+          ? blk.zones
+          : [
+              { label: 'Low / Safe', tone: 'safe' },
+              { label: 'Borderline', tone: 'caution' },
+              { label: 'High / Critical', tone: 'danger' },
+            ];
+      return `
+        <div class="section-block spectrum-card">
+          <div class="infographic-head">
+            <span class="micro-label">${esc(blk.title || 'DIAGNOSTIC SPECTRUM')}</span>
+            ${blk.marker_value ? `<span class="slot-badge">${esc(blk.marker_value)}</span>` : ''}
+          </div>
+          <div class="spectrum-stage">
+            <div class="spectrum-pin-row">
+              <div class="spectrum-pin" style="left:${pct}%;">
+                <span class="spectrum-pin-pill">${esc(blk.marker_label || 'Observed')}${blk.marker_value ? ` · ${esc(blk.marker_value)}` : ''}</span>
+                <span class="spectrum-pin-stem" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="spectrum-track">
+              ${zones
+                .map((z) => {
+                  const zTone =
+                    z.tone === 'safe'
+                      ? 'zone-safe'
+                      : z.tone === 'caution'
+                        ? 'zone-caution'
+                        : z.tone === 'danger'
+                          ? 'zone-danger'
+                          : 'zone-neutral';
+                  return `<div class="spectrum-zone ${zTone}"></div>`;
+                })
+                .join('')}
+              <div class="spectrum-needle" style="left:${pct}%;" aria-hidden="true"></div>
+            </div>
+            <div class="spectrum-zone-labels">
+              ${zones
+                .map((z) => {
+                  const zTone =
+                    z.tone === 'safe'
+                      ? 'zone-safe'
+                      : z.tone === 'caution'
+                        ? 'zone-caution'
+                        : z.tone === 'danger'
+                          ? 'zone-danger'
+                          : 'zone-neutral';
+                  return `<span class="spectrum-zone-lbl ${zTone}">${esc(z.label)}</span>`;
+                })
+                .join('')}
+            </div>
+            <div class="spectrum-anchors">
+              <span>← ${esc(blk.left_label || '')}</span>
+              <span>${esc(blk.right_label || '')} →</span>
+            </div>
+          </div>
+          ${blk.caption ? `<p style="margin:10px 0 0; font-size:12.5px; color:var(--ink-muted);">${esc(blk.caption)}</p>` : ''}
+        </div>
+      `;
+    }
 
     default:
       return '';

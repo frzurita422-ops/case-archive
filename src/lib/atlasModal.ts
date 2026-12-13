@@ -1,7 +1,7 @@
 import type { CaseDictionary } from '@/types/case';
 import { esc } from '@/lib/formatters';
 import { renderChartBlock } from '@/lib/chartRenderer';
-import { renderTablesHtml } from '@/lib/blockRenderer';
+import { renderRecordBlock, renderTablesHtml } from '@/lib/blockRenderer';
 import {
   bindMasteryQuizEvents,
   renderTwoQuestionMasteryHtml,
@@ -47,28 +47,7 @@ export function openReferenceAtlasModal(
   ctx.setAnswers(answers);
   const feedback = ctx.getFeedback() || undefined;
 
-  const imgs = ctx.getImagesForTarget('atlas').filter((i) => i.file);
-  const imgHtml =
-    imgs.length > 0
-      ? `
-        <div class="section-block">
-          <span class="micro-label">ATLAS VISUAL REFERENCES</span>
-          <div class="artifact-gallery">
-            ${imgs
-              .map(
-                (img) => `
-              <figure class="artifact-figure">
-                <img src="${img.file!.url}" alt="${esc(img.title || 'Atlas Reference')}" class="zoomable-img" data-caption="${esc(img.caption || img.title || '')}" />
-                <figcaption><strong>${esc(img.title || 'Atlas Reference')}</strong>${img.caption ? ` — ${esc(img.caption)}` : ''}</figcaption>
-              </figure>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `
-      : '';
-
+  // Uploaded images live exclusively inside the Evidence Drawer; Atlas uses modular SVG charts & tables.
   const bodyHtml = `
     ${
       atlas.orientation
@@ -80,8 +59,6 @@ export function openReferenceAtlasModal(
         `
         : ''
     }
-
-    ${imgHtml}
 
     ${
       atlas.systems_and_structures?.length
@@ -129,6 +106,14 @@ export function openReferenceAtlasModal(
     }
 
     ${atlas.charts?.length ? atlas.charts.map((ch) => renderChartBlock(ch)).join('') : ''}
+
+    ${
+      atlas.infographics?.length
+        ? atlas.infographics
+            .map((blk) => renderRecordBlock(blk, '', { count: 0, imagePlaced: true }))
+            .join('')
+        : ''
+    }
 
     ${renderTablesHtml(atlas.comparison_guides)}
 

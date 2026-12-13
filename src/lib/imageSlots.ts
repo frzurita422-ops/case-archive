@@ -142,11 +142,11 @@ export function renderImageUploadPanel(ctx: ImageSlotContext): void {
     return;
   }
 
-  noteEl.textContent = `This dictionary requests ${reqs.length} raster image${reqs.length > 1 ? 's' : ''} (PNG, JPG, JPEG, or WebP) in the order below. Copy each engineered prompt to generate your image, then drop it into its matching slot.`;
+  noteEl.textContent = `This dictionary requests ${reqs.length} raster image${reqs.length > 1 ? 's' : ''} (PNG, JPG, JPEG, or WebP) for the Evidence Drawer. Copy each engineered prompt to generate your image, then drop it into its matching slot — all uploaded images appear exclusively in the Evidence Drawer.`;
   listEl.innerHTML = reqs
     .map((req, idx) => {
       const uploaded = uploadedImages[req.id];
-      const targetLabel = ctx.targetDisplayName(req.target || 'plate');
+      const targetLabel = ctx.targetDisplayName(req.target || 'evidence_drawer');
       return `
         <div class="upload-slot ${uploaded ? 'uploaded' : ''}" data-slot-id="${ctx.esc(req.id)}">
           <div class="slot-head">

@@ -37,11 +37,13 @@ export function downloadText(filename: string, text: string, onDone?: (msg: stri
 }
 
 export function targetDisplayName(target: string) {
-  if (target === 'plate') return 'Main Visual Plate';
-  if (target === 'atlas') return 'Reference Atlas';
-  const m = String(target).match(/^record_0?(\d+)$/);
-  if (m) return `Record ${String(Number(m[1])).padStart(2, '0')}`;
-  return target || 'Case Artifact';
+  const t = String(target || '').trim().toLowerCase();
+  if (!t || t === 'evidence_drawer' || t === 'drawer' || t === 'exhibit' || t === 'plate' || t === 'atlas') {
+    return 'Evidence Drawer · Visual Exhibit';
+  }
+  const m = t.match(/^record_0?(\d+)$/);
+  if (m) return `Evidence Drawer · Ref Record ${String(Number(m[1])).padStart(2, '0')}`;
+  return 'Evidence Drawer · Visual Exhibit';
 }
 
 /**

@@ -1933,6 +1933,318 @@ table.archive-table tr.flagged-row { background: var(--surface-table-flag); }
   background: var(--surface-card-inner);
   padding: 10px 12px;
 }
+
+/* Modular Infographic Blocks (KPI Cards, Process Flow, 2x2 Matrix, Spectrum Gauge) */
+.infographic-section {
+  margin-top: 18px;
+}
+.infographic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.infographic-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 11px;
+}
+.infographic-stat-card {
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--border-strong);
+  background: var(--surface-card-inner);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.infographic-stat-card.tone-positive {
+  border-top-color: var(--accent-green);
+}
+.infographic-stat-card.tone-negative,
+.infographic-stat-card.tone-warning {
+  border-top-color: var(--accent-terracotta);
+}
+.infographic-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.infographic-emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+.infographic-stat-value {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-top: 2px;
+}
+.infographic-stat-delta {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  margin-top: 2px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-paper-warm);
+  color: var(--ink-secondary);
+}
+.infographic-stat-delta.tone-positive {
+  background: var(--surface-teal);
+  border-color: var(--border-teal);
+  color: var(--accent-green);
+}
+.infographic-stat-delta.tone-negative,
+.infographic-stat-delta.tone-warning {
+  background: var(--bg-terracotta);
+  border-color: var(--border-terracotta);
+  color: var(--accent-terracotta);
+}
+.infographic-stat-detail {
+  margin: 4px 0 0;
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* Process / Causal Flowchart */
+.process-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.process-flow.process-flow-vertical {
+  flex-direction: column;
+}
+.process-flow-node {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--chart-1);
+  background: var(--surface-card-inner);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+@media (max-width: 720px) {
+  .process-flow:not(.process-flow-vertical) {
+    flex-direction: column;
+  }
+  .process-flow:not(.process-flow-vertical) .process-flow-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+}
+.process-flow-node.is-highlight {
+  border-color: var(--border-terracotta);
+  border-left: 3px solid var(--accent-terracotta);
+  background: var(--bg-terracotta);
+}
+.process-node-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.process-step-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  background: var(--ink-primary);
+  color: var(--surface-paper);
+}
+.process-flow-node.is-highlight .process-step-num {
+  background: var(--accent-terracotta);
+  color: #ffffff;
+}
+.process-node-emoji {
+  font-size: 15px;
+  line-height: 1;
+}
+.process-node-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+.process-node-detail {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+.process-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-green);
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+.process-flow.process-flow-vertical .process-flow-arrow {
+  padding: 2px 0;
+}
+
+/* 2x2 Analytical Matrix */
+.matrix-axes-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: var(--surface-paper-warm);
+  border: 1px solid var(--border-hairline);
+  padding: 2px 8px;
+}
+.concept-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .concept-matrix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.matrix-quadrant {
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--border-strong);
+  background: var(--surface-card-inner);
+  padding: 14px 15px;
+}
+.matrix-quadrant.tone-accent {
+  border-top-color: var(--accent-green);
+  background: var(--surface-teal);
+}
+.matrix-quadrant.tone-warning {
+  border-top-color: var(--accent-terracotta);
+  background: var(--bg-terracotta);
+}
+.matrix-quad-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.matrix-quad-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+/* Diagnostic Spectrum / Continuum Gauge */
+.spectrum-card {
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card-inner);
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.spectrum-stage {
+  margin-top: 6px;
+}
+.spectrum-pin-row {
+  position: relative;
+  height: 34px;
+}
+.spectrum-pin {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+.spectrum-pin-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--ink-primary);
+  color: var(--surface-paper);
+  border-radius: 2px;
+}
+.spectrum-pin-stem {
+  width: 2px;
+  height: 7px;
+  background: var(--ink-primary);
+}
+.spectrum-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 18px;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+.spectrum-zone {
+  flex: 1 1 0;
+  border-right: 1px solid var(--border-hairline);
+}
+.spectrum-zone:last-of-type {
+  border-right: none;
+}
+.spectrum-zone.zone-safe {
+  background: var(--surface-teal);
+}
+.spectrum-zone.zone-caution {
+  background: var(--surface-paper-warm);
+}
+.spectrum-zone.zone-danger {
+  background: var(--bg-terracotta);
+}
+.spectrum-zone.zone-neutral {
+  background: var(--surface-paper);
+}
+.spectrum-zone-labels {
+  display: flex;
+  width: 100%;
+  margin-top: 6px;
+}
+.spectrum-zone-lbl {
+  flex: 1 1 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.spectrum-zone-lbl.zone-safe { color: var(--accent-green); }
+.spectrum-zone-lbl.zone-caution { color: var(--ink-secondary); }
+.spectrum-zone-lbl.zone-danger { color: var(--accent-terracotta); }
+.spectrum-zone-lbl.zone-neutral { color: var(--ink-muted); }
+.spectrum-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ink-primary);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px var(--surface-paper);
+}
+.spectrum-anchors {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
 .table-footnotes {
   list-style-type: disc;
   list-style-position: outside;

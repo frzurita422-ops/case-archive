@@ -42,7 +42,11 @@ export type ChartType =
   | 'bar_line'
   | 'bubble'
   | 'violin'
-  | 'bullet';
+  | 'bullet'
+  | 'radar'
+  | 'donut'
+  | 'heatmap'
+  | 'funnel';
 
 export interface ChartSeries {
   name: string;
@@ -82,6 +86,17 @@ export interface ChartThreshold {
   label?: string;
 }
 
+export interface ChartDonutSegment {
+  label: string;
+  value: number;
+}
+
+export interface ChartFunnelStage {
+  label: string;
+  value: number;
+  note?: string;
+}
+
 export interface ChartBlock {
   type?: 'chart';
   chart_type?: ChartType;
@@ -97,6 +112,19 @@ export interface ChartBlock {
   groups?: ChartViolinGroup[];
   items?: ChartBulletItem[];
   threshold?: ChartThreshold;
+  /* Radar */
+  max_value?: number;
+  /* Donut */
+  segments?: ChartDonutSegment[];
+  center_value?: string;
+  center_label?: string;
+  /* Heatmap */
+  rows?: string[];
+  cols?: string[];
+  matrix?: number[][];
+  value_unit?: string;
+  /* Funnel */
+  stages?: ChartFunnelStage[];
   caption?: string;
 }
 
@@ -215,6 +243,72 @@ export interface ImageSlotBlock {
   caption?: string;
 }
 
+export interface InfographicCardItem {
+  emoji?: string;
+  label: string;
+  value: string;
+  delta?: string;
+  tone?: 'positive' | 'negative' | 'warning' | 'neutral' | string;
+  detail?: string;
+}
+
+export interface InfographicCardsBlock {
+  type: 'infographic_cards';
+  title?: string;
+  subtitle?: string;
+  cards: InfographicCardItem[];
+}
+
+export interface ProcessFlowNode {
+  step?: string;
+  emoji?: string;
+  title: string;
+  detail?: string;
+  badge?: string;
+  highlight?: boolean;
+}
+
+export interface ProcessFlowBlock {
+  type: 'process_flow';
+  title?: string;
+  subtitle?: string;
+  direction?: 'horizontal' | 'vertical' | string;
+  nodes: ProcessFlowNode[];
+}
+
+export interface ConceptMatrixQuadrant {
+  title: string;
+  badge?: string;
+  emoji?: string;
+  tone?: 'accent' | 'warning' | 'neutral' | string;
+  points: string[];
+}
+
+export interface ConceptMatrixBlock {
+  type: 'concept_matrix';
+  title?: string;
+  x_axis?: string;
+  y_axis?: string;
+  quadrants: ConceptMatrixQuadrant[];
+}
+
+export interface SpectrumZone {
+  label: string;
+  tone?: 'safe' | 'caution' | 'danger' | 'neutral' | string;
+}
+
+export interface SpectrumBarBlock {
+  type: 'spectrum_bar';
+  title?: string;
+  left_label: string;
+  right_label: string;
+  marker_percent: number;
+  marker_label: string;
+  marker_value?: string;
+  zones?: SpectrumZone[];
+  caption?: string;
+}
+
 export type RecordBlock =
   | ProseBlock
   | CodeBlock
@@ -229,7 +323,11 @@ export type RecordBlock =
   | KeyValuesBlock
   | CalloutBlock
   | ReadingGuideBlock
-  | ImageSlotBlock;
+  | ImageSlotBlock
+  | InfographicCardsBlock
+  | ProcessFlowBlock
+  | ConceptMatrixBlock
+  | SpectrumBarBlock;
 
 /* ---------- Case Record (Supports Both Modular blocks[] & Legacy Flat Fields) ---------- */
 
@@ -355,6 +453,7 @@ export interface CaseDictionary {
     systems_and_structures?: { title: string; summary: string; key_points?: string[] }[];
     compare_and_discriminate?: { title: string; summary: string }[];
     charts?: ChartBlock[];
+    infographics?: RecordBlock[];
     comparison_guides?: ArchiveTable[];
     safety_reminder?: string;
     core_vocabulary?: { term: string; definition: string }[];

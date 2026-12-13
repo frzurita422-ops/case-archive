@@ -190,34 +190,11 @@ export function openEvidenceRecordModal(
   const feedback = ctx.getFeedback(rec.id);
   const isDone = ctx.isCompleted(rec.id);
 
-  const imgs = ctx.getImagesForTarget(rec.id).filter((i) => i.file);
-  const imgGalleryHtml =
-    imgs.length > 0
-      ? `
-        <div class="section-block">
-          <span class="micro-label">UPLOADED VISUAL EVIDENCE</span>
-          <div class="artifact-gallery">
-            ${imgs
-              .map(
-                (img) => `
-              <figure class="artifact-figure">
-                <img src="${img.file!.url}" alt="${esc(img.title || 'Evidence')}" class="zoomable-img" data-caption="${esc(img.caption || img.title || '')}" />
-                <figcaption><strong>${esc(img.title || 'Evidence')}</strong>${img.caption ? ` — ${esc(img.caption)}` : ''}</figcaption>
-              </figure>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `
-      : '';
-
+  // Uploaded images are intentionally consolidated exclusively inside the Evidence Drawer
+  // so Evidence Records stay dedicated to prose, tables, code, proofs, SVG charts & infographics.
   const blocks = normalizeRecordToBlocks(rec, labels);
   const tracker = { count: 0, imagePlaced: false };
-  let renderedBlocksHtml = blocks.map((b) => renderRecordBlock(b, imgGalleryHtml, tracker)).join('');
-  if (imgGalleryHtml && !tracker.imagePlaced) {
-    renderedBlocksHtml = imgGalleryHtml + renderedBlocksHtml;
-  }
+  const renderedBlocksHtml = blocks.map((b) => renderRecordBlock(b, '', tracker)).join('');
 
   const bodyHtml = `
     ${rec.headline ? `<h3 class="serif-title" style="font-size:22px; margin-bottom:14px;">${esc(rec.headline)}</h3>` : ''}

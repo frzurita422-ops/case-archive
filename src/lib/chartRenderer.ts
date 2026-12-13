@@ -6,6 +6,8 @@ const CHART_COLORS = [
   'var(--chart-2)',
   'var(--chart-3)',
   'var(--border-olive)',
+  'var(--accent-terracotta)',
+  'var(--accent-green)',
 ];
 
 function fmtNum(n: number): number {
@@ -38,14 +40,18 @@ function quantile(sorted: number[], q: number): number {
 }
 
 /**
- * Pure data-driven SVG chart renderer supporting all 7 chart types:
+ * Pure data-driven SVG chart renderer supporting all 11 chart types:
  *   1. bubble          (Colored Bubble Chart grouped by category)
  *   2. violin          (Violin Distribution Plot with KDE/IQR/Median)
  *   3. bullet          (Stephen Few Bullet Graph with target & bands)
- *   4. bar_horizontal  (Horizontal Bar Chart)
- *   5. bar / bar_vertical (Vertical Bar Chart)
- *   6. line            (Single or Multi-Line Chart — 1, 2, 3+ series)
- *   7. bar_line        (Combo Bar + Line Chart with optional dual Y-axis)
+ *   4. radar           (Multi-Axis Skill / Competency Spider Chart)
+ *   5. donut           (Proportional Donut / Ring Breakdown Chart)
+ *   6. heatmap         (2D Matrix / Correlation / Intensity Heatmap)
+ *   7. funnel          (Staged Attrition / Conversion Funnel Chart)
+ *   8. bar_horizontal  (Horizontal Bar Chart)
+ *   9. bar / bar_vertical (Vertical Bar Chart)
+ *  10. line            (Single or Multi-Line Chart — 1, 2, 3+ series)
+ *  11. bar_line        (Combo Bar + Line Chart with optional dual Y-axis)
  */
 export function renderChartBlock(blk: ChartBlock): string {
   const mode = blk.chart_type || 'bar';
@@ -320,6 +326,341 @@ export function renderChartBlock(blk: ChartBlock): string {
     return wrapCard(
       `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="${esc(blk.title || 'Bullet Graph')}">${rowsSvg}</svg>`,
       legend
+    );
+  }
+
+  /* ---- 4. RADAR / SKILL PROFILE CHART ---- */
+  if (mode === 'radar') {
+    const axes = Array.isArray(blk.labels) ? blk.labels : [];
+    const rSeries = Array.isArray(blk.series) ? blk.series : [];
+    if (axes.length < 3 || rSeries.length === 0) return '';
+
+    const W = 640;
+    const H = 346;
+    const cx = W / 2;
+    const cy = H / 2 + 4;
+    const R = 104;
+    const n = axes.length;
+
+    const allVals = rSeries.flatMap((s) => (Array.isArray(s.values) ? s.values.map(Number) : [])).filter(Number.isFinite);
+    const computedMax = allVals.length ? Math.max(...allVals) : 100;
+    const maxVal =
+      Number.isFinite(Number(blk.max_value)) && Number(blk.max_value) > 0
+        ? Number(blk.max_value)
+        : computedMax <= 10
+          ? 10
+          : computedMax <= 100
+            ? 100
+            : Math.ceil(computedMax * 1.15);
+
+    const angleFor = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const ptAt = (i: number, frac: number) => {
+      const a = angleFor(i);
+      return {
+        x: cx + Math.cos(a) * R * frac,
+        y: cy + Math.sin(a) * R * frac,
+      };
+    };
+
+    let gridSvg = '';
+    const rings = [0.25, 0.5, 0.75, 1];
+    rings.forEach((frac) => {
+      const pts = axes
+        .map((_, i) => {
+          const p = ptAt(i, frac);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        })
+        .join(' ');
+      gridSvg += `<polygon points="${pts}" fill="none" stroke="var(--chart-grid)" stroke-width="${frac === 1 ? '1.3' : '1'}" />`;
+      const lblPt = ptAt(0, frac);
+      gridSvg += `<text x="${(lblPt.x + 10).toFixed(1)}" y="${(lblPt.y + 3).toFixed(1)}" font-size="9.5" font-family="var(--font-mono)" fill="var(--ink-muted)" paint-order="stroke" stroke="var(--surface-card-inner)" stroke-width="3">${fmtNum(maxVal * frac)}</text>`;
+    });
+
+    let spokesSvg = '';
+    axes.forEach((axisLabel, i) => {
+      const outer = ptAt(i, 1);
+      spokesSvg += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1" />`;
+      const lblPos = ptAt(i, 1.22);
+      const cosA = Math.cos(angleFor(i));
+      const sinA = Math.sin(angleFor(i));
+      const anchor = Math.abs(cosA) < 0.18 ? 'middle' : cosA > 0 ? 'start' : 'end';
+      const dy = Math.abs(sinA) < 0.18 ? 4 : sinA > 0 ? 12 : -4;
+      const shortLbl = axisLabel.length > 22 ? axisLabel.slice(0, 21) + '…' : axisLabel;
+      spokesSvg += `<text x="${lblPos.x.toFixed(1)}" y="${(lblPos.y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="var(--ink-primary)"><title>${esc(axisLabel)}</title>${esc(shortLbl)}</text>`;
+    });
+
+    const polygonsSvg = rSeries
+      .map((s, sIdx) => {
+        const col = CHART_COLORS[sIdx % CHART_COLORS.length];
+        const vals = (Array.isArray(s.values) ? s.values : []).map(Number);
+        const pts = axes.map((lbl, i) => {
+          const raw = Number.isFinite(vals[i]) ? vals[i] : 0;
+          const frac = Math.max(0, Math.min(1, raw / (maxVal || 1)));
+          const p = ptAt(i, frac);
+          return { x: p.x, y: p.y, raw, lbl };
+        });
+        const polyStr = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const dash = sIdx === 1 ? ' stroke-dasharray="5,3"' : '';
+        const dots = pts
+          .map(
+            (p) =>
+              `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--surface-card-inner)" stroke="${col}" stroke-width="2"><title>${esc(s.name)} · ${esc(p.lbl)}: ${p.raw} / ${maxVal}</title></circle>`
+          )
+          .join('');
+        return `<polygon points="${polyStr}" fill="${col}" fill-opacity="${sIdx === 0 ? '0.26' : '0.16'}" stroke="${col}" stroke-width="2.2"${dash} />${dots}`;
+      })
+      .join('');
+
+    const legend = rSeries
+      .map(
+        (s, idx) =>
+          `<span class="chart-legend-item"><span class="chart-dot" style="background:${CHART_COLORS[idx % CHART_COLORS.length]};"></span><span>${esc(s.name)}</span></span>`
+      )
+      .join('');
+
+    return wrapCard(
+      `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="${esc(blk.title || 'Radar Chart')}">${gridSvg}${spokesSvg}${polygonsSvg}</svg>`,
+      legend
+    );
+  }
+
+  /* ---- 5. PROPORTIONAL DONUT / RING CHART ---- */
+  if (mode === 'donut') {
+    const segs =
+      Array.isArray(blk.segments) && blk.segments.length > 0
+        ? blk.segments.map((s) => ({ label: String(s.label || 'Slice'), value: Math.max(0, Number(s.value) || 0) }))
+        : Array.isArray(blk.labels) && Array.isArray(blk.series) && blk.series[0]?.values
+          ? blk.labels.map((lbl, i) => ({
+              label: String(lbl),
+              value: Math.max(0, Number(blk.series![0].values[i]) || 0),
+            }))
+          : [];
+    const total = segs.reduce((acc, s) => acc + s.value, 0);
+    if (segs.length === 0 || total <= 0) return '';
+
+    const W = 640;
+    const H = Math.max(250, 44 + segs.length * 34);
+    const cx = 152;
+    const cy = H / 2;
+    const outerR = 94;
+    const innerR = 56;
+
+    let cumAngle = -Math.PI / 2;
+    const slicesSvg = segs
+      .map((s, idx) => {
+        const frac = s.value / total;
+        const sweep = frac * Math.PI * 2;
+        const startA = cumAngle;
+        const endA = cumAngle + sweep;
+        cumAngle = endA;
+        const col = CHART_COLORS[idx % CHART_COLORS.length];
+        const pct = Math.round(frac * 1000) / 10;
+
+        // Handle full 100% single slice gracefully
+        if (frac >= 0.999) {
+          return `<circle cx="${cx}" cy="${cy}" r="${(outerR + innerR) / 2}" fill="none" stroke="${col}" stroke-width="${outerR - innerR}"><title>${esc(s.label)}: ${s.value} (${pct}%)</title></circle>`;
+        }
+
+        const x1 = cx + outerR * Math.cos(startA);
+        const y1 = cy + outerR * Math.sin(startA);
+        const x2 = cx + outerR * Math.cos(endA);
+        const y2 = cy + outerR * Math.sin(endA);
+        const x3 = cx + innerR * Math.cos(endA);
+        const y3 = cy + innerR * Math.sin(endA);
+        const x4 = cx + innerR * Math.cos(startA);
+        const y4 = cy + innerR * Math.sin(startA);
+        const largeArc = sweep > Math.PI ? 1 : 0;
+        const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${innerR} ${innerR} 0 ${largeArc} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+        return `<path d="${d}" fill="${col}" stroke="var(--surface-card-inner)" stroke-width="2"><title>${esc(s.label)}: ${s.value} (${pct}%)</title></path>`;
+      })
+      .join('');
+
+    const centerVal = blk.center_value || String(fmtNum(total));
+    const centerLbl = blk.center_label || 'TOTAL';
+    const centerTextSvg = `
+      <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="600" font-family="var(--font-serif)" fill="var(--ink-primary)">${esc(centerVal)}</text>
+      <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.2" font-family="var(--font-mono)" fill="var(--ink-muted)">${esc(centerLbl.toUpperCase())}</text>
+    `;
+
+    const rowStartY = Math.max(28, (H - segs.length * 32) / 2 + 12);
+    const listX = 290;
+    const barMaxW = 130;
+    const rowsSvg = segs
+      .map((s, idx) => {
+        const y = rowStartY + idx * 32;
+        const col = CHART_COLORS[idx % CHART_COLORS.length];
+        const frac = s.value / total;
+        const pct = Math.round(frac * 1000) / 10;
+        const shortLbl = s.label.length > 22 ? s.label.slice(0, 21) + '…' : s.label;
+        const barW = Math.max(3, frac * barMaxW);
+        return `
+          <g>
+            <rect x="${listX}" y="${(y - 10).toFixed(1)}" width="11" height="11" fill="${col}" />
+            <text x="${listX + 18}" y="${y.toFixed(1)}" font-size="11.5" font-weight="600" fill="var(--ink-primary)"><title>${esc(s.label)}</title>${esc(shortLbl)}</text>
+            <rect x="${listX + 168}" y="${(y - 9).toFixed(1)}" width="${barMaxW}" height="8" fill="var(--chart-grid)" opacity="0.55" />
+            <rect x="${listX + 168}" y="${(y - 9).toFixed(1)}" width="${barW.toFixed(1)}" height="8" fill="${col}" />
+            <text x="${W - 14}" y="${y.toFixed(1)}" text-anchor="end" font-size="11" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-secondary)">${pct}%</text>
+          </g>
+        `;
+      })
+      .join('');
+
+    return wrapCard(
+      `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="${esc(blk.title || 'Donut Breakdown Chart')}">${slicesSvg}${centerTextSvg}${rowsSvg}</svg>`
+    );
+  }
+
+  /* ---- 6. 2D MATRIX HEATMAP ---- */
+  if (mode === 'heatmap') {
+    const rows = Array.isArray(blk.rows) ? blk.rows : [];
+    const cols = Array.isArray(blk.cols) ? blk.cols : [];
+    const matrix = Array.isArray(blk.matrix) ? blk.matrix : [];
+    if (rows.length === 0 || cols.length === 0 || matrix.length === 0) return '';
+
+    const flatVals = matrix.flat().map(Number).filter(Number.isFinite);
+    if (flatVals.length === 0) return '';
+    const minV = Math.min(...flatVals);
+    const maxV = Math.max(...flatVals);
+    const isDiverging = minV < 0 && maxV > 0;
+    const maxAbs = Math.max(Math.abs(minV), Math.abs(maxV)) || 1;
+    const span = maxV - minV || 1;
+    const unit = blk.value_unit || '';
+
+    const W = 640;
+    const padL = 136;
+    const padR = 20;
+    const padT = 38;
+    const padB = 18;
+    const cellH = 38;
+    const H = padT + rows.length * cellH + padB;
+    const plotW = W - padL - padR;
+    const cellW = plotW / cols.length;
+
+    const colHeaders = cols
+      .map((c, cIdx) => {
+        const cx = padL + cIdx * cellW + cellW / 2;
+        const short = c.length > 14 ? c.slice(0, 13) + '…' : c;
+        return `<text x="${cx.toFixed(1)}" y="${padT - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-secondary)"><title>${esc(c)}</title>${esc(short)}</text>`;
+      })
+      .join('');
+
+    let cellsSvg = '';
+    rows.forEach((rLbl, rIdx) => {
+      const y = padT + rIdx * cellH;
+      const shortRow = rLbl.length > 18 ? rLbl.slice(0, 17) + '…' : rLbl;
+      cellsSvg += `<text x="${padL - 10}" y="${(y + cellH / 2 + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink-primary)"><title>${esc(rLbl)}</title>${esc(shortRow)}</text>`;
+      cols.forEach((cLbl, cIdx) => {
+        const raw = Number(matrix[rIdx]?.[cIdx]);
+        const x = padL + cIdx * cellW;
+        if (!Number.isFinite(raw)) {
+          cellsSvg += `<rect x="${(x + 1.5).toFixed(1)}" y="${(y + 1.5).toFixed(1)}" width="${(cellW - 3).toFixed(1)}" height="${(cellH - 3).toFixed(1)}" fill="var(--surface-paper-warm)" stroke="var(--border-hairline)" />`;
+          return;
+        }
+        let fillCol = 'var(--chart-1)';
+        let opacity = 0.14;
+        if (isDiverging) {
+          fillCol = raw >= 0 ? 'var(--chart-1)' : 'var(--accent-terracotta)';
+          opacity = 0.12 + (Math.abs(raw) / maxAbs) * 0.76;
+        } else {
+          opacity = 0.12 + ((raw - minV) / span) * 0.76;
+        }
+        const txtCol = opacity >= 0.56 ? '#ffffff' : 'var(--ink-primary)';
+        cellsSvg += `
+          <g>
+            <rect x="${(x + 1.5).toFixed(1)}" y="${(y + 1.5).toFixed(1)}" width="${(cellW - 3).toFixed(1)}" height="${(cellH - 3).toFixed(1)}" fill="${fillCol}" fill-opacity="${opacity.toFixed(2)}" stroke="var(--surface-card-inner)" stroke-width="1">
+              <title>${esc(rLbl)} × ${esc(cLbl)}: ${fmtNum(raw)}${esc(unit)}</title>
+            </rect>
+            <text x="${(x + cellW / 2).toFixed(1)}" y="${(y + cellH / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" font-family="var(--font-mono)" fill="${txtCol}">${fmtNum(raw)}${esc(unit)}</text>
+          </g>
+        `;
+      });
+    });
+
+    const legend = isDiverging
+      ? `<span class="chart-legend-item"><span class="chart-dot" style="background:var(--accent-terracotta); opacity:0.8;"></span><span>Negative (${fmtNum(minV)}${esc(unit)})</span></span><span class="chart-legend-item"><span class="chart-dot" style="background:var(--chart-1); opacity:0.8;"></span><span>Positive (+${fmtNum(maxV)}${esc(unit)})</span></span>`
+      : `<span class="chart-legend-item"><span class="chart-dot" style="background:var(--chart-1); opacity:0.18;"></span><span>Low (${fmtNum(minV)}${esc(unit)})</span></span><span class="chart-legend-item"><span class="chart-dot" style="background:var(--chart-1); opacity:0.85;"></span><span>High (${fmtNum(maxV)}${esc(unit)})</span></span>`;
+
+    return wrapCard(
+      `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="${esc(blk.title || 'Heatmap Matrix')}">${colHeaders}${cellsSvg}</svg>`,
+      legend
+    );
+  }
+
+  /* ---- 7. STAGED CONVERSION / ATTRITION FUNNEL CHART ---- */
+  if (mode === 'funnel') {
+    const stages =
+      Array.isArray(blk.stages) && blk.stages.length > 0
+        ? blk.stages.map((st) => ({
+            label: String(st.label || 'Stage'),
+            value: Math.max(0, Number(st.value) || 0),
+            note: st.note ? String(st.note) : '',
+          }))
+        : Array.isArray(blk.labels) && Array.isArray(blk.series) && blk.series[0]?.values
+          ? blk.labels.map((lbl, i) => ({
+              label: String(lbl),
+              value: Math.max(0, Number(blk.series![0].values[i]) || 0),
+              note: '',
+            }))
+          : [];
+    if (stages.length === 0) return '';
+
+    const maxVal = Math.max(...stages.map((s) => s.value), 1);
+    const firstVal = stages[0].value || maxVal;
+    const W = 640;
+    const rowH = 50;
+    const padT = 14;
+    const padB = 14;
+    const H = padT + stages.length * rowH + padB;
+    const funnelLeft = 178;
+    const funnelMaxW = 300;
+    const funnelCenter = funnelLeft + funnelMaxW / 2;
+
+    const stagesSvg = stages
+      .map((st, idx) => {
+        const y0 = padT + idx * rowH;
+        const y1 = y0 + rowH - 6;
+        const topFrac = Math.max(0.14, st.value / maxVal);
+        const nextSt = stages[idx + 1];
+        const botFrac = nextSt ? Math.max(0.14, nextSt.value / maxVal) : Math.max(0.12, topFrac * 0.86);
+        const topW = funnelMaxW * topFrac;
+        const botW = funnelMaxW * botFrac;
+
+        const pts = [
+          `${(funnelCenter - topW / 2).toFixed(1)},${y0.toFixed(1)}`,
+          `${(funnelCenter + topW / 2).toFixed(1)},${y0.toFixed(1)}`,
+          `${(funnelCenter + botW / 2).toFixed(1)},${y1.toFixed(1)}`,
+          `${(funnelCenter - botW / 2).toFixed(1)},${y1.toFixed(1)}`,
+        ].join(' ');
+
+        const opacity = Math.max(0.42, 0.94 - idx * 0.11);
+        const pctOfFirst = Math.round((st.value / firstVal) * 1000) / 10;
+        const stepDrop =
+          idx > 0 && stages[idx - 1].value > 0
+            ? Math.round(((st.value - stages[idx - 1].value) / stages[idx - 1].value) * 100)
+            : null;
+        const shortLbl = st.label.length > 21 ? st.label.slice(0, 20) + '…' : st.label;
+
+        return `
+          <g>
+            <text x="${funnelLeft - 12}" y="${(y0 + 19).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink-primary)"><title>${esc(st.label)}</title>${esc(shortLbl)}</text>
+            ${st.note ? `<text x="${funnelLeft - 12}" y="${(y0 + 33).toFixed(1)}" text-anchor="end" font-size="9.8" fill="var(--ink-muted)">${esc(st.note.length > 24 ? st.note.slice(0, 23) + '…' : st.note)}</text>` : ''}
+            <polygon points="${pts}" fill="var(--chart-1)" fill-opacity="${opacity.toFixed(2)}" stroke="var(--surface-card-inner)" stroke-width="1.2">
+              <title>${esc(st.label)}: ${fmtNum(st.value)} (${pctOfFirst}% of initial)</title>
+            </polygon>
+            <text x="${funnelCenter.toFixed(1)}" y="${(y0 + 26).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="#ffffff">${fmtNum(st.value)}</text>
+            <text x="${funnelLeft + funnelMaxW + 14}" y="${(y0 + 19).toFixed(1)}" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">${pctOfFirst}%</text>
+            ${
+              stepDrop !== null
+                ? `<text x="${funnelLeft + funnelMaxW + 14}" y="${(y0 + 34).toFixed(1)}" font-size="10" font-family="var(--font-mono)" fill="${stepDrop < 0 ? 'var(--accent-terracotta)' : 'var(--accent-green)'}">${stepDrop >= 0 ? `+${stepDrop}%` : `${stepDrop}%`} vs prev</text>`
+                : `<text x="${funnelLeft + funnelMaxW + 14}" y="${(y0 + 34).toFixed(1)}" font-size="10" font-family="var(--font-mono)" fill="var(--ink-muted)">Baseline</text>`
+            }
+          </g>
+        `;
+      })
+      .join('');
+
+    return wrapCard(
+      `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="${esc(blk.title || 'Funnel Chart')}">${stagesSvg}</svg>`
     );
   }
 
