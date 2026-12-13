@@ -329,8 +329,8 @@
         },
         {
           "kind": "true_false",
-          "prompt": "In this framework, relative minor plays no meaningful role alongside perfect fifth.",
-          "correct_bool": false,
+          "prompt": "In this framework, relative minor operates jointly alongside perfect fifth.",
+          "correct_bool": true,
           "explanation": "relative minor directly complements perfect fifth inside the governing model.",
           "tf_labels": [
             "True",
@@ -408,9 +408,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (Fifth 3:2) displays a strictly higher value than the peak category (Octave 2:1).",
-          "correct_bool": false,
-          "explanation": "Octave 2:1 (100) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (Octave 2:1) and lowest bar (Tritone) exceeds 62 units on this chart.",
+          "correct_bool": true,
+          "explanation": "Octave 2:1 (100) minus Tritone (22) equals 78, which exceeds 62.",
           "tf_labels": [
             "True",
             "False"

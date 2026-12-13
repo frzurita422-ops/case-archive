@@ -247,9 +247,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The briefing confirms that filtering keywords like OR and SELECT with a regex blocklist reliably predicts long-term system behavior on its own.",
-          "correct_bool": false,
-          "explanation": "The text explicitly flags filtering keywords like OR and SELECT with a regex blocklist as an incomplete shortcut compared with strict separation of compiled SQL grammar from bound data parameters.",
+          "prompt": "The applied scenario warns that relying on surface indicators while ignoring how SQL injection couples with prepared statement lets structural errors compound silently.",
+          "correct_bool": true,
+          "explanation": "The applied passage explicitly notes that surface stability can mask compounding errors when SQL injection and prepared statement are neglected.",
           "tf_labels": [
             "True",
             "False"

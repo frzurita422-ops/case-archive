@@ -379,9 +379,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (Krebs Cycle) displays a strictly higher value than the peak category (ETC / Synthase).",
-          "correct_bool": false,
-          "explanation": "ETC / Synthase (28) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (ETC / Synthase) and lowest bar (Glycolysis) exceeds 20 units on this chart.",
+          "correct_bool": true,
+          "explanation": "ETC / Synthase (28) minus Glycolysis (2) equals 26, which exceeds 20.",
           "tf_labels": [
             "True",
             "False"

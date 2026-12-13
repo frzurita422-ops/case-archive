@@ -379,9 +379,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (Grocery) displays a strictly higher value than the peak category (Core SaaS).",
-          "correct_bool": false,
-          "explanation": "Core SaaS (29) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (Core SaaS) and lowest bar (Grocery) exceeds 20 units on this chart.",
+          "correct_bool": true,
+          "explanation": "Core SaaS (29) minus Grocery (3) equals 26, which exceeds 20.",
           "tf_labels": [
             "True",
             "False"

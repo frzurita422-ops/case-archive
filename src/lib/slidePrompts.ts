@@ -84,11 +84,11 @@ STEP 2: STRICT PEDAGOGICAL & DESIGN RULES (NON-NEGOTIABLE)
      * **Keyword-Sharing Plausible Near-Miss Distractors:** Every wrong MCQ option MUST reuse real vocabulary, numbers, or concepts from the passage/chart/rule—differing by a **subtle causal reversal, scope trap, temporal/aspect twist, or half-truth** so someone skimming keywords gets fooled, while a careful learner succeeds!
      * **ZERO Giveaway Clues:** NEVER put chart values inside the options when asking which bar is highest/lowest (e.g., NEVER write "Winter (34)" as an option!). Instead, test ratios, contrasts, hidden exceptions, or inferences (e.g., comparing seasonal gaps or why a secondary season beats a quieter one).
      * **Equal Option Lengths & Parallel Grammar:** All 3 MCQ options MUST be similar in length (within ±3 words, ≤ 12 words / ≤ 72 chars each) and share parallel phrasing—NEVER make the correct answer noticeably longer or more detailed than the distractors!
-     * **MANDATORY ANSWER-POSITION RANDOMIZATION (NEVER ALL OPTION A / FIRST SLOT!):**
-       - **MCQs & Trivia Boxes:** Spread "correct_option_index" evenly and unpredictably across 0 (A), 1 (B), 2 (C) — and 3 (D) if 4 options are used! NEVER place most or all correct answers at index 0!
-       - **Choose-the-Form Bracket Drills ([optA / optB]):** NEVER put the "*correct" choice in the first position of every bracket! Alternate and mix "[*correct / wrong]" and "[wrong / *correct]" roughly 50/50 across every drill passage (e.g., in a 6-choice drill, 3 brackets MUST have "*correct" first and 3 brackets MUST have "*correct" second!).
-       - **True / False Questions:** Mix "correct_bool": true and "correct_bool": false roughly 50/50 across the deck (never all True or all False!).
-     * **Concept-Based, Letter-Free Explanations (Shuffle-Safe!):** Slide Studio automatically shuffles MCQ options and drill brackets at runtime so every practice session stays fair—therefore NEVER write "Option A is right" or "the first choice is correct" inside any "explanation" or "answer_summary_note"! Cite the exact concept, word, or evidence directly (≤ 18 words).
+     * **MANDATORY TRUE RANDOMIZATION (MCQs, BRACKETS & TRUE/FALSE — ZERO POSITION OR ALL-FALSE BIAS!):**
+       - **MCQs & Trivia Boxes:** Distribute "correct_option_index" genuinely and randomly across **ALL positions** — 0 (A), 1 (B), 2 (C), and 3 (D) if 4 options are used! NEVER forbid position 0 (Option A) and NEVER stack answers in any single slot; every slot must be equally likely.
+       - **Choose-the-Form Bracket Drills ([optA / optB]):** NEVER put the "*correct" choice in the first position of every bracket (or the second position of every bracket)! Mix "[*correct / wrong]" and "[wrong / *correct]" roughly 50/50 randomly across every drill passage (e.g., in a 6-choice drill, ~3 brackets have "*correct" first and ~3 have "*correct" second).
+       - **True / False Questions (ANTI-ALL-FALSE BIAS — CRITICAL!):** AI models often make every "tricky" True/False statement false! You MUST mix "correct_bool": true and "correct_bool": false roughly **50/50 randomly** across every deck (if a deck has 2–3 True/False checks, at least 1 MUST be true AND at least 1 MUST be false!). Write challenging **TRUE** statements using counterintuitive mechanisms, exact chart comparisons, or subtle caveats that look suspicious at first glance yet are 100% verified by the slide!
+     * **Concept-Based, Letter-Free Explanations (Shuffle-Safe!):** Slide Studio also runs a uniform Fisher-Yates shuffle on MCQ options and drill brackets at runtime—therefore NEVER write "Option A is right" or "the first choice is correct" inside any "explanation" or "answer_summary_note"! Cite the exact concept, word, or evidence directly (≤ 18 words).
 
 4. ORIENTATION-LOCKED LARGE-FONT PIXEL & FIXED WORD/CHARACTER BUDGETS (ZERO OVERFLOW + ZERO BLANK SPACE — ANY TOPIC!):
    - Slide Studio renders EVERY deck at a **PERMANENTLY LOCKED LARGE FONT SIZE (1.12× screen / 1.20× Full-Bleed Letter PDF)** that cannot be shrunk by the user.
@@ -628,10 +628,10 @@ export const SAMPLE_SLIDE_DECK: SlideDeckDictionary = {
         },
         {
           kind: 'true_false',
-          prompt: 'Switching a trip from Spring to Autumn lowers historic-district crowding by more than 20 index points.',
+          prompt: 'Both Spring (94) and Autumn (89) exceed double Winter’s visitor crowd index in historic districts.',
           tf_labels: ['True', 'False'],
-          correct_bool: false,
-          explanation: 'Autumn (89) is only 5 index points below Spring (94)—both remain peak congestion periods.',
+          correct_bool: true,
+          explanation: 'Double Winter (34 × 2 = 68) is well below both Spring (94) and Autumn (89).',
         },
       ],
     },
@@ -905,10 +905,10 @@ export const SAMPLE_PORTRAIT_SLIDE_DECK: SlideDeckDictionary = {
         },
         {
           kind: 'true_false',
-          prompt: 'Seuls des touristes étrangers se sont arrêtés sur la terrasse pour écouter le guitariste.',
+          prompt: 'Dans le récit, les voyageurs ont rejoint la terrasse à midi pile sur les conseils d’une habitante croisée le matin.',
           tf_labels: ['Vrai', 'Faux'],
-          correct_bool: false,
-          explanation: 'Le texte précise que des voyageurs ET des voisins du quartier se sont arrêtés ensemble en silence.',
+          correct_bool: true,
+          explanation: 'Dans la Partie 1, l’habitante devant la boulangerie leur avait conseillé d’écouter le musicien vers midi.',
         },
         {
           kind: 'open',

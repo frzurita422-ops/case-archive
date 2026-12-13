@@ -329,8 +329,8 @@
         },
         {
           "kind": "true_false",
-          "prompt": "In this framework, tool-call hijacking plays no meaningful role alongside direct injection.",
-          "correct_bool": false,
+          "prompt": "In this framework, tool-call hijacking operates jointly alongside direct injection.",
+          "correct_bool": true,
           "explanation": "tool-call hijacking directly complements direct injection inside the governing model.",
           "tf_labels": [
             "True",
@@ -408,9 +408,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (+Filter) displays a strictly higher value than the peak category (Prompt Only).",
-          "correct_bool": false,
-          "explanation": "Prompt Only (68) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (Prompt Only) and lowest bar (+Tool Gate) exceeds 52 units on this chart.",
+          "correct_bool": true,
+          "explanation": "Prompt Only (68) minus +Tool Gate (2) equals 66, which exceeds 52.",
           "tf_labels": [
             "True",
             "False"

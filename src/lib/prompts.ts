@@ -164,11 +164,16 @@ CRITICAL — ANTI-KEYWORD-HACKING & HIGH-DIFFICULTY PSYCHOMETRIC RULES (APPLY TO
    - NEVER let the correct option be the only option that echoes key terms, numbers, or jargon from the reading/slides!
    - Every single distractor MUST weave in authentic technical keywords, exact measurements, mechanisms, and vocabulary from the record/presentation/atlas so a reader **CANNOT** guess by keyword scanning!
    - Make distractors fail ONLY on **genuine conceptual reasoning**: reversed cause-and-effect, swapped variables/thresholds, wrong direction of change, misattributed mechanism, violated boundary condition, confounding correlation with causation, or ignoring a stated Record Limitation / Relevant Absent Feature—so ONLY a learner with deep comprehension can deduce the right answer!
-2. **HIGH-DISCRIMINATION TRUE/FALSE STATEMENTS:**
+2. **HIGH-DISCRIMINATION TRUE/FALSE STATEMENTS (STRICT ~50/50 TRUE vs. FALSE — AVOID ALL-FALSE BIAS!):**
    - Write nuanced, keyword-rich conceptual claims (NEVER trivial surface recall) that force the learner to verify the exact mechanism, direction, or caveat from the evidence.
-   - Balance True and False answers roughly 50/50 across the case (never make all True/False questions "True"!).
+   - **CRITICAL ANTI-BIAS QUOTA:** AI models often over-correct when writing "tricky" questions and accidentally make almost EVERY True/False question "False"! You MUST avoid BOTH extremes (never all "True" AND never all "False"):
+     * In a **5-record case** (5–6 True/False questions): **2–3 MUST be "True" ("correct_index": 0) AND 2–3 MUST be "False" ("correct_index": 1)**, arranged in an unpredictable random order.
+     * In a **10-record case** (10–11 True/False questions): **4–6 MUST be "True" ("correct_index": 0) AND 4–6 MUST be "False" ("correct_index": 1)**, arranged in an unpredictable random order.
+   - **How to write a challenging "True" statement:** Craft a counterintuitive, precise, or conditional claim (e.g., citing a non-obvious mechanism, exact ratio, or subtle boundary caveat that *sounds* suspicious at first glance yet is 100% supported by the record!).
    - Format strictly as \`{ "type": "true_false", "question": "Statement to evaluate...", "options": ["True", "False"], "correct_index": 0 or 1, "explanation": "..." }\`.
-3. **RANDOMIZED CORRECT ANSWER POSITION + RUNTIME SHUFFLE:** Vary \`correct_index\` unpredictably across 0, 1, 2, and 3 for all 4-option MCQs (the web app also shuffles all 4-option MCQs at runtime while keeping True/False ordered True then False).
+3. **TRUE UNIFORM RANDOMIZATION ACROSS ALL POSITIONS (INCLUDING OPTION A!) + RUNTIME SHUFFLE:**
+   - For all 4-option MCQs, distribute \`correct_index\` genuinely and randomly across **ALL FOUR positions (0, 1, 2, and 3)**—roughly ~25% each across the entire case!
+   - NEVER avoid position 0 (Option A) and NEVER favor any single slot; Option A, B, C, and D must each be equally likely to be right (and the web app also applies a uniform Fisher-Yates shuffle across all 4 positions at runtime while keeping True/False ordered ["True", "False"]).
 4. **LETTER-FREE EXPLANATIONS (CRITICAL!):** NEVER refer to options by letter ("Option A", "Option B", "Option C", "Option D", "choice A", "A is correct") anywhere inside \`"explanation"\`! Always explain the underlying concept, data, and mechanism directly.
 5. **COMPARABLE LENGTH & TONE:** Keep all 4 MCQ options parallel in length, grammatical precision, and technical authority—avoid "All of the above", "None of the above", or making the correct choice noticeably longer or more hedged.
 
@@ -324,8 +329,8 @@ Output the complete case as **ONE strictly valid JSON object** (provide a downlo
           "type": "true_false",
           "question": "Nuanced True/False conceptual statement using authentic keywords from this record...",
           "options": ["True", "False"],
-          "correct_index": 1,
-          "explanation": "Concept-based rationale explaining why this statement holds or fails..."
+          "correct_index": 0,
+          "explanation": "Concept-based rationale explaining why this statement holds or fails (mix 0=True and 1=False roughly 50/50 across records!)..."
         }
       ]
     }

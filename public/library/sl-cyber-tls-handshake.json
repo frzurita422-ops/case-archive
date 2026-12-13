@@ -408,9 +408,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (TLS 1.3) displays a strictly higher value than the peak category (TLS 1.2).",
-          "correct_bool": false,
-          "explanation": "TLS 1.2 (180) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (TLS 1.2) and lowest bar (1.3 0-RTT) exceeds 96 units on this chart.",
+          "correct_bool": true,
+          "explanation": "TLS 1.2 (180) minus 1.3 0-RTT (60) equals 120, which exceeds 96.",
           "tf_labels": [
             "True",
             "False"

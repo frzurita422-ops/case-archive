@@ -266,9 +266,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The briefing confirms that equating test accuracy P(+|D) directly with posterior P(D|+) reliably predicts long-term system behavior on its own.",
-          "correct_bool": false,
-          "explanation": "The text explicitly flags equating test accuracy P(+|D) directly with posterior P(D|+) as an incomplete shortcut compared with combining base-rate priors with likelihood ratios.",
+          "prompt": "The applied scenario warns that relying on surface indicators while ignoring how prior $P(H)$ couples with posterior $P(H|E)$ lets structural errors compound silently.",
+          "correct_bool": true,
+          "explanation": "The applied passage explicitly notes that surface stability can mask compounding errors when prior $P(H)$ and posterior $P(H|E)$ are neglected.",
           "tf_labels": [
             "True",
             "False"
@@ -329,8 +329,8 @@
         },
         {
           "kind": "true_false",
-          "prompt": "In this framework, posterior $P(H|E)$ plays no meaningful role alongside prior $P(H)$.",
-          "correct_bool": false,
+          "prompt": "In this framework, posterior $P(H|E)$ operates jointly alongside prior $P(H)$.",
+          "correct_bool": true,
           "explanation": "posterior $P(H|E)$ directly complements prior $P(H)$ inside the governing model.",
           "tf_labels": [
             "True",

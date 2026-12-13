@@ -379,9 +379,9 @@
         },
         {
           "kind": "true_false",
-          "prompt": "The second category (High-Kp) displays a strictly higher value than the peak category (High-Kp).",
-          "correct_bool": false,
-          "explanation": "High-Kp (38) is the highest value on the chart.",
+          "prompt": "The spread between the highest bar (High-Kp) and lowest bar (Tuned PID) exceeds 27 units on this chart.",
+          "correct_bool": true,
+          "explanation": "High-Kp (38) minus Tuned PID (4) equals 34, which exceeds 27.",
           "tf_labels": [
             "True",
             "False"
