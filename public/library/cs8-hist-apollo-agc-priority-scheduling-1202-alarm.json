@@ -1,0 +1,1988 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "HISTORY FORENSIC DOSSIER",
+    "domain": "History",
+    "subject_type": "Computing History",
+    "rotation_label": "History · Very Long",
+    "case_code": "HST-1107",
+    "difficulty": "Intermediate",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · HST-1107 · INVESTIGATIVE",
+    "title": "Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown",
+    "subtitle": "Tracing the rendezvous-radar hardware phase bug that flooded the 74-KB Apollo Guidance Computer—and how Margaret Hamilton & Hal Laning’s restart-priority architecture kept Neil Armstrong flying",
+    "vignette": "Just 33,000 feet above the Sea of Tranquility, the Apollo Guidance Computer flashed `1202` and `1201` executive-overflow alarms; instead of crashing, the OS shed low-priority display tasks every two seconds and kept thrust and attitude control rock-solid.",
+    "objective": "Trace the 12,800 cycle-stealing interrupts/sec from the mis-phased rendezvous radar switch, explain how priority-based asynchronous executive scheduling + bailout restarts prevented catastrophic abort, and connect it to modern real-time OS design.",
+    "why_this_matters": "Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering.",
+    "tags": [
+      "History",
+      "Computing History",
+      "Apollo 11 / 1202",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON",
+    "plate_subtitle": "Priority scheduling shed non-essential tasks so guidance and engine control never missed a beat",
+    "plate_caption": "Five-slide conceptual briefing for Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "HISTORY BASELINE CLIPBOARD",
+    "subheader": "HST-1107 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Hardware Trigger",
+        "value": "Rendezvous radar left in SLEW -> 15% extra CPU cycle-stealing"
+      },
+      {
+        "label": "Alarm Meaning",
+        "value": "1202 = Executive Overflow (no vacant core sets for low-priority jobs)"
+      },
+      {
+        "label": "Software Heroics",
+        "value": "Hal Laning & Margaret Hamilton designed restart-safe priority OS"
+      },
+      {
+        "label": "Control Room",
+        "value": "26-year-old Jack Garman & Steve Bales called \"GO\" in seconds"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · HISTORY",
+        "headline": "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON",
+        "subtitle": "Priority scheduling shed non-essential tasks so guidance and engine control never missed a beat",
+        "body": "Just 33,000 feet above the Sea of Tranquility, the Apollo Guidance Computer flashed `1202` and `1201` executive-overflow alarms; instead of crashing, the OS shed low-priority display tasks every two seconds and kept thrust and attitude control rock-solid. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Astronaut Keystroke Entry Mistake\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly. Yet paired evidence across Naive Round-Robin OS (Crash), Static Time-Slice No Shedding, Watchdog Full Reboot (30s Loss), AGC Priority Shedding + Bailout, Nominal Unloaded AGC shows why that shortcut fails to explain the sharp shift at AGC Priority Shedding + Bailout.",
+        "takeaway": "Falsify Astronaut Keystroke Entry Mistake with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering. Once Guidance & Engine Control Loop Availability During 1202 Overload (%) crosses 99 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 99 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 100 % peak at AGC Priority Shedding + Bailout against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace the 12,800 cycle-stealing interrupts/sec from the mis-phased rendezvous radar switch, explain how priority-based asynchronous executive scheduling + bailout restarts prevented catastrophic abort, and connect it to modern real-time OS design. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly produce a flawed diagnosis in \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in History.",
+        "It assumes 99 % thresholds apply identically to unrelated domains.",
+        "It ignores that Guidance & Engine Control Loop Availability During 1202 Overload (%) was never measured across Naive Round-Robin OS (Crash)–Static Time-Slice No Shedding–Watchdog Full Reboot (30s Loss)–AGC Priority Shedding + Bailout–Nominal Unloaded AGC.",
+        "It mistakes surface correlation (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly) for the structural driver (Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks) that actually governs Guidance & Engine Control Loop Availability During 1202 Overload (%)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly overlooks Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks, which governs both the AGC Priority Shedding + Bailout spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Guidance & Engine Control Loop Availability During 1202 Overload (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "HST-1107 · Verified Telemetry",
+      "headline": "Guidance & Engine Control Loop Availability During 1202 Overload (%) diverged sharply at AGC Priority Shedding + Bailout, crossing the 99 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "HST-1107 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🌕",
+              "label": "PEAK READING",
+              "value": "100 %",
+              "delta": "at AGC Priority Shedding + Bailout",
+              "tone": "warning",
+              "detail": "Primary Guidance & Engine Control Loop Availability During 1202 Overload (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "99 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "99 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "100 %",
+              "delta": "Nominal Unloaded AGC",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened HST-1107 after Guidance & Engine Control Loop Availability During 1202 Overload (%) broke away from baseline expectations. Just 33,000 feet above the Sea of Tranquility, the Apollo Guidance Computer flashed `1202` and `1201` executive-overflow alarms; instead of crashing, the OS shed low-priority display tasks every two seconds and kept thrust and attitude control rock-solid.",
+            "Across the five tracked regimes (Naive Round-Robin OS (Crash), Static Time-Slice No Shedding, Watchdog Full Reboot (30s Loss), AGC Priority Shedding + Bailout, Nominal Unloaded AGC), Guidance & Engine Control Loop Availability During 1202 Overload (%) moved from 0 % to a peak of 100 % at AGC Priority Shedding + Bailout. Comparing this trajectory against the steady baseline (99 %) immediately flags Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "GUIDANCE & ENGINE CONTROL LOOP AVAILABILITY DURING 1202 OVERLOAD (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Guidance & Engine Control Loop Availability During 1202 Overload (%) (%)",
+          "labels": [
+            "Naive Round-Robin OS (Crash)",
+            "Static Time-Slice No Shedding",
+            "Watchdog Full Reboot (30s Loss)",
+            "AGC Priority Shedding + Bailout",
+            "Nominal Unloaded AGC"
+          ],
+          "series": [
+            {
+              "name": "Observed Guidance & Engine Control Loop Availability During 1202 Overload (%)",
+              "type": "line",
+              "values": [
+                0,
+                38,
+                62,
+                100,
+                100
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                99,
+                99,
+                99,
+                99,
+                99
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 99,
+            "label": "Threshold 99 %"
+          },
+          "caption": "Observe the divergence around AGC Priority Shedding + Bailout relative to the 99 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED GUIDANCE & ENGINE CONTROL LOOP AVAILABILITY DURING 1202 OVERLOAD (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Naive Round-Robin OS (Crash)",
+                "0",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Static Time-Slice No Shedding",
+                "38",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Watchdog Full Reboot (30s Loss)",
+                "62",
+                "99",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "AGC Priority Shedding + Bailout",
+                "100",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Nominal Unloaded AGC",
+                "100",
+                "99",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 99 % for HST-1107."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Guidance & Engine Control Loop Availability During 1202 Overload (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Primary Signal Profile: Guidance & Engine Control Loop Availability During 1202 Overload (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Guidance & Engine Control Loop Availability During 1202 Overload (%) makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Cross-checking the primary signal chart and table against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Guidance & Engine Control Loop Availability During 1202 Overload (%) confirms that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly alone explains the Guidance & Engine Control Loop Availability During 1202 Overload (%) shift and proves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly is the misleading diagnostic shortcut; the quantitative evidence points directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Asynchronous Priority-Preemptive Executive S",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "HST-1107 · Technical Artifact",
+      "headline": "Tracing where Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Rendezvous radar left in SLEW -> 15% extra CPU cycle-stealing.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward AGC Priority Shedding + Bailout.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Guidance & Engine Control Loop Availability During 1202 Overload (%) registers 100 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "H",
+          "1": "S",
+          "2": "T",
+          "3": "-",
+          "4": "1",
+          "5": "1",
+          "6": "0",
+          "7": "7",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AEROSPACE SOFTWARE HISTORIAN",
+          "quote": "If the Apollo computer had been designed like a desktop OS that freezes when memory fills up, Eagle would have aborted 30,000 feet above the Moon."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering.",
+          "establishes": "Pinpoints Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly?",
+          "concepts": [
+            "History",
+            "Computing History",
+            "Apollo 11 / 1202",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Cross-checking the causal process flow and technical artifact against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly alone explains the Guidance & Engine Control Loop Availability During 1202 Overload (%) shift and proves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly is the misleading diagnostic shortcut; the quantitative evidence points directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "HST-1107 · Longitudinal Trace",
+      "headline": "How HST-1107 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "History · HST-1107",
+          "center_value": "100%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Asynchronous Priority-Pree",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (0 % at Naive Round-Robin OS (Crash)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks crosses the 99 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Guidance & Engine Control Loop Availability During 1202 Overload (%) peaks at 100 % (AGC Priority Shedding + Bailout), prompting misdirected fixes aimed at Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks and moves readings toward 100 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks against Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly alone explains the Guidance & Engine Control Loop Availability During 1202 Overload (%) shift and proves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly is the misleading diagnostic shortcut; the quantitative evidence points directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "HST-1107 · Confounder Audit",
+      "headline": "Why Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Astronaut Keystroke Entry Mistake",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Guidance & Engine Control Loop Availability During 1202 Overload (%) stays well within 99 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Asynchronous Priority-Preemptive E (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact AGC Priority Shedding + Bailout spike (100 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Asynchronous Priority-Preemptive E",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at AGC Priority Shedding + Bailout (100 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Astronaut Keystroke Entry Mistake",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Static Time-Slice No Shedding—ruling out chronic miscalibration.",
+            "Control metrics outside the Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks pathway remained stable throughout the peak window.",
+            "Interventions targeting only Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly produced negligible improvement in Guidance & Engine Control Loop Availability During 1202 Overload (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly alone explains the Guidance & Engine Control Loop Availability During 1202 Overload (%) shift and proves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly is the misleading diagnostic shortcut; the quantitative evidence points directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "HST-1107 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 99 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "HISTORY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak HST-1107",
+          "marker_value": "100 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During AGC Priority Shedding + Bailout, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 99 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Naive Round-Robin OS (Crash)",
+            "Static Time-Slice No Shedding",
+            "Watchdog Full Reboot (30s Loss)",
+            "AGC Priority Shedding + Bailout"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              0,
+              0,
+              30,
+              38
+            ],
+            [
+              0,
+              35,
+              55,
+              64
+            ],
+            [
+              28,
+              52,
+              82,
+              91
+            ],
+            [
+              36,
+              68,
+              94,
+              100
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Guidance & Engine Control Loop Availability During 1202 Overload (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Hardware Trigger",
+              "value": "Rendezvous radar left in SLEW -> 15% extra CPU cycle-stealing"
+            },
+            {
+              "label": "Alarm Meaning",
+              "value": "1202 = Executive Overflow (no vacant core sets for low-priority jobs)"
+            },
+            {
+              "label": "Software Heroics",
+              "value": "Hal Laning & Margaret Hamilton designed restart-safe priority OS"
+            },
+            {
+              "label": "Control Room",
+              "value": "26-year-old Jack Garman & Steve Bales called \"GO\" in seconds"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly—moving Guidance & Engine Control Loop Availability During 1202 Overload (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace the 12,800 cycle-stealing interrupts/sec from the mis-phased rendezvous radar switch, explain how priority-based asynchronous executive scheduling + bailout restarts prevented catastrophic abort, and connect it to modern real-time OS design. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "History"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Guidance & Engine Control Loop Availability During 1202 Overload (%) (reaching 100 % at AGC Priority Shedding + Bailout) support diagnosing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while ruling out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Guidance & Engine Control Loop Availability During 1202 Overload (%) behavior against baseline expectations and ruled-out confounders confirms Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the primary driver in HST-1107."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "HST-1107 · Stress Matrix",
+      "headline": "Mapping how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS INTERACTION BUBBLE MAP",
+          "subtitle": "2D stress sweep across Guidance & Engine Control Loop Availability During 1202 Overload (%)",
+          "x_label": "System Stress Index",
+          "y_label": "Guidance & Engine Control Loop Availability During 1202 Overload (%) (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 0,
+              "r": 10,
+              "label": "Naive Round-Robin OS (Crash)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 38,
+              "r": 14,
+              "label": "Static Time-Slice No Shedding",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 62,
+              "r": 20,
+              "label": "Watchdog Full Reboot (30s Loss)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 100,
+              "r": 26,
+              "label": "AGC Priority Shedding + Bailout",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 100,
+              "r": 16,
+              "label": "Nominal Unloaded AGC",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Guidance & Engine Control Loop Availability During 1202 Overload (%) comfortably below 99 %. Only when two realistic field stressors overlapped simultaneously did Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "0 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "38 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (AGC Priority Shedding + Bailout)",
+                "100 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "100 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Guidance & Engine Control Loop Availability During 1202 Overload (%) (reaching 100 % at AGC Priority Shedding + Bailout) support diagnosing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while ruling out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Guidance & Engine Control Loop Availability During 1202 Overload (%) behavior against baseline expectations and ruled-out confounders confirms Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the primary driver in HST-1107."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "HST-1107 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Guidance & Engine Control Loop Availability During 1202 Overload (%)",
+          "y_label": "Guidance & Engine Control Loop Availability During 1202 Overload (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 94.05,
+              "median": 99,
+              "q3": 106.92,
+              "max": 118.8
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 35,
+              "median": 65,
+              "q3": 86,
+              "max": 100
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 79.2,
+              "q1": 91.08,
+              "median": 100.98,
+              "q3": 110.88000000000001,
+              "max": 123.75
+            }
+          ],
+          "threshold": {
+            "value": 99,
+            "label": "Threshold 99 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 100 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying HST-1107 by exposure regime immediately separates resilient units from the exact pocket suffering Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Cross-checking the stratified subgroup distributions against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Guidance & Engine Control Loop Availability During 1202 Overload (%) (reaching 100 % at AGC Priority Shedding + Bailout) support diagnosing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while ruling out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Guidance & Engine Control Loop Availability During 1202 Overload (%) behavior against baseline expectations and ruled-out confounders confirms Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the primary driver in HST-1107."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "HST-1107 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Guidance & Engine Control Loop Availability During 1202 Overload (%) well below 99 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for HST-1107 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly rather than cosmetically masking Guidance & Engine Control Loop Availability During 1202 Overload (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly alone explains the Guidance & Engine Control Loop Availability During 1202 Overload (%) shift and proves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly is the misleading diagnostic shortcut; the quantitative evidence points directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "HST-1107 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "100 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across HST-1107",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Guidance & Engine Control Loop Availability During 1202 Overload (%) (reaching 100 % at AGC Priority Shedding + Bailout) support diagnosing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while ruling out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Guidance & Engine Control Loop Availability During 1202 Overload (%) behavior against baseline expectations and ruled-out confounders confirms Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the primary driver in HST-1107."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "HST-1107 · Capstone Record",
+      "headline": "Generalizing \"GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON\" beyond HST-1107",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from HST-1107, the lasting lesson is universal: GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future History work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening HST-1107 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 62 → 100 → 100 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across History, teams that patched symptoms without addressing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks repeatedly saw Guidance & Engine Control Loop Availability During 1202 Overload (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks in a brand-new system before Guidance & Engine Control Loop Availability During 1202 Overload (%) spikes?",
+          "concepts": [
+            "History",
+            "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks shifts Guidance & Engine Control Loop Availability During 1202 Overload (%) across operational states rather than defaulting to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+            "It proves Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly accounts for 100% of the 100 % reading at AGC Priority Shedding + Bailout without secondary effects.",
+            "It shows Guidance & Engine Control Loop Availability During 1202 Overload (%) stayed completely invariant across all intervals between 0 and 100 %.",
+            "It demonstrates that abandoning baseline Guidance & Engine Control Loop Availability During 1202 Overload (%) tracking eliminates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Guidance & Engine Control Loop Availability During 1202 Overload (%) trajectory directly to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks instead of stopping at the plausible confounder (Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly the sole valid interpretation.",
+            "Treating GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON as an equality lets teams skip quantitative verification at AGC Priority Shedding + Bailout.",
+            "Raising the Guidance & Engine Control Loop Availability During 1202 Overload (%) threshold far above 100 % resolves Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 99 % threshold separates Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Guidance & Engine Control Loop Availability During 1202 Overload (%) (reaching 100 % at AGC Priority Shedding + Bailout) support diagnosing Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while ruling out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Guidance & Engine Control Loop Availability During 1202 Overload (%) behavior against baseline expectations and ruled-out confounders confirms Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks as the primary driver in HST-1107."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "HISTORY REFERENCE ATLAS",
+    "title": "History Conceptual Atlas · HST-1107",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\", contrasting Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks against Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly across recent History research.",
+    "systems_and_structures": [
+      {
+        "title": "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks",
+        "summary": "Graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering. Recognizable by threshold crossing in Guidance & Engine Control Loop Availability During 1202 Overload (%) around 99 %.",
+        "key_points": [
+          "Peaks sharply at AGC Priority Shedding + Bailout (100 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Astronaut Keystroke Entry Mistake",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in History.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · HST-1107",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "100 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Asynchronous Priority-Preemp",
+          "Astronaut Keystroke Entry Mistake"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near AGC Priority Shedding + Bailout",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in History; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks",
+        "definition": "Primary structural driver in HST-1107 responsible for pushing Guidance & Engine Control Loop Availability During 1202 Overload (%) past 99 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Guidance & Engine Control Loop Availability During 1202 Overload (%) behaved at AGC Priority Shedding + Bailout versus post-mitigation (100 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly in History?",
+        "options": [
+          "A sharp threshold crossing in Guidance & Engine Control Loop Availability During 1202 Overload (%) at AGC Priority Shedding + Bailout paired with stable control metrics outside the coupled pathway.",
+          "Raising the 99 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON\" matter when designing safeguards for HST-1107?",
+        "options": [
+          "Because quantitative baselines in History are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks?",
+        "options": [
+          "Single-variable tests eliminate the need to track 99 % limits.",
+          "Single-variable tests always exaggerate Guidance & Engine Control Loop Availability During 1202 Overload (%) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly without baseline controls."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Guidance & Engine Control Loop Availability During 1202 Overload (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Overall averages automatically filter out Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks without subgroup splits."
+        ],
+        "correct_index": 0,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for HST-1107 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Guidance & Engine Control Loop Availability During 1202 Overload (%) remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Guidance & Engine Control Loop Availability During 1202 Overload (%) approaches 99 %.",
+          "Re-running only the low-stress baseline condition from Naive Round-Robin OS (Crash).",
+          "A single unverified anecdote confirming subjective improvement after rollout."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks evade initial proxy dashboards in \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\"—and what structural guardrail keeps Guidance & Engine Control Loop Availability During 1202 Overload (%) safely controlled?",
+    "application_and_learning": "Translate \"GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON\" into one concrete checklist item you can apply in your own History work.",
+    "nudges": [
+      "Compare the AGC Priority Shedding + Bailout reading (100 %) directly against the 99 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown (14 peer comments)",
+    "channel": "#history-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "History Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks in HST-1107, or is Astronaut Keystroke Entry Mistake the simpler answer?",
+      "body": "I just walked through Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown. On the surface, Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly feels like the simplest explanation for Guidance & Engine Control Loop Availability During 1202 Overload (%) jumping to 100 % at AGC Priority Shedding + Bailout. Convince me with hard evidence from the records why we actually need structural changes targeting Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks.",
+      "upvotes": 40
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 37,
+        "body": "Hold on—before blaming Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks exclusively, are we sure Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly wasn't quietly amplifying the AGC Priority Shedding + Bailout reading of 100 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 46,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 21,
+        "body": "Both points matter for practice: Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks clearly drove the 99 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 33,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 43,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Guidance & Engine Control Loop Availability During 1202 Overload (%) hits 100 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 27,
+        "body": "Hold on—before blaming Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks exclusively, are we sure Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly wasn't quietly amplifying the AGC Priority Shedding + Bailout reading of 100 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 49,
+        "body": "Hold on—before blaming Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks exclusively, are we sure Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly wasn't quietly amplifying the AGC Priority Shedding + Bailout reading of 100 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 33,
+        "body": "Both points matter for practice: Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks clearly drove the 99 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 17,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Guidance & Engine Control Loop Availability During 1202 Overload (%) hits 100 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks directly, Guidance & Engine Control Loop Availability During 1202 Overload (%) recovered toward 100 %, whereas patching Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\" resolve the opening debate between Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks and Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Guidance & Engine Control Loop Availability During 1202 Overload (%) dips below 100 %.",
+        "Participants unanimously agreed that Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly caused the entire 100 % excursion.",
+        "The thread resolves that Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks explains the paired anomalies and recovery toward 100 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 100 % to confirm Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\" dossier (HST-1107), what is the primary root cause of the 100 % spike in Guidance & Engine Control Loop Availability During 1202 Overload (%)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly",
+          "Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks uniquely accounts for both the timing at AGC Priority Shedding + Bailout and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\" teaches across History?",
+        "options": [
+          "Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON — Priority scheduling shed non-essential tasks so guidance and engine control never missed a beat.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 2,
+        "explanation": "\"GRACEFUL DEGRADATION BEAT PERFECT HARDWARE ON THE MOON\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly?",
+        "options": [
+          "Because Guidance & Engine Control Loop Availability During 1202 Overload (%) never exceeded 99 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from HST-1107.",
+          "Because Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Guidance & Engine Control Loop Availability During 1202 Overload (%) reach its most extreme reading (100 %)?",
+        "options": [
+          "AGC Priority Shedding + Bailout — highlighting the exact regime where Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks peaked.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Naive Round-Robin OS (Crash) (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 100 % excursion squarely at AGC Priority Shedding + Bailout."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+          "They proved that Guidance & Engine Control Loop Availability During 1202 Overload (%) sensors were offline throughout AGC Priority Shedding + Bailout."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Guidance & Engine Control Loop Availability During 1202 Overload (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 0 %.",
+          "System observability will double without adding telemetry instrumentation.",
+          "Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for HST-1107 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Guidance & Engine Control Loop Availability During 1202 Overload (%) stays controlled relative to 99 %.",
+          "Test only under zero-load idle conditions matching Naive Round-Robin OS (Crash).",
+          "Remove the 99 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does graceful degradation under overload—never letting non-critical telemetry starve flight-critical control loops—remains the gold standard of safety-critical systems engineering?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because History systems behave linearly across every possible scale."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from HST-1107 to a future History project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the AGC Priority Shedding + Bailout outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly.",
+          "Baseline clipboard constraints, operating thresholds (99 %), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Program Alarm 1202: How Priority-Preemptive Software Saved Apollo 11 Six Minutes Before Touchdown\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Astronaut Keystroke Entry Mistake / Lunar Gravity Mascon Trajectory Anomaly while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Asynchronous Priority-Preemptive Executive Shedding Low-Priority Overload Tasks with stratified early-warning alerts and automated guardrails.",
+          "Accept 100 % excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

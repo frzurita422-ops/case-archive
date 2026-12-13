@@ -1,0 +1,1999 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS FORENSIC DOSSIER",
+    "domain": "Space & Robotics",
+    "subject_type": "Marine Robotics",
+    "rotation_label": "Space & Robotics · Very Long",
+    "case_code": "SPC-1106",
+    "difficulty": "Intermediate",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · SPC-1106 · INVESTIGATIVE",
+    "title": "Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down",
+    "subtitle": "Combining Doppler Velocity Logs (DVL), fiber-optic gyroscopes, acoustic USBL/LBL beacons, and bathymetric terrain matching where saltwater kills electromagnetic waves",
+    "vignette": "Ten meters beneath the ocean surface, GPS and Wi-Fi vanish completely; an autonomous subsea robot surveying hydrothermal vents 3,800 meters deep had to hold 1-meter localization accuracy for 24 hours without surfacing once.",
+    "objective": "Explain saltwater electromagnetic skin-depth attenuation, fuse IMU + bottom-lock DVL dead reckoning inside an Extended Kalman Filter, and bound quadratic inertial drift using acoustic Long Baseline (LBL) transponders and multibeam terrain SLAM.",
+    "why_this_matters": "Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration.",
+    "tags": [
+      "Space & Robotics",
+      "Marine Robotics",
+      "GPS-Denied Navigation",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER",
+    "plate_subtitle": "Fusing Doppler bottom-lock, fiber-optic gyros, and seabed terrain SLAM keeps deep AUVs on target",
+    "plate_caption": "Five-slide conceptual briefing for Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-1106 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "RF Barrier",
+        "value": "Conductive seawater attenuates 1.5 GHz GPS by >40 dB in 1 meter"
+      },
+      {
+        "label": "Sound Speed Twist",
+        "value": "Acoustic waves bend along ocean thermoclines (Snell’s Law ray bending)"
+      },
+      {
+        "label": "DVL Bottom-Lock",
+        "value": "4 acoustic beams measure true velocity over seabed (<0.1% distance error)"
+      },
+      {
+        "label": "Zero-Drift Anchor",
+        "value": "Multibeam sonar matches seafloor ridges -> bounds error to ~1–2 m"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER",
+        "subtitle": "Fusing Doppler bottom-lock, fiber-optic gyros, and seabed terrain SLAM keeps deep AUVs on target",
+        "body": "Ten meters beneath the ocean surface, GPS and Wi-Fi vanish completely; an autonomous subsea robot surveying hydrothermal vents 3,800 meters deep had to hold 1-meter localization accuracy for 24 hours without surfacing once. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Deep-Sea Hydrostatic Hull Compression\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop. Yet paired evidence across MEMS IMU Only (Dead Reckoning), Fiber-Optic Gyro Only, FOG + DVL Water-Track (Current Drift), FOG + DVL Bottom-Lock, FOG + DVL + Bathymetric Terrain SLAM shows why that shortcut fails to explain the sharp shift at MEMS IMU Only (Dead Reckoning).",
+        "takeaway": "Falsify Deep-Sea Hydrostatic Hull Compression with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration. Once Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) crosses 5 m, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 m boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 1850 m peak at MEMS IMU Only (Dead Reckoning) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain saltwater electromagnetic skin-depth attenuation, fuse IMU + bottom-lock DVL dead reckoning inside an Extended Kalman Filter, and bound quadratic inertial drift using acoustic Long Baseline (LBL) transponders and multibeam terrain SLAM. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop produce a flawed diagnosis in \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\"?",
+      "options": [
+        "It assumes 5 m thresholds apply identically to unrelated domains.",
+        "It ignores that Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) was never measured across MEMS IMU Only (Dead Reckoning)–Fiber-Optic Gyro Only–FOG + DVL Water-Track (Current Drift)–FOG + DVL Bottom-Lock–FOG + DVL + Bathymetric Terrain SLAM.",
+        "It mistakes surface correlation (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop) for the structural driver (Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater) that actually governs Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better).",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop overlooks Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater, which governs both the MEMS IMU Only (Dead Reckoning) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-1106 · Verified Telemetry",
+      "headline": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) diverged sharply at MEMS IMU Only (Dead Reckoning), crossing the 5 m reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-1106 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🌊",
+              "label": "PEAK READING",
+              "value": "1850 m",
+              "delta": "at MEMS IMU Only (Dead Reckoning)",
+              "tone": "warning",
+              "detail": "Primary Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 m",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 m",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "1.6 m",
+              "delta": "FOG + DVL + Bathymetric Terrain SLAM",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened SPC-1106 after Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) broke away from baseline expectations. Ten meters beneath the ocean surface, GPS and Wi-Fi vanish completely; an autonomous subsea robot surveying hydrothermal vents 3,800 meters deep had to hold 1-meter localization accuracy for 24 hours without surfacing once.",
+            "Across the five tracked regimes (MEMS IMU Only (Dead Reckoning), Fiber-Optic Gyro Only, FOG + DVL Water-Track (Current Drift), FOG + DVL Bottom-Lock, FOG + DVL + Bathymetric Terrain SLAM), Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) moved from 1850 m to a peak of 1850 m at MEMS IMU Only (Dead Reckoning). Comparing this trajectory against the steady baseline (5 m) immediately flags Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "HORIZONTAL POSITION DRIFT AFTER 10 KM DEEP-SEA MISSION (METERS — LOWER BETTER) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (m)",
+          "y_label": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (m)",
+          "labels": [
+            "MEMS IMU Only (Dead Reckoning)",
+            "Fiber-Optic Gyro Only",
+            "FOG + DVL Water-Track (Current Drift)",
+            "FOG + DVL Bottom-Lock",
+            "FOG + DVL + Bathymetric Terrain SLAM"
+          ],
+          "series": [
+            {
+              "name": "Observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)",
+              "type": "line",
+              "values": [
+                1850,
+                290,
+                95,
+                8.4,
+                1.6
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 m"
+          },
+          "caption": "Observe the divergence around MEMS IMU Only (Dead Reckoning) relative to the 5 m threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED HORIZONTAL POSITION DRIFT AFTER 10 KM DEEP-SEA MISSION (METERS — LOWER BETTER) LOG",
+          "subtitle": "Measured in m",
+          "columns": [
+            "Regime / Interval",
+            "Observed (m)",
+            "Baseline (m)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "MEMS IMU Only (Dead Reckoning)",
+                "1850",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Fiber-Optic Gyro Only",
+                "290",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "FOG + DVL Water-Track (Current Drift)",
+                "95",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "FOG + DVL Bottom-Lock",
+                "8.4",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "FOG + DVL + Bathymetric Terrain SLAM",
+                "1.6",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 m for SPC-1106."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Primary Signal Profile: Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning).",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better), paired measurements of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (reaching 1850 m at MEMS IMU Only (Dead Reckoning)) support diagnosing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while ruling out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behavior against baseline expectations and ruled-out confounders confirms Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the primary driver in SPC-1106."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Multi-Sensor Acoustic-Inertial Sensor Fusion",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-1106 · Technical Artifact",
+      "headline": "Tracing where Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Conductive seawater attenuates 1.5 GHz GPS by >40 dB in 1 meter.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward MEMS IMU Only (Dead Reckoning).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) registers 1850 m.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "1",
+          "5": "1",
+          "6": "0",
+          "7": "6",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "SUBSEA ROBOTICS LEAD",
+          "quote": "Spacecraft can at least see the stars and talk to Earth by radio; four kilometers down in saltwater, a robot is completely blind to every electromagnetic wave humanity uses."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration.",
+          "establishes": "Pinpoints Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop?",
+          "concepts": [
+            "Space & Robotics",
+            "Marine Robotics",
+            "GPS-Denied Navigation",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (reaching 1850 m at MEMS IMU Only (Dead Reckoning)) support diagnosing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while ruling out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behavior against baseline expectations and ruled-out confounders confirms Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the primary driver in SPC-1106."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-1106 · Longitudinal Trace",
+      "headline": "How SPC-1106 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Space & Robotics · SPC-1106",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (1850 m at MEMS IMU Only (Dead Reckoning)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater crosses the 5 m tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) peaks at 1850 m (MEMS IMU Only (Dead Reckoning)), prompting misdirected fixes aimed at Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater and moves readings toward 1.6 m.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater against Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning).",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop alone explains the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) shift and proves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop is the misleading diagnostic shortcut; the quantitative evidence points directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-1106 · Confounder Audit",
+      "headline": "Why Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Deep-Sea Hydrostatic Hull Compression",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stays well within 5 m",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Multi-Sensor Acoustic-Inertial Sen (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact MEMS IMU Only (Dead Reckoning) spike (1850 m)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Multi-Sensor Acoustic-Inertial Sen",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at MEMS IMU Only (Dead Reckoning) (1850 m)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Deep-Sea Hydrostatic Hull Compression",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Fiber-Optic Gyro Only—ruling out chronic miscalibration.",
+            "Control metrics outside the Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater pathway remained stable throughout the peak window.",
+            "Interventions targeting only Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop produced negligible improvement in Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (reaching 1850 m at MEMS IMU Only (Dead Reckoning)) support diagnosing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while ruling out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behavior against baseline expectations and ruled-out confounders confirms Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the primary driver in SPC-1106."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "SPC-1106 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 m",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-1106",
+          "marker_value": "1850 m",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During MEMS IMU Only (Dead Reckoning), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 5 m",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "MEMS IMU Only (Dead Reckoning)",
+            "Fiber-Optic Gyro Only",
+            "FOG + DVL Water-Track (Current Drift)",
+            "FOG + DVL Bottom-Lock"
+          ],
+          "value_unit": "m",
+          "matrix": [
+            [
+              1,
+              2,
+              555,
+              704
+            ],
+            [
+              2,
+              648,
+              1018,
+              1185
+            ],
+            [
+              518,
+              963,
+              1517,
+              1684
+            ],
+            [
+              667,
+              1259,
+              1739,
+              1850
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "RF Barrier",
+              "value": "Conductive seawater attenuates 1.5 GHz GPS by >40 dB in 1 meter"
+            },
+            {
+              "label": "Sound Speed Twist",
+              "value": "Acoustic waves bend along ocean thermoclines (Snell’s Law ray bending)"
+            },
+            {
+              "label": "DVL Bottom-Lock",
+              "value": "4 acoustic beams measure true velocity over seabed (<0.1% distance error)"
+            },
+            {
+              "label": "Zero-Drift Anchor",
+              "value": "Multibeam sonar matches seafloor ridges -> bounds error to ~1–2 m"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly—moving Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain saltwater electromagnetic skin-depth attenuation, fuse IMU + bottom-lock DVL dead reckoning inside an Extended Kalman Filter, and bound quadratic inertial drift using acoustic Long Baseline (LBL) transponders and multibeam terrain SLAM. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning).",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop alone explains the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) shift and proves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop is the misleading diagnostic shortcut; the quantitative evidence points directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "SPC-1106 · Stress Matrix",
+      "headline": "Mapping how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS INTERACTION BUBBLE MAP",
+          "subtitle": "2D stress sweep across Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)",
+          "x_label": "System Stress Index",
+          "y_label": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (m)",
+          "points": [
+            {
+              "x": 18,
+              "y": 1850,
+              "r": 10,
+              "label": "MEMS IMU Only (Dead Reckoning)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 290,
+              "r": 14,
+              "label": "Fiber-Optic Gyro Only",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 95,
+              "r": 20,
+              "label": "FOG + DVL Water-Track (Current Drift)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 8.4,
+              "r": 26,
+              "label": "FOG + DVL Bottom-Lock",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 1.6,
+              "r": 16,
+              "label": "FOG + DVL + Bathymetric Terrain SLAM",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) comfortably below 5 m. Only when two realistic field stressors overlapped simultaneously did Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "1850 m",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "290 m",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (MEMS IMU Only (Dead Reckoning))",
+                "1850 m",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "1.6 m",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (reaching 1850 m at MEMS IMU Only (Dead Reckoning)) support diagnosing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while ruling out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behavior against baseline expectations and ruled-out confounders confirms Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the primary driver in SPC-1106."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "SPC-1106 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)",
+          "y_label": "Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (m)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 1.36,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1.6,
+              "q1": 648.5,
+              "median": 1203.1,
+              "q3": 1591.2,
+              "max": 1850
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 m"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 1850 m",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying SPC-1106 by exposure regime immediately separates resilient units from the exact pocket suffering Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning).",
+            "Cross-checking the stratified subgroup distributions against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) (reaching 1850 m at MEMS IMU Only (Dead Reckoning)) support diagnosing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while ruling out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behavior against baseline expectations and ruled-out confounders confirms Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater as the primary driver in SPC-1106."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "SPC-1106 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) well below 5 m.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for SPC-1106 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly rather than cosmetically masking Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning).",
+            "Cross-checking the layered guardrail architecture against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop alone explains the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) shift and proves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop is the misleading diagnostic shortcut; the quantitative evidence points directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "SPC-1106 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "1.6 m",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across SPC-1106",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop alone explains the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) shift and proves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop is the misleading diagnostic shortcut; the quantitative evidence points directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "SPC-1106 · Capstone Record",
+      "headline": "Generalizing \"SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER\" beyond SPC-1106",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from SPC-1106, the lasting lesson is universal: SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Space & Robotics work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-1106 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1850 → 290 → 95 → 8.4 → 1.6 m) against the expected reference (5, 5, 5, 5, 5 m) reveals a clean inflection window. Notice how Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater repeatedly saw Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater in a brand-new system before Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) spikes?",
+          "concepts": [
+            "Space & Robotics",
+            "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stayed completely invariant across all intervals between 1.6 and 1850 m.",
+            "It isolates how Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater shifts Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) across operational states rather than defaulting to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+            "It demonstrates that abandoning baseline Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) tracking eliminates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater automatically.",
+            "It proves Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop accounts for 100% of the 1850 m reading at MEMS IMU Only (Dead Reckoning) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) trajectory directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater instead of stopping at the plausible confounder (Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 m benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop the sole valid interpretation.",
+            "Raising the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) threshold far above 1850 m resolves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 5 m threshold separates Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from surface-level confounders.",
+            "Treating SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER as an equality lets teams skip quantitative verification at MEMS IMU Only (Dead Reckoning)."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 m benchmark with discriminating signals distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop alone explains the Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) shift and proves Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop is the misleading diagnostic shortcut; the quantitative evidence points directly to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-1106",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\", contrasting Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater against Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater",
+        "summary": "Deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration. Recognizable by threshold crossing in Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) around 5 m.",
+        "key_points": [
+          "Peaks sharply at MEMS IMU Only (Dead Reckoning) (1850 m) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Deep-Sea Hydrostatic Hull Compression",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-1106",
+        "subtitle": "Comparative reference profile (m)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "1.6 m",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Multi-Sensor Acoustic-Inerti",
+          "Deep-Sea Hydrostatic Hull Compression"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near MEMS IMU Only (Dead Reckoning)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater",
+        "definition": "Primary structural driver in SPC-1106 responsible for pushing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) past 5 m."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) behaved at MEMS IMU Only (Dead Reckoning) versus post-mitigation (1.6 m) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop in Space & Robotics?",
+        "options": [
+          "Raising the 5 m alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) at MEMS IMU Only (Dead Reckoning) paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER\" matter when designing safeguards for SPC-1106?",
+        "options": [
+          "Because Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater silently erodes structural margins.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater?",
+        "options": [
+          "Single-variable tests always exaggerate Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) above observed field peaks.",
+          "Single-variable tests eliminate the need to track 5 m limits.",
+          "Single-variable tests automatically detect Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop without baseline controls.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap."
+        ],
+        "correct_index": 3,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for SPC-1106 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from MEMS IMU Only (Dead Reckoning).",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) approaches 5 m.",
+          "Independent post-intervention stress testing showing Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) remains controlled under coupled peak conditions."
+        ],
+        "correct_index": 3,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater evade initial proxy dashboards in \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\"—and what structural guardrail keeps Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) safely controlled?",
+    "application_and_learning": "Translate \"SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the MEMS IMU Only (Dead Reckoning) reading (1850 m) directly against the 5 m threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down (14 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater in SPC-1106, or is Deep-Sea Hydrostatic Hull Compression the simpler answer?",
+      "body": "I just walked through Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down. On the surface, Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop feels like the simplest explanation for Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) jumping to 1850 m at MEMS IMU Only (Dead Reckoning). Convince me with hard evidence from the records why we actually need structural changes targeting Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater.",
+      "upvotes": 47
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 33,
+        "body": "Hold on—before blaming Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater exclusively, are we sure Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop wasn't quietly amplifying the MEMS IMU Only (Dead Reckoning) reading of 1850 m?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 20,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 17,
+        "body": "Both points matter for practice: Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater clearly drove the 5 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 38,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 39,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) hits 1850 m?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 23,
+        "body": "Hold on—before blaming Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater exclusively, are we sure Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop wasn't quietly amplifying the MEMS IMU Only (Dead Reckoning) reading of 1850 m?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 45,
+        "body": "Hold on—before blaming Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater exclusively, are we sure Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop wasn't quietly amplifying the MEMS IMU Only (Dead Reckoning) reading of 1850 m?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 29,
+        "body": "Both points matter for practice: Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater clearly drove the 5 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 48,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 51,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) hits 1850 m?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 35,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater directly, Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) recovered toward 1.6 m, whereas patching Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\" resolve the opening debate between Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater and Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop?",
+      "options": [
+        "The thread resolves that Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater explains the paired anomalies and recovery toward 1.6 m, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop caused the entire 1850 m excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) dips below 1850 m."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 1.6 m to confirm Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\" dossier (SPC-1106), what is the primary root cause of the 1850 m spike in Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)?",
+        "options": [
+          "Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop",
+          "Random white noise independent of operating regime",
+          "Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater uniquely accounts for both the timing at MEMS IMU Only (Dead Reckoning) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\" teaches across Space & Robotics?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop should always be patched first before collecting baseline data.",
+          "SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER — Fusing Doppler bottom-lock, fiber-optic gyros, and seabed terrain SLAM keeps deep AUVs on target.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 2,
+        "explanation": "\"SALTWATER KILLS RADIO IN METERS—SOUND AND TERRAIN TAKE OVER\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop?",
+        "options": [
+          "Because Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop directly predicted the exact recovery curve seen after mitigation.",
+          "Because Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) never exceeded 5 m during the incident.",
+          "Because clipboard baseline parameters were completely missing from SPC-1106.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) reach its most extreme reading (1850 m)?",
+        "options": [
+          "MEMS IMU Only (Dead Reckoning) (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "MEMS IMU Only (Dead Reckoning) — highlighting the exact regime where Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 1850 m excursion squarely at MEMS IMU Only (Dead Reckoning)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) sensors were offline throughout MEMS IMU Only (Dead Reckoning).",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 1850 m.",
+          "The underlying coupling driving Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater stays intact and will re-trigger under the next peak load.",
+          "Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-1106 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching MEMS IMU Only (Dead Reckoning).",
+          "Remove the 5 m reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Horizontal Position Drift After 10 km Deep-Sea Mission (Meters — Lower Better) stays controlled relative to 5 m."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does deep-sea AUVs face the harshest GPS-denied robotics problem on Earth—making multi-sensor acoustic-inertial fusion essential for subsea cable inspection, oceanography, and Europa-ocean exploration?",
+        "options": [
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-1106 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop.",
+          "Post-hoc excuses dismissing the MEMS IMU Only (Dead Reckoning) outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (5 m), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Zero GPS, Zero Radio, Zero Visibility: How Deep-Sea Autonomous Robots Navigate 4,000 Meters Down\" over the long term?",
+        "options": [
+          "Optimize solely for Deep-Sea Hydrostatic Hull Compression / Cold Water Lithium Battery Capacity Drop while leaving Stage-03 coupling unchanged.",
+          "Accept 1850 m excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Multi-Sensor Acoustic-Inertial Sensor Fusion Overcoming Electromagnetic Attenuation in Seawater with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -149,7 +149,7 @@ export function LibraryGallery() {
   const [studioFilter, setStudioFilter] = useState<'all' | LibraryStudioId>('all');
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
   const [showTopics, setShowTopics] = useState<boolean>(false);
-  const [readFilter, setReadFilter] = useState<ReadFilterMode>('all');
+  const [readFilter, setReadFilter] = useState<ReadFilterMode>('unread');
   const [sortOrder, setSortOrder] = useState<SortOrderMode>('random');
   const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [viewMode, setViewMode] = useState<DisplayViewMode>('pagination');
@@ -321,6 +321,14 @@ export function LibraryGallery() {
   const handleResetFilters = () => {
     setStudioFilter('all');
     setTopicFilter('All Topics');
+    setReadFilter('unread');
+    setQuery('');
+    resetPaging();
+  };
+
+  const handleShowAllDemos = () => {
+    setStudioFilter('all');
+    setTopicFilter('All Topics');
     setReadFilter('all');
     setQuery('');
     resetPaging();
@@ -329,7 +337,7 @@ export function LibraryGallery() {
   const hasActiveFilters =
     studioFilter !== 'all' ||
     topicFilter !== 'All Topics' ||
-    readFilter !== 'all' ||
+    readFilter !== 'unread' ||
     query.trim().length > 0;
 
   return (
@@ -604,7 +612,7 @@ export function LibraryGallery() {
           <p style={{ margin: '0 0 14px', color: 'var(--ink-secondary)', fontSize: '14px' }}>
             Try clearing your search keyword or switching back to All Studios / All Topics.
           </p>
-          <button type="button" className="btn btn-primary btn-sm" onClick={handleResetFilters}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={handleShowAllDemos}>
             Show All {LIBRARY_CATALOG.length} Demos
           </button>
         </div>
