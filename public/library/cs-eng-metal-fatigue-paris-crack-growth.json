@@ -1,0 +1,2113 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING FORENSIC DOSSIER",
+    "domain": "Engineering",
+    "subject_type": "Fracture Mechanics",
+    "rotation_label": "Engineering · Extremely Long",
+    "case_code": "ENG-901",
+    "difficulty": "Advanced",
+    "estimated_time": "100–140 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · ENG-901 · INVESTIGATIVE",
+    "title": "Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength",
+    "subtitle": "Fracture-mechanics forensics of square-window stress concentration, Paris-Law cyclic crack growth ($da/dN = C(\\Delta K)^m$), and damage-tolerant inspection intervals",
+    "vignette": "An aircraft pressure cabin passed static 2×-pressure proof tests with flying colors—yet tore open catastrophically mid-cruise after just 3,400 routine pressurization cycles.",
+    "objective": "Compute stress intensity factor $\\Delta K = Y \\Delta\\sigma \\sqrt{\\pi a}$, integrate exponential Paris-Law crack acceleration near critical fracture toughness $K_{Ic}$, and design rounded fillets + eddy-current inspection cadences.",
+    "why_this_matters": "Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture.",
+    "tags": [
+      "Engineering",
+      "Fracture Mechanics",
+      "Aerospace",
+      "Extremely Long",
+      "Extremely Long"
+    ],
+    "plate_title": "BELOW YIELD STRENGTH ≠ SAFE FOREVER",
+    "plate_subtitle": "Cyclic stress at sharp corners grows invisible fatigue cracks exponentially until sudden fracture",
+    "plate_caption": "Five-slide conceptual briefing for Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength (Extremely Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-901 · Extremely Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Geometry Trap",
+        "value": "Square window corners concentrate stress ~3–4×"
+      },
+      {
+        "label": "Paris Law",
+        "value": "da/dN = C · (ΔK)^m (m ≈ 3–4 -> cubic acceleration!)"
+      },
+      {
+        "label": "Key Insight",
+        "value": "Last 15% of life accounts for 80% of visible crack growth"
+      },
+      {
+        "label": "Fix",
+        "value": "Oval window radii + fail-safe tear straps + scheduled NDT"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "BELOW YIELD STRENGTH ≠ SAFE FOREVER",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "BELOW YIELD STRENGTH ≠ SAFE FOREVER",
+        "subtitle": "Cyclic stress at sharp corners grows invisible fatigue cracks exponentially until sudden fracture",
+        "body": "An aircraft pressure cabin passed static 2×-pressure proof tests with flying colors—yet tore open catastrophically mid-cruise after just 3,400 routine pressurization cycles. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Single Extreme Turbulence Gust\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone. Yet paired evidence across Cycle 500 (a=1mm), Cycle 2000 (a=4mm), Cycle 3000 (a=12mm), Cycle 3400 (Critical), Rounded Fillet + Crack-Stoppers shows why that shortcut fails to explain the sharp shift at Cycle 3400 (Critical).",
+        "takeaway": "Falsify Single Extreme Turbulence Gust with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture. Once Crack Growth Rate per 1,000 Cycles (mm) crosses 2 mm, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 2 mm boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 38 mm peak at Cycle 3400 (Critical) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Compute stress intensity factor $\\Delta K = Y \\Delta\\sigma \\sqrt{\\pi a}$, integrate exponential Paris-Law crack acceleration near critical fracture toughness $K_{Ic}$, and design rounded fillets + eddy-current inspection cadences. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone produce a flawed diagnosis in \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\"?",
+      "options": [
+        "It mistakes surface correlation (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone) for the structural driver (Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth) that actually governs Crack Growth Rate per 1,000 Cycles (mm).",
+        "It overestimates the importance of baseline clipboard measurements in Engineering.",
+        "It ignores that Crack Growth Rate per 1,000 Cycles (mm) was never measured across Cycle 500 (a=1mm)–Cycle 2000 (a=4mm)–Cycle 3000 (a=12mm)–Cycle 3400 (Critical)–Rounded Fillet + Crack-Stoppers.",
+        "It assumes 2 mm thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone overlooks Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth, which governs both the Cycle 3400 (Critical) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Crack Growth Rate per 1,000 Cycles (mm)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-901 · Verified Telemetry",
+      "headline": "Crack Growth Rate per 1,000 Cycles (mm) diverged sharply at Cycle 3400 (Critical), crossing the 2 mm reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-901 · Extremely Long Dossier",
+          "cards": [
+            {
+              "emoji": "✈️",
+              "label": "PEAK READING",
+              "value": "38 mm",
+              "delta": "at Cycle 3400 (Critical)",
+              "tone": "warning",
+              "detail": "Primary Crack Growth Rate per 1,000 Cycles (mm) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "2 mm",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "2 mm",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0.25 mm",
+              "delta": "Rounded Fillet + Crack-Stoppers",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened ENG-901 after Crack Growth Rate per 1,000 Cycles (mm) broke away from baseline expectations. An aircraft pressure cabin passed static 2×-pressure proof tests with flying colors—yet tore open catastrophically mid-cruise after just 3,400 routine pressurization cycles.",
+            "Across the five tracked regimes (Cycle 500 (a=1mm), Cycle 2000 (a=4mm), Cycle 3000 (a=12mm), Cycle 3400 (Critical), Rounded Fillet + Crack-Stoppers), Crack Growth Rate per 1,000 Cycles (mm) moved from 0.3 mm to a peak of 38 mm at Cycle 3400 (Critical). Comparing this trajectory against the steady baseline (2 mm) immediately flags Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the baseline telemetry profile, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the baseline telemetry profile generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "CRACK GROWTH RATE PER 1,000 CYCLES (MM) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (mm)",
+          "y_label": "Crack Growth Rate per 1,000 Cycles (mm) (mm)",
+          "labels": [
+            "Cycle 500 (a=1mm)",
+            "Cycle 2000 (a=4mm)",
+            "Cycle 3000 (a=12mm)",
+            "Cycle 3400 (Critical)",
+            "Rounded Fillet + Crack-Stoppers"
+          ],
+          "series": [
+            {
+              "name": "Observed Crack Growth Rate per 1,000 Cycles (mm)",
+              "type": "bar",
+              "values": [
+                0.3,
+                1.4,
+                6.8,
+                38,
+                0.25
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 2,
+            "label": "Threshold 2 mm"
+          },
+          "caption": "Observe the divergence around Cycle 3400 (Critical) relative to the 2 mm threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED CRACK GROWTH RATE PER 1,000 CYCLES (MM) LOG",
+          "subtitle": "Measured in mm",
+          "columns": [
+            "Regime / Interval",
+            "Observed (mm)",
+            "Baseline (mm)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Cycle 500 (a=1mm)",
+                "0.3",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Cycle 2000 (a=4mm)",
+                "1.4",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Cycle 3000 (a=12mm)",
+                "6.8",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Cycle 3400 (Critical)",
+                "38",
+                "2",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Rounded Fillet + Crack-Stoppers",
+                "0.25",
+                "2",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 2 mm for ENG-901."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Crack Growth Rate per 1,000 Cycles (mm)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Primary Signal Profile: Crack Growth Rate per 1,000 Cycles (mm)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Cross-checking the primary signal chart and table against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Crack Growth Rate per 1,000 Cycles (mm) makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Crack Growth Rate per 1,000 Cycles (mm), paired measurements of Crack Growth Rate per 1,000 Cycles (mm) (reaching 38 mm at Cycle 3400 (Critical)) support diagnosing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while ruling out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Crack Growth Rate per 1,000 Cycles (mm) behavior against baseline expectations and ruled-out confounders confirms Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the primary driver in ENG-901."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Sharp-Corner Stress Concentration Driving Ex",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-901 · Technical Artifact",
+      "headline": "Tracing where Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Square window corners concentrate stress ~3–4×.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Cycle 3400 (Critical).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Crack Growth Rate per 1,000 Cycles (mm) registers 38 mm.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the causal bottleneck stage, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the causal bottleneck stage generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "9",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AIRFRAME STRUCTURES CHIEF",
+          "quote": "A fatigue crack spends 85% of its life barely visible under a magnifying glass—and the final 15% racing across the skin faster than an inspection cycle can catch it."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture.",
+          "establishes": "Pinpoints Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone?",
+          "concepts": [
+            "Engineering",
+            "Fracture Mechanics",
+            "Aerospace",
+            "Extremely Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone alone explains the Crack Growth Rate per 1,000 Cycles (mm) shift and proves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-901 · Longitudinal Trace",
+      "headline": "How ENG-901 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Engineering · ENG-901",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (0.3 mm at Cycle 500 (a=1mm)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth crosses the 2 mm tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Crack Growth Rate per 1,000 Cycles (mm) peaks at 38 mm (Cycle 3400 (Critical)), prompting misdirected fixes aimed at Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth and moves readings toward 0.25 mm.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the longitudinal escalation trace, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the longitudinal escalation trace generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth against Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Crack Growth Rate per 1,000 Cycles (mm) (reaching 38 mm at Cycle 3400 (Critical)) support diagnosing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while ruling out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Crack Growth Rate per 1,000 Cycles (mm) behavior against baseline expectations and ruled-out confounders confirms Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the primary driver in ENG-901."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-901 · Confounder Audit",
+      "headline": "Why Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Single Extreme Turbulence Gust",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Crack Growth Rate per 1,000 Cycles (mm) stays well within 2 mm",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Sharp-Corner Stress Concentration  (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Cycle 3400 (Critical) spike (38 mm)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Sharp-Corner Stress Concentration ",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Cycle 3400 (Critical) (38 mm)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Single Extreme Turbulence Gust",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Cycle 2000 (a=4mm)—ruling out chronic miscalibration.",
+            "Control metrics outside the Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth pathway remained stable throughout the peak window.",
+            "Interventions targeting only Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone produced negligible improvement in Crack Growth Rate per 1,000 Cycles (mm)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the differential comparison, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the differential comparison generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone alone explains the Crack Growth Rate per 1,000 Cycles (mm) shift and proves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "ENG-901 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 2 mm",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-901",
+          "marker_value": "38 mm",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Cycle 3400 (Critical), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 2 mm",
+          "items": [
+            {
+              "name": "Crack Growth Rate per ",
+              "subtitle": "Peak observed",
+              "actual": 38,
+              "target": 2,
+              "ranges": [
+                15,
+                29,
+                44
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 0.25,
+              "target": 2,
+              "ranges": [
+                15,
+                29,
+                44
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 2,
+              "target": 2,
+              "ranges": [
+                15,
+                29,
+                44
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Crack Growth Rate per 1,000 Cycles (mm)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Geometry Trap",
+              "value": "Square window corners concentrate stress ~3–4×"
+            },
+            {
+              "label": "Paris Law",
+              "value": "da/dN = C · (ΔK)^m (m ≈ 3–4 -> cubic acceleration!)"
+            },
+            {
+              "label": "Key Insight",
+              "value": "Last 15% of life accounts for 80% of visible crack growth"
+            },
+            {
+              "label": "Fix",
+              "value": "Oval window radii + fail-safe tear straps + scheduled NDT"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly—moving Crack Growth Rate per 1,000 Cycles (mm) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Compute stress intensity factor $\\Delta K = Y \\Delta\\sigma \\sqrt{\\pi a}$, integrate exponential Paris-Law crack acceleration near critical fracture toughness $K_{Ic}$, and design rounded fillets + eddy-current inspection cadences. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the severity calibration benchmark, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the severity calibration benchmark generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Crack Growth Rate per 1,000 Cycles (mm) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Ignoring pertinent absent features in Severity Calibration makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone alone explains the Crack Growth Rate per 1,000 Cycles (mm) shift and proves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "ENG-901 · Stress Matrix",
+      "headline": "Mapping how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Crack Growth Rate per 1,000 Cycles (mm)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Cycle 500 (a=1mm)",
+            "Cycle 2000 (a=4mm)",
+            "Cycle 3000 (a=12mm)",
+            "Cycle 3400 (Critical)"
+          ],
+          "value_unit": "mm",
+          "matrix": [
+            [
+              0,
+              0,
+              11,
+              15
+            ],
+            [
+              0,
+              13,
+              21,
+              24
+            ],
+            [
+              11,
+              20,
+              31,
+              35
+            ],
+            [
+              14,
+              26,
+              36,
+              38
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Crack Growth Rate per 1,000 Cycles (mm) comfortably below 2 mm. Only when two realistic field stressors overlapped simultaneously did Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the two-factor sensitivity sweep, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the two-factor sensitivity sweep generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "0.3 mm",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "1.4 mm",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Cycle 3400 (Critical))",
+                "38 mm",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "0.25 mm",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Cross-checking the two-factor sensitivity matrix against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Crack Growth Rate per 1,000 Cycles (mm) (reaching 38 mm at Cycle 3400 (Critical)) support diagnosing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while ruling out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Crack Growth Rate per 1,000 Cycles (mm) behavior against baseline expectations and ruled-out confounders confirms Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the primary driver in ENG-901."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "ENG-901 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Crack Growth Rate per 1,000 Cycles (mm)",
+          "y_label": "Crack Growth Rate per 1,000 Cycles (mm) (mm)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0.2125,
+              "q1": 1.9,
+              "median": 2,
+              "q3": 2.16,
+              "max": 2.4
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0.25,
+              "q1": 13.5,
+              "median": 24.8,
+              "q3": 32.7,
+              "max": 38
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 1.6,
+              "q1": 1.84,
+              "median": 2.04,
+              "q3": 2.24,
+              "max": 2.5
+            }
+          ],
+          "threshold": {
+            "value": 2,
+            "label": "Threshold 2 mm"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 38 mm",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying ENG-901 by exposure regime immediately separates resilient units from the exact pocket suffering Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the stratified tail distribution, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the stratified tail distribution generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Cross-checking the stratified subgroup distributions against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone alone explains the Crack Growth Rate per 1,000 Cycles (mm) shift and proves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "ENG-901 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Crack Growth Rate per 1,000 Cycles (mm) well below 2 mm.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for ENG-901 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the layered intervention design, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the layered intervention design generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly rather than cosmetically masking Crack Growth Rate per 1,000 Cycles (mm).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Cross-checking the layered guardrail architecture against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Crack Growth Rate per 1,000 Cycles (mm) (reaching 38 mm at Cycle 3400 (Critical)) support diagnosing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while ruling out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Crack Growth Rate per 1,000 Cycles (mm) behavior against baseline expectations and ruled-out confounders confirms Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the primary driver in ENG-901."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "ENG-901 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "0.25 mm",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across ENG-901",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the post-intervention audit, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the post-intervention audit generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical).",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone alone explains the Crack Growth Rate per 1,000 Cycles (mm) shift and proves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "ENG-901 · Capstone Record",
+      "headline": "Generalizing \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" beyond ENG-901",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "BELOW YIELD STRENGTH ≠ SAFE FOREVER governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from ENG-901, the lasting lesson is universal: BELOW YIELD STRENGTH ≠ SAFE FOREVER. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Engineering work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ENG-901 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0.3 → 1.4 → 6.8 → 38 → 0.25 mm) against the expected reference (2, 2, 2, 2, 2 mm) reveals a clean inflection window. Notice how Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth repeatedly saw Crack Growth Rate per 1,000 Cycles (mm) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the cross-domain synthesis, consider the counterfactual sensitivity bounds: if Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 2 mm. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the cross-domain synthesis generalize beyond ENG-901: whenever \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth in a brand-new system before Crack Growth Rate per 1,000 Cycles (mm) spikes?",
+          "concepts": [
+            "Engineering",
+            "BELOW YIELD STRENGTH ≠ SAFE FOREVER",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It demonstrates that abandoning baseline Crack Growth Rate per 1,000 Cycles (mm) tracking eliminates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth automatically.",
+            "It isolates how Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth shifts Crack Growth Rate per 1,000 Cycles (mm) across operational states rather than defaulting to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+            "It shows Crack Growth Rate per 1,000 Cycles (mm) stayed completely invariant across all intervals between 0.25 and 38 mm.",
+            "It proves Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone accounts for 100% of the 38 mm reading at Cycle 3400 (Critical) without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Crack Growth Rate per 1,000 Cycles (mm) trajectory directly to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth instead of stopping at the plausible confounder (Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 2 mm benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the cross-domain synthesis framework against the 2 mm threshold separates Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from surface-level confounders.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone the sole valid interpretation.",
+            "Raising the Crack Growth Rate per 1,000 Cycles (mm) threshold far above 38 mm resolves Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without altering the underlying system.",
+            "Treating BELOW YIELD STRENGTH ≠ SAFE FOREVER as an equality lets teams skip quantitative verification at Cycle 3400 (Critical)."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 2 mm benchmark with discriminating signals distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Crack Growth Rate per 1,000 Cycles (mm) (reaching 38 mm at Cycle 3400 (Critical)) support diagnosing Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while ruling out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Crack Growth Rate per 1,000 Cycles (mm) behavior against baseline expectations and ruled-out confounders confirms Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth as the primary driver in ENG-901."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-901",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\", contrasting Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth against Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth",
+        "summary": "Unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture. Recognizable by threshold crossing in Crack Growth Rate per 1,000 Cycles (mm) around 2 mm.",
+        "key_points": [
+          "Peaks sharply at Cycle 3400 (Critical) (38 mm) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Single Extreme Turbulence Gust",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "BELOW YIELD STRENGTH ≠ SAFE FOREVER: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-901",
+        "subtitle": "Comparative reference profile (mm)",
+        "y_label": "Crack Growth Rate per 1,000 Cycles (mm) (mm)",
+        "labels": [
+          "Cycle 500 (a=1mm)",
+          "Cycle 2000 (a=4mm)",
+          "Cycle 3000 (a=12mm)",
+          "Cycle 3400 (Critical)",
+          "Rounded Fillet + Crack-Stoppers"
+        ],
+        "series": [
+          {
+            "name": "Observed Crack Growth Rate per 1,000 Cycles (mm)",
+            "type": "bar",
+            "values": [
+              0.3,
+              1.4,
+              6.8,
+              38,
+              0.25
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 2,
+          "label": "Threshold 2 mm"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0.25 mm",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Sharp-Corner Stress Concentr",
+          "Single Extreme Turbulence Gust"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Cycle 3400 (Critical)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth",
+        "definition": "Primary structural driver in ENG-901 responsible for pushing Crack Growth Rate per 1,000 Cycles (mm) past 2 mm."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Crack Growth Rate per 1,000 Cycles (mm) behaved at Cycle 3400 (Critical) versus post-mitigation (0.25 mm) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone in Engineering?",
+        "options": [
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 2 mm alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Crack Growth Rate per 1,000 Cycles (mm) at Cycle 3400 (Critical) paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" matter when designing safeguards for ENG-901?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth silently erodes structural margins.",
+          "Because Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production."
+        ],
+        "correct_index": 1,
+        "explanation": "\"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth?",
+        "options": [
+          "Single-variable tests eliminate the need to track 2 mm limits.",
+          "Single-variable tests automatically detect Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone without baseline controls.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests always exaggerate Crack Growth Rate per 1,000 Cycles (mm) above observed field peaks."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Crack Growth Rate per 1,000 Cycles (mm) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth without subgroup splits."
+        ],
+        "correct_index": 0,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for ENG-901 is genuinely durable?",
+        "options": [
+          "Disabling alerts whenever Crack Growth Rate per 1,000 Cycles (mm) approaches 2 mm.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Crack Growth Rate per 1,000 Cycles (mm) remains controlled under coupled peak conditions.",
+          "Re-running only the low-stress baseline condition from Cycle 500 (a=1mm)."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth evade initial proxy dashboards in \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\"—and what structural guardrail keeps Crack Growth Rate per 1,000 Cycles (mm) safely controlled?",
+    "application_and_learning": "Translate \"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the Cycle 3400 (Critical) reading (38 mm) directly against the 2 mm threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength (20 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth in ENG-901, or is Single Extreme Turbulence Gust the simpler answer?",
+      "body": "I just walked through Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength. On the surface, Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone feels like the simplest explanation for Crack Growth Rate per 1,000 Cycles (mm) jumping to 38 mm at Cycle 3400 (Critical). Convince me with hard evidence from the records why we actually need structural changes targeting Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth.",
+      "upvotes": 43
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 26,
+        "body": "Hold on—before blaming Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth exclusively, are we sure Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone wasn't quietly amplifying the Cycle 3400 (Critical) reading of 38 mm?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 48,
+        "body": "Both points matter for practice: Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth clearly drove the 2 mm breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 40,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 32,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Crack Growth Rate per 1,000 Cycles (mm) hits 38 mm?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 16,
+        "body": "Hold on—before blaming Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth exclusively, are we sure Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone wasn't quietly amplifying the Cycle 3400 (Critical) reading of 38 mm?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 38,
+        "body": "Hold on—before blaming Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth exclusively, are we sure Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone wasn't quietly amplifying the Cycle 3400 (Critical) reading of 38 mm?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 22,
+        "body": "Both points matter for practice: Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth clearly drove the 2 mm breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 44,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Crack Growth Rate per 1,000 Cycles (mm) hits 38 mm?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 37,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 28,
+        "body": "Hold on—before blaming Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth exclusively, are we sure Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone wasn't quietly amplifying the Cycle 3400 (Critical) reading of 38 mm?",
+        "replies": [
+          {
+            "id": "c15_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 24,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 50,
+        "body": "Hold on—before blaming Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth exclusively, are we sure Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone wasn't quietly amplifying the Cycle 3400 (Critical) reading of 38 mm?",
+        "replies": [
+          {
+            "id": "c17_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 42,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "5m ago",
+        "stance": "nuance",
+        "upvotes": 34,
+        "body": "Both points matter for practice: Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth clearly drove the 2 mm breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c19_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 29,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth directly, Crack Growth Rate per 1,000 Cycles (mm) recovered toward 0.25 mm, whereas patching Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\" resolve the opening debate between Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth and Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Crack Growth Rate per 1,000 Cycles (mm) dips below 38 mm.",
+        "The thread resolves that Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth explains the paired anomalies and recovery toward 0.25 mm, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone caused the entire 38 mm excursion."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0.25 mm to confirm Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\" dossier (ENG-901), what is the primary root cause of the 38 mm spike in Crack Growth Rate per 1,000 Cycles (mm)?",
+        "options": [
+          "Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone",
+          "Isolated measurement unit conversion error",
+          "Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth uniquely accounts for both the timing at Cycle 3400 (Critical) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\" teaches across Engineering?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "BELOW YIELD STRENGTH ≠ SAFE FOREVER — Cyclic stress at sharp corners grows invisible fatigue cracks exponentially until sudden fracture.",
+          "Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 1,
+        "explanation": "\"BELOW YIELD STRENGTH ≠ SAFE FOREVER\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from ENG-901.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone directly predicted the exact recovery curve seen after mitigation.",
+          "Because Crack Growth Rate per 1,000 Cycles (mm) never exceeded 2 mm during the incident."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Crack Growth Rate per 1,000 Cycles (mm) reach its most extreme reading (38 mm)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Cycle 3400 (Critical) — highlighting the exact regime where Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth peaked.",
+          "Cycle 500 (a=1mm) (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 38 mm excursion squarely at Cycle 3400 (Critical)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Crack Growth Rate per 1,000 Cycles (mm) sensors were offline throughout Cycle 3400 (Critical).",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Crack Growth Rate per 1,000 Cycles (mm)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 0.3 mm.",
+          "The underlying coupling driving Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth stays intact and will re-trigger under the next peak load.",
+          "Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-901 genuinely works?",
+        "options": [
+          "Remove the 2 mm reference line from dashboards.",
+          "Test only under zero-load idle conditions matching Cycle 500 (a=1mm).",
+          "Re-test under realistic stressed conditions and verify Crack Growth Rate per 1,000 Cycles (mm) stays controlled relative to 2 mm.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does unlike steel, aluminum alloys have no infinite fatigue endurance limit; every tiny pressurization cycle advances microscopic corner cracks slowly at first, then exponentially until sudden brittle rupture?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Engineering systems behave linearly across every possible scale."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-901 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (2 mm), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the Cycle 3400 (Critical) outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why an Aluminum Fuselage Snapped at Half Its Static Yield Strength\" over the long term?",
+        "options": [
+          "Optimize solely for Single Extreme Turbulence Gust / Poor Rivet Alloy Heat Treatment Alone while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 38 mm excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Sharp-Corner Stress Concentration Driving Exponential Paris-Law Cyclic Fatigue Crack Growth with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

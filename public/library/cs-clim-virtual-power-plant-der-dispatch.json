@@ -1,0 +1,1985 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CLIMATE & ENERGY FORENSIC DOSSIER",
+    "domain": "Climate & Energy",
+    "subject_type": "Virtual Power Plant",
+    "rotation_label": "Climate & Energy · Very Long",
+    "case_code": "CLM-903",
+    "difficulty": "Intermediate",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CLM-903 · INVESTIGATIVE",
+    "title": "Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats",
+    "subtitle": "Orchestrating Distributed Energy Resources (DERs) into a Virtual Power Plant—solving rebound spikes, Wi-Fi dropout diversity, and IEEE 2030.5 telemetry",
+    "vignette": "During a 41 °C August heatwave, a utility avoided firing up a $180M gas peaker turbine by dispatching 140 MW across 45,000 residential batteries and smart AC thermostats—until an uncoordinated 8:00 PM snap-back created a brand-new evening peak.",
+    "objective": "Model aggregate reliability across thousands of imperfect home devices (Law of Large Numbers), diagnose synchronized post-event HVAC \"rebound peaks,\" and apply staggered pre-cooling + randomized ramp-back schedules.",
+    "why_this_matters": "Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability.",
+    "tags": [
+      "Climate & Energy",
+      "Virtual Power Plant",
+      "Smart Grid",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER",
+    "plate_subtitle": "Releasing 45,000 air conditioners at the exact same minute creates an artificial rebound peak",
+    "plate_caption": "Five-slide conceptual briefing for Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "CLIMATE & ENERGY BASELINE CLIPBOARD",
+    "subheader": "CLM-903 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Fleet",
+        "value": "20K home batteries (100 MW) + 25K smart thermostats (48 MW)"
+      },
+      {
+        "label": "Rebound Trap",
+        "value": "All 25K ACs restarting at 8:00 PM spiked feeder load +72 MW"
+      },
+      {
+        "label": "Fix 1",
+        "value": "Pre-cool homes 2 °C at 3 PM using cheap surplus solar"
+      },
+      {
+        "label": "Fix 2",
+        "value": "Stagger thermostat recovery over 90 minutes in 10 cohorts"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CLIMATE & ENERGY",
+        "headline": "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER",
+        "subtitle": "Releasing 45,000 air conditioners at the exact same minute creates an artificial rebound peak",
+        "body": "During a 41 °C August heatwave, a utility avoided firing up a $180M gas peaker turbine by dispatching 140 MW across 45,000 residential batteries and smart AC thermostats—until an uncoordinated 8:00 PM snap-back created a brand-new evening peak. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Home Battery Inverter Failures\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output. Yet paired evidence across No VPP, Sync Release (Rebound), Thermostats Only, Home Batteries Only, Staggered Pre-Cool + Battery VPP shows why that shortcut fails to explain the sharp shift at Staggered Pre-Cool + Battery VPP.",
+        "takeaway": "Falsify Home Battery Inverter Failures with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability. Once Net Evening Peak Load Shaved (MW) crosses 100 MW, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 100 MW boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 148 MW peak at Staggered Pre-Cool + Battery VPP against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Model aggregate reliability across thousands of imperfect home devices (Law of Large Numbers), diagnose synchronized post-event HVAC \"rebound peaks,\" and apply staggered pre-cooling + randomized ramp-back schedules. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Home Battery Inverter Failures / Insufficient Residential Solar Panel Output produce a flawed diagnosis in \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\"?",
+      "options": [
+        "It ignores that Net Evening Peak Load Shaved (MW) was never measured across No VPP–Sync Release (Rebound)–Thermostats Only–Home Batteries Only–Staggered Pre-Cool + Battery VPP.",
+        "It overestimates the importance of baseline clipboard measurements in Climate & Energy.",
+        "It mistakes surface correlation (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output) for the structural driver (Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back) that actually governs Net Evening Peak Load Shaved (MW).",
+        "It assumes 100 MW thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Home Battery Inverter Failures / Insufficient Residential Solar Panel Output overlooks Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back, which governs both the Staggered Pre-Cool + Battery VPP spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Net Evening Peak Load Shaved (MW)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CLM-903 · Verified Telemetry",
+      "headline": "Net Evening Peak Load Shaved (MW) diverged sharply at Staggered Pre-Cool + Battery VPP, crossing the 100 MW reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CLM-903 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🏠",
+              "label": "PEAK READING",
+              "value": "148 MW",
+              "delta": "at Staggered Pre-Cool + Battery VPP",
+              "tone": "warning",
+              "detail": "Primary Net Evening Peak Load Shaved (MW) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "100 MW",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "100 MW",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "148 MW",
+              "delta": "Staggered Pre-Cool + Battery VPP",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CLM-903 after Net Evening Peak Load Shaved (MW) broke away from baseline expectations. During a 41 °C August heatwave, a utility avoided firing up a $180M gas peaker turbine by dispatching 140 MW across 45,000 residential batteries and smart AC thermostats—until an uncoordinated 8:00 PM snap-back created a brand-new evening peak.",
+            "Across the five tracked regimes (No VPP, Sync Release (Rebound), Thermostats Only, Home Batteries Only, Staggered Pre-Cool + Battery VPP), Net Evening Peak Load Shaved (MW) moved from 0 MW to a peak of 148 MW at Staggered Pre-Cool + Battery VPP. Comparing this trajectory against the steady baseline (100 MW) immediately flags Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "NET EVENING PEAK LOAD SHAVED (MW) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (MW)",
+          "y_label": "Net Evening Peak Load Shaved (MW) (MW)",
+          "labels": [
+            "No VPP",
+            "Sync Release (Rebound)",
+            "Thermostats Only",
+            "Home Batteries Only",
+            "Staggered Pre-Cool + Battery VPP"
+          ],
+          "series": [
+            {
+              "name": "Observed Net Evening Peak Load Shaved (MW)",
+              "type": "bar",
+              "values": [
+                0,
+                38,
+                64,
+                92,
+                148
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 100,
+            "label": "Threshold 100 MW"
+          },
+          "caption": "Observe the divergence around Staggered Pre-Cool + Battery VPP relative to the 100 MW threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED NET EVENING PEAK LOAD SHAVED (MW) LOG",
+          "subtitle": "Measured in MW",
+          "columns": [
+            "Regime / Interval",
+            "Observed (MW)",
+            "Baseline (MW)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "No VPP",
+                "0",
+                "100",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Sync Release (Rebound)",
+                "38",
+                "100",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Thermostats Only",
+                "64",
+                "100",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Home Batteries Only",
+                "92",
+                "100",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Staggered Pre-Cool + Battery VPP",
+                "148",
+                "100",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 100 MW for CLM-903."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Net Evening Peak Load Shaved (MW)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Primary Signal Profile: Net Evening Peak Load Shaved (MW)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Cross-checking the primary signal chart and table against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Net Evening Peak Load Shaved (MW) makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Net Evening Peak Load Shaved (MW), paired measurements of Net Evening Peak Load Shaved (MW) (reaching 148 MW at Staggered Pre-Cool + Battery VPP) support diagnosing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while ruling out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Net Evening Peak Load Shaved (MW) behavior against baseline expectations and ruled-out confounders confirms Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the primary driver in CLM-903."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Synchronized Post-Event Thermostat Rebound S",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CLM-903 · Technical Artifact",
+      "headline": "Tracing where Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 20K home batteries (100 MW) + 25K smart thermostats (48 MW).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Staggered Pre-Cool + Battery VPP.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Net Evening Peak Load Shaved (MW) registers 148 MW.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "L",
+          "2": "M",
+          "3": "-",
+          "4": "9",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "GRID FLEXIBILITY DIRECTOR",
+          "quote": "Cutting 140 MW at 6 PM looked effortless—the real craft was releasing 45,000 homes gently afterward so we didn’t blow a neighborhood transformer at 8:01 PM."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability.",
+          "establishes": "Pinpoints Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output?",
+          "concepts": [
+            "Climate & Energy",
+            "Virtual Power Plant",
+            "Smart Grid",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output alone explains the Net Evening Peak Load Shaved (MW) shift and proves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Home Battery Inverter Failures / Insufficient Residential Solar Panel Output is the misleading diagnostic shortcut; the quantitative evidence points directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CLM-903 · Longitudinal Trace",
+      "headline": "How CLM-903 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Climate & Energy · CLM-903",
+          "center_value": "148MW",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Synchronized Post-Event Th",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (0 MW at No VPP) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back crosses the 100 MW tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Net Evening Peak Load Shaved (MW) peaks at 148 MW (Staggered Pre-Cool + Battery VPP), prompting misdirected fixes aimed at Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back and moves readings toward 148 MW.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back against Home Battery Inverter Failures / Insufficient Residential Solar Panel Output using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output alone explains the Net Evening Peak Load Shaved (MW) shift and proves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Home Battery Inverter Failures / Insufficient Residential Solar Panel Output is the misleading diagnostic shortcut; the quantitative evidence points directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CLM-903 · Confounder Audit",
+      "headline": "Why Home Battery Inverter Failures / Insufficient Residential Solar Panel Output fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Home Battery Inverter Failures",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Net Evening Peak Load Shaved (MW) stays well within 100 MW",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Synchronized Post-Event Thermostat (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Staggered Pre-Cool + Battery VPP spike (148 MW)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Synchronized Post-Event Thermostat",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Staggered Pre-Cool + Battery VPP (148 MW)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Home Battery Inverter Failures",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Sync Release (Rebound)—ruling out chronic miscalibration.",
+            "Control metrics outside the Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back pathway remained stable throughout the peak window.",
+            "Interventions targeting only Home Battery Inverter Failures / Insufficient Residential Solar Panel Output produced negligible improvement in Net Evening Peak Load Shaved (MW)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Net Evening Peak Load Shaved (MW) (reaching 148 MW at Staggered Pre-Cool + Battery VPP) support diagnosing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while ruling out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Net Evening Peak Load Shaved (MW) behavior against baseline expectations and ruled-out confounders confirms Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the primary driver in CLM-903."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "CLM-903 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 100 MW",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CLIMATE & ENERGY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CLM-903",
+          "marker_value": "148 MW",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Staggered Pre-Cool + Battery VPP, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 100 MW",
+          "items": [
+            {
+              "name": "Net Evening Peak Load ",
+              "subtitle": "Peak observed",
+              "actual": 148,
+              "target": 100,
+              "ranges": [
+                59,
+                111,
+                170
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 148,
+              "target": 100,
+              "ranges": [
+                59,
+                111,
+                170
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 100,
+              "target": 100,
+              "ranges": [
+                59,
+                111,
+                170
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Net Evening Peak Load Shaved (MW)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Fleet",
+              "value": "20K home batteries (100 MW) + 25K smart thermostats (48 MW)"
+            },
+            {
+              "label": "Rebound Trap",
+              "value": "All 25K ACs restarting at 8:00 PM spiked feeder load +72 MW"
+            },
+            {
+              "label": "Fix 1",
+              "value": "Pre-cool homes 2 °C at 3 PM using cheap surplus solar"
+            },
+            {
+              "label": "Fix 2",
+              "value": "Stagger thermostat recovery over 90 minutes in 10 cohorts"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly—moving Net Evening Peak Load Shaved (MW) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Model aggregate reliability across thousands of imperfect home devices (Law of Large Numbers), diagnose synchronized post-event HVAC \"rebound peaks,\" and apply staggered pre-cooling + randomized ramp-back schedules. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Net Evening Peak Load Shaved (MW) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Climate & Energy"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Ignoring pertinent absent features in Severity Calibration makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output alone explains the Net Evening Peak Load Shaved (MW) shift and proves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Home Battery Inverter Failures / Insufficient Residential Solar Panel Output is the misleading diagnostic shortcut; the quantitative evidence points directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "CLM-903 · Stress Matrix",
+      "headline": "Mapping how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Net Evening Peak Load Shaved (MW)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "No VPP",
+            "Sync Release (Rebound)",
+            "Thermostats Only",
+            "Home Batteries Only"
+          ],
+          "value_unit": "MW",
+          "matrix": [
+            [
+              0,
+              0,
+              44,
+              56
+            ],
+            [
+              0,
+              52,
+              81,
+              95
+            ],
+            [
+              41,
+              77,
+              121,
+              135
+            ],
+            [
+              53,
+              101,
+              139,
+              148
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Net Evening Peak Load Shaved (MW) comfortably below 100 MW. Only when two realistic field stressors overlapped simultaneously did Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "0 MW",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "38 MW",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Staggered Pre-Cool + Battery VPP)",
+                "148 MW",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "148 MW",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the two-factor sensitivity matrix against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Net Evening Peak Load Shaved (MW) (reaching 148 MW at Staggered Pre-Cool + Battery VPP) support diagnosing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while ruling out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Net Evening Peak Load Shaved (MW) behavior against baseline expectations and ruled-out confounders confirms Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the primary driver in CLM-903."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "CLM-903 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Net Evening Peak Load Shaved (MW)",
+          "y_label": "Net Evening Peak Load Shaved (MW) (MW)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 95,
+              "median": 100,
+              "q3": 108,
+              "max": 120
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 51.8,
+              "median": 96.2,
+              "q3": 127.3,
+              "max": 148
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 80,
+              "q1": 92,
+              "median": 102,
+              "q3": 112.00000000000001,
+              "max": 125
+            }
+          ],
+          "threshold": {
+            "value": 100,
+            "label": "Threshold 100 MW"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 148 MW",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying CLM-903 by exposure regime immediately separates resilient units from the exact pocket suffering Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the stratified subgroup distributions against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Net Evening Peak Load Shaved (MW) (reaching 148 MW at Staggered Pre-Cool + Battery VPP) support diagnosing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while ruling out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Net Evening Peak Load Shaved (MW) behavior against baseline expectations and ruled-out confounders confirms Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the primary driver in CLM-903."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "CLM-903 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Net Evening Peak Load Shaved (MW) well below 100 MW.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for CLM-903 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly rather than cosmetically masking Net Evening Peak Load Shaved (MW).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Cross-checking the layered guardrail architecture against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output alone explains the Net Evening Peak Load Shaved (MW) shift and proves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Home Battery Inverter Failures / Insufficient Residential Solar Panel Output is the misleading diagnostic shortcut; the quantitative evidence points directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "CLM-903 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "148 MW",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across CLM-903",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Cross-checking the verification scorecard and residual risk limits against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output alone explains the Net Evening Peak Load Shaved (MW) shift and proves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Home Battery Inverter Failures / Insufficient Residential Solar Panel Output is the misleading diagnostic shortcut; the quantitative evidence points directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "CLM-903 · Capstone Record",
+      "headline": "Generalizing \"ENDING DEMAND RESPONSE AT 8 PM ≠ OVER\" beyond CLM-903",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from CLM-903, the lasting lesson is universal: ENDING DEMAND RESPONSE AT 8 PM ≠ OVER. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Climate & Energy work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Home Battery Inverter Failures / Insufficient Residential Solar Panel Output, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CLM-903 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → 38 → 64 → 92 → 148 MW) against the expected reference (100, 100, 100, 100, 100 MW) reveals a clean inflection window. Notice how Home Battery Inverter Failures / Insufficient Residential Solar Panel Output would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Climate & Energy, teams that patched symptoms without addressing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back repeatedly saw Net Evening Peak Load Shaved (MW) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back in a brand-new system before Net Evening Peak Load Shaved (MW) spikes?",
+          "concepts": [
+            "Climate & Energy",
+            "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Net Evening Peak Load Shaved (MW) stayed completely invariant across all intervals between 0 and 148 MW.",
+            "It demonstrates that abandoning baseline Net Evening Peak Load Shaved (MW) tracking eliminates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back automatically.",
+            "It isolates how Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back shifts Net Evening Peak Load Shaved (MW) across operational states rather than defaulting to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+            "It proves Home Battery Inverter Failures / Insufficient Residential Solar Panel Output accounts for 100% of the 148 MW reading at Staggered Pre-Cool + Battery VPP without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Net Evening Peak Load Shaved (MW) trajectory directly to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back instead of stopping at the plausible confounder (Home Battery Inverter Failures / Insufficient Residential Solar Panel Output)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 100 MW benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Home Battery Inverter Failures / Insufficient Residential Solar Panel Output the sole valid interpretation.",
+            "Raising the Net Evening Peak Load Shaved (MW) threshold far above 148 MW resolves Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without altering the underlying system.",
+            "Treating ENDING DEMAND RESPONSE AT 8 PM ≠ OVER as an equality lets teams skip quantitative verification at Staggered Pre-Cool + Battery VPP.",
+            "Cross-checking the cross-domain synthesis framework against the 100 MW threshold separates Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 100 MW benchmark with discriminating signals distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Net Evening Peak Load Shaved (MW) (reaching 148 MW at Staggered Pre-Cool + Battery VPP) support diagnosing Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while ruling out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Net Evening Peak Load Shaved (MW) behavior against baseline expectations and ruled-out confounders confirms Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back as the primary driver in CLM-903."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CLIMATE & ENERGY REFERENCE ATLAS",
+    "title": "Climate & Energy Conceptual Atlas · CLM-903",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\", contrasting Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back against Home Battery Inverter Failures / Insufficient Residential Solar Panel Output across recent Climate & Energy research.",
+    "systems_and_structures": [
+      {
+        "title": "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back",
+        "summary": "Virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability. Recognizable by threshold crossing in Net Evening Peak Load Shaved (MW) around 100 MW.",
+        "key_points": [
+          "Peaks sharply at Staggered Pre-Cool + Battery VPP (148 MW) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Home Battery Inverter Failures",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Climate & Energy.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · CLM-903",
+        "subtitle": "Comparative reference profile (MW)",
+        "y_label": "Net Evening Peak Load Shaved (MW) (MW)",
+        "labels": [
+          "No VPP",
+          "Sync Release (Rebound)",
+          "Thermostats Only",
+          "Home Batteries Only",
+          "Staggered Pre-Cool + Battery VPP"
+        ],
+        "series": [
+          {
+            "name": "Observed Net Evening Peak Load Shaved (MW)",
+            "type": "bar",
+            "values": [
+              0,
+              38,
+              64,
+              92,
+              148
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 100,
+          "label": "Threshold 100 MW"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "148 MW",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Synchronized Post-Event Ther",
+          "Home Battery Inverter Failures"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Staggered Pre-Cool + Battery VPP",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Climate & Energy; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling",
+        "definition": "Primary structural driver in CLM-903 responsible for pushing Net Evening Peak Load Shaved (MW) past 100 MW."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Net Evening Peak Load Shaved (MW) behaved at Staggered Pre-Cool + Battery VPP versus post-mitigation (148 MW) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from Home Battery Inverter Failures / Insufficient Residential Solar Panel Output in Climate & Energy?",
+        "options": [
+          "Raising the 100 MW alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Net Evening Peak Load Shaved (MW) at Staggered Pre-Cool + Battery VPP paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"ENDING DEMAND RESPONSE AT 8 PM ≠ OVER\" matter when designing safeguards for CLM-903?",
+        "options": [
+          "Because quantitative baselines in Climate & Energy are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back silently erodes structural margins.",
+          "Because Home Battery Inverter Failures / Insufficient Residential Solar Panel Output always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"ENDING DEMAND RESPONSE AT 8 PM ≠ OVER\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back?",
+        "options": [
+          "Single-variable tests eliminate the need to track 100 MW limits.",
+          "Single-variable tests always exaggerate Net Evening Peak Load Shaved (MW) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Home Battery Inverter Failures / Insufficient Residential Solar Panel Output without baseline controls."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Net Evening Peak Load Shaved (MW) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Overall averages automatically filter out Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back without subgroup splits.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for CLM-903 is genuinely durable?",
+        "options": [
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Re-running only the low-stress baseline condition from No VPP.",
+          "Independent post-intervention stress testing showing Net Evening Peak Load Shaved (MW) remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Net Evening Peak Load Shaved (MW) approaches 100 MW."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back evade initial proxy dashboards in \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\"—and what structural guardrail keeps Net Evening Peak Load Shaved (MW) safely controlled?",
+    "application_and_learning": "Translate \"ENDING DEMAND RESPONSE AT 8 PM ≠ OVER\" into one concrete checklist item you can apply in your own Climate & Energy work.",
+    "nudges": [
+      "Compare the Staggered Pre-Cool + Battery VPP reading (148 MW) directly against the 100 MW threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Home Battery Inverter Failures / Insufficient Residential Solar Panel Output.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats (14 peer comments)",
+    "channel": "#climate-energy-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Climate & Energy Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back in CLM-903, or is Home Battery Inverter Failures the simpler answer?",
+      "body": "I just walked through Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats. On the surface, Home Battery Inverter Failures / Insufficient Residential Solar Panel Output feels like the simplest explanation for Net Evening Peak Load Shaved (MW) jumping to 148 MW at Staggered Pre-Cool + Battery VPP. Convince me with hard evidence from the records why we actually need structural changes targeting Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back.",
+      "upvotes": 50
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 22,
+        "body": "Hold on—before blaming Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back exclusively, are we sure Home Battery Inverter Failures / Insufficient Residential Solar Panel Output wasn't quietly amplifying the Staggered Pre-Cool + Battery VPP reading of 148 MW?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 44,
+        "body": "Both points matter for practice: Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back clearly drove the 100 MW breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 28,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Net Evening Peak Load Shaved (MW) hits 148 MW?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 50,
+        "body": "Hold on—before blaming Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back exclusively, are we sure Home Battery Inverter Failures / Insufficient Residential Solar Panel Output wasn't quietly amplifying the Staggered Pre-Cool + Battery VPP reading of 148 MW?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 34,
+        "body": "Hold on—before blaming Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back exclusively, are we sure Home Battery Inverter Failures / Insufficient Residential Solar Panel Output wasn't quietly amplifying the Staggered Pre-Cool + Battery VPP reading of 148 MW?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 37,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 18,
+        "body": "Both points matter for practice: Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back clearly drove the 100 MW breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 24,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 40,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Net Evening Peak Load Shaved (MW) hits 148 MW?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 42,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back directly, Net Evening Peak Load Shaved (MW) recovered toward 148 MW, whereas patching Home Battery Inverter Failures / Insufficient Residential Solar Panel Output barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\" resolve the opening debate between Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back and Home Battery Inverter Failures / Insufficient Residential Solar Panel Output?",
+      "options": [
+        "The thread resolves that Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back explains the paired anomalies and recovery toward 148 MW, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Home Battery Inverter Failures / Insufficient Residential Solar Panel Output caused the entire 148 MW excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Net Evening Peak Load Shaved (MW) dips below 148 MW.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 148 MW to confirm Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\" dossier (CLM-903), what is the primary root cause of the 148 MW spike in Net Evening Peak Load Shaved (MW)?",
+        "options": [
+          "Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back",
+          "Random white noise independent of operating regime",
+          "Home Battery Inverter Failures / Insufficient Residential Solar Panel Output",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back uniquely accounts for both the timing at Staggered Pre-Cool + Battery VPP and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\" teaches across Climate & Energy?",
+        "options": [
+          "ENDING DEMAND RESPONSE AT 8 PM ≠ OVER — Releasing 45,000 air conditioners at the exact same minute creates an artificial rebound peak.",
+          "Home Battery Inverter Failures / Insufficient Residential Solar Panel Output should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 0,
+        "explanation": "\"ENDING DEMAND RESPONSE AT 8 PM ≠ OVER\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Home Battery Inverter Failures / Insufficient Residential Solar Panel Output?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from CLM-903.",
+          "Because Net Evening Peak Load Shaved (MW) never exceeded 100 MW during the incident.",
+          "Because Home Battery Inverter Failures / Insufficient Residential Solar Panel Output directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Net Evening Peak Load Shaved (MW) reach its most extreme reading (148 MW)?",
+        "options": [
+          "Staggered Pre-Cool + Battery VPP — highlighting the exact regime where Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back peaked.",
+          "No VPP (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 148 MW excursion squarely at Staggered Pre-Cool + Battery VPP."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Net Evening Peak Load Shaved (MW) sensors were offline throughout Staggered Pre-Cool + Battery VPP.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Net Evening Peak Load Shaved (MW)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 0 MW.",
+          "The underlying coupling driving Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back stays intact and will re-trigger under the next peak load.",
+          "Home Battery Inverter Failures / Insufficient Residential Solar Panel Output will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CLM-903 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Net Evening Peak Load Shaved (MW) stays controlled relative to 100 MW.",
+          "Remove the 100 MW reference line from dashboards.",
+          "Test only under zero-load idle conditions matching No VPP."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does virtual Power Plants tap billions of dollars of home batteries, EVs, and thermostats already bought by consumers—turning passive demand into sub-second grid stability?",
+        "options": [
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Climate & Energy systems behave linearly across every possible scale."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CLM-903 to a future Climate & Energy project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (100 MW), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the Staggered Pre-Cool + Battery VPP outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Home Battery Inverter Failures / Insufficient Residential Solar Panel Output."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Replacing a Gas Peaker Plant With 45,000 Home Batteries and Smart Thermostats\" over the long term?",
+        "options": [
+          "Accept 148 MW excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Synchronized Post-Event Thermostat Rebound Spike Requiring Staggered Pre-Cooling & Ramp-Back with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Home Battery Inverter Failures / Insufficient Residential Solar Panel Output while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
