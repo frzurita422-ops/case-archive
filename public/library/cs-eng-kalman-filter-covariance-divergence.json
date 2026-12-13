@@ -1,0 +1,2114 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING RESEARCH MONOGRAPH",
+    "domain": "Engineering",
+    "subject_type": "Sensor Fusion",
+    "rotation_label": "Engineering · Extremely Long",
+    "case_code": "ENG-1005",
+    "difficulty": "Advanced",
+    "estimated_time": "100–140 min"
+  },
+  "case_briefing": {
+    "kicker": "RESEARCH SEMINAR FILE · ENG-1005 · ACADEMIC / FORMAL",
+    "title": "When an Overconfident Kalman Filter Stopped Listening to GPS",
+    "subtitle": "Diagnosing filter covariance collapse (underestimated process noise $Q$) and Joseph-form numerical asymmetry in autonomous vehicle sensor fusion",
+    "vignette": "During a 40-minute highway drive, an autonomous vehicle’s Extended Kalman Filter gradually drifted 6 meters into the shoulder—even though the RTK-GPS receiver was broadcasting rock-solid 2-centimeter fixes every 100 ms.",
+    "objective": "Trace Kalman gain $K = P H^T (H P H^T + R)^{-1} \\to 0$ when underestimated process noise $Q$ shrinks error covariance $P$ artificially close to zero, plus fix floating-point asymmetry with Joseph-form updates and Mahalanobis innovation gating.",
+    "why_this_matters": "A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors.",
+    "tags": [
+      "Engineering",
+      "Sensor Fusion",
+      "Kalman Filter",
+      "Extremely Long",
+      "Extremely Long"
+    ],
+    "plate_title": "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY",
+    "plate_subtitle": "Setting process noise Q too low makes the Kalman filter ignore real GPS measurements completely",
+    "plate_caption": "Five-slide conceptual briefing for When an Overconfident Kalman Filter Stopped Listening to GPS (Extremely Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-1005 · Extremely Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Symptom",
+        "value": "GPS reported 2 cm fix; EKF drifted 6.4 m off lane!"
+      },
+      {
+        "label": "Math Cause",
+        "value": "Tiny Q shrank P -> Kalman Gain K approached 0 (ignored GPS)"
+      },
+      {
+        "label": "Numerical Bug",
+        "value": "Naive `(I - KH)P` lost positive-definiteness in 32-bit float"
+      },
+      {
+        "label": "Fix",
+        "value": "Realistic Q floor + Joseph-form P update + NIS consistency check"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY",
+        "subtitle": "Setting process noise Q too low makes the Kalman filter ignore real GPS measurements completely",
+        "body": "During a 40-minute highway drive, an autonomous vehicle’s Extended Kalman Filter gradually drifted 6 meters into the shoulder—even though the RTK-GPS receiver was broadcasting rock-solid 2-centimeter fixes every 100 ms. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"RTK-GPS Satellite Multipath Dropout\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware. Yet paired evidence across Zero Process Q, Tiny Static Q, Standard EKF (Naïve P), Tuned Q + Joseph Form, Adaptive Q + Chi-Square Innovation Gate shows why that shortcut fails to explain the sharp shift at Zero Process Q.",
+        "takeaway": "Falsify RTK-GPS Satellite Multipath Dropout with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors. Once Cross-Track Localization Error at Min 40 (m) crosses 0.25 m, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 0.25 m boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 6.4 m peak at Zero Process Q against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace Kalman gain $K = P H^T (H P H^T + R)^{-1} \\to 0$ when underestimated process noise $Q$ shrinks error covariance $P$ artificially close to zero, plus fix floating-point asymmetry with Joseph-form updates and Mahalanobis innovation gating. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware produce a flawed diagnosis in \"When an Overconfident Kalman Filter Stopped Listening to GPS\"?",
+      "options": [
+        "It mistakes surface correlation (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware) for the structural driver (Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$) that actually governs Cross-Track Localization Error at Min 40 (m).",
+        "It ignores that Cross-Track Localization Error at Min 40 (m) was never measured across Zero Process Q–Tiny Static Q–Standard EKF (Naïve P)–Tuned Q + Joseph Form–Adaptive Q + Chi-Square Innovation Gate.",
+        "It assumes 0.25 m thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in Engineering."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware overlooks Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$, which governs both the Zero Process Q spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Cross-Track Localization Error at Min 40 (m)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-1005 · Verified Telemetry",
+      "headline": "Cross-Track Localization Error at Min 40 (m) diverged sharply at Zero Process Q, crossing the 0.25 m reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-1005 · Extremely Long Dossier",
+          "cards": [
+            {
+              "emoji": "🧭",
+              "label": "PEAK READING",
+              "value": "6.4 m",
+              "delta": "at Zero Process Q",
+              "tone": "warning",
+              "detail": "Primary Cross-Track Localization Error at Min 40 (m) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "0.25 m",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "0.25 m",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0.05 m",
+              "delta": "Adaptive Q + Chi-Square Innovation Gate",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Recent peer-reviewed evidence motivates this seminar investigation (ENG-1005). During a 40-minute highway drive, an autonomous vehicle’s Extended Kalman Filter gradually drifted 6 meters into the shoulder—even though the RTK-GPS receiver was broadcasting rock-solid 2-centimeter fixes every 100 ms.",
+            "Across the five tracked regimes (Zero Process Q, Tiny Static Q, Standard EKF (Naïve P), Tuned Q + Joseph Form, Adaptive Q + Chi-Square Innovation Gate), Cross-Track Localization Error at Min 40 (m) moved from 6.4 m to a peak of 6.4 m at Zero Process Q. Comparing this trajectory against the steady baseline (0.25 m) immediately flags Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as a prime suspect.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the baseline telemetry profile, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the baseline telemetry profile generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "CROSS-TRACK LOCALIZATION ERROR AT MIN 40 (M) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (m)",
+          "y_label": "Cross-Track Localization Error at Min 40 (m) (m)",
+          "labels": [
+            "Zero Process Q",
+            "Tiny Static Q",
+            "Standard EKF (Naïve P)",
+            "Tuned Q + Joseph Form",
+            "Adaptive Q + Chi-Square Innovation Gate"
+          ],
+          "series": [
+            {
+              "name": "Observed Cross-Track Localization Error at Min 40 (m)",
+              "type": "bar",
+              "values": [
+                6.4,
+                2.8,
+                0.95,
+                0.14,
+                0.05
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                0.25,
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 0.25,
+            "label": "Threshold 0.25 m"
+          },
+          "caption": "Observe the divergence around Zero Process Q relative to the 0.25 m threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED CROSS-TRACK LOCALIZATION ERROR AT MIN 40 (M) LOG",
+          "subtitle": "Measured in m",
+          "columns": [
+            "Regime / Interval",
+            "Observed (m)",
+            "Baseline (m)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Zero Process Q",
+                "6.4",
+                "0.25",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Tiny Static Q",
+                "2.8",
+                "0.25",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Standard EKF (Naïve P)",
+                "0.95",
+                "0.25",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Tuned Q + Joseph Form",
+                "0.14",
+                "0.25",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Adaptive Q + Chi-Square Innovation Gate",
+                "0.05",
+                "0.25",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 0.25 m for ENG-1005."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FACULTY RESEARCH COMMENTARY",
+          "body": "Resist jumping to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Cross-Track Localization Error at Min 40 (m)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Primary Signal Profile: Cross-Track Localization Error at Min 40 (m)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Cross-Track Localization Error at Min 40 (m) makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Cross-Track Localization Error at Min 40 (m), paired measurements of Cross-Track Localization Error at Min 40 (m) (reaching 6.4 m at Zero Process Q) support diagnosing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while ruling out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Track Localization Error at Min 40 (m) behavior against baseline expectations and ruled-out confounders confirms Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the primary driver in ENG-1005."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Underestimated Process Noise ($Q$) Collapsin",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-1005 · Technical Artifact",
+      "headline": "Tracing where Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within GPS reported 2 cm fix; EKF drifted 6.4 m off lane!.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Zero Process Q.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Cross-Track Localization Error at Min 40 (m) registers 6.4 m.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the causal bottleneck stage, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the causal bottleneck stage generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "1",
+          "5": "0",
+          "6": "0",
+          "7": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AUTONOMY NAVIGATION LEAD",
+          "quote": "Our filter convinced itself it knew the car’s exact position to a tenth of a millimeter—so when the real GPS shouted \"you’re drifting into the guardrail!\", the filter gave it a weight of 0.001."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors.",
+          "establishes": "Pinpoints Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware?",
+          "concepts": [
+            "Engineering",
+            "Sensor Fusion",
+            "Kalman Filter",
+            "Extremely Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Mechanism Audit makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware alone explains the Cross-Track Localization Error at Min 40 (m) shift and proves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware is the misleading diagnostic shortcut; the quantitative evidence points directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-1005 · Longitudinal Trace",
+      "headline": "How ENG-1005 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Engineering · ENG-1005",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (6.4 m at Zero Process Q) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ crosses the 0.25 m tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Cross-Track Localization Error at Min 40 (m) peaks at 6.4 m (Zero Process Q), prompting misdirected fixes aimed at RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ and moves readings toward 0.05 m.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the longitudinal escalation trace, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the longitudinal escalation trace generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Extending this empirical finding to the formal mechanism evaluated next: Next, Record 04 formally pits Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ against RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware alone explains the Cross-Track Localization Error at Min 40 (m) shift and proves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware is the misleading diagnostic shortcut; the quantitative evidence points directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-1005 · Confounder Audit",
+      "headline": "Why RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure RTK-GPS Satellite Multipath Dropout",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Cross-Track Localization Error at Min 40 (m) stays well within 0.25 m",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Underestimated Process Noise ($Q$) (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Zero Process Q spike (6.4 m)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Underestimated Process Noise ($Q$)",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Zero Process Q (6.4 m)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "RTK-GPS Satellite Multipath Dropout",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Tiny Static Q—ruling out chronic miscalibration.",
+            "Control metrics outside the Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ pathway remained stable throughout the peak window.",
+            "Interventions targeting only RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware produced negligible improvement in Cross-Track Localization Error at Min 40 (m)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the differential comparison, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the differential comparison generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware alone explains the Cross-Track Localization Error at Min 40 (m) shift and proves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware is the misleading diagnostic shortcut; the quantitative evidence points directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "ENG-1005 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 0.25 m",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-1005",
+          "marker_value": "6.4 m",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Zero Process Q, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 0.25 m",
+          "items": [
+            {
+              "name": "Cross-Track Localizati",
+              "subtitle": "Peak observed",
+              "actual": 6.4,
+              "target": 1,
+              "ranges": [
+                3,
+                5,
+                7
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 0.05,
+              "target": 1,
+              "ranges": [
+                3,
+                5,
+                7
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 0.25,
+              "target": 1,
+              "ranges": [
+                3,
+                5,
+                7
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Cross-Track Localization Error at Min 40 (m)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Symptom",
+              "value": "GPS reported 2 cm fix; EKF drifted 6.4 m off lane!"
+            },
+            {
+              "label": "Math Cause",
+              "value": "Tiny Q shrank P -> Kalman Gain K approached 0 (ignored GPS)"
+            },
+            {
+              "label": "Numerical Bug",
+              "value": "Naive `(I - KH)P` lost positive-definiteness in 32-bit float"
+            },
+            {
+              "label": "Fix",
+              "value": "Realistic Q floor + Joseph-form P update + NIS consistency check"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly—moving Cross-Track Localization Error at Min 40 (m) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace Kalman gain $K = P H^T (H P H^T + R)^{-1} \\to 0$ when underestimated process noise $Q$ shrinks error covariance $P$ artificially close to zero, plus fix floating-point asymmetry with Joseph-form updates and Mahalanobis innovation gating. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the severity calibration benchmark, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the severity calibration benchmark generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Cross-Track Localization Error at Min 40 (m) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system.",
+            "Ignoring pertinent absent features in Severity Calibration makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware alone explains the Cross-Track Localization Error at Min 40 (m) shift and proves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware is the misleading diagnostic shortcut; the quantitative evidence points directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "ENG-1005 · Stress Matrix",
+      "headline": "Mapping how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Cross-Track Localization Error at Min 40 (m)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Zero Process Q",
+            "Tiny Static Q",
+            "Standard EKF (Naïve P)",
+            "Tuned Q + Joseph Form"
+          ],
+          "value_unit": "m",
+          "matrix": [
+            [
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              4,
+              4
+            ],
+            [
+              2,
+              3,
+              5,
+              6
+            ],
+            [
+              2,
+              4,
+              6,
+              6
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Cross-Track Localization Error at Min 40 (m) comfortably below 0.25 m. Only when two realistic field stressors overlapped simultaneously did Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ cross the nonlinear tipping point.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the two-factor sensitivity sweep, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the two-factor sensitivity sweep generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "6.4 m",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "2.8 m",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Zero Process Q)",
+                "6.4 m",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "0.05 m",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Cross-checking the two-factor sensitivity matrix against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Cross-Track Localization Error at Min 40 (m) (reaching 6.4 m at Zero Process Q) support diagnosing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while ruling out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Track Localization Error at Min 40 (m) behavior against baseline expectations and ruled-out confounders confirms Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the primary driver in ENG-1005."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "ENG-1005 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Cross-Track Localization Error at Min 40 (m)",
+          "y_label": "Cross-Track Localization Error at Min 40 (m) (m)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0.0425,
+              "q1": 0.2375,
+              "median": 0.25,
+              "q3": 0.27,
+              "max": 0.3
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0.05,
+              "q1": 2.3,
+              "median": 4.2,
+              "q3": 5.5,
+              "max": 6.4
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 0.2,
+              "q1": 0.23,
+              "median": 0.255,
+              "q3": 0.28,
+              "max": 0.3125
+            }
+          ],
+          "threshold": {
+            "value": 0.25,
+            "label": "Threshold 0.25 m"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 6.4 m",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying ENG-1005 by exposure regime immediately separates resilient units from the exact pocket suffering Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the stratified tail distribution, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the stratified tail distribution generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Cross-Track Localization Error at Min 40 (m) (reaching 6.4 m at Zero Process Q) support diagnosing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while ruling out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Track Localization Error at Min 40 (m) behavior against baseline expectations and ruled-out confounders confirms Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the primary driver in ENG-1005."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "ENG-1005 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Cross-Track Localization Error at Min 40 (m) well below 0.25 m.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for ENG-1005 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the layered intervention design, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the layered intervention design generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly rather than cosmetically masking Cross-Track Localization Error at Min 40 (m).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system.",
+            "Cross-checking the layered guardrail architecture against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Cross-Track Localization Error at Min 40 (m) (reaching 6.4 m at Zero Process Q) support diagnosing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while ruling out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Track Localization Error at Min 40 (m) behavior against baseline expectations and ruled-out confounders confirms Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the primary driver in ENG-1005."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "ENG-1005 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "0.05 m",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across ENG-1005",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the post-intervention audit, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the post-intervention audit generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders.",
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Cross-Track Localization Error at Min 40 (m) (reaching 6.4 m at Zero Process Q) support diagnosing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while ruling out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Cross-Track Localization Error at Min 40 (m) behavior against baseline expectations and ruled-out confounders confirms Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ as the primary driver in ENG-1005."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "ENG-1005 · Capstone Record",
+      "headline": "Generalizing \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" beyond ENG-1005",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from ENG-1005, the lasting lesson is universal: TINY COVARIANCE P ≠ TRUE POSITION ACCURACY. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Engineering work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, and verify fixes under coupled stress.",
+            "From a academic / formal perspective, the critical mistake analysts make when first opening ENG-1005 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (6.4 → 2.8 → 0.95 → 0.14 → 0.05 m) against the expected reference (0.25, 0.25, 0.25, 0.25, 0.25 m) reveals a clean inflection window. Notice how RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ repeatedly saw Cross-Track Localization Error at Min 40 (m) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the cross-domain synthesis, consider the counterfactual sensitivity bounds: if RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0.25 m. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Engineering: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Engineering incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the cross-domain synthesis generalize beyond ENG-1005: whenever \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ in a brand-new system before Cross-Track Localization Error at Min 40 (m) spikes?",
+          "concepts": [
+            "Engineering",
+            "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware accounts for 100% of the 6.4 m reading at Zero Process Q without secondary effects.",
+            "It shows Cross-Track Localization Error at Min 40 (m) stayed completely invariant across all intervals between 0.05 and 6.4 m.",
+            "It isolates how Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ shifts Cross-Track Localization Error at Min 40 (m) across operational states rather than defaulting to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+            "It demonstrates that abandoning baseline Cross-Track Localization Error at Min 40 (m) tracking eliminates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Cross-Track Localization Error at Min 40 (m) trajectory directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ instead of stopping at the plausible confounder (RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0.25 m benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Treating TINY COVARIANCE P ≠ TRUE POSITION ACCURACY as an equality lets teams skip quantitative verification at Zero Process Q.",
+            "Raising the Cross-Track Localization Error at Min 40 (m) threshold far above 6.4 m resolves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without altering the underlying system.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 0.25 m threshold separates Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0.25 m benchmark with discriminating signals distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware alone explains the Cross-Track Localization Error at Min 40 (m) shift and proves Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware is the misleading diagnostic shortcut; the quantitative evidence points directly to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-1005",
+    "orientation": "This reference guide synthesizes the governing principles behind \"When an Overconfident Kalman Filter Stopped Listening to GPS\", contrasting Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ against RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$",
+        "summary": "A Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors. Recognizable by threshold crossing in Cross-Track Localization Error at Min 40 (m) around 0.25 m.",
+        "key_points": [
+          "Peaks sharply at Zero Process Q (6.4 m) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: RTK-GPS Satellite Multipath Dropout",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-1005",
+        "subtitle": "Comparative reference profile (m)",
+        "y_label": "Cross-Track Localization Error at Min 40 (m) (m)",
+        "labels": [
+          "Zero Process Q",
+          "Tiny Static Q",
+          "Standard EKF (Naïve P)",
+          "Tuned Q + Joseph Form",
+          "Adaptive Q + Chi-Square Innovation Gate"
+        ],
+        "series": [
+          {
+            "name": "Observed Cross-Track Localization Error at Min 40 (m)",
+            "type": "bar",
+            "values": [
+              6.4,
+              2.8,
+              0.95,
+              0.14,
+              0.05
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 0.25,
+          "label": "Threshold 0.25 m"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0.05 m",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Underestimated Process Noise",
+          "RTK-GPS Satellite Multipath Dropout"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Zero Process Q",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$",
+        "definition": "Primary structural driver in ENG-1005 responsible for pushing Cross-Track Localization Error at Min 40 (m) past 0.25 m."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Cross-Track Localization Error at Min 40 (m) behaved at Zero Process Q versus post-mitigation (0.05 m) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware in Engineering?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 0.25 m alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Cross-Track Localization Error at Min 40 (m) at Zero Process Q paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" matter when designing safeguards for ENG-1005?",
+        "options": [
+          "Because headline proxy metrics can look healthy even as Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ silently erodes structural margins.",
+          "Because RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 0,
+        "explanation": "\"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$?",
+        "options": [
+          "Single-variable tests automatically detect RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware without baseline controls.",
+          "Single-variable tests eliminate the need to track 0.25 m limits.",
+          "Single-variable tests always exaggerate Cross-Track Localization Error at Min 40 (m) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap."
+        ],
+        "correct_index": 3,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Cross-Track Localization Error at Min 40 (m) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ without subgroup splits.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for ENG-1005 is genuinely durable?",
+        "options": [
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Cross-Track Localization Error at Min 40 (m) approaches 0.25 m.",
+          "Independent post-intervention stress testing showing Cross-Track Localization Error at Min 40 (m) remains controlled under coupled peak conditions.",
+          "Re-running only the low-stress baseline condition from Zero Process Q."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ evade initial proxy dashboards in \"When an Overconfident Kalman Filter Stopped Listening to GPS\"—and what structural guardrail keeps Cross-Track Localization Error at Min 40 (m) safely controlled?",
+    "application_and_learning": "Translate \"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the Zero Process Q reading (6.4 m) directly against the 0.25 m threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on When an Overconfident Kalman Filter Stopped Listening to GPS (20 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ in ENG-1005, or is RTK-GPS Satellite Multipath Dropout the simpler answer?",
+      "body": "I just walked through When an Overconfident Kalman Filter Stopped Listening to GPS. On the surface, RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware feels like the simplest explanation for Cross-Track Localization Error at Min 40 (m) jumping to 6.4 m at Zero Process Q. Convince me with hard evidence from the records why we actually need structural changes targeting Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$.",
+      "upvotes": 53
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 28,
+        "body": "Hold on—before blaming Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ exclusively, are we sure RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware wasn't quietly amplifying the Zero Process Q reading of 6.4 m?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 50,
+        "body": "Both points matter for practice: Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ clearly drove the 0.25 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 34,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Cross-Track Localization Error at Min 40 (m) hits 6.4 m?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 48,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 18,
+        "body": "Hold on—before blaming Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ exclusively, are we sure RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware wasn't quietly amplifying the Zero Process Q reading of 6.4 m?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 35,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 40,
+        "body": "Hold on—before blaming Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ exclusively, are we sure RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware wasn't quietly amplifying the Zero Process Q reading of 6.4 m?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 24,
+        "body": "Both points matter for practice: Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ clearly drove the 0.25 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 40,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 46,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Cross-Track Localization Error at Min 40 (m) hits 6.4 m?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 30,
+        "body": "Hold on—before blaming Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ exclusively, are we sure RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware wasn't quietly amplifying the Zero Process Q reading of 6.4 m?",
+        "replies": [
+          {
+            "id": "c15_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 14,
+        "body": "Hold on—before blaming Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ exclusively, are we sure RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware wasn't quietly amplifying the Zero Process Q reading of 6.4 m?",
+        "replies": [
+          {
+            "id": "c17_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "5m ago",
+        "stance": "nuance",
+        "upvotes": 36,
+        "body": "Both points matter for practice: Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ clearly drove the 0.25 m breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c19_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ directly, Cross-Track Localization Error at Min 40 (m) recovered toward 0.05 m, whereas patching RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"When an Overconfident Kalman Filter Stopped Listening to GPS\" resolve the opening debate between Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ and RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware?",
+      "options": [
+        "Participants unanimously agreed that RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware caused the entire 6.4 m excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Cross-Track Localization Error at Min 40 (m) dips below 6.4 m.",
+        "The thread resolves that Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ explains the paired anomalies and recovery toward 0.05 m, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0.05 m to confirm Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"When an Overconfident Kalman Filter Stopped Listening to GPS\" dossier (ENG-1005), what is the primary root cause of the 6.4 m spike in Cross-Track Localization Error at Min 40 (m)?",
+        "options": [
+          "Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$",
+          "RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ uniquely accounts for both the timing at Zero Process Q and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"When an Overconfident Kalman Filter Stopped Listening to GPS\" teaches across Engineering?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "TINY COVARIANCE P ≠ TRUE POSITION ACCURACY — Setting process noise Q too low makes the Kalman filter ignore real GPS measurements completely.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 1,
+        "explanation": "\"TINY COVARIANCE P ≠ TRUE POSITION ACCURACY\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from ENG-1005.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Cross-Track Localization Error at Min 40 (m) never exceeded 0.25 m during the incident.",
+          "Because RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Cross-Track Localization Error at Min 40 (m) reach its most extreme reading (6.4 m)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Zero Process Q (the initial baseline reference point before stress onset).",
+          "Zero Process Q — highlighting the exact regime where Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 6.4 m excursion squarely at Zero Process Q."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Cross-Track Localization Error at Min 40 (m) sensors were offline throughout Zero Process Q."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Cross-Track Localization Error at Min 40 (m)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 6.4 m.",
+          "The underlying coupling driving Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-1005 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Cross-Track Localization Error at Min 40 (m) stays controlled relative to 0.25 m.",
+          "Test only under zero-load idle conditions matching Zero Process Q.",
+          "Remove the 0.25 m reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does a Kalman filter whose covariance $P$ shrinks too small becomes mathematically arrogant—assuming its dead-reckoning model is perfect and ignoring truthful incoming sensors?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Engineering systems behave linearly across every possible scale."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-1005 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Zero Process Q outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware.",
+          "Baseline clipboard constraints, operating thresholds (0.25 m), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"When an Overconfident Kalman Filter Stopped Listening to GPS\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for RTK-GPS Satellite Multipath Dropout / Broken Wheel-Speed Encoder Hardware while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Underestimated Process Noise ($Q$) Collapsing Covariance $P$ and Driving Kalman Gain $K \\to 0$ with stratified early-warning alerts and automated guardrails.",
+          "Accept 6.4 m excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Case Archive — Demo Library Catalog (456 Pre-Validated JSON Demos · 340 Case Studies · 104 Slide Decks)
+   Case Archive — Demo Library Catalog (556 Pre-Validated JSON Demos · 440 Case Studies · 104 Slide Decks)
    ============================================================================ */
 
 export type LibraryStudioId =
@@ -8280,5 +8280,1805 @@ export const LIBRARY_CATALOG: readonly LibraryDemoItem[] = [
     "stats": "10 Records · 47 Qs · Very Long",
     "estimatedTime": "65–90 min",
     "jsonPath": "/library/cs-med-co-poisoning-normal-spo2.json"
+  },
+  {
+    "slug": "cs-ai-flashattention-sram-tiling",
+    "studio": "case-study",
+    "title": "Why Exact Attention Ran 4× Faster by Never Writing the Attention Matrix to HBM",
+    "subtitle": "Tracing GPU memory-hierarchy bottlenecks (SRAM vs. HBM) and how FlashAttention online softmax tiling eliminated $O(N^2)$ memory traffic",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚡",
+    "tags": [
+      "AI",
+      "GPU Kernels",
+      "FlashAttention",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-ai-flashattention-sram-tiling.json"
+  },
+  {
+    "slug": "cs-cyber-bgp-route-leak-global-outage",
+    "studio": "case-study",
+    "title": "How One Misconfigured Regional ISP Black-Holed Half of Europe’s Traffic",
+    "subtitle": "Tracing Border Gateway Protocol (BGP) valley-free route leaks, more-specific `/24` prefix attraction, and RPKI ROA + ASPA cryptographically verified routing",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌐",
+    "tags": [
+      "Cybersecurity",
+      "BGP",
+      "Internet Infra",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-bgp-route-leak-global-outage.json"
+  },
+  {
+    "slug": "cs-eng-pid-integrator-windup-saturation",
+    "studio": "case-study",
+    "title": "Why a Tuned PID Controller Overshot by 40 °C After Starting From Cold",
+    "subtitle": "Diagnosing actuator saturation and integral windup in thermal & robotic loops—and fixing it cleanly with back-calculation anti-windup clamping",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "🎛️",
+    "tags": [
+      "Engineering",
+      "Control Theory",
+      "PID",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-pid-integrator-windup-saturation.json"
+  },
+  {
+    "slug": "cs-math-spectral-pagerank-dangling-nodes",
+    "studio": "case-study",
+    "title": "How One Teleportation Constant Made the Entire World Wide Web Converge",
+    "subtitle": "Why naive web-graph power iteration leaked 100% of authority into spider traps and dead ends—and how Perron–Frobenius damping ($d = 0.85$) guaranteed a unique eigenvector",
+    "category": "Math",
+    "level": "Intermediate · Very Long",
+    "emoji": "🕸️",
+    "tags": [
+      "Math",
+      "Linear Algebra",
+      "Graph Theory",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-spectral-pagerank-dangling-nodes.json"
+  },
+  {
+    "slug": "cs-sci-gravitational-waves-ligo-interferometer",
+    "studio": "case-study",
+    "title": "Measuring a Length Change 1/10,000th the Width of a Proton Across Four Kilometers",
+    "subtitle": "How LIGO overcame seismic rumble, mirror thermal Brownian motion, and quantum shot-noise limits using Fabry–Pérot cavities and squeezed vacuum light",
+    "category": "Science",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌌",
+    "tags": [
+      "Science",
+      "Astrophysics",
+      "Quantum Optics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-sci-gravitational-waves-ligo-interferometer.json"
+  },
+  {
+    "slug": "cs-med-diabetic-ketoacidosis-euglycemic-sglt2",
+    "studio": "case-study",
+    "title": "Severe Diabetic Ketoacidosis With a \"Reassuring\" Blood Sugar of 168 mg/dL",
+    "subtitle": "Recognizing SGLT2-inhibitor Euglycemic DKA (euDKA)—why renal glucosuria masks hyperglycemia while severe high-anion-gap acidosis accelerates",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧪",
+    "tags": [
+      "Medicine",
+      "Endocrinology",
+      "Emergency",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-diabetic-ketoacidosis-euglycemic-sglt2.json"
+  },
+  {
+    "slug": "cs-psych-inattentional-blindness-gorilla",
+    "studio": "case-study",
+    "title": "Why 83% of Expert Radiologists Missed a Gorilla Hidden Inside a Lung CT Scan",
+    "subtitle": "Connecting Simons & Chabris’s inattentional blindness to satisfaction-of-search errors in aviation, driving, and diagnostic radiology",
+    "category": "Psychology",
+    "level": "Beginner · Very Long",
+    "emoji": "🦍",
+    "tags": [
+      "Psychology",
+      "Attention",
+      "Human Factors",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-psych-inattentional-blindness-gorilla.json"
+  },
+  {
+    "slug": "cs-hist-printing-reformation-pamphlet-virality",
+    "studio": "case-study",
+    "title": "How Cheap Six-Page Pamphlets Outran Imperial Censorship Across 16th-Century Germany",
+    "subtitle": "Mapping decentralized print-shop networks, vernacular German *Flugschriften*, woodcut memes, and why Wittenberg’s 1517 theses went viral in 14 days",
+    "category": "History",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🖨️",
+    "tags": [
+      "History",
+      "Media History",
+      "Early Modern",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-hist-printing-reformation-pamphlet-virality.json"
+  },
+  {
+    "slug": "cs-biz-network-effects-local-vs-global",
+    "studio": "case-study",
+    "title": "Why a Ride-Hailing Leader With 10M Users Lost a New City in Six Months",
+    "subtitle": "Distinguishing hyper-local geographic network effects (Uber, DoorDash) from global network effects (Airbnb, Visa) during multi-city expansion",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "🗺️",
+    "tags": [
+      "Business",
+      "Network Effects",
+      "Marketplaces",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-biz-network-effects-local-vs-global.json"
+  },
+  {
+    "slug": "cs-music-missing-fundamental-psychoacoustics",
+    "studio": "case-study",
+    "title": "How Tiny Smartphone Speakers Trick Your Brain Into Hearing 60 Hz Bass They Cannot Produce",
+    "subtitle": "Exploiting the \"Missing Fundamental\" psychoacoustic phenomenon—generating upper harmonic overtones (120, 180, 240 Hz) so the auditory cortex reconstructs deep bass",
+    "category": "Music",
+    "level": "Beginner · Very Long",
+    "emoji": "📱",
+    "tags": [
+      "Music",
+      "Psychoacoustics",
+      "Audio Engineering",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-music-missing-fundamental-psychoacoustics.json"
+  },
+  {
+    "slug": "cs-lang-evidentiality-quechua-source",
+    "studio": "case-study",
+    "title": "A Language Where You Cannot Say \"It Rained\" Without Proving How You Know",
+    "subtitle": "Exploring grammatical evidentiality suffixes in Quechua (`-mi` witnessed, `-si` hearsay, `-cha` inferred) and how obligatory source-marking shapes discourse",
+    "category": "Languages",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏔️",
+    "tags": [
+      "Languages",
+      "Quechua",
+      "Typology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-lang-evidentiality-quechua-source.json"
+  },
+  {
+    "slug": "cs-clim-geothermal-superhot-rock-drilling",
+    "studio": "case-study",
+    "title": "Drilling Into 400 °C Supercritical Rock for 10× Geothermal Power Per Well",
+    "subtitle": "Overcoming electronic downhole-tool meltdowns, supercritical steam thermodynamics, and millimeter-wave / PDC bit wear in deep superhot-rock geothermal",
+    "category": "Climate & Energy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌋",
+    "tags": [
+      "Climate & Energy",
+      "Geothermal",
+      "Thermodynamics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-clim-geothermal-superhot-rock-drilling.json"
+  },
+  {
+    "slug": "cs-space-rocket-pogo-oscillation-accumulators",
+    "studio": "case-study",
+    "title": "Stopping the Violent 18 Hz \"Pogo\" Bounce That Nearly Shook Apollo 13 Apart",
+    "subtitle": "Tracing closed-loop structural-propulsion feedback coupling between liquid-oxygen feedlines and rocket hull bending—and taming it with helium pogo accumulators",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🚀",
+    "tags": [
+      "Space & Robotics",
+      "Launch Vehicles",
+      "Dynamics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-space-rocket-pogo-oscillation-accumulators.json"
+  },
+  {
+    "slug": "cs-law-regulatory-capture-revolving-door",
+    "studio": "case-study",
+    "title": "When Technical Complexity Quietly Handed Safety Oversight Back to the Industry Being Regulated",
+    "subtitle": "Analyzing George Stigler’s Regulatory Capture, cognitive/cultural capture in aviation & finance delegation, and independent technical capacity safeguards",
+    "category": "Law & Policy",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Law & Policy",
+      "Governance",
+      "Public Policy",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-law-regulatory-capture-revolving-door.json"
+  },
+  {
+    "slug": "cs-econ-dutch-disease-resource-boom",
+    "studio": "case-study",
+    "title": "How Discovering Giant Natural Gas Reserves Shrank a Country’s Manufacturing Exports",
+    "subtitle": "Tracing the 1960s Groningen \"Dutch Disease\" real-exchange-rate appreciation mechanism—and how Norway’s sovereign wealth fund immunized its non-oil economy",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "🛢️",
+    "tags": [
+      "Economics & FinTech",
+      "Macroeconomics",
+      "Trade",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-dutch-disease-resource-boom.json"
+  },
+  {
+    "slug": "cs-ai-direct-preference-dpo-length-hack",
+    "studio": "case-study",
+    "title": "When Offline DPO Alignment Taught a Chatbot to Babble Forever",
+    "subtitle": "Why log-probability sums in vanilla Direct Preference Optimization rewarded longer responses—and how SimPO / length-normalized margins restored conciseness",
+    "category": "AI",
+    "level": "Intermediate · Very Long",
+    "emoji": "📏",
+    "tags": [
+      "AI",
+      "Alignment",
+      "DPO",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-direct-preference-dpo-length-hack.json"
+  },
+  {
+    "slug": "cs-cyber-spectre-speculative-cache-leak",
+    "studio": "case-study",
+    "title": "Reading Forbidden Kernel Secrets Left Behind by a CPU’s Wrong Guess",
+    "subtitle": "Dissecting Spectre v1 bounds-check bypass via out-of-order speculative execution, Flush+Reload L1 cache timing, and LFENCE / site-isolation defenses",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "👻",
+    "tags": [
+      "Cybersecurity",
+      "CPU Microarchitecture",
+      "Spectre",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-spectre-speculative-cache-leak.json"
+  },
+  {
+    "slug": "cs-eng-acoustic-thermoacoustic-rocket-instability",
+    "studio": "case-study",
+    "title": "How 2,000 Hz Sound Waves Shook the Saturn V’s F-1 Rocket Engine to Pieces",
+    "subtitle": "Tracing Rayleigh Criterion thermoacoustic combustion instability inside giant liquid-rocket injectors—and how baffle plates & acoustic cavities tamed it",
+    "category": "Engineering",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🔥",
+    "tags": [
+      "Engineering",
+      "Rocketry",
+      "Combustion",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-eng-acoustic-thermoacoustic-rocket-instability.json"
+  },
+  {
+    "slug": "cs-math-arrow-impossibility-voting-paradox",
+    "studio": "case-study",
+    "title": "Why No Ranked Voting System Can Satisfy Four Obvious Fairness Rules at Once",
+    "subtitle": "Tracing Condorcet cycles, spoiler violations of Independence of Irrelevant Alternatives (IIA), and Arrow’s Impossibility Theorem across plurality, IRV, and Borda count",
+    "category": "Math",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🗳️",
+    "tags": [
+      "Math",
+      "Social Choice",
+      "Game Theory",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-math-arrow-impossibility-voting-paradox.json"
+  },
+  {
+    "slug": "cs-sci-phage-biofilm-cocktails-evolution",
+    "studio": "case-study",
+    "title": "Using Evolutionary Trade-Offs to Trap Multidrug-Resistant Bacteria With Phages",
+    "subtitle": "How targeting bacterial efflux pumps with engineered bacteriophage cocktails forces *Pseudomonas* to surrender antibiotic resistance in order to survive",
+    "category": "Science",
+    "level": "Intermediate · Very Long",
+    "emoji": "🦠",
+    "tags": [
+      "Science",
+      "Microbiology",
+      "Evolutionary Medicine",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-phage-biofilm-cocktails-evolution.json"
+  },
+  {
+    "slug": "cs-med-compartment-syndrome-pulseless-late",
+    "studio": "case-study",
+    "title": "Why Waiting for a Lost Foot Pulse Meant Waiting Too Late in Compartment Syndrome",
+    "subtitle": "Understanding myofascial pressure physics ($\\Delta P = \\text{DBP} - P_{\\text{comp}} < 30\\text{ mmHg}$) after tibial fracture—why pain out of proportion precedes pulselessness by hours",
+    "category": "Medicine",
+    "level": "Intermediate · Very Long",
+    "emoji": "🦴",
+    "tags": [
+      "Medicine",
+      "Orthopedics",
+      "Trauma",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-compartment-syndrome-pulseless-late.json"
+  },
+  {
+    "slug": "cs-psych-cognitive-dissonance-effort-justification",
+    "studio": "case-study",
+    "title": "Why Paying $1 Instead of $20 Made Participants Believe a Boring Task Was Fun",
+    "subtitle": "Re-examining Festinger & Carlsmith’s classic cognitive dissonance paradigm, effort justification in hazing/initiations, and self-perception theory",
+    "category": "Psychology",
+    "level": "Intermediate · Very Long",
+    "emoji": "🧩",
+    "tags": [
+      "Psychology",
+      "Social Psychology",
+      "Motivation",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-psych-cognitive-dissonance-effort-justification.json"
+  },
+  {
+    "slug": "cs-hist-canal-mania-1790-rail-bubble",
+    "studio": "case-study",
+    "title": "When Railway Mania Wiped Out Investors Yet Built Britain’s Industrial Backbone",
+    "subtitle": "Comparing destructive pure-speculation bubbles against productive \"infrastructure overbuild\" booms during Britain’s 1845–1847 Railway Mania",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "🚂",
+    "tags": [
+      "History",
+      "Economic History",
+      "Infrastructure",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-hist-canal-mania-1790-rail-bubble.json"
+  },
+  {
+    "slug": "cs-biz-price-elasticity-tiered-bundling",
+    "studio": "case-study",
+    "title": "How Unbundling Cut Revenue by 24%—and Mixed Bundling Unlocked +31% Profit",
+    "subtitle": "Applying Stigler’s negatively correlated willingness-to-pay bundling theorem across SaaS suites, streaming services, and industrial software",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏷️",
+    "tags": [
+      "Business",
+      "Pricing Strategy",
+      "Microeconomics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-biz-price-elasticity-tiered-bundling.json"
+  },
+  {
+    "slug": "cs-music-overtone-series-brass-acoustics",
+    "studio": "case-study",
+    "title": "Why a Bugle Plays Only Six Notes—and Why the 7th Harmonic Sounds \"Out of Tune\"",
+    "subtitle": "Connecting cylindrical/conical brass tube standing waves, flaring bell impedance coupling, and the 31-cent flat 7th harmonic ($7:4$) in horn acoustics",
+    "category": "Music",
+    "level": "Intermediate · Very Long",
+    "emoji": "🎺",
+    "tags": [
+      "Music",
+      "Acoustics",
+      "Brass",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-music-overtone-series-brass-acoustics.json"
+  },
+  {
+    "slug": "cs-lang-russian-aspect-perfective-pairs",
+    "studio": "case-study",
+    "title": "Why Almost Every Russian Verb Comes in Twins: Mastering Imperfective vs. Perfective Aspect",
+    "subtitle": "Decoding Slavic verb pairs (*читать/прочитать*, *писать/написать*) across process vs. completed result, negative imperatives, and future-tense conjugation",
+    "category": "Languages",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "📖",
+    "tags": [
+      "Languages",
+      "Russian",
+      "Slavic Grammar",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-lang-russian-aspect-perfective-pairs.json"
+  },
+  {
+    "slug": "cs-clim-grid-dynamic-line-rating-wind",
+    "studio": "case-study",
+    "title": "Unlocking 30% More Wind Transmission Overnight Without Stringing a Single New Wire",
+    "subtitle": "Replacing conservative 1970s Static Line Ratings (SLR) with real-time Dynamic Line Rating (DLR) sag & convective wind-cooling sensors",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌬️",
+    "tags": [
+      "Climate & Energy",
+      "Transmission",
+      "Grid Tech",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-grid-dynamic-line-rating-wind.json"
+  },
+  {
+    "slug": "cs-space-reentry-radio-blackout-plasma",
+    "studio": "case-study",
+    "title": "Why Spacecraft Lose Radio Contact for Six Minutes During Atmospheric Reentry",
+    "subtitle": "Calculating shock-heated bow plasma frequency ($f_p \\approx 9\\sqrt{n_e}$)—and how high-frequency Ka-band + aft-wake relay satellites pierce the blackout",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Very Long",
+    "emoji": "☄️",
+    "tags": [
+      "Space & Robotics",
+      "Hypersonics",
+      "Plasma Physics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-space-reentry-radio-blackout-plasma.json"
+  },
+  {
+    "slug": "cs-law-open-weights-export-controls-enforce",
+    "studio": "case-study",
+    "title": "Why Controlling AI Chips Works Differently Than Trying to Control Open-Weight Files",
+    "subtitle": "Comparing physical supply-chain choke points (EUV lithography, HBM, cloud compute) against the non-rivalrous copyability of open-weight neural checkpoints",
+    "category": "Law & Policy",
+    "level": "Advanced · Very Long",
+    "emoji": "🌐",
+    "tags": [
+      "Law & Policy",
+      "AI Governance",
+      "Export Controls",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-law-open-weights-export-controls-enforce.json"
+  },
+  {
+    "slug": "cs-econ-adverse-selection-lemons-market",
+    "studio": "case-study",
+    "title": "How Information Asymmetry Can Collapse an Entire Insurance or Used-Car Market to Zero",
+    "subtitle": "Working through George Akerlof’s \"Market for Lemons\" unraveling loop—and how warranties, inspections, and risk pools prevent adverse-selection death spirals",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🍋",
+    "tags": [
+      "Economics & FinTech",
+      "Information Economics",
+      "Insurance",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-econ-adverse-selection-lemons-market.json"
+  },
+  {
+    "slug": "cs-ai-grokking-delayed-generalization",
+    "studio": "case-study",
+    "title": "Memorizing at Step 1,000, Understanding at Step 100,000: The Grokking Phase Transition",
+    "subtitle": "How weight decay slowly eroded a memorized lookup table inside a modular-arithmetic Transformer until an exact Fourier trigonometric circuit emerged",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "💡",
+    "tags": [
+      "AI",
+      "Interpretability",
+      "Grokking",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-ai-grokking-delayed-generalization.json"
+  },
+  {
+    "slug": "cs-cyber-sql-second-order-injection",
+    "studio": "case-study",
+    "title": "The Harmless Username That Detonated Six Days Later Inside an Admin Report",
+    "subtitle": "Tracking Second-Order SQL Injection where signup parameterized safely—yet a weekly batch billing query blindly concatenated stored database strings",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Very Long",
+    "emoji": "💉",
+    "tags": [
+      "Cybersecurity",
+      "SQL Injection",
+      "AppSec",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-sql-second-order-injection.json"
+  },
+  {
+    "slug": "cs-eng-harmonic-distortion-vfd-transformers",
+    "studio": "case-study",
+    "title": "Why a Half-Loaded Factory Transformer Overheated and Tripped Every Afternoon",
+    "subtitle": "Diagnosing 5th/7th/triplen current harmonics from nonlinear VFD rectifiers causing neutral-conductor overload and eddy-current K-factor core heating",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "⚡",
+    "tags": [
+      "Engineering",
+      "Power Quality",
+      "Electrical",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-harmonic-distortion-vfd-transformers.json"
+  },
+  {
+    "slug": "cs-math-shannon-channel-capacity-ldpc",
+    "studio": "case-study",
+    "title": "Transmitting Error-Free Data Through a Signal Buried Below Background Noise",
+    "subtitle": "How Claude Shannon’s channel capacity theorem $C = B\\log_2(1 + S/N)$ and modern LDPC / Polar codes operate within 0.1 dB of the physical limit of the universe",
+    "category": "Math",
+    "level": "Advanced · Extremely Long",
+    "emoji": "📡",
+    "tags": [
+      "Math",
+      "Information Theory",
+      "Communications",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-math-shannon-channel-capacity-ldpc.json"
+  },
+  {
+    "slug": "cs-sci-enzyme-directed-evolution-fitness",
+    "studio": "case-study",
+    "title": "Breeding Plastic-Eating Enzymes in Weeks via Directed Evolution",
+    "subtitle": "Why rational active-site engineering stalled on crystalline PET plastic—and how Frances Arnold’s iterative mutation + thermostability screening unlocked industrial depolymerization",
+    "category": "Science",
+    "level": "Intermediate · Very Long",
+    "emoji": "🧪",
+    "tags": [
+      "Science",
+      "Biochemistry",
+      "Protein Engineering",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-enzyme-directed-evolution-fitness.json"
+  },
+  {
+    "slug": "cs-med-antimicrobial-pkpd-time-above-mic",
+    "studio": "case-study",
+    "title": "Same Antibiotic, Same Daily Dose—Why Extended 4-Hour Infusions Saved Septic ICU Patients",
+    "subtitle": "Contrasting time-dependent beta-lactam killing ($fT_{>\\text{MIC}}$) against peak-dependent aminoglycosides ($C_{\\max}/\\text{MIC}$) and AUC-driven vancomycin in augmented renal clearance",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "💉",
+    "tags": [
+      "Medicine",
+      "Pharmacology",
+      "Sepsis",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-antimicrobial-pkpd-time-above-mic.json"
+  },
+  {
+    "slug": "cs-psych-working-memory-chunking-4-slots",
+    "studio": "case-study",
+    "title": "Why Chess Grandmasters Memorize Real Boards in 5 Seconds—Yet Fail on Random Pieces",
+    "subtitle": "Exploring Nelson Cowan’s 4-chunk working-memory limit, Chase & Simon’s expert pattern chunking, and how long-term schemas bypass cognitive bottlenecks",
+    "category": "Psychology",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "♟️",
+    "tags": [
+      "Psychology",
+      "Working Memory",
+      "Expertise",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-psych-working-memory-chunking-4-slots.json"
+  },
+  {
+    "slug": "cs-hist-meiji-restoration-state-industrialization",
+    "studio": "case-study",
+    "title": "How Meiji Japan Industrialized From Feudal Domains to Modern Rail & Steel in 35 Years",
+    "subtitle": "Analyzing the 1871 Iwakura Mission, universal elementary schooling, samurai stipend bond conversion, and model-factory privatization",
+    "category": "History",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🏯",
+    "tags": [
+      "History",
+      "Japan",
+      "Development Economics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-hist-meiji-restoration-state-industrialization.json"
+  },
+  {
+    "slug": "cs-biz-working-capital-cash-conversion-cycle",
+    "studio": "case-study",
+    "title": "Growing 140% Profitably—and Still Running Out of Cash on Payroll Friday",
+    "subtitle": "Decoding the Cash Conversion Cycle ($\\text{CCC} = \\text{DIO} + \\text{DSO} - \\text{DPO}$) and why fast-growing physical-goods companies die of positive-working-capital starvation",
+    "category": "Business",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "💵",
+    "tags": [
+      "Business",
+      "Corporate Finance",
+      "Working Capital",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-biz-working-capital-cash-conversion-cycle.json"
+  },
+  {
+    "slug": "cs-music-dynamic-range-compression-pumping",
+    "studio": "case-study",
+    "title": "When a Heavy Mix-Bus Compressor Made the Vocals Duck Every Time the Kick Hit",
+    "subtitle": "Tracing sub-bass detector overload in full-band VCA bus compressors—and how internal sidechain high-pass filtering + attack/release timing restored transparent glue",
+    "category": "Music",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🎚️",
+    "tags": [
+      "Music",
+      "Mixing",
+      "Compression",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-music-dynamic-range-compression-pumping.json"
+  },
+  {
+    "slug": "cs-lang-creole-genesis-grammaticalization",
+    "studio": "case-study",
+    "title": "How Children Turn Contact Pidgins Into Full-Featured Creole Languages in One Generation",
+    "subtitle": "Tracing grammaticalization, TMA preverbal markers (*ap*, *te*, *pral* in Haitian Creole), and Nicaraguan Sign Language’s real-time birth of syntax",
+    "category": "Languages",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌴",
+    "tags": [
+      "Languages",
+      "Creolistics",
+      "Psycholinguistics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-lang-creole-genesis-grammaticalization.json"
+  },
+  {
+    "slug": "cs-clim-green-ammonia-haber-bosch-flex",
+    "studio": "case-study",
+    "title": "Running a 100-Year-Old Fertilizer Reactor on Intermittent Wind and Solar",
+    "subtitle": "Why conventional steady-state Haber–Bosch ammonia synthesis breaks under fluctuating renewable hydrogen—and how buffer $\\text{H}_2$ storage + flexible catalysts solve it",
+    "category": "Climate & Energy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌾",
+    "tags": [
+      "Climate & Energy",
+      "Green Hydrogen",
+      "Chemical Eng",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-clim-green-ammonia-haber-bosch-flex.json"
+  },
+  {
+    "slug": "cs-space-lidar-vs-camera-fog-rain",
+    "studio": "case-study",
+    "title": "Why 905 nm LiDAR Saw a Solid Wall of Ghost Points Inside Heavy Fog",
+    "subtitle": "Comparing Mie aerosol backscatter at 905 nm / 1,550 nm optical wavelengths against 77 GHz millimeter-wave 4D imaging radar in adverse weather autonomy",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌧️",
+    "tags": [
+      "Space & Robotics",
+      "Autonomous Vehicles",
+      "Sensors",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-space-lidar-vs-camera-fog-rain.json"
+  },
+  {
+    "slug": "cs-law-patent-evergreening-biosimilars",
+    "studio": "case-study",
+    "title": "How a 20-Year Drug Patent Lasted 38 Years Through a \"Patent Thicket\"",
+    "subtitle": "Tracing secondary formulation, dosing, and autoinjector patents around blockbuster biologics—and how Europe’s swift biosimilar launch slashed prices 80% five years earlier than the US",
+    "category": "Law & Policy",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "💊",
+    "tags": [
+      "Law & Policy",
+      "Patent Law",
+      "Healthcare Economics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-law-patent-evergreening-biosimilars.json"
+  },
+  {
+    "slug": "cs-econ-bank-maturity-transformation-basel-lcr",
+    "studio": "case-study",
+    "title": "Inside the Basel III Liquidity Coverage Ratio: Why \"Solvent\" Banks Still Fail in 48 Hours",
+    "subtitle": "Separating accounting solvency from cash liquidity using HQLA tiers, 30-day stressed run-off rates, and why mobile-app uninsured deposits ran 10× faster in 2023",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Economics & FinTech",
+      "Banking Regulation",
+      "Basel III",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-econ-bank-maturity-transformation-basel-lcr.json"
+  },
+  {
+    "slug": "cs-ai-data-poisoning-backdoor-trigger",
+    "studio": "case-study",
+    "title": "How 250 Poisoned Web Pages Planted a Sleeper Trigger in a 10-Billion-Token Corpus",
+    "subtitle": "Why backdoor vulnerability scales with absolute poisoned document count—not percentage of dataset—and how spectral signature audits detect sleeper triggers",
+    "category": "AI",
+    "level": "Advanced · Very Long",
+    "emoji": "☠️",
+    "tags": [
+      "AI",
+      "AI Security",
+      "Data Poisoning",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-data-poisoning-backdoor-trigger.json"
+  },
+  {
+    "slug": "cs-cyber-tls-downgrade-padding-oracle",
+    "studio": "case-study",
+    "title": "Decrypting AES-CBC Cookies Byte by Byte From a One-Word Error Message",
+    "subtitle": "How distinguishing \"Invalid Padding\" (HTTP 500) from \"Invalid MAC\" (HTTP 403) gave attackers a live decryption oracle without ever touching the AES key",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🔓",
+    "tags": [
+      "Cybersecurity",
+      "Cryptography",
+      "AEAD",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-tls-downgrade-padding-oracle.json"
+  },
+  {
+    "slug": "cs-eng-galvanized-hydrogen-bolt-fracture",
+    "studio": "case-study",
+    "title": "Why High-Strength Bridge Anchor Bolts Snapped Silently Days After Tightening",
+    "subtitle": "Tracing delayed hydrogen-assisted cracking in electroplated Grade 10.9 steel rods—and why mechanical galvanizing + 200 °C post-bake prevent brittle failure",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "🔩",
+    "tags": [
+      "Engineering",
+      "Metallurgy",
+      "Structural",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-galvanized-hydrogen-bolt-fracture.json"
+  },
+  {
+    "slug": "cs-math-braess-paradox-traffic-networks",
+    "studio": "case-study",
+    "title": "How Opening a Brand-New Express Highway Made Everyone’s Commute 15 Minutes Slower",
+    "subtitle": "Proving Braess’s Paradox in selfish-routing Wardrop equilibria—and why closing roads in Seoul and New York actually sped up city traffic",
+    "category": "Math",
+    "level": "Beginner · Very Long",
+    "emoji": "🚗",
+    "tags": [
+      "Math",
+      "Game Theory",
+      "Networks",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-braess-paradox-traffic-networks.json"
+  },
+  {
+    "slug": "cs-sci-exoplanet-biosignature-false-positives",
+    "studio": "case-study",
+    "title": "Why Finding Oxygen on an Exoplanet Might Not Prove Alien Life Exists",
+    "subtitle": "Interpreting JWST transmission spectra, abiotic UV water-photolysis $\\text{O}_2$ buildup around M-dwarf stars, and thermodynamic disequilibrium pairs ($\\text{CH}_4 + \\text{O}_2$)",
+    "category": "Science",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🪐",
+    "tags": [
+      "Science",
+      "Astrobiology",
+      "JWST",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-sci-exoplanet-biosignature-false-positives.json"
+  },
+  {
+    "slug": "cs-med-aortic-dissection-d-dimer-asymmetry",
+    "studio": "case-study",
+    "title": "When Treating \"Heart Attack\" Chest Pain With Blood Thinners Proved Catastrophic",
+    "subtitle": "Distinguishing acute Stanford Type A Aortic Dissection from STEMI—tracing intimal flap extension into the right coronary ostium, pulse deficits, and impulse-control ($dP/dt$) beta-blockade",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "❤️",
+    "tags": [
+      "Medicine",
+      "Cardiology",
+      "Emergency",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-aortic-dissection-d-dimer-asymmetry.json"
+  },
+  {
+    "slug": "cs-psych-availability-cascade-risk-perception",
+    "studio": "case-study",
+    "title": "When Vivid News Coverage Made Travelers Switch From Planes to Far Deadlier Highways",
+    "subtitle": "Measuring Tversky & Kahneman’s Availability Heuristic and Kuran & Sunstein’s Availability Cascades in public risk perception and policy misallocation",
+    "category": "Psychology",
+    "level": "Intermediate · Very Long",
+    "emoji": "📰",
+    "tags": [
+      "Psychology",
+      "Risk Perception",
+      "Heuristics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-psych-availability-cascade-risk-perception.json"
+  },
+  {
+    "slug": "cs-hist-mayans-drought-reservoir-collapse",
+    "studio": "case-study",
+    "title": "When Multi-Year Droughts Exhausted the Classic Maya Reservoir Cities",
+    "subtitle": "Combining Yucatán stalagmite oxygen-isotope paleoclimate records with LiDAR urban hydrology to explain the 9th-century Classic Maya lowland political collapse",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏛️",
+    "tags": [
+      "History",
+      "Archaeology",
+      "Paleoclimate",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-hist-mayans-drought-reservoir-collapse.json"
+  },
+  {
+    "slug": "cs-biz-attribution-last-click-incrementality",
+    "studio": "case-study",
+    "title": "When Turning Off a \"500% ROAS\" Brand-Search Ad Campaign Didn’t Lose a Single Sale",
+    "subtitle": "Exposing last-click attribution illusions via geo-holdout incrementality experiments—showing why branded search ads mostly tax organic customers already walking in the door",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "📣",
+    "tags": [
+      "Business",
+      "Marketing Science",
+      "Causal Inference",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-biz-attribution-last-click-incrementality.json"
+  },
+  {
+    "slug": "cs-music-counterpoint-voice-independence-bach",
+    "studio": "case-study",
+    "title": "Why Bach Avoided Parallel Fifths: The Perceptual Physics of Independent Polyphonic Voices",
+    "subtitle": "Linking David Huron’s auditory-scene-analysis research to 16th–18th century counterpoint rules (contrary motion, pitch fusion, and asynchronous onsets)",
+    "category": "Music",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🎼",
+    "tags": [
+      "Music",
+      "Music Theory",
+      "Psychoacoustics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-music-counterpoint-voice-independence-bach.json"
+  },
+  {
+    "slug": "cs-lang-japanese-kanji-semantic-phonetic",
+    "studio": "case-study",
+    "title": "Why 80% of Chinese & Japanese Characters Are Not Pictures—They Are Sound + Meaning Equations",
+    "subtitle": "Unlocking phono-semantic compounds (*keisei moji* / *xíngshēngzì*): how one phonetic element like `青` (*sei*) predicts the reading of `清`, `晴`, `精`, `静`, and `請`",
+    "category": "Languages",
+    "level": "Beginner · Extremely Long",
+    "emoji": "🈯",
+    "tags": [
+      "Languages",
+      "Kanji",
+      "Chinese Characters",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-lang-japanese-kanji-semantic-phonetic.json"
+  },
+  {
+    "slug": "cs-clim-wetland-blue-carbon-methane-offset",
+    "studio": "case-study",
+    "title": "When Restoring a Freshwater Marsh Accidentally Increased Short-Term Warming",
+    "subtitle": "Comparing coastal saltwater mangroves (sulfate-inhibited methane!) against freshwater peatlands where anaerobic $\\text{CH}_4$ offsets carbon burial for decades",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌿",
+    "tags": [
+      "Climate & Energy",
+      "Blue Carbon",
+      "Ecology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-wetland-blue-carbon-methane-offset.json"
+  },
+  {
+    "slug": "cs-space-robot-kinematic-singularity-gimbal",
+    "studio": "case-study",
+    "title": "When a Straight-Line Motion Command Spun a 6-DOF Robot Wrist at 400°/sec",
+    "subtitle": "Diagnosing Jacobian rank deficiency ($\\det(J) \\to 0$) near wrist singularities—and taming explosive joint velocities with Damped Least Squares (Levenberg–Marquardt) inverse kinematics",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🦾",
+    "tags": [
+      "Space & Robotics",
+      "Kinematics",
+      "Robotics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-space-robot-kinematic-singularity-gimbal.json"
+  },
+  {
+    "slug": "cs-law-environmental-nepa-permitting-paradox",
+    "studio": "case-study",
+    "title": "When a 1970 Environmental Law Delayed Clean Transmission Lines for 14 Years",
+    "subtitle": "Analyzing procedural EIS litigation bloat under NEPA—why clean solar, geothermal, and transit projects face heavier permitting friction than legacy fossil incumbents",
+    "category": "Law & Policy",
+    "level": "Intermediate · Very Long",
+    "emoji": "⚡",
+    "tags": [
+      "Law & Policy",
+      "Energy Law",
+      "Permitting",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-law-environmental-nepa-permitting-paradox.json"
+  },
+  {
+    "slug": "cs-econ-vickrey-second-price-truthful-auction",
+    "studio": "case-study",
+    "title": "Why Paying the *Second*-Highest Bid Makes Everyone Bid Honestly (Vickrey & VCG Auctions)",
+    "subtitle": "Proving dominant-strategy truthfulness in second-price auctions—and why digital ad exchanges eventually shifted back to first-price header bidding",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "🔨",
+    "tags": [
+      "Economics & FinTech",
+      "Mechanism Design",
+      "Auctions",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-vickrey-second-price-truthful-auction.json"
+  },
+  {
+    "slug": "cs-ai-hybrid-bm25-vector-retrieval",
+    "studio": "case-study",
+    "title": "Why Pure Vector Search Failed on Part Number `XJ-4092B`",
+    "subtitle": "Combining dense semantic embeddings with sparse lexical BM25 via Reciprocal Rank Fusion (RRF) for exact SKU, error-code, and acronym queries",
+    "category": "AI",
+    "level": "Beginner · Very Long",
+    "emoji": "🔎",
+    "tags": [
+      "AI",
+      "Search",
+      "BM25",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-hybrid-bm25-vector-retrieval.json"
+  },
+  {
+    "slug": "cs-cyber-dns-rebinding-local-iot",
+    "studio": "case-study",
+    "title": "How a Public Website Controlled a Smart Thermostat Behind Your Home Firewall",
+    "subtitle": "Tracing DNS Rebinding TTL=0 flips that bypass browser Same-Origin Policy to hit unauthenticated `192.168.1.x` local IoT HTTP APIs",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏠",
+    "tags": [
+      "Cybersecurity",
+      "DNS",
+      "IoT Security",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-dns-rebinding-local-iot.json"
+  },
+  {
+    "slug": "cs-eng-kalman-filter-covariance-divergence",
+    "studio": "case-study",
+    "title": "When an Overconfident Kalman Filter Stopped Listening to GPS",
+    "subtitle": "Diagnosing filter covariance collapse (underestimated process noise $Q$) and Joseph-form numerical asymmetry in autonomous vehicle sensor fusion",
+    "category": "Engineering",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧭",
+    "tags": [
+      "Engineering",
+      "Sensor Fusion",
+      "Kalman Filter",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-eng-kalman-filter-covariance-divergence.json"
+  },
+  {
+    "slug": "cs-math-survival-censoring-kaplan-meier",
+    "studio": "case-study",
+    "title": "Why Dropping \"Lost-to-Follow-Up\" Patients Corrupted a 5-Year Survival Study",
+    "subtitle": "Handling right-censored time-to-event data with Kaplan–Meier product-limit estimators, log-rank tests, and immortal-time bias audits",
+    "category": "Math",
+    "level": "Intermediate · Very Long",
+    "emoji": "⏳",
+    "tags": [
+      "Math",
+      "Survival Analysis",
+      "Biostatistics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-survival-censoring-kaplan-meier.json"
+  },
+  {
+    "slug": "cs-sci-fungi-antifungal-eukaryote-target",
+    "studio": "case-study",
+    "title": "Why Developing Safe Antifungal Drugs Is Far Harder Than Antibacterials",
+    "subtitle": "Understanding shared eukaryotic biology (*Candida auris* vs. human cells), ergosterol membrane targeting, and why agricultural azole spraying fuels clinical resistance",
+    "category": "Science",
+    "level": "Intermediate · Very Long",
+    "emoji": "🍄",
+    "tags": [
+      "Science",
+      "Mycology",
+      "Pharmacology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-fungi-antifungal-eukaryote-target.json"
+  },
+  {
+    "slug": "cs-med-lead-time-length-time-screening-bias",
+    "studio": "case-study",
+    "title": "How a Screening Test Doubled 5-Year Survival Without Saving a Single Life",
+    "subtitle": "Deconstructing Lead-Time Bias, Length-Time Bias, and Overdiagnosis in cancer screening—and why Disease-Specific Mortality beats 5-Year Survival",
+    "category": "Medicine",
+    "level": "Intermediate · Very Long",
+    "emoji": "📊",
+    "tags": [
+      "Medicine",
+      "Epidemiology",
+      "Screening",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-lead-time-length-time-screening-bias.json"
+  },
+  {
+    "slug": "cs-psych-overjustification-intrinsic-motivation",
+    "studio": "case-study",
+    "title": "How Paying Kids Gold Stars to Draw Made Them Stop Drawing Once the Stars Stopped",
+    "subtitle": "Tracing Deci & Ryan’s Self-Determination Theory and the Lepper-Greene-Nisbett Overjustification Effect across gamified apps and creative teams",
+    "category": "Psychology",
+    "level": "Beginner · Very Long",
+    "emoji": "🎨",
+    "tags": [
+      "Psychology",
+      "Motivation",
+      "Education",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-psych-overjustification-intrinsic-motivation.json"
+  },
+  {
+    "slug": "cs-hist-gold-standard-1931-deflation-trap",
+    "studio": "case-study",
+    "title": "Why Countries That Left Gold in 1931 Recovered Years Before Those That Stayed",
+    "subtitle": "Empirical macro-historical analysis of Barry Eichengreen’s *Golden Fetters*: how defending fixed gold parities exported deflation and bank panics worldwide",
+    "category": "History",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🪙",
+    "tags": [
+      "History",
+      "Great Depression",
+      "Macroeconomics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-hist-gold-standard-1931-deflation-trap.json"
+  },
+  {
+    "slug": "cs-biz-principal-agent-commission-misalignment",
+    "studio": "case-study",
+    "title": "How Upfront Booking Commissions Filled a SaaS Pipeline With Unfit 90-Day Churners",
+    "subtitle": "Solving the Principal–Agent problem in enterprise sales compensation—why paying reps purely on Day-1 contract signature destroys Net Dollar Retention",
+    "category": "Business",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "📑",
+    "tags": [
+      "Business",
+      "Incentives",
+      "Sales Ops",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-biz-principal-agent-commission-misalignment.json"
+  },
+  {
+    "slug": "cs-music-convolution-reverb-impulse-response",
+    "studio": "case-study",
+    "title": "Capturing a 900-Year-Old Cathedral Inside a 4-Second Audio File",
+    "subtitle": "How logarithmic sine-sweep deconvolution measures Linear Time-Invariant room Impulse Responses—and why partitioned FFT convolution runs with zero latency",
+    "category": "Music",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Music",
+      "Audio DSP",
+      "Reverb",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-music-convolution-reverb-impulse-response.json"
+  },
+  {
+    "slug": "cs-lang-italian-french-subjunctive-triggers",
+    "studio": "case-study",
+    "title": "Feeling the Romance Subjunctive: Fact-Assertion vs. Subjectivity in French, Spanish & Italian",
+    "subtitle": "Why *\"Je pense qu’il vient\"* takes the indicative while *\"Je ne pense pas qu’il vienne\"* flips straight to the subjunctive—and why Italian *penso che* uses it even in the affirmative",
+    "category": "Languages",
+    "level": "Intermediate · Very Long",
+    "emoji": "🇮🇹",
+    "tags": [
+      "Languages",
+      "Romance Languages",
+      "Grammar",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-lang-italian-french-subjunctive-triggers.json"
+  },
+  {
+    "slug": "cs-clim-ev-battery-second-life-recycling",
+    "studio": "case-study",
+    "title": "Should Retired EV Batteries Power the Grid—or Go Straight Into Hydrometallurgical Recycling?",
+    "subtitle": "Evaluating pack-disassembly labor, cell-balancing mismatch, and plummeting new LFP prices vs. 95%+ lithium/nickel/cobalt recovery via black-mass hydrometallurgy",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "♻️",
+    "tags": [
+      "Climate & Energy",
+      "Circular Economy",
+      "Batteries",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-ev-battery-second-life-recycling.json"
+  },
+  {
+    "slug": "cs-space-zero-g-propellant-slosh-ullage",
+    "studio": "case-study",
+    "title": "Why You Can’t Restart a Rocket Engine in Zero-G Without Settling the Fuel First",
+    "subtitle": "Understanding microgravity surface-tension bubbles, gas ingestion turbopump explosion hazards, and ullage settling thrusters / capillary Propellant Management Devices",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Very Long",
+    "emoji": "🫧",
+    "tags": [
+      "Space & Robotics",
+      "Microgravity",
+      "Propulsion",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-space-zero-g-propellant-slosh-ullage.json"
+  },
+  {
+    "slug": "cs-law-copyright-clean-room-reverse-eng",
+    "studio": "case-study",
+    "title": "How Compaq Legally Cloned the IBM PC BIOS Without Copying One Line of Code",
+    "subtitle": "Understanding the Idea–Expression Dichotomy (*Oracle v. Google*, *Sega v. Accolade*) and two-team Clean-Room reverse engineering in software copyright law",
+    "category": "Law & Policy",
+    "level": "Intermediate · Very Long",
+    "emoji": "💻",
+    "tags": [
+      "Law & Policy",
+      "Software Copyright",
+      "Tech History",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-law-copyright-clean-room-reverse-eng.json"
+  },
+  {
+    "slug": "cs-econ-j-curve-currency-devaluation-trade",
+    "studio": "case-study",
+    "title": "Why Weakening a Currency Made the Trade Deficit *Worse* Before Making It Better",
+    "subtitle": "Tracing the Marshall–Lerner elasticity condition ($\\varepsilon_x + \\varepsilon_m > 1$) and the 9-to-18-month contract-lag J-Curve in international balance of payments",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "📈",
+    "tags": [
+      "Economics & FinTech",
+      "International Trade",
+      "FX",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-j-curve-currency-devaluation-trade.json"
+  },
+  {
+    "slug": "cs-ai-kv-paged-attention-fragmentation",
+    "studio": "case-study",
+    "title": "Reclaiming 65% Wasted GPU Memory With OS-Style PagedAttention",
+    "subtitle": "How contiguous pre-allocated KV-cache buffers starved LLM serving throughput—and how virtual-memory paging tripled concurrent batch sizes",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧩",
+    "tags": [
+      "AI",
+      "vLLM",
+      "Systems",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-ai-kv-paged-attention-fragmentation.json"
+  },
+  {
+    "slug": "cs-cyber-kerberos-adcs-esc1-templates",
+    "studio": "case-study",
+    "title": "Escalating From Standard Intern to Domain Admin in 15 Seconds via an Old Certificate Template",
+    "subtitle": "Auditing Active Directory Certificate Services (ADCS) ESC1 misconfigurations—where `ENROLLEE_SUPPLIES_SUBJECT` lets any employee mint a Domain Admin smartcard certificate",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "📜",
+    "tags": [
+      "Cybersecurity",
+      "Active Directory",
+      "PKI",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-kerberos-adcs-esc1-templates.json"
+  },
+  {
+    "slug": "cs-eng-composite-lightning-strike-mesh",
+    "studio": "case-study",
+    "title": "Protecting a Carbon-Fiber Airliner From a 200,000-Amp Lightning Bolt",
+    "subtitle": "Why replacing conductive aluminum skins with carbon-fiber composites required expanded copper-foil meshes and arc-free fuel-tank fasteners",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌩️",
+    "tags": [
+      "Engineering",
+      "Composites",
+      "Aviation",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-composite-lightning-strike-mesh.json"
+  },
+  {
+    "slug": "cs-math-fast-fourier-cooley-tukey-scaling",
+    "studio": "case-study",
+    "title": "How Splitting One Sum Into Evens and Odds Turned a 3-Day Calculation Into 40 Milliseconds",
+    "subtitle": "Tracing Cooley–Tukey divide-and-conquer FFT butterfly symmetry ($O(N^2) \\to O(N\\log N)$) and why prime-length signal buffers silently slowed down a DSP pipeline 50×",
+    "category": "Math",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🌊",
+    "tags": [
+      "Math",
+      "Algorithms",
+      "FFT",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-math-fast-fourier-cooley-tukey-scaling.json"
+  },
+  {
+    "slug": "cs-sci-piezoelectric-ultrasound-cavitation-hifu",
+    "studio": "case-study",
+    "title": "Destroying Deep Brain Tremor Circuits Without Opening the Skull",
+    "subtitle": "How 1,024-element phased-array Focused Ultrasound corrects skull-bone phase aberration to heat a 2-millimeter thalamic target to 56 °C",
+    "category": "Science",
+    "level": "Intermediate · Very Long",
+    "emoji": "🔊",
+    "tags": [
+      "Science",
+      "Medical Physics",
+      "Acoustics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-piezoelectric-ultrasound-cavitation-hifu.json"
+  },
+  {
+    "slug": "cs-med-neonatal-bilirubin-kernicterus-nomogram",
+    "studio": "case-study",
+    "title": "Why a \"Moderate\" Bilirubin Level Was Safe at 72 Hours Yet Dangerous at 18 Hours",
+    "subtitle": "Reading hour-specific Bhutani bilirubin nomograms, albumin-binding saturation, and blue-light (460 nm) photoisomerization into water-soluble lumirubin",
+    "category": "Medicine",
+    "level": "Intermediate · Very Long",
+    "emoji": "👶",
+    "tags": [
+      "Medicine",
+      "Pediatrics",
+      "Photobiology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-neonatal-bilirubin-kernicterus-nomogram.json"
+  },
+  {
+    "slug": "cs-psych-signal-detection-criterion-shift",
+    "studio": "case-study",
+    "title": "Separating True Perception Skill ($d'$) From Cautious Guessing ($\\beta$) in Signal Detection",
+    "subtitle": "Applying Signal Detection Theory (SDT) to airport X-ray screeners, fraud analysts, and medical triage—why \"fewer misses\" often hides a massive false-alarm shift",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "📡",
+    "tags": [
+      "Psychology",
+      "Psychophysics",
+      "Signal Detection",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-psych-signal-detection-criterion-shift.json"
+  },
+  {
+    "slug": "cs-hist-korean-hangul-1443-linguistics",
+    "studio": "case-study",
+    "title": "How King Sejong Designed the World’s Only Featural Alphabet in 1443",
+    "subtitle": "Reverse-engineering the articulatory phonetics of *Hunminjeongeum*—where every consonant literally draws the shape of the tongue, teeth, and throat",
+    "category": "History",
+    "level": "Beginner · Very Long",
+    "emoji": "🇰🇷",
+    "tags": [
+      "History",
+      "Writing Systems",
+      "Korea",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-hist-korean-hangul-1443-linguistics.json"
+  },
+  {
+    "slug": "cs-biz-capacity-buffer-single-source-shock",
+    "studio": "case-study",
+    "title": "How One $0.45 Microcontroller Shut Down a $9 Billion Auto Assembly Network",
+    "subtitle": "Mapping Tier-3 diamond supply-chain hidden single points of failure—where three \"independent\" Tier-1 suppliers all bought silicon from the exact same fab",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "🚢",
+    "tags": [
+      "Business",
+      "Supply Chain",
+      "Risk Management",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-biz-capacity-buffer-single-source-shock.json"
+  },
+  {
+    "slug": "cs-music-microtonal-maqam-neutral-thirds",
+    "studio": "case-study",
+    "title": "Between Major and Minor: Exploring Neutral Thirds and *Ajnas* in Arabic Maqam",
+    "subtitle": "Why a 12-key piano physically cannot play Maqam Rast or Bayati—decoding ~350-cent neutral intervals, *sayr* melodic pathways, and microtonal fretless intonation",
+    "category": "Music",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🪕",
+    "tags": [
+      "Music",
+      "World Music",
+      "Microtonality",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-music-microtonal-maqam-neutral-thirds.json"
+  },
+  {
+    "slug": "cs-lang-pragmatics-grice-implicature",
+    "studio": "case-study",
+    "title": "How a 2-Sentence Recommendation Letter Saying \"He Has Neat Handwriting\" Ended a Career",
+    "subtitle": "Decoding H.P. Grice’s Cooperative Principle, Conversational Implicatures, and cross-cultural high-context vs. low-context politeness misunderstandings",
+    "category": "Languages",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "💬",
+    "tags": [
+      "Languages",
+      "Pragmatics",
+      "Cross-Cultural",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-lang-pragmatics-grice-implicature.json"
+  },
+  {
+    "slug": "cs-clim-methane-satellite-superemitters",
+    "studio": "case-study",
+    "title": "How 1% of Oil & Gas Wells Emitted Half of All Methane Leaks",
+    "subtitle": "Using hyperspectral satellites (MethaneSAT, Carbon Mapper, TROPOMI) to expose heavy-tailed \"super-emitter\" venting invisible to bottom-up inventory spreadsheets",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🛰️",
+    "tags": [
+      "Climate & Energy",
+      "Methane",
+      "Remote Sensing",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-clim-methane-satellite-superemitters.json"
+  },
+  {
+    "slug": "cs-space-swarm-consensus-byzantine-drones",
+    "studio": "case-study",
+    "title": "How One Spoofed Drone Hijacked a 25-Drone Autonomous Formation Swarm",
+    "subtitle": "Why naive neighbor-averaging flocking consensus collapses under a single Byzantine node—and how Weighted Mean-Subsequence-Reduced (W-MSR) resilient consensus locks it out",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🐝",
+    "tags": [
+      "Space & Robotics",
+      "Swarm Robotics",
+      "Distributed Systems",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-space-swarm-consensus-byzantine-drones.json"
+  },
+  {
+    "slug": "cs-law-algorithmic-hiring-disparate-impact",
+    "studio": "case-study",
+    "title": "Removing \"Gender\" From the Resume Model—Yet Watching It Penalize Women’s Colleges Anyway",
+    "subtitle": "Auditing proxy discrimination and the Four-Fifths (80%) Adverse Impact Rule under Title VII and NYC Local Law 144 in automated hiring tools",
+    "category": "Law & Policy",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "📋",
+    "tags": [
+      "Law & Policy",
+      "Employment Law",
+      "AI Fairness",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-law-algorithmic-hiring-disparate-impact.json"
+  },
+  {
+    "slug": "cs-econ-index-fund-passive-price-discovery",
+    "studio": "case-study",
+    "title": "If Everyone Invests in Passive Index Funds, Who Still Sets Accurate Stock Prices?",
+    "subtitle": "Evaluating the Grossman–Stiglitz Paradox, passive ownership share vs. active trading volume share, and inelastic-market index inclusion effects",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Extremely Long",
+    "emoji": "📊",
+    "tags": [
+      "Economics & FinTech",
+      "Asset Pricing",
+      "Capital Markets",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-econ-index-fund-passive-price-discovery.json"
+  },
+  {
+    "slug": "cs-ai-calibration-overconfidence-ece",
+    "studio": "case-study",
+    "title": "When a \"99%-Confident\" Medical AI Classifier Was Wrong One-Third of the Time",
+    "subtitle": "Measuring Expected Calibration Error (ECE) in modern over-parameterized deep networks and fixing softmax overconfidence via Temperature Scaling",
+    "category": "AI",
+    "level": "Intermediate · Very Long",
+    "emoji": "🎯",
+    "tags": [
+      "AI",
+      "Calibration",
+      "Safety",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-calibration-overconfidence-ece.json"
+  },
+  {
+    "slug": "cs-cyber-zip-slip-path-traversal",
+    "studio": "case-study",
+    "title": "How Uploading a Single `.zip` Archive Overwrote the Server’s SSH Keys",
+    "subtitle": "Diagnosing Zip Slip path traversal (`../../../../root/.ssh/authorized_keys`) during archive extraction and enforcing canonical path containment checks",
+    "category": "Cybersecurity",
+    "level": "Beginner · Very Long",
+    "emoji": "🗜️",
+    "tags": [
+      "Cybersecurity",
+      "Path Traversal",
+      "AppSec",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-zip-slip-path-traversal.json"
+  },
+  {
+    "slug": "cs-eng-subsurface-groundwater-subsidence",
+    "studio": "case-study",
+    "title": "Why Mega-Cities Are Sinking Ten Times Faster Than Sea Level Is Rising",
+    "subtitle": "Tracing irreversible clay-aquitard compaction from deep groundwater pumping across Jakarta, Mexico City, and Houston via InSAR satellite radar",
+    "category": "Engineering",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🏙️",
+    "tags": [
+      "Engineering",
+      "Hydrogeology",
+      "Civil Infrastructure",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-eng-subsurface-groundwater-subsidence.json"
+  },
+  {
+    "slug": "cs-math-convex-vs-nonconvex-saddle-points",
+    "studio": "case-study",
+    "title": "Why High-Dimensional Neural Networks Almost Never Get Stuck in Local Minima—They Stall on Saddle Points",
+    "subtitle": "Analyzing Hessian eigenvalue distributions in $10^9$-dimensional loss landscapes, escaping flat saddle plateaus with momentum/Adam, and why local minima vanish at scale",
+    "category": "Math",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🏔️",
+    "tags": [
+      "Math",
+      "Optimization",
+      "Deep Learning",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-math-convex-vs-nonconvex-saddle-points.json"
+  },
+  {
+    "slug": "cs-sci-microbial-chemosynthesis-hydrothermal",
+    "studio": "case-study",
+    "title": "Thriving Ecosystems Four Kilometers Below Sunlight: How Chemosynthesis Rewrote Biology",
+    "subtitle": "Tracing hydrogen-sulfide oxidation ($\\text{H}_2\\text{S}$), endosymbiotic *Riftia* giant tubeworms without mouths or guts, and serpentinization clues for Europa & Enceladus",
+    "category": "Science",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🌋",
+    "tags": [
+      "Science",
+      "Deep Sea",
+      "Astrobiology",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-sci-microbial-chemosynthesis-hydrothermal.json"
+  },
+  {
+    "slug": "cs-med-myasthenia-gravis-crisis-antibiotics",
+    "studio": "case-study",
+    "title": "The Routine Urinary-Tract Antibiotic That Triggered Respiratory Failure in Myasthenia Gravis",
+    "subtitle": "Tracing neuromuscular junction acetylcholine-receptor blockade by fluoroquinolones & aminoglycosides, bedside Negative Inspiratory Force (NIF) triage, and IVIG/plasmapheresis rescue",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🫁",
+    "tags": [
+      "Medicine",
+      "Neurology",
+      "Critical Care",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-myasthenia-gravis-crisis-antibiotics.json"
+  },
+  {
+    "slug": "cs-psych-split-brain-interpreter-confabulation",
+    "studio": "case-study",
+    "title": "The Left-Hemisphere \"Interpreter\": Why Humans Confidently Invent Reasons for Unconscious Acts",
+    "subtitle": "Tracing Gazzaniga & Sperry’s corpus-callosotomy split-brain experiments showing how verbal consciousness weaves instant post-hoc stories for actions it did not initiate",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧠",
+    "tags": [
+      "Psychology",
+      "Neuropsychology",
+      "Consciousness",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-psych-split-brain-interpreter-confabulation.json"
+  },
+  {
+    "slug": "cs-hist-submarine-enigma-meteorology-weather",
+    "studio": "case-study",
+    "title": "How Weather Reports and Operational Laziness Cracked Naval Enigma’s Four-Rotor Shark",
+    "subtitle": "Beyond pure math: how predictable daily weather cribs (*Wetter*), forbidden self-encryption, and captured codebook pins broke the U-boat blockade in 1943",
+    "category": "History",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "⚓",
+    "tags": [
+      "History",
+      "Cryptography",
+      "WWII",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-hist-submarine-enigma-meteorology-weather.json"
+  },
+  {
+    "slug": "cs-biz-razor-thin-commoditization-modular",
+    "studio": "case-study",
+    "title": "How Modularizing the PC Handed 80% of Industry Profits to Two Component Suppliers",
+    "subtitle": "Analyzing Christensen’s Law of Conservation of Attractive Profits—why open modular interfaces commoditize assemblers while concentrating monopoly margins in proprietary bottlenecks (\"Wintel\")",
+    "category": "Business",
+    "level": "Advanced · Extremely Long",
+    "emoji": "💻",
+    "tags": [
+      "Business",
+      "Value Chains",
+      "Tech Strategy",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-biz-razor-thin-commoditization-modular.json"
+  },
+  {
+    "slug": "cs-clim-thermal-energy-storage-bricks",
+    "studio": "case-study",
+    "title": "Storing Cheap Midnight Wind Inside 1,500 °C Firebricks for 24/7 Industrial Steam",
+    "subtitle": "Why resistive thermal bricks beat electrochemical batteries 10× on $/kWh for decarbonizing food, paper, chemical, and brewing process heat",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🧱",
+    "tags": [
+      "Climate & Energy",
+      "Industrial Heat",
+      "Thermal Storage",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-clim-thermal-energy-storage-bricks.json"
   }
 ];
