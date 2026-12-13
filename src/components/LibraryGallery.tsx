@@ -25,6 +25,26 @@ const PAGE_SIZE = 12;
 const READ_STORAGE_KEY = 'case_archive_library_read_v1';
 
 type ReadFilterMode = 'all' | 'unread' | 'read';
+type SortOrderMode = 'random' | 'normal';
+
+/** Deterministic seeded Fisher-Yates shuffle (Mulberry32) for hydration-safe randomization. */
+function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
+  const arr = items.slice();
+  let state = (seed >>> 0) || 1;
+  const nextRand = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
 
 function loadReadSlugs(): Set<string> {
   if (typeof window === 'undefined') return new Set();
@@ -63,7 +83,10 @@ export function LibraryGallery() {
   const [theme, setTheme] = useState<ThemeId>('clinical-sage');
   const [studioFilter, setStudioFilter] = useState<'all' | LibraryStudioId>('all');
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
+  const [showTopics, setShowTopics] = useState<boolean>(false);
   const [readFilter, setReadFilter] = useState<ReadFilterMode>('all');
+  const [sortOrder, setSortOrder] = useState<SortOrderMode>('random');
+  const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [readSlugs, setReadSlugs] = useState<Set<string>>(() => new Set());
@@ -83,10 +106,12 @@ export function LibraryGallery() {
     applyDocumentTheme(saved);
     const savedRead = loadReadSlugs();
     const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
+    const freshSeed = Math.floor(Math.random() * 0x7fffffff) + 1;
     const t = window.setTimeout(() => {
       setTheme(saved);
       setReadSlugs(savedRead);
       setIsOnline(onlineNow);
+      setShuffleSeed(freshSeed);
     }, 0);
 
     getOfflineCacheStatus()
@@ -145,9 +170,16 @@ export function LibraryGallery() {
     return counts;
   }, []);
 
+  const orderedCatalog = useMemo(() => {
+    if (sortOrder === 'normal' || shuffleSeed === 0) {
+      return LIBRARY_CATALOG;
+    }
+    return shuffleWithSeed(LIBRARY_CATALOG, shuffleSeed);
+  }, [sortOrder, shuffleSeed]);
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LIBRARY_CATALOG.filter((item) => {
+    return orderedCatalog.filter((item) => {
       if (studioFilter !== 'all' && item.studio !== studioFilter) return false;
       if (topicFilter !== 'All Topics' && item.category !== topicFilter) return false;
       if (readFilter === 'read' && !readSlugs.has(item.slug)) return false;
@@ -167,7 +199,17 @@ export function LibraryGallery() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [studioFilter, topicFilter, readFilter, readSlugs, query]);
+  }, [orderedCatalog, studioFilter, topicFilter, readFilter, readSlugs, query]);
+
+  const handleToggleSortOrder = () => {
+    if (sortOrder === 'random') {
+      setSortOrder('normal');
+    } else {
+      setShuffleSeed(Math.floor(Math.random() * 0x7fffffff) + 1);
+      setSortOrder('random');
+    }
+    setPage(1);
+  };
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -317,8 +359,12 @@ export function LibraryGallery() {
             />
           </div>
 
-          {/* Studio Filter Tabs */}
-          <div className="lib-studio-tabs" role="tablist" aria-label="Filter by studio">
+          {/* Studio Filter Tabs + Collapsible Topics Toggle */}
+          <div
+            className={`lib-studio-tabs ${showTopics ? 'is-topics-open' : ''}`}
+            role="tablist"
+            aria-label="Filter by studio"
+          >
             <button
               type="button"
               role="tab"
@@ -350,28 +396,45 @@ export function LibraryGallery() {
                 <span className="lib-studio-count">{studioCounts[st.id] || 0}</span>
               </button>
             ))}
+            <button
+              type="button"
+              className={`lib-topics-toggle ${showTopics ? 'is-open' : ''} ${
+                topicFilter !== 'All Topics' ? 'has-topic' : ''
+              }`}
+              aria-expanded={showTopics}
+              onClick={() => setShowTopics((prev) => !prev)}
+            >
+              <span>{showTopics ? '▾' : '▸'}</span>
+              <span>
+                {topicFilter !== 'All Topics'
+                  ? `Topic: ${topicFilter}`
+                  : `Topics (${LIBRARY_CATEGORIES.length - 1})`}
+              </span>
+            </button>
           </div>
 
-          {/* Topic Filter Chips */}
-          <div className="lib-topic-row" aria-label="Filter by subject topic">
-            {LIBRARY_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`lib-topic-chip ${topicFilter === cat ? 'active' : ''}`}
-                onClick={() => {
-                  setTopicFilter(cat);
-                  setPage(1);
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {/* Topic Filter Chips (hidden by default to save space) */}
+          {showTopics && (
+            <div className="lib-topic-row" aria-label="Filter by subject topic">
+              {LIBRARY_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`lib-topic-chip ${topicFilter === cat ? 'active' : ''}`}
+                  onClick={() => {
+                    setTopicFilter(cat);
+                    setPage(1);
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </article>
 
-      {/* Results Count & Read Filter */}
+      {/* Results Count, Order Toggle & Read Filter */}
       <div className="lib-results-bar">
         <span className="micro-label">
           {filteredItems.length === 0
@@ -381,37 +444,52 @@ export function LibraryGallery() {
                 filteredItems.length
               )} OF ${filteredItems.length} DEMOS · PAGE ${safePage} OF ${totalPages}`}
         </span>
-        <div className="lib-read-filter-group" role="group" aria-label="Filter by read status">
+        <div className="lib-results-controls">
           <button
             type="button"
-            className={`lib-read-filter-btn ${readFilter === 'all' ? 'active' : ''}`}
-            onClick={() => {
-              setReadFilter('all');
-              setPage(1);
-            }}
+            className={`lib-order-toggle ${sortOrder === 'random' ? 'is-random' : ''}`}
+            aria-pressed={sortOrder === 'random'}
+            title={
+              sortOrder === 'random'
+                ? 'Displaying filtered demos in random order — click for normal order'
+                : 'Displaying filtered demos in normal order — click for random order'
+            }
+            onClick={handleToggleSortOrder}
           >
-            All
+            {sortOrder === 'random' ? '🔀 Random' : '↕ Normal'}
           </button>
-          <button
-            type="button"
-            className={`lib-read-filter-btn ${readFilter === 'unread' ? 'active' : ''}`}
-            onClick={() => {
-              setReadFilter('unread');
-              setPage(1);
-            }}
-          >
-            Unread ({LIBRARY_CATALOG.length - readSlugs.size})
-          </button>
-          <button
-            type="button"
-            className={`lib-read-filter-btn ${readFilter === 'read' ? 'active' : ''}`}
-            onClick={() => {
-              setReadFilter('read');
-              setPage(1);
-            }}
-          >
-            ✓ Read ({readSlugs.size})
-          </button>
+          <div className="lib-read-filter-group" role="group" aria-label="Filter by read status">
+            <button
+              type="button"
+              className={`lib-read-filter-btn ${readFilter === 'all' ? 'active' : ''}`}
+              onClick={() => {
+                setReadFilter('all');
+                setPage(1);
+              }}
+            >
+              All
+            </button>
+            <button
+              type="button"
+              className={`lib-read-filter-btn ${readFilter === 'unread' ? 'active' : ''}`}
+              onClick={() => {
+                setReadFilter('unread');
+                setPage(1);
+              }}
+            >
+              Unread ({LIBRARY_CATALOG.length - readSlugs.size})
+            </button>
+            <button
+              type="button"
+              className={`lib-read-filter-btn ${readFilter === 'read' ? 'active' : ''}`}
+              onClick={() => {
+                setReadFilter('read');
+                setPage(1);
+              }}
+            >
+              ✓ Read ({readSlugs.size})
+            </button>
+          </div>
         </div>
       </div>
 
