@@ -1,5 +1,5 @@
 /* ============================================================================
-   Case Archive — Demo Library Catalog (356 Pre-Validated JSON Demos · 240 Case Studies · 104 Slide Decks)
+   Case Archive — Demo Library Catalog (406 Pre-Validated JSON Demos · 290 Case Studies · 104 Slide Decks)
    ============================================================================ */
 
 export type LibraryStudioId =
@@ -6480,5 +6480,905 @@ export const LIBRARY_CATALOG: readonly LibraryDemoItem[] = [
     "stats": "18 Slides · Portrait",
     "estimatedTime": "35 min",
     "jsonPath": "/library/sl-top-orbital-mechanics-basics.json"
+  },
+  {
+    "slug": "cs-ai-sparse-attention-sink-collapse",
+    "studio": "case-study",
+    "title": "Why Evicting the First Four Tokens Crashes Streaming LLMs",
+    "subtitle": "Uncovering attention sinks in sliding-window KV caches and why preserving initial sink tokens stabilizes infinite-stream decoding",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🕳️",
+    "tags": [
+      "AI",
+      "Attention Sinks",
+      "Streaming LLM",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-ai-sparse-attention-sink-collapse.json"
+  },
+  {
+    "slug": "cs-cyber-kerberos-golden-ticket-krbtgt",
+    "studio": "case-study",
+    "title": "Why Resetting Every Password Still Left the Attacker as Domain Admin",
+    "subtitle": "Forensic Active Directory recovery after KRBTGT theft—and why a single KRBTGT password reset fails to evict forged Golden Tickets",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🎫",
+    "tags": [
+      "Cybersecurity",
+      "Active Directory",
+      "Kerberos",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-kerberos-golden-ticket-krbtgt.json"
+  },
+  {
+    "slug": "cs-eng-turbomachinery-compressor-surge",
+    "studio": "case-study",
+    "title": "Inside a Jet Engine Compressor Surge at 38,000 Feet",
+    "subtitle": "Tracing aerodynamic rotating stall cells, adverse pressure gradients, and variable stator vane recovery across an axial turbofan compressor map",
+    "category": "Engineering",
+    "level": "Advanced · Extremely Long",
+    "emoji": "✈️",
+    "tags": [
+      "Engineering",
+      "Aerospace",
+      "Propulsion",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-eng-turbomachinery-compressor-surge.json"
+  },
+  {
+    "slug": "cs-math-ergodicity-multiplicative-wealth",
+    "studio": "case-study",
+    "title": "The +5% Expected-Value Coin Flip That Bankrupts Almost Everyone",
+    "subtitle": "Why ensemble expectation diverges sharply from time-average growth rate in non-ergodic multiplicative processes (Ole Peters / Geometric Mean)",
+    "category": "Math",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🪙",
+    "tags": [
+      "Math",
+      "Ergodicity",
+      "Stochastic",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-math-ergodicity-multiplicative-wealth.json"
+  },
+  {
+    "slug": "cs-sci-prion-misfolding-nucleation",
+    "studio": "case-study",
+    "title": "An Infectious Agent With Zero DNA and Zero RNA",
+    "subtitle": "Tracing kinetic nucleation barriers, beta-sheet templated conversion ($\\text{PrP}^C \\to \\text{PrP}^{Sc}$), and why standard hospital autoclaves fail to destroy prions",
+    "category": "Science",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧬",
+    "tags": [
+      "Science",
+      "Biophysics",
+      "Proteins",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-sci-prion-misfolding-nucleation.json"
+  },
+  {
+    "slug": "cs-med-cytokine-release-car-t-triage",
+    "studio": "case-study",
+    "title": "Separating Cytokine Storm From Neurotoxicity After CAR-T Infusion",
+    "subtitle": "Why giving tocilizumab alone fixed high fever and hypotension (CRS) yet failed to halt worsening word-finding aphasia and seizures (ICANS)",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧬",
+    "tags": [
+      "Medicine",
+      "Immunotherapy",
+      "Oncology",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-cytokine-release-car-t-triage.json"
+  },
+  {
+    "slug": "cs-psych-groupthink-challenger-normalization",
+    "studio": "case-study",
+    "title": "How Five Previous Successes Turned a Known Flaw Into \"Acceptable Risk\"",
+    "subtitle": "Sociological and cognitive forensics of Diane Vaughan’s Normalization of Deviance and reversed burden of proof before the 1986 Challenger launch",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🚀",
+    "tags": [
+      "Psychology",
+      "Organizational Safety",
+      "Decision Bias",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-psych-groupthink-challenger-normalization.json"
+  },
+  {
+    "slug": "cs-hist-bretton-woods-triffin-dilemma",
+    "studio": "case-study",
+    "title": "The Mathematical Paradox That Broke the 1944 Gold Standard",
+    "subtitle": "Tracing Robert Triffin’s 1960 testimony, swelling Eurodollar claims vs. Fort Knox gold reserves, and the August 1971 Nixon Shock",
+    "category": "History",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🏛️",
+    "tags": [
+      "History",
+      "Monetary History",
+      "Macroeconomics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-hist-bretton-woods-triffin-dilemma.json"
+  },
+  {
+    "slug": "cs-biz-platform-enshittification-multisided",
+    "studio": "case-study",
+    "title": "When Pay-to-Play Ads Replaced Organic Discovery on a Dominant Marketplace",
+    "subtitle": "Analyzing Cory Doctorow’s three-stage platform lifecycle—subsidize users, lock in business suppliers, then extract surplus via sponsored-slot auctions",
+    "category": "Business",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🧲",
+    "tags": [
+      "Business",
+      "Platform Economics",
+      "Strategy",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-biz-platform-enshittification-multisided.json"
+  },
+  {
+    "slug": "cs-music-room-modes-bass-traps",
+    "studio": "case-study",
+    "title": "Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio",
+    "subtitle": "Calculating axial standing-wave room modes ($f = c / 2L$), quarter-wavelength velocity maxima, and why thick corner traps beat thin wall foam",
+    "category": "Music",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🔊",
+    "tags": [
+      "Music",
+      "Acoustics",
+      "Studio Design",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-music-room-modes-bass-traps.json"
+  },
+  {
+    "slug": "cs-lang-agglutinative-turkish-vowel-harmony",
+    "studio": "case-study",
+    "title": "Building an Entire Sentence Inside One Turkish Word",
+    "subtitle": "Mastering 2-way (`-lar/-ler`) and 4-way (`-i/-ı/-u/-ü`) vowel harmony plus consonant mutation across agglutinative suffix chains",
+    "category": "Languages",
+    "level": "Intermediate · Extremely Long",
+    "emoji": "🇹🇷",
+    "tags": [
+      "Languages",
+      "Turkish",
+      "Morphology",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-lang-agglutinative-turkish-vowel-harmony.json"
+  },
+  {
+    "slug": "cs-clim-pumped-hydro-closed-loop-siting",
+    "studio": "case-study",
+    "title": "Building Giant Water Batteries Without Damming a Single River",
+    "subtitle": "Evaluating GIS-identified off-river closed-loop pumped hydro (PSH) sites—head height, evaporation makeup, and 80% round-trip multi-hour economics",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "💧",
+    "tags": [
+      "Climate & Energy",
+      "Pumped Hydro",
+      "Grid Storage",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-pumped-hydro-closed-loop-siting.json"
+  },
+  {
+    "slug": "cs-space-entry-descent-landing-mars",
+    "studio": "case-study",
+    "title": "Landing 20 Tons on Mars Where Parachutes Stop Working",
+    "subtitle": "Why Mars’s 1%-density atmosphere breaks supersonic parachute scaling above 2 tons—and how supersonic retropropulsion (SRP) solves heavy human EDL",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🔴",
+    "tags": [
+      "Space & Robotics",
+      "Mars EDL",
+      "Aerodynamics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-space-entry-descent-landing-mars.json"
+  },
+  {
+    "slug": "cs-law-standard-essential-patents-frand",
+    "studio": "case-study",
+    "title": "The 5G Patent Tollbooth: Navigating FRAND, Hold-Up & Hold-Out",
+    "subtitle": "Analyzing Standard-Essential Patent (SEP) royalty stacking, injunction bans, and top-down aggregate royalty valuation across connected cars and IoT",
+    "category": "Law & Policy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚖️",
+    "tags": [
+      "Law & Policy",
+      "IP Law",
+      "Antitrust",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-law-standard-essential-patents-frand.json"
+  },
+  {
+    "slug": "cs-econ-central-bank-yield-curve-control",
+    "studio": "case-study",
+    "title": "Defending a 0.25% Bond Ceiling Against the Global Bond Market",
+    "subtitle": "How central-bank Yield Curve Control (YCC) breaks market liquidity, weakens the domestic currency, and forces abrupt policy exits once inflation awakens",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🏦",
+    "tags": [
+      "Economics & FinTech",
+      "Central Banking",
+      "Fixed Income",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-econ-central-bank-yield-curve-control.json"
+  },
+  {
+    "slug": "cs-ai-distillation-reasoning-shortcut",
+    "studio": "case-study",
+    "title": "The Distilled Student Model That Imitated Style Without Logic",
+    "subtitle": "Why training a 7B student on 50,000 frontier reasoning traces boosted benchmark tone yet failed when numerical premises were perturbed",
+    "category": "AI",
+    "level": "Intermediate · Very Long",
+    "emoji": "🧪",
+    "tags": [
+      "AI",
+      "Distillation",
+      "Reasoning",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-distillation-reasoning-shortcut.json"
+  },
+  {
+    "slug": "cs-cyber-rowhammer-dram-bitflip",
+    "studio": "case-study",
+    "title": "Flipping Another Tenant’s Kernel Bits Without Touching Their Memory",
+    "subtitle": "Hardware-level forensics of many-sided DDR4/DDR5 Rowhammer disturbance errors bypassing Target Row Refresh (TRR) in multi-tenant clouds",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🔨",
+    "tags": [
+      "Cybersecurity",
+      "Hardware Security",
+      "DRAM",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-cyber-rowhammer-dram-bitflip.json"
+  },
+  {
+    "slug": "cs-eng-bridge-vortex-shedding-dampers",
+    "studio": "case-study",
+    "title": "Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce",
+    "subtitle": "Diagnosing Kármán vortex-shedding lock-in on a sleek box-girder bridge deck—and sizing tuned mass dampers plus aerodynamic guide vanes",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌉",
+    "tags": [
+      "Engineering",
+      "Aeroelastics",
+      "Civil",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-bridge-vortex-shedding-dampers.json"
+  },
+  {
+    "slug": "cs-math-markov-mixing-time-bottleneck",
+    "studio": "case-study",
+    "title": "When a 100,000-Step MCMC Sampler Missed Half the Probability Distribution",
+    "subtitle": "Diagnosing exponentially slow Markov chain mixing across low-density energy barriers—and fixing it with Hamiltonian Monte Carlo & parallel tempering",
+    "category": "Math",
+    "level": "Advanced · Very Long",
+    "emoji": "🔗",
+    "tags": [
+      "Math",
+      "Bayesian MCMC",
+      "Markov Chains",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-markov-mixing-time-bottleneck.json"
+  },
+  {
+    "slug": "cs-sci-magnetohydrodynamic-solar-dynamo",
+    "studio": "case-study",
+    "title": "Why the Sun Flips Its Magnetic Poles Every Eleven Years",
+    "subtitle": "Unraveling differential plasma rotation (Omega effect), helical convection (Alpha effect), and Babcock–Leighton flux transport in the solar dynamo",
+    "category": "Science",
+    "level": "Intermediate · Very Long",
+    "emoji": "☀️",
+    "tags": [
+      "Science",
+      "Astrophysics",
+      "Plasma",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-magnetohydrodynamic-solar-dynamo.json"
+  },
+  {
+    "slug": "cs-med-refeeding-syndrome-electrolytes",
+    "studio": "case-study",
+    "title": "Why Feeding a Starved Patient Too Fast Can Stop Their Heart",
+    "subtitle": "Tracing the abrupt insulin surge, transcellular phosphate/potassium/magnesium shift, and thiamine depletion of Refeeding Syndrome",
+    "category": "Medicine",
+    "level": "Intermediate · Very Long",
+    "emoji": "🥗",
+    "tags": [
+      "Medicine",
+      "Metabolism",
+      "Critical Care",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-refeeding-syndrome-electrolytes.json"
+  },
+  {
+    "slug": "cs-psych-prospect-theory-sunk-cost",
+    "studio": "case-study",
+    "title": "Why Leaders Double Down on Failing Projects After Spending $50 Million",
+    "subtitle": "Using Kahneman & Tversky’s Prospect Theory S-shaped value curve to explain risk-seeking escalation of commitment in the domain of losses",
+    "category": "Psychology",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏗️",
+    "tags": [
+      "Psychology",
+      "Prospect Theory",
+      "Strategy",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-psych-prospect-theory-sunk-cost.json"
+  },
+  {
+    "slug": "cs-hist-venetian-arsenal-assembly-line",
+    "studio": "case-study",
+    "title": "How 16th-Century Venice Built a Warship Every Single Day",
+    "subtitle": "Reverse-engineering the Venetian Arsenal’s standardized interchangeable timber frames, canal moving assembly line, and pre-positioned rigging depots",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "⚓",
+    "tags": [
+      "History",
+      "Manufacturing",
+      "Renaissance",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-hist-venetian-arsenal-assembly-line.json"
+  },
+  {
+    "slug": "cs-biz-inventory-newsvendor-overage",
+    "studio": "case-study",
+    "title": "Why Ordering the \"Average\" Demand Left a High-Margin Retailer Broke",
+    "subtitle": "Applying the Newsvendor Critical Ratio $F(Q^*) = c_u / (c_u + c_o)$ to seasonal retail, perishable food, and reserved GPU cloud capacity",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "📦",
+    "tags": [
+      "Business",
+      "Operations",
+      "Supply Chain",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-biz-inventory-newsvendor-overage.json"
+  },
+  {
+    "slug": "cs-music-polyrhythm-metric-modulation",
+    "studio": "case-study",
+    "title": "How a 3-Against-4 Polyrhythm Shifts Perceived Tempo Without Changing BPM",
+    "subtitle": "Decoding least-common-multiple composite grids, West African 12/8 bell timelines, and Elliott Carter / jazz metric modulation",
+    "category": "Music",
+    "level": "Intermediate · Very Long",
+    "emoji": "🪘",
+    "tags": [
+      "Music",
+      "Rhythm Theory",
+      "Ethnomusicology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-music-polyrhythm-metric-modulation.json"
+  },
+  {
+    "slug": "cs-lang-arabic-triconsonantal-root-system",
+    "studio": "case-study",
+    "title": "How Three Consonants Unlock Forty Related Arabic Words at Once",
+    "subtitle": "Decoding non-concatenative Semitic root-and-pattern morphology (*k-t-b*, *d-r-s*, *s-l-m*) across the Ten Derived Verb Forms (*Awzān*)",
+    "category": "Languages",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🕌",
+    "tags": [
+      "Languages",
+      "Arabic",
+      "Semitic Linguistics",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-lang-arabic-triconsonantal-root-system.json"
+  },
+  {
+    "slug": "cs-clim-ocean-alkalinity-enhancement-mrv",
+    "studio": "case-study",
+    "title": "How Do You Prove the Ocean Actually Absorbed Extra Carbon?",
+    "subtitle": "Tackling Measurement, Reporting, and Verification (MRV) dilution limits, air–sea $\\text{CO}_2$ equilibration lag, and secondary $\\text{CaCO}_3$ precipitation in Ocean Alkalinity Enhancement",
+    "category": "Climate & Energy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌊",
+    "tags": [
+      "Climate & Energy",
+      "Carbon Removal",
+      "Ocean Chemistry",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-clim-ocean-alkalinity-enhancement-mrv.json"
+  },
+  {
+    "slug": "cs-space-whole-body-mpc-quadruped",
+    "studio": "case-study",
+    "title": "Keeping a Four-Legged Robot Upright on Wet Black Ice",
+    "subtitle": "Combining Convex Model Predictive Control (MPC), friction-cone contact constraints, and proprioceptive slip detection when vision fails",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🐕",
+    "tags": [
+      "Space & Robotics",
+      "Legged Robotics",
+      "MPC",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-space-whole-body-mpc-quadruped.json"
+  },
+  {
+    "slug": "cs-law-section-230-algorithmic-amplification",
+    "studio": "case-study",
+    "title": "Where Does Neutral Hosting End and Algorithmic Publishing Begin?",
+    "subtitle": "Examining US Section 230 immunity boundaries, EU DSA systemic-risk duties, and legal distinctions between chronological hosting and predictive feed ranking",
+    "category": "Law & Policy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Law & Policy",
+      "Platform Law",
+      "Tech Policy",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-law-section-230-algorithmic-amplification.json"
+  },
+  {
+    "slug": "cs-econ-amm-impermanent-loss-lvr",
+    "studio": "case-study",
+    "title": "Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees",
+    "subtitle": "Deriving Loss-Versus-Rebalancing (LVR) to show how stale constant-product pool prices bleed continuous arbitrage profit to informed traders",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚖️",
+    "tags": [
+      "Economics & FinTech",
+      "DeFi",
+      "Market Microstructure",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-econ-amm-impermanent-loss-lvr.json"
+  },
+  {
+    "slug": "cs-ai-federated-gradient-inversion",
+    "studio": "case-study",
+    "title": "Reconstructing Patient X-Rays From \"Anonymous\" Federated Gradients",
+    "subtitle": "How an honest-but-curious central server inverted shared model weight updates to recover pixel-level medical scans despite zero raw data upload",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🖼️",
+    "tags": [
+      "AI",
+      "Federated Learning",
+      "Privacy",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-ai-federated-gradient-inversion.json"
+  },
+  {
+    "slug": "cs-cyber-saml-xml-signature-wrapping",
+    "studio": "case-study",
+    "title": "The Valid Cryptographic Signature Attached to the Wrong User",
+    "subtitle": "How XML Signature Wrapping (XSW) tricked an enterprise SAML SSO portal into verifying Bob’s signed assertion while logging in as Alice the Admin",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Very Long",
+    "emoji": "📜",
+    "tags": [
+      "Cybersecurity",
+      "SSO",
+      "SAML",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-saml-xml-signature-wrapping.json"
+  },
+  {
+    "slug": "cs-eng-cryogenic-lh2-boiloff-embrittlement",
+    "studio": "case-study",
+    "title": "Storing Liquid Hydrogen at 20 Kelvin Without Cracking the Tank",
+    "subtitle": "Balancing ortho-to-para hydrogen spin conversion boil-off, micro-cracking in carbon-fiber liners, and atomic hydrogen embrittlement in aerospace cryotanks",
+    "category": "Engineering",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧊",
+    "tags": [
+      "Engineering",
+      "Cryogenics",
+      "Hydrogen",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-eng-cryogenic-lh2-boiloff-embrittlement.json"
+  },
+  {
+    "slug": "cs-math-compressed-sensing-mri-l1",
+    "studio": "case-study",
+    "title": "Breaking the Nyquist Limit to Make Pediatric MRI Scans 4× Faster",
+    "subtitle": "How Candès–Romberg–Tao–Donoho compressed sensing reconstructs crystal-clear medical images from just 25% of k-space samples using $\\ell_1$ sparsity",
+    "category": "Math",
+    "level": "Intermediate · Very Long",
+    "emoji": "🧲",
+    "tags": [
+      "Math",
+      "Signal Processing",
+      "Compressed Sensing",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-math-compressed-sensing-mri-l1.json"
+  },
+  {
+    "slug": "cs-sci-crispr-gene-drive-resistance",
+    "studio": "case-study",
+    "title": "How Mosquitoes Evolved Immunity to a CRISPR Gene Drive in Six Generations",
+    "subtitle": "Tracing NHEJ repair-induced resistance alleles in population-suppression gene drives—and how ultra-conserved multiplexed targets defeated escape",
+    "category": "Science",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🦟",
+    "tags": [
+      "Science",
+      "Gene Drive",
+      "Evolution",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-sci-crispr-gene-drive-resistance.json"
+  },
+  {
+    "slug": "cs-med-heparin-hit-paradoxical-clots",
+    "studio": "case-study",
+    "title": "When a Blood Thinner Caused Life-Threatening Clots and Falling Platelets",
+    "subtitle": "Diagnosing Heparin-Induced Thrombocytopenia (HIT) via the 4Ts score, PF4–heparin antibody activation, and why giving warfarin early causes skin necrosis",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🩸",
+    "tags": [
+      "Medicine",
+      "Hematology",
+      "Pharmacology",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-med-heparin-hit-paradoxical-clots.json"
+  },
+  {
+    "slug": "cs-psych-predictive-processing-pain",
+    "studio": "case-study",
+    "title": "When Tissue Heals Completely Yet the Alarm Keeps Ringing",
+    "subtitle": "A Bayesian predictive-processing investigation into central sensitization, nociception vs. pain perception, and graded exposure neuro-retraining",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧠",
+    "tags": [
+      "Psychology",
+      "Neuroscience",
+      "Pain Science",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-psych-predictive-processing-pain.json"
+  },
+  {
+    "slug": "cs-hist-green-revolution-borlaug-wheat",
+    "studio": "case-study",
+    "title": "How Short-Stalked Wheat Prevented Famine for a Billion People",
+    "subtitle": "Tracing Norman Borlaug’s Mexican shuttle-breeding breakthrough, semi-dwarf Norin-10 lodging resistance, and ecological trade-offs of high-input agriculture",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌾",
+    "tags": [
+      "History",
+      "Agronomy",
+      "Genetics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-hist-green-revolution-borlaug-wheat.json"
+  },
+  {
+    "slug": "cs-biz-mergers-integration-cultural-attrition",
+    "studio": "case-study",
+    "title": "How a $1.2B Tech Acquisition Lost 68% of Its Engineers in 18 Months",
+    "subtitle": "Post-merger integration forensics revealing why spreadsheet revenue synergies evaporated when earn-out cliffs collided with centralized bureaucracy",
+    "category": "Business",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🤝",
+    "tags": [
+      "Business",
+      "M&A",
+      "Leadership",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs-biz-mergers-integration-cultural-attrition.json"
+  },
+  {
+    "slug": "cs-music-linear-phase-eq-preringing",
+    "studio": "case-study",
+    "title": "When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch",
+    "subtitle": "Comparing symmetric FIR linear-phase pre-ringing against causal IIR minimum-phase rotation on steep low-end mastering cuts",
+    "category": "Music",
+    "level": "Advanced · Very Long",
+    "emoji": "🎛️",
+    "tags": [
+      "Music",
+      "Mastering",
+      "DSP",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-music-linear-phase-eq-preringing.json"
+  },
+  {
+    "slug": "cs-lang-korean-speech-levels-particles",
+    "studio": "case-study",
+    "title": "Choosing Between -습니다, -아요, and 반말 Without Awkwardness in Korean",
+    "subtitle": "Mapping the dual axes of formality vs. politeness in Korean speech levels plus subject honorific `-시-` and topic (`은/는`) vs. subject (`이/가`) markers",
+    "category": "Languages",
+    "level": "Beginner · Very Long",
+    "emoji": "🇰🇷",
+    "tags": [
+      "Languages",
+      "Korean",
+      "Pragmatics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-lang-korean-speech-levels-particles.json"
+  },
+  {
+    "slug": "cs-clim-district-heating-waste-datacenters",
+    "studio": "case-study",
+    "title": "Heating 30,000 Apartments With AI Data Center Exhaust",
+    "subtitle": "Why air-cooled 35 °C server exhaust failed legacy 90 °C radiator grids—and how direct-to-chip liquid cooling + industrial heat pumps unlocked 85% thermal reuse",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏙️",
+    "tags": [
+      "Climate & Energy",
+      "Data Centers",
+      "Thermal Engineering",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-clim-district-heating-waste-datacenters.json"
+  },
+  {
+    "slug": "cs-space-star-tracker-stray-light",
+    "studio": "case-study",
+    "title": "When Earthshine Blinded a Satellite’s Arc-Second Star Camera",
+    "subtitle": "Diagnosing Sun/Earth stray-light keep-out-zone violations in optical star trackers and sizing dual-head orthogonal mounting + black-baffle optics",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Very Long",
+    "emoji": "✨",
+    "tags": [
+      "Space & Robotics",
+      "ADCS",
+      "Optics",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-space-star-tracker-stray-light.json"
+  },
+  {
+    "slug": "cs-law-carbon-border-cbam-supply-audit",
+    "studio": "case-study",
+    "title": "When Missing Supplier Data Doubled a Steel Importer’s Border Tariff",
+    "subtitle": "Navigating EU Carbon Border Adjustment Mechanism (CBAM) verified embedded emissions, punitive default values, and resource-shuffling anti-circumvention rules",
+    "category": "Law & Policy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🛃",
+    "tags": [
+      "Law & Policy",
+      "Trade Law",
+      "Climate Policy",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-law-carbon-border-cbam-supply-audit.json"
+  },
+  {
+    "slug": "cs-econ-sovereign-debt-original-sin",
+    "studio": "case-study",
+    "title": "When a 30% Currency Drop Doubled a Country’s Debt Without Borrowing a Cent",
+    "subtitle": "Tracing Barry Eichengreen’s \"Original Sin\" currency-mismatch trap in emerging-market sovereign finance and how local-currency bond markets break the spiral",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌍",
+    "tags": [
+      "Economics & FinTech",
+      "Sovereign Debt",
+      "International Finance",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-econ-sovereign-debt-original-sin.json"
+  },
+  {
+    "slug": "cs-ai-voice-clone-watermark-evasion",
+    "studio": "case-study",
+    "title": "When Neural Audio Codecs Erased AI Speech Watermarks",
+    "subtitle": "Why passing synthetic speech through a low-bitrate EnCodec / Opus telephone bridge wiped out imperceptible provenance signals",
+    "category": "AI",
+    "level": "Intermediate · Very Long",
+    "emoji": "🎙️",
+    "tags": [
+      "AI",
+      "Audio Forensics",
+      "Deepfakes",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-ai-voice-clone-watermark-evasion.json"
+  },
+  {
+    "slug": "cs-cyber-firmware-uefi-bootkit-tpm",
+    "studio": "case-study",
+    "title": "The Malware That Survived Wiping the SSD and Reinstalling the OS",
+    "subtitle": "Hunting persistent UEFI SPI-flash bootkits through measured-boot TPM Platform Configuration Registers (PCRs) and Secure Boot DBX revocations",
+    "category": "Cybersecurity",
+    "level": "Advanced · Very Long",
+    "emoji": "💻",
+    "tags": [
+      "Cybersecurity",
+      "Firmware",
+      "TPM",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-cyber-firmware-uefi-bootkit-tpm.json"
+  },
+  {
+    "slug": "cs-eng-pcie-signal-integrity-crosstalk",
+    "studio": "case-study",
+    "title": "The 1.4-Millimeter Via Stub That Collapsed a 64 GT/s PCIe Link",
+    "subtitle": "High-speed PCB signal-integrity forensics diagnosing quarter-wave via-stub reflections, PAM4 eye closure, and backdrilling fixes",
+    "category": "Engineering",
+    "level": "Advanced · Very Long",
+    "emoji": "🖥️",
+    "tags": [
+      "Engineering",
+      "Signal Integrity",
+      "Hardware",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-eng-pcie-signal-integrity-crosstalk.json"
+  },
+  {
+    "slug": "cs-sci-euv-tin-plasma-lithography",
+    "studio": "case-study",
+    "title": "Blasting 50,000 Molten Tin Droplets a Second to Print 2-Nanometer Chips",
+    "subtitle": "The extreme optics, dual-pulse $\\text{CO}_2$ laser plasma physics, and Mo/Si Bragg mirrors required to generate 13.5 nm light inside a vacuum",
+    "category": "Science",
+    "level": "Advanced · Very Long",
+    "emoji": "🔬",
+    "tags": [
+      "Science",
+      "Photonics",
+      "Semiconductors",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-sci-euv-tin-plasma-lithography.json"
+  },
+  {
+    "slug": "cs-med-ventilator-lung-protective-ards",
+    "studio": "case-study",
+    "title": "How Smaller Breaths Cut ARDS ICU Mortality by a Quarter",
+    "subtitle": "Understanding \"baby lung\" physiology, driving pressure ($\\Delta P = P_{\\text{plat}} - \\text{PEEP}$), and why traditional 12 mL/kg ventilation tore healthy alveoli apart",
+    "category": "Medicine",
+    "level": "Intermediate · Very Long",
+    "emoji": "🫁",
+    "tags": [
+      "Medicine",
+      "Pulmonology",
+      "ICU",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs-med-ventilator-lung-protective-ards.json"
   }
 ];

@@ -1,0 +1,1985 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ENGINEERING GUIDED INQUIRY",
+    "domain": "Engineering",
+    "subject_type": "Aeroelastics",
+    "rotation_label": "Engineering · Very Long",
+    "case_code": "ENG-802",
+    "difficulty": "Intermediate",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "SOCRATIC INQUIRY · ENG-802 · SOCRATIC / GUIDED",
+    "title": "Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce",
+    "subtitle": "Diagnosing Kármán vortex-shedding lock-in on a sleek box-girder bridge deck—and sizing tuned mass dampers plus aerodynamic guide vanes",
+    "vignette": "A modern cable-stayed bridge built to withstand 220 km/h typhoons began oscillating vertically by 45 cm during a mild, steady 35 km/h afternoon wind.",
+    "objective": "Calculate the Strouhal shedding frequency $f_s = St \\cdot U / D$, explain vortex lock-in near the deck’s 0.42 Hz first vertical mode, and compare guide-vane streamlining vs. tuned mass dampers.",
+    "why_this_matters": "Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion.",
+    "tags": [
+      "Engineering",
+      "Aeroelastics",
+      "Civil",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "GENTLE STEADY WIND ≠ LOW VIBRATION",
+    "plate_subtitle": "When Kármán vortex frequency matches the bridge’s natural mode, even mild breezes lock in resonance",
+    "plate_caption": "Five-slide conceptual briefing for Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "ENGINEERING BASELINE CLIPBOARD",
+    "subheader": "ENG-802 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Deck Mode f1",
+        "value": "0.42 Hz vertical bending"
+      },
+      {
+        "label": "Critical Wind",
+        "value": "35 km/h steady crosswind (St ≈ 0.14)"
+      },
+      {
+        "label": "Why 65 km/h Calmer",
+        "value": "Shedding frequency moved past 0.42 Hz lock-in"
+      },
+      {
+        "label": "Fix",
+        "value": "Edge guide vanes disrupting vortices + 2%-mass TMD"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "GENTLE STEADY WIND ≠ LOW VIBRATION",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ENGINEERING",
+        "headline": "GENTLE STEADY WIND ≠ LOW VIBRATION",
+        "subtitle": "When Kármán vortex frequency matches the bridge’s natural mode, even mild breezes lock in resonance",
+        "body": "A modern cable-stayed bridge built to withstand 220 km/h typhoons began oscillating vertically by 45 cm during a mild, steady 35 km/h afternoon wind. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Heavy Truck Traffic Resonance\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack. Yet paired evidence across 15 km/h Wind, 35 km/h Lock-In, 65 km/h Gusts, +Aerodynamic Vanes, Vanes + Tuned Mass Damper shows why that shortcut fails to explain the sharp shift at 35 km/h Lock-In.",
+        "takeaway": "Falsify Heavy Truck Traffic Resonance with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion. Once Peak Mid-Span Vertical Amplitude crosses 5 cm, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 cm boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 45 cm peak at 35 km/h Lock-In against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Calculate the Strouhal shedding frequency $f_s = St \\cdot U / D$, explain vortex lock-in near the deck’s 0.42 Hz first vertical mode, and compare guide-vane streamlining vs. tuned mass dampers. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack produce a flawed diagnosis in \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\"?",
+      "options": [
+        "It ignores that Peak Mid-Span Vertical Amplitude was never measured across 15 km/h Wind–35 km/h Lock-In–65 km/h Gusts–+Aerodynamic Vanes–Vanes + Tuned Mass Damper.",
+        "It assumes 5 cm thresholds apply identically to unrelated domains.",
+        "It mistakes surface correlation (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack) for the structural driver (Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)) that actually governs Peak Mid-Span Vertical Amplitude.",
+        "It overestimates the importance of baseline clipboard measurements in Engineering."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack overlooks Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz), which governs both the 35 km/h Lock-In spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Peak Mid-Span Vertical Amplitude",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ENG-802 · Verified Telemetry",
+      "headline": "Peak Mid-Span Vertical Amplitude diverged sharply at 35 km/h Lock-In, crossing the 5 cm reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ENG-802 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🌉",
+              "label": "PEAK READING",
+              "value": "45 cm",
+              "delta": "at 35 km/h Lock-In",
+              "tone": "warning",
+              "detail": "Primary Peak Mid-Span Vertical Amplitude excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 cm",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 cm",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "1.9 cm",
+              "delta": "Vanes + Tuned Mass Damper",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Before naming a single cause in ENG-802, pause and ask what the baseline measurements actually rule out. A modern cable-stayed bridge built to withstand 220 km/h typhoons began oscillating vertically by 45 cm during a mild, steady 35 km/h afternoon wind.",
+            "Across the five tracked regimes (15 km/h Wind, 35 km/h Lock-In, 65 km/h Gusts, +Aerodynamic Vanes, Vanes + Tuned Mass Damper), Peak Mid-Span Vertical Amplitude moved from 1.8 cm to a peak of 45 cm at 35 km/h Lock-In. Comparing this trajectory against the steady baseline (5 cm) immediately flags Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as a prime suspect.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "PEAK MID-SPAN VERTICAL AMPLITUDE ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (cm)",
+          "y_label": "Peak Mid-Span Vertical Amplitude (cm)",
+          "labels": [
+            "15 km/h Wind",
+            "35 km/h Lock-In",
+            "65 km/h Gusts",
+            "+Aerodynamic Vanes",
+            "Vanes + Tuned Mass Damper"
+          ],
+          "series": [
+            {
+              "name": "Observed Peak Mid-Span Vertical Amplitude",
+              "type": "bar",
+              "values": [
+                1.8,
+                45,
+                6.4,
+                7.2,
+                1.9
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 cm"
+          },
+          "caption": "Observe the divergence around 35 km/h Lock-In relative to the 5 cm threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED PEAK MID-SPAN VERTICAL AMPLITUDE LOG",
+          "subtitle": "Measured in cm",
+          "columns": [
+            "Regime / Interval",
+            "Observed (cm)",
+            "Baseline (cm)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "15 km/h Wind",
+                "1.8",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "35 km/h Lock-In",
+                "45",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "65 km/h Gusts",
+                "6.4",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "+Aerodynamic Vanes",
+                "7.2",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Vanes + Tuned Mass Damper",
+                "1.9",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 cm for ENG-802."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "TUTOR’S GUIDING QUESTION",
+          "body": "Resist jumping to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Peak Mid-Span Vertical Amplitude\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Primary Signal Profile: Peak Mid-Span Vertical Amplitude\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Peak Mid-Span Vertical Amplitude makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Peak Mid-Span Vertical Amplitude, paired measurements of Peak Mid-Span Vertical Amplitude (reaching 45 cm at 35 km/h Lock-In) support diagnosing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while ruling out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Mid-Span Vertical Amplitude behavior against baseline expectations and ruled-out confounders confirms Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the primary driver in ENG-802."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Kármán Vortex-Shedding Frequency Lock-In Mat",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ENG-802 · Technical Artifact",
+      "headline": "Tracing where Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 0.42 Hz vertical bending.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 35 km/h Lock-In.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Peak Mid-Span Vertical Amplitude registers 45 cm.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "N",
+          "2": "G",
+          "3": "-",
+          "4": "8",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "WIND TUNNEL SPECIALIST",
+          "quote": "Engineers always brace for the hurricane, yet it’s the calm, laminar Tuesday breeze at exactly 35 km/h that finds the bridge’s musical pitch."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion.",
+          "establishes": "Pinpoints Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack?",
+          "concepts": [
+            "Engineering",
+            "Aeroelastics",
+            "Civil",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Peak Mid-Span Vertical Amplitude (reaching 45 cm at 35 km/h Lock-In) support diagnosing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while ruling out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Mid-Span Vertical Amplitude behavior against baseline expectations and ruled-out confounders confirms Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the primary driver in ENG-802."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ENG-802 · Longitudinal Trace",
+      "headline": "How ENG-802 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Engineering · ENG-802",
+          "center_value": "45cm",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Kármán Vortex-Shedding Fre",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (1.8 cm at 15 km/h Wind) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) crosses the 5 cm tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Peak Mid-Span Vertical Amplitude peaks at 45 cm (35 km/h Lock-In), prompting misdirected fixes aimed at Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) and moves readings toward 1.9 cm.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Hold that working hypothesis in mind as you test it against the next piece of evidence: Next, Record 04 formally pits Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) against Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Peak Mid-Span Vertical Amplitude (reaching 45 cm at 35 km/h Lock-In) support diagnosing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while ruling out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Mid-Span Vertical Amplitude behavior against baseline expectations and ruled-out confounders confirms Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the primary driver in ENG-802."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ENG-802 · Confounder Audit",
+      "headline": "Why Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Heavy Truck Traffic Resonance",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Peak Mid-Span Vertical Amplitude stays well within 5 cm",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Kármán Vortex-Shedding Frequency L (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 35 km/h Lock-In spike (45 cm)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Kármán Vortex-Shedding Frequency L",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 35 km/h Lock-In (45 cm)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Heavy Truck Traffic Resonance",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 35 km/h Lock-In—ruling out chronic miscalibration.",
+            "Control metrics outside the Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) pathway remained stable throughout the peak window.",
+            "Interventions targeting only Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack produced negligible improvement in Peak Mid-Span Vertical Amplitude."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack alone explains the Peak Mid-Span Vertical Amplitude shift and proves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack is the misleading diagnostic shortcut; the quantitative evidence points directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "ENG-802 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 cm",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ENGINEERING RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ENG-802",
+          "marker_value": "45 cm",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 35 km/h Lock-In, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 5 cm",
+          "x_label": "System Stress Index",
+          "y_label": "Peak Mid-Span Vertical Amplitude (cm)",
+          "points": [
+            {
+              "x": 18,
+              "y": 1.8,
+              "r": 10,
+              "label": "15 km/h Wind",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 45,
+              "r": 14,
+              "label": "35 km/h Lock-In",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 6.4,
+              "r": 20,
+              "label": "65 km/h Gusts",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 7.2,
+              "r": 26,
+              "label": "+Aerodynamic Vanes",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 1.9,
+              "r": 16,
+              "label": "Vanes + Tuned Mass Damper",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Peak Mid-Span Vertical Amplitude."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Deck Mode f1",
+              "value": "0.42 Hz vertical bending"
+            },
+            {
+              "label": "Critical Wind",
+              "value": "35 km/h steady crosswind (St ≈ 0.14)"
+            },
+            {
+              "label": "Why 65 km/h Calmer",
+              "value": "Shedding frequency moved past 0.42 Hz lock-in"
+            },
+            {
+              "label": "Fix",
+              "value": "Edge guide vanes disrupting vortices + 2%-mass TMD"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly—moving Peak Mid-Span Vertical Amplitude reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Calculate the Strouhal shedding frequency $f_s = St \\cdot U / D$, explain vortex lock-in near the deck’s 0.42 Hz first vertical mode, and compare guide-vane streamlining vs. tuned mass dampers. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Peak Mid-Span Vertical Amplitude back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Engineering"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Ignoring pertinent absent features in Severity Calibration makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Peak Mid-Span Vertical Amplitude (reaching 45 cm at 35 km/h Lock-In) support diagnosing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while ruling out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Mid-Span Vertical Amplitude behavior against baseline expectations and ruled-out confounders confirms Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the primary driver in ENG-802."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "ENG-802 · Stress Matrix",
+      "headline": "Mapping how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Peak Mid-Span Vertical Amplitude",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "15 km/h Wind",
+            "35 km/h Lock-In",
+            "65 km/h Gusts",
+            "+Aerodynamic Vanes"
+          ],
+          "value_unit": "cm",
+          "matrix": [
+            [
+              2,
+              2,
+              14,
+              18
+            ],
+            [
+              2,
+              16,
+              26,
+              30
+            ],
+            [
+              13,
+              24,
+              37,
+              41
+            ],
+            [
+              17,
+              32,
+              42,
+              45
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Peak Mid-Span Vertical Amplitude comfortably below 5 cm. Only when two realistic field stressors overlapped simultaneously did Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) cross the nonlinear tipping point.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "1.8 cm",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "45 cm",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (35 km/h Lock-In)",
+                "45 cm",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "1.9 cm",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the two-factor sensitivity matrix against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack alone explains the Peak Mid-Span Vertical Amplitude shift and proves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack is the misleading diagnostic shortcut; the quantitative evidence points directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "ENG-802 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Peak Mid-Span Vertical Amplitude",
+          "y_label": "Peak Mid-Span Vertical Amplitude (cm)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 1.53,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1.8,
+              "q1": 16.9,
+              "median": 29.9,
+              "q3": 39,
+              "max": 45
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 cm"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 45 cm",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying ENG-802 by exposure regime immediately separates resilient units from the exact pocket suffering Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz).",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Cross-checking the stratified subgroup distributions against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack alone explains the Peak Mid-Span Vertical Amplitude shift and proves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack is the misleading diagnostic shortcut; the quantitative evidence points directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "ENG-802 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Peak Mid-Span Vertical Amplitude well below 5 cm.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for ENG-802 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz).",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly rather than cosmetically masking Peak Mid-Span Vertical Amplitude.",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack alone explains the Peak Mid-Span Vertical Amplitude shift and proves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack is the misleading diagnostic shortcut; the quantitative evidence points directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "ENG-802 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "1.9 cm",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across ENG-802",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Peak Mid-Span Vertical Amplitude (reaching 45 cm at 35 km/h Lock-In) support diagnosing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while ruling out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Peak Mid-Span Vertical Amplitude behavior against baseline expectations and ruled-out confounders confirms Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) as the primary driver in ENG-802."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "ENG-802 · Capstone Record",
+      "headline": "Generalizing \"GENTLE STEADY WIND ≠ LOW VIBRATION\" beyond ENG-802",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "GENTLE STEADY WIND ≠ LOW VIBRATION governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from ENG-802, the lasting lesson is universal: GENTLE STEADY WIND ≠ LOW VIBRATION. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Engineering work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack, and verify fixes under coupled stress.",
+            "From a socratic / guided perspective, the critical mistake analysts make when first opening ENG-802 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (1.8 → 45 → 6.4 → 7.2 → 1.9 cm) against the expected reference (5, 5, 5, 5, 5 cm) reveals a clean inflection window. Notice how Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Engineering, teams that patched symptoms without addressing Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) repeatedly saw Peak Mid-Span Vertical Amplitude regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) in a brand-new system before Peak Mid-Span Vertical Amplitude spikes?",
+          "concepts": [
+            "Engineering",
+            "GENTLE STEADY WIND ≠ LOW VIBRATION",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack accounts for 100% of the 45 cm reading at 35 km/h Lock-In without secondary effects.",
+            "It demonstrates that abandoning baseline Peak Mid-Span Vertical Amplitude tracking eliminates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) automatically.",
+            "It shows Peak Mid-Span Vertical Amplitude stayed completely invariant across all intervals between 1.8 and 45 cm.",
+            "It isolates how Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) shifts Peak Mid-Span Vertical Amplitude across operational states rather than defaulting to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Peak Mid-Span Vertical Amplitude trajectory directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) instead of stopping at the plausible confounder (Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 cm benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the cross-domain synthesis framework against the 5 cm threshold separates Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from surface-level confounders.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack the sole valid interpretation.",
+            "Raising the Peak Mid-Span Vertical Amplitude threshold far above 45 cm resolves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without altering the underlying system.",
+            "Treating GENTLE STEADY WIND ≠ LOW VIBRATION as an equality lets teams skip quantitative verification at 35 km/h Lock-In."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 cm benchmark with discriminating signals distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack alone explains the Peak Mid-Span Vertical Amplitude shift and proves Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack is the misleading diagnostic shortcut; the quantitative evidence points directly to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ENGINEERING REFERENCE ATLAS",
+    "title": "Engineering Conceptual Atlas · ENG-802",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\", contrasting Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) against Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack across recent Engineering research.",
+    "systems_and_structures": [
+      {
+        "title": "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)",
+        "summary": "Extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion. Recognizable by threshold crossing in Peak Mid-Span Vertical Amplitude around 5 cm.",
+        "key_points": [
+          "Peaks sharply at 35 km/h Lock-In (45 cm) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Heavy Truck Traffic Resonance",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Engineering.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "GENTLE STEADY WIND ≠ LOW VIBRATION: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · ENG-802",
+        "subtitle": "Comparative reference profile (cm)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "1.9 cm",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Kármán Vortex-Shedding Frequ",
+          "Heavy Truck Traffic Resonance"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 35 km/h Lock-In",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Engineering; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)",
+        "definition": "Primary structural driver in ENG-802 responsible for pushing Peak Mid-Span Vertical Amplitude past 5 cm."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Peak Mid-Span Vertical Amplitude behaved at 35 km/h Lock-In versus post-mitigation (1.9 cm) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack in Engineering?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 5 cm alert line until historical warnings disappear.",
+          "A sharp threshold crossing in Peak Mid-Span Vertical Amplitude at 35 km/h Lock-In paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"GENTLE STEADY WIND ≠ LOW VIBRATION\" matter when designing safeguards for ENG-802?",
+        "options": [
+          "Because headline proxy metrics can look healthy even as Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) silently erodes structural margins.",
+          "Because quantitative baselines in Engineering are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 0,
+        "explanation": "\"GENTLE STEADY WIND ≠ LOW VIBRATION\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)?",
+        "options": [
+          "Single-variable tests automatically detect Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack without baseline controls.",
+          "Single-variable tests always exaggerate Peak Mid-Span Vertical Amplitude above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 5 cm limits."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Peak Mid-Span Vertical Amplitude outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) without subgroup splits."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for ENG-802 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from 15 km/h Wind.",
+          "Independent post-intervention stress testing showing Peak Mid-Span Vertical Amplitude remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Peak Mid-Span Vertical Amplitude approaches 5 cm.",
+          "A single unverified anecdote confirming subjective improvement after rollout."
+        ],
+        "correct_index": 1,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) evade initial proxy dashboards in \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\"—and what structural guardrail keeps Peak Mid-Span Vertical Amplitude safely controlled?",
+    "application_and_learning": "Translate \"GENTLE STEADY WIND ≠ LOW VIBRATION\" into one concrete checklist item you can apply in your own Engineering work.",
+    "nudges": [
+      "Compare the 35 km/h Lock-In reading (45 cm) directly against the 5 cm threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce (14 peer comments)",
+    "channel": "#engineering-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Engineering Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) in ENG-802, or is Heavy Truck Traffic Resonance the simpler answer?",
+      "body": "I just walked through Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce. On the surface, Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack feels like the simplest explanation for Peak Mid-Span Vertical Amplitude jumping to 45 cm at 35 km/h Lock-In. Convince me with hard evidence from the records why we actually need structural changes targeting Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz).",
+      "upvotes": 44
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 25,
+        "body": "Hold on—before blaming Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) exclusively, are we sure Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack wasn't quietly amplifying the 35 km/h Lock-In reading of 45 cm?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 25,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 47,
+        "body": "Both points matter for practice: Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) clearly drove the 5 cm breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 43,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 31,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Peak Mid-Span Vertical Amplitude hits 45 cm?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 30,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 15,
+        "body": "Hold on—before blaming Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) exclusively, are we sure Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack wasn't quietly amplifying the 35 km/h Lock-In reading of 45 cm?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 48,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 37,
+        "body": "Hold on—before blaming Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) exclusively, are we sure Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack wasn't quietly amplifying the 35 km/h Lock-In reading of 45 cm?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 35,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 21,
+        "body": "Both points matter for practice: Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) clearly drove the 5 cm breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 22,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 43,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Peak Mid-Span Vertical Amplitude hits 45 cm?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 40,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) directly, Peak Mid-Span Vertical Amplitude recovered toward 1.9 cm, whereas patching Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\" resolve the opening debate between Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) and Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack?",
+      "options": [
+        "Participants unanimously agreed that Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack caused the entire 45 cm excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Peak Mid-Span Vertical Amplitude dips below 45 cm.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) explains the paired anomalies and recovery toward 1.9 cm, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 1.9 cm to confirm Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\" dossier (ENG-802), what is the primary root cause of the 45 cm spike in Peak Mid-Span Vertical Amplitude?",
+        "options": [
+          "Isolated measurement unit conversion error",
+          "Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack",
+          "Random white noise independent of operating regime",
+          "Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) uniquely accounts for both the timing at 35 km/h Lock-In and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\" teaches across Engineering?",
+        "options": [
+          "Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "GENTLE STEADY WIND ≠ LOW VIBRATION — When Kármán vortex frequency matches the bridge’s natural mode, even mild breezes lock in resonance."
+        ],
+        "correct_index": 3,
+        "explanation": "\"GENTLE STEADY WIND ≠ LOW VIBRATION\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack?",
+        "options": [
+          "Because Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Peak Mid-Span Vertical Amplitude never exceeded 5 cm during the incident.",
+          "Because clipboard baseline parameters were completely missing from ENG-802."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Peak Mid-Span Vertical Amplitude reach its most extreme reading (45 cm)?",
+        "options": [
+          "35 km/h Lock-In — highlighting the exact regime where Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) peaked.",
+          "15 km/h Wind (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log."
+        ],
+        "correct_index": 0,
+        "explanation": "The primary telemetry log places the 45 cm excursion squarely at 35 km/h Lock-In."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Peak Mid-Span Vertical Amplitude sensors were offline throughout 35 km/h Lock-In."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Peak Mid-Span Vertical Amplitude) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 1.8 cm.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ENG-802 genuinely works?",
+        "options": [
+          "Remove the 5 cm reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Peak Mid-Span Vertical Amplitude stays controlled relative to 5 cm.",
+          "Test only under zero-load idle conditions matching 15 km/h Wind."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz)."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does extreme storms aren’t the only aeroelastic danger; steady moderate winds whose vortex shedding frequency matches a bridge’s natural mode can drive dramatic resonant motion?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because Engineering systems behave linearly across every possible scale."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ENG-802 to a future Engineering project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack.",
+          "Baseline clipboard constraints, operating thresholds (5 cm), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the 35 km/h Lock-In outlier as irrelevant noise.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why a Gentle 35 km/h Breeze Made a Suspension Bridge Bounce\" over the long term?",
+        "options": [
+          "Accept 45 cm excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Heavy Truck Traffic Resonance / Thermal Expansion Cable Slack while leaving Stage-03 coupling unchanged.",
+          "Pair upstream structural prevention of Kármán Vortex-Shedding Frequency Lock-In Matching First Vertical Deck Mode (0.42 Hz) with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

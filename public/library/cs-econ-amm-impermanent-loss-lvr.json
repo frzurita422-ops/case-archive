@@ -1,0 +1,2087 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "ECONOMICS & FINTECH FORENSIC DOSSIER",
+    "domain": "Economics & FinTech",
+    "subject_type": "DeFi",
+    "rotation_label": "Economics & FinTech · Extremely Long",
+    "case_code": "ECN-802",
+    "difficulty": "Advanced",
+    "estimated_time": "100–140 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · ECN-802 · INVESTIGATIVE",
+    "title": "Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees",
+    "subtitle": "Deriving Loss-Versus-Rebalancing (LVR) to show how stale constant-product pool prices bleed continuous arbitrage profit to informed traders",
+    "vignette": "Liquidity providers deposited $20M into a 0.05%-fee constant-product ETH/USDC pool boasting 18% headline APR—yet after six months of choppy sideways volatility, their portfolio lagged a simple rebalancing benchmark by 11%.",
+    "objective": "Distinguish path-independent Impermanent Loss from cumulative **Loss-Versus-Rebalancing (LVR)** ($\\text{LVR} \\propto \\sigma^2 / 8$ per unit time), explaining why even when price returns to start, continuous arbitrage bleed is permanent.",
+    "why_this_matters": "Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it.",
+    "tags": [
+      "Economics & FinTech",
+      "DeFi",
+      "Market Microstructure",
+      "Extremely Long",
+      "Extremely Long"
+    ],
+    "plate_title": "PRICE RETURNED TO START ≠ ZERO LP LOSS",
+    "plate_subtitle": "Stale AMM quotes continuously bleed Loss-Versus-Rebalancing to fast arbitrageurs on every wiggle",
+    "plate_caption": "Five-slide conceptual briefing for Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees (Extremely Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "ECONOMICS & FINTECH BASELINE CLIPBOARD",
+    "subheader": "ECN-802 · Extremely Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Formula",
+        "value": "Constant product x · y = k quotes stale price between blocks"
+      },
+      {
+        "label": "LVR Scaling",
+        "value": "Bleeds ~σ²/8 of pool value continuously on volatile pairs"
+      },
+      {
+        "label": "Concentrated Trap",
+        "value": "Tighter ranges amplify BOTH fee APR and LVR bleed!"
+      },
+      {
+        "label": "Fix",
+        "value": "Volatility-adaptive dynamic fees or MEV-capturing auctions"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "PRICE RETURNED TO START ≠ ZERO LP LOSS",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · ECONOMICS & FINTECH",
+        "headline": "PRICE RETURNED TO START ≠ ZERO LP LOSS",
+        "subtitle": "Stale AMM quotes continuously bleed Loss-Versus-Rebalancing to fast arbitrageurs on every wiggle",
+        "body": "Liquidity providers deposited $20M into a 0.05%-fee constant-product ETH/USDC pool boasting 18% headline APR—yet after six months of choppy sideways volatility, their portfolio lagged a simple rebalancing benchmark by 11%. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Smart-Contract Reentrancy Exploit\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone. Yet paired evidence across 0.05% Fixed Pool (High σ), 0.30% Fixed Pool, Concentrated Narrow, Dynamic Volatility Fee, MEV-Recapture Batch Auction shows why that shortcut fails to explain the sharp shift at MEV-Recapture Batch Auction.",
+        "takeaway": "Falsify Smart-Contract Reentrancy Exploit with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it. Once Annualized LP Net Excess Return vs. Rebalance (%) crosses 0 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 0 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 5.8 % peak at MEV-Recapture Batch Auction against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Distinguish path-independent Impermanent Loss from cumulative **Loss-Versus-Rebalancing (LVR)** ($\\text{LVR} \\propto \\sigma^2 / 8$ per unit time), explaining why even when price returns to start, continuous arbitrage bleed is permanent. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone produce a flawed diagnosis in \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\"?",
+      "options": [
+        "It mistakes surface correlation (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone) for the structural driver (Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue) that actually governs Annualized LP Net Excess Return vs. Rebalance (%).",
+        "It overestimates the importance of baseline clipboard measurements in Economics & FinTech.",
+        "It assumes 0 % thresholds apply identically to unrelated domains.",
+        "It ignores that Annualized LP Net Excess Return vs. Rebalance (%) was never measured across 0.05% Fixed Pool (High σ)–0.30% Fixed Pool–Concentrated Narrow–Dynamic Volatility Fee–MEV-Recapture Batch Auction."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone overlooks Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue, which governs both the MEV-Recapture Batch Auction spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Annualized LP Net Excess Return vs. Rebalance (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "ECN-802 · Verified Telemetry",
+      "headline": "Annualized LP Net Excess Return vs. Rebalance (%) diverged sharply at MEV-Recapture Batch Auction, crossing the 0 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "ECN-802 · Extremely Long Dossier",
+          "cards": [
+            {
+              "emoji": "⚖️",
+              "label": "PEAK READING",
+              "value": "5.8 %",
+              "delta": "at MEV-Recapture Batch Auction",
+              "tone": "warning",
+              "detail": "Primary Annualized LP Net Excess Return vs. Rebalance (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "0 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "0 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "5.8 %",
+              "delta": "MEV-Recapture Batch Auction",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened ECN-802 after Annualized LP Net Excess Return vs. Rebalance (%) broke away from baseline expectations. Liquidity providers deposited $20M into a 0.05%-fee constant-product ETH/USDC pool boasting 18% headline APR—yet after six months of choppy sideways volatility, their portfolio lagged a simple rebalancing benchmark by 11%.",
+            "Across the five tracked regimes (0.05% Fixed Pool (High σ), 0.30% Fixed Pool, Concentrated Narrow, Dynamic Volatility Fee, MEV-Recapture Batch Auction), Annualized LP Net Excess Return vs. Rebalance (%) moved from -11.4 % to a peak of 5.8 % at MEV-Recapture Batch Auction. Comparing this trajectory against the steady baseline (0 %) immediately flags Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the baseline telemetry profile, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the baseline telemetry profile generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "ANNUALIZED LP NET EXCESS RETURN VS. REBALANCE (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Annualized LP Net Excess Return vs. Rebalance (%) (%)",
+          "labels": [
+            "0.05% Fixed Pool (High σ)",
+            "0.30% Fixed Pool",
+            "Concentrated Narrow",
+            "Dynamic Volatility Fee",
+            "MEV-Recapture Batch Auction"
+          ],
+          "series": [
+            {
+              "name": "Observed Annualized LP Net Excess Return vs. Rebalance (%)",
+              "type": "bar",
+              "values": [
+                -11.4,
+                -4.8,
+                -16.2,
+                2.4,
+                5.8
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 0,
+            "label": "Threshold 0 %"
+          },
+          "caption": "Observe the divergence around MEV-Recapture Batch Auction relative to the 0 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED ANNUALIZED LP NET EXCESS RETURN VS. REBALANCE (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "0.05% Fixed Pool (High σ)",
+                "-11.4",
+                "0",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "0.30% Fixed Pool",
+                "-4.8",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Concentrated Narrow",
+                "-16.2",
+                "0",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Dynamic Volatility Fee",
+                "2.4",
+                "0",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "MEV-Recapture Batch Auction",
+                "5.8",
+                "0",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 0 % for ECN-802."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Annualized LP Net Excess Return vs. Rebalance (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Primary Signal Profile: Annualized LP Net Excess Return vs. Rebalance (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Annualized LP Net Excess Return vs. Rebalance (%) makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Annualized LP Net Excess Return vs. Rebalance (%), paired measurements of Annualized LP Net Excess Return vs. Rebalance (%) (reaching 5.8 % at MEV-Recapture Batch Auction) support diagnosing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while ruling out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Annualized LP Net Excess Return vs. Rebalance (%) behavior against baseline expectations and ruled-out confounders confirms Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the primary driver in ECN-802."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Continuous Stale-Quote Arbitrage Bleed (Loss",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "ECN-802 · Technical Artifact",
+      "headline": "Tracing where Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Constant product x · y = k quotes stale price between blocks.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward MEV-Recapture Batch Auction.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Annualized LP Net Excess Return vs. Rebalance (%) registers 5.8 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the causal bottleneck stage, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the causal bottleneck stage generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "0": "E",
+          "1": "C",
+          "2": "N",
+          "3": "-",
+          "4": "8",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "DEFI MARKET DESIGNER",
+          "quote": "Impermanent loss sounds temporary—LVR proves the arbitrageurs pocket a real, permanent slice every single block the market moves."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it.",
+          "establishes": "Pinpoints Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone?",
+          "concepts": [
+            "Economics & FinTech",
+            "DeFi",
+            "Market Microstructure",
+            "Extremely Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Annualized LP Net Excess Return vs. Rebalance (%) (reaching 5.8 % at MEV-Recapture Batch Auction) support diagnosing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while ruling out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Annualized LP Net Excess Return vs. Rebalance (%) behavior against baseline expectations and ruled-out confounders confirms Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the primary driver in ECN-802."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "ECN-802 · Longitudinal Trace",
+      "headline": "How ECN-802 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Economics & FinTech · ECN-802",
+          "center_value": "5.8%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Continuous Stale-Quote Arb",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (-11.4 % at 0.05% Fixed Pool (High σ)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue crosses the 0 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Annualized LP Net Excess Return vs. Rebalance (%) peaks at 5.8 % (MEV-Recapture Batch Auction), prompting misdirected fixes aimed at Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue and moves readings toward 5.8 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the longitudinal escalation trace, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the longitudinal escalation trace generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue against Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Annualized LP Net Excess Return vs. Rebalance (%) (reaching 5.8 % at MEV-Recapture Batch Auction) support diagnosing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while ruling out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Annualized LP Net Excess Return vs. Rebalance (%) behavior against baseline expectations and ruled-out confounders confirms Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the primary driver in ECN-802."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "ECN-802 · Confounder Audit",
+      "headline": "Why Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Smart-Contract Reentrancy Exploit",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Annualized LP Net Excess Return vs. Rebalance (%) stays well within 0 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Continuous Stale-Quote Arbitrage B (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact MEV-Recapture Batch Auction spike (5.8 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Continuous Stale-Quote Arbitrage B",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at MEV-Recapture Batch Auction (5.8 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Smart-Contract Reentrancy Exploit",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 0.30% Fixed Pool—ruling out chronic miscalibration.",
+            "Control metrics outside the Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue pathway remained stable throughout the peak window.",
+            "Interventions targeting only Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone produced negligible improvement in Annualized LP Net Excess Return vs. Rebalance (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the differential comparison, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the differential comparison generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone alone explains the Annualized LP Net Excess Return vs. Rebalance (%) shift and proves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "ECN-802 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 0 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "ECONOMICS & FINTECH RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak ECN-802",
+          "marker_value": "5.8 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During MEV-Recapture Batch Auction, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 0 %",
+          "y_label": "Annualized LP Net Excess Return vs. Rebalance (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": -13.77,
+              "q1": 0,
+              "median": 0,
+              "q3": 0,
+              "max": 0
+            },
+            {
+              "name": "Incident Cohort",
+              "min": -16.2,
+              "q1": -8.5,
+              "median": -1.9,
+              "q3": 2.7,
+              "max": 5.8
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 0,
+              "q1": 0,
+              "median": 0,
+              "q3": 0,
+              "max": 0
+            }
+          ],
+          "threshold": {
+            "value": 0,
+            "label": "Threshold 0 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Annualized LP Net Excess Return vs. Rebalance (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Formula",
+              "value": "Constant product x · y = k quotes stale price between blocks"
+            },
+            {
+              "label": "LVR Scaling",
+              "value": "Bleeds ~σ²/8 of pool value continuously on volatile pairs"
+            },
+            {
+              "label": "Concentrated Trap",
+              "value": "Tighter ranges amplify BOTH fee APR and LVR bleed!"
+            },
+            {
+              "label": "Fix",
+              "value": "Volatility-adaptive dynamic fees or MEV-capturing auctions"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly—moving Annualized LP Net Excess Return vs. Rebalance (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Distinguish path-independent Impermanent Loss from cumulative **Loss-Versus-Rebalancing (LVR)** ($\\text{LVR} \\propto \\sigma^2 / 8$ per unit time), explaining why even when price returns to start, continuous arbitrage bleed is permanent. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the severity calibration benchmark, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the severity calibration benchmark generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Annualized LP Net Excess Return vs. Rebalance (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Economics & FinTech"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone alone explains the Annualized LP Net Excess Return vs. Rebalance (%) shift and proves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "ECN-802 · Stress Matrix",
+      "headline": "Mapping how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Annualized LP Net Excess Return vs. Rebalance (%)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "0.05% Fixed Pool (High σ)",
+            "0.30% Fixed Pool",
+            "Concentrated Narrow",
+            "Dynamic Volatility Fee"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              -15,
+              -17,
+              -3,
+              -4
+            ],
+            [
+              -18,
+              -4,
+              -6,
+              -7
+            ],
+            [
+              -3,
+              -5,
+              5,
+              5
+            ],
+            [
+              -4,
+              -7,
+              5,
+              6
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Annualized LP Net Excess Return vs. Rebalance (%) comfortably below 0 %. Only when two realistic field stressors overlapped simultaneously did Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the two-factor sensitivity sweep, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the two-factor sensitivity sweep generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "-11.4 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "-4.8 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (MEV-Recapture Batch Auction)",
+                "5.8 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "5.8 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Cross-checking the two-factor sensitivity matrix against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Annualized LP Net Excess Return vs. Rebalance (%) (reaching 5.8 % at MEV-Recapture Batch Auction) support diagnosing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while ruling out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Annualized LP Net Excess Return vs. Rebalance (%) behavior against baseline expectations and ruled-out confounders confirms Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the primary driver in ECN-802."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "ECN-802 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Annualized LP Net Excess Return vs. Rebalance (%)",
+          "center_value": "5.8%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Continuous Stale-Quote Arb",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 5.8 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying ECN-802 by exposure regime immediately separates resilient units from the exact pocket suffering Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the stratified tail distribution, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the stratified tail distribution generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Cross-checking the stratified subgroup distributions against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Annualized LP Net Excess Return vs. Rebalance (%) (reaching 5.8 % at MEV-Recapture Batch Auction) support diagnosing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while ruling out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Annualized LP Net Excess Return vs. Rebalance (%) behavior against baseline expectations and ruled-out confounders confirms Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue as the primary driver in ECN-802."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "ECN-802 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Annualized LP Net Excess Return vs. Rebalance (%) well below 0 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for ECN-802 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the layered intervention design, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the layered intervention design generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly rather than cosmetically masking Annualized LP Net Excess Return vs. Rebalance (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone alone explains the Annualized LP Net Excess Return vs. Rebalance (%) shift and proves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "ECN-802 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "5.8 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across ECN-802",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the post-intervention audit, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the post-intervention audit generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone alone explains the Annualized LP Net Excess Return vs. Rebalance (%) shift and proves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "ECN-802 · Capstone Record",
+      "headline": "Generalizing \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" beyond ECN-802",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "PRICE RETURNED TO START ≠ ZERO LP LOSS governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from ECN-802, the lasting lesson is universal: PRICE RETURNED TO START ≠ ZERO LP LOSS. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Economics & FinTech work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening ECN-802 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (-11.4 → -4.8 → -16.2 → 2.4 → 5.8 %) against the expected reference (0, 0, 0, 0, 0 %) reveals a clean inflection window. Notice how Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Economics & FinTech, teams that patched symptoms without addressing Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue repeatedly saw Annualized LP Net Excess Return vs. Rebalance (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the cross-domain synthesis, consider the counterfactual sensitivity bounds: if Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 0 %. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Economics & FinTech: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Economics & FinTech incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the cross-domain synthesis generalize beyond ECN-802: whenever \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue in a brand-new system before Annualized LP Net Excess Return vs. Rebalance (%) spikes?",
+          "concepts": [
+            "Economics & FinTech",
+            "PRICE RETURNED TO START ≠ ZERO LP LOSS",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Annualized LP Net Excess Return vs. Rebalance (%) stayed completely invariant across all intervals between -16.2 and 5.8 %.",
+            "It isolates how Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue shifts Annualized LP Net Excess Return vs. Rebalance (%) across operational states rather than defaulting to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+            "It proves Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone accounts for 100% of the 5.8 % reading at MEV-Recapture Batch Auction without secondary effects.",
+            "It demonstrates that abandoning baseline Annualized LP Net Excess Return vs. Rebalance (%) tracking eliminates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Annualized LP Net Excess Return vs. Rebalance (%) trajectory directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue instead of stopping at the plausible confounder (Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 0 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Annualized LP Net Excess Return vs. Rebalance (%) threshold far above 5.8 % resolves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without altering the underlying system.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone the sole valid interpretation.",
+            "Treating PRICE RETURNED TO START ≠ ZERO LP LOSS as an equality lets teams skip quantitative verification at MEV-Recapture Batch Auction.",
+            "Cross-checking the cross-domain synthesis framework against the 0 % threshold separates Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 0 % benchmark with discriminating signals distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cross-Domain Synthesis & Transferable Principles confirms that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone alone explains the Annualized LP Net Excess Return vs. Rebalance (%) shift and proves Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "ECONOMICS & FINTECH REFERENCE ATLAS",
+    "title": "Economics & FinTech Conceptual Atlas · ECN-802",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\", contrasting Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue against Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone across recent Economics & FinTech research.",
+    "systems_and_structures": [
+      {
+        "title": "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue",
+        "summary": "Passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it. Recognizable by threshold crossing in Annualized LP Net Excess Return vs. Rebalance (%) around 0 %.",
+        "key_points": [
+          "Peaks sharply at MEV-Recapture Batch Auction (5.8 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Smart-Contract Reentrancy Exploit",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Economics & FinTech.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "PRICE RETURNED TO START ≠ ZERO LP LOSS: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · ECN-802",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Annualized LP Net Excess Return vs. Rebalance (%) (%)",
+        "labels": [
+          "0.05% Fixed Pool (High σ)",
+          "0.30% Fixed Pool",
+          "Concentrated Narrow",
+          "Dynamic Volatility Fee",
+          "MEV-Recapture Batch Auction"
+        ],
+        "series": [
+          {
+            "name": "Observed Annualized LP Net Excess Return vs. Rebalance (%)",
+            "type": "bar",
+            "values": [
+              -11.4,
+              -4.8,
+              -16.2,
+              2.4,
+              5.8
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 0,
+          "label": "Threshold 0 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "5.8 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Continuous Stale-Quote Arbit",
+          "Smart-Contract Reentrancy Exploit"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near MEV-Recapture Batch Auction",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Economics & FinTech; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue",
+        "definition": "Primary structural driver in ECN-802 responsible for pushing Annualized LP Net Excess Return vs. Rebalance (%) past 0 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Annualized LP Net Excess Return vs. Rebalance (%) behaved at MEV-Recapture Batch Auction versus post-mitigation (5.8 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone in Economics & FinTech?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Annualized LP Net Excess Return vs. Rebalance (%) at MEV-Recapture Batch Auction paired with stable control metrics outside the coupled pathway.",
+          "Raising the 0 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" matter when designing safeguards for ECN-802?",
+        "options": [
+          "Because Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue silently erodes structural margins.",
+          "Because quantitative baselines in Economics & FinTech are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables."
+        ],
+        "correct_index": 1,
+        "explanation": "\"PRICE RETURNED TO START ≠ ZERO LP LOSS\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 0 % limits.",
+          "Single-variable tests always exaggerate Annualized LP Net Excess Return vs. Rebalance (%) above observed field peaks.",
+          "Single-variable tests automatically detect Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone without baseline controls."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Annualized LP Net Excess Return vs. Rebalance (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue without subgroup splits."
+        ],
+        "correct_index": 1,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for ECN-802 is genuinely durable?",
+        "options": [
+          "Disabling alerts whenever Annualized LP Net Excess Return vs. Rebalance (%) approaches 0 %.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Annualized LP Net Excess Return vs. Rebalance (%) remains controlled under coupled peak conditions.",
+          "Re-running only the low-stress baseline condition from 0.05% Fixed Pool (High σ)."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue evade initial proxy dashboards in \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\"—and what structural guardrail keeps Annualized LP Net Excess Return vs. Rebalance (%) safely controlled?",
+    "application_and_learning": "Translate \"PRICE RETURNED TO START ≠ ZERO LP LOSS\" into one concrete checklist item you can apply in your own Economics & FinTech work.",
+    "nudges": [
+      "Compare the MEV-Recapture Batch Auction reading (5.8 %) directly against the 0 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees (20 peer comments)",
+    "channel": "#economics-fintech-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Economics & FinTech Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue in ECN-802, or is Smart-Contract Reentrancy Exploit the simpler answer?",
+      "body": "I just walked through Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees. On the surface, Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone feels like the simplest explanation for Annualized LP Net Excess Return vs. Rebalance (%) jumping to 5.8 % at MEV-Recapture Batch Auction. Convince me with hard evidence from the records why we actually need structural changes targeting Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue.",
+      "upvotes": 58
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 32,
+        "body": "Hold on—before blaming Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue exclusively, are we sure Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone wasn't quietly amplifying the MEV-Recapture Batch Auction reading of 5.8 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 16,
+        "body": "Both points matter for practice: Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue clearly drove the 0 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 38,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Annualized LP Net Excess Return vs. Rebalance (%) hits 5.8 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 22,
+        "body": "Hold on—before blaming Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue exclusively, are we sure Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone wasn't quietly amplifying the MEV-Recapture Batch Auction reading of 5.8 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 44,
+        "body": "Hold on—before blaming Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue exclusively, are we sure Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone wasn't quietly amplifying the MEV-Recapture Batch Auction reading of 5.8 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 28,
+        "body": "Both points matter for practice: Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue clearly drove the 0 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 50,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Annualized LP Net Excess Return vs. Rebalance (%) hits 5.8 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 34,
+        "body": "Hold on—before blaming Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue exclusively, are we sure Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone wasn't quietly amplifying the MEV-Recapture Batch Auction reading of 5.8 %?",
+        "replies": [
+          {
+            "id": "c15_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 18,
+        "body": "Hold on—before blaming Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue exclusively, are we sure Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone wasn't quietly amplifying the MEV-Recapture Batch Auction reading of 5.8 %?",
+        "replies": [
+          {
+            "id": "c17_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "5m ago",
+        "stance": "nuance",
+        "upvotes": 40,
+        "body": "Both points matter for practice: Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue clearly drove the 0 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c19_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 41,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue directly, Annualized LP Net Excess Return vs. Rebalance (%) recovered toward 5.8 %, whereas patching Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\" resolve the opening debate between Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue and Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Annualized LP Net Excess Return vs. Rebalance (%) dips below 5.8 %.",
+        "The thread resolves that Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue explains the paired anomalies and recovery toward 5.8 %, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone caused the entire 5.8 % excursion."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 5.8 % to confirm Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\" dossier (ECN-802), what is the primary root cause of the 5.8 % spike in Annualized LP Net Excess Return vs. Rebalance (%)?",
+        "options": [
+          "Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue",
+          "Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 0,
+        "explanation": "Across all records, Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue uniquely accounts for both the timing at MEV-Recapture Batch Auction and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\" teaches across Economics & FinTech?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone should always be patched first before collecting baseline data.",
+          "PRICE RETURNED TO START ≠ ZERO LP LOSS — Stale AMM quotes continuously bleed Loss-Versus-Rebalancing to fast arbitrageurs on every wiggle.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 2,
+        "explanation": "\"PRICE RETURNED TO START ≠ ZERO LP LOSS\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from ECN-802.",
+          "Because Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Annualized LP Net Excess Return vs. Rebalance (%) never exceeded 0 % during the incident."
+        ],
+        "correct_index": 2,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Annualized LP Net Excess Return vs. Rebalance (%) reach its most extreme reading (5.8 %)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "MEV-Recapture Batch Auction — highlighting the exact regime where Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue peaked.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "0.05% Fixed Pool (High σ) (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 5.8 % excursion squarely at MEV-Recapture Batch Auction."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Annualized LP Net Excess Return vs. Rebalance (%) sensors were offline throughout MEV-Recapture Batch Auction.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Annualized LP Net Excess Return vs. Rebalance (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue stays intact and will re-trigger under the next peak load.",
+          "Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at -11.4 %."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for ECN-802 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Annualized LP Net Excess Return vs. Rebalance (%) stays controlled relative to 0 %.",
+          "Remove the 0 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching 0.05% Fixed Pool (High σ)."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does passive AMM curves quote stale prices between block times; every volatility wiggle hands risk-free arbitrage to faster external exchanges unless dynamic fees or batch auctions recapture it?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Economics & FinTech systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 1,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from ECN-802 to a future Economics & FinTech project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the MEV-Recapture Batch Auction outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (0 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why Automated Market-Maker Liquidity Providers Lost Money Despite High Fees\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Continuous Stale-Quote Arbitrage Bleed (Loss-Versus-Rebalancing, $\\propto \\sigma^2$) Exceeding Fee Revenue with stratified early-warning alerts and automated guardrails.",
+          "Accept 5.8 % excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Smart-Contract Reentrancy Exploit / High Blockchain Gas Fees Alone while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

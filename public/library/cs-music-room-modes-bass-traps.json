@@ -1,0 +1,2099 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MUSIC FORENSIC DOSSIER",
+    "domain": "Music",
+    "subject_type": "Acoustics",
+    "rotation_label": "Music · Extremely Long",
+    "case_code": "MUS-801",
+    "difficulty": "Advanced",
+    "estimated_time": "100–140 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · MUS-801 · INVESTIGATIVE",
+    "title": "Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio",
+    "subtitle": "Calculating axial standing-wave room modes ($f = c / 2L$), quarter-wavelength velocity maxima, and why thick corner traps beat thin wall foam",
+    "vignette": "A producer covered every wall of a 4m × 4m studio with 1-inch pyramid foam—yet the low-E bass note at 86 Hz boomed +14 dB loud at the desk while 64 Hz vanished into a -18 dB null.",
+    "objective": "Compute axial, tangential, and oblique room modes ($f_{n_x,n_y,n_z}$), explain why porous absorbers require depth $\\approx \\lambda/4$ (where air particle velocity peaks, not pressure walls), and place thick corner broadband + membrane traps.",
+    "why_this_matters": "A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner.",
+    "tags": [
+      "Music",
+      "Acoustics",
+      "Studio Design",
+      "Extremely Long",
+      "Extremely Long"
+    ],
+    "plate_title": "FOAM ON EVERY WALL ≠ ACCURATE BASS",
+    "plate_subtitle": "Thin foam kills treble while 4-meter bass standing waves bounce right through untouched",
+    "plate_caption": "Five-slide conceptual briefing for Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio (Extremely Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "MUSIC BASELINE CLIPBOARD",
+    "subheader": "MUS-801 · Extremely Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Room Size",
+        "value": "4.0m × 4.0m × 2.5m (stacked axial mode at 43 & 86 Hz)"
+      },
+      {
+        "label": "Wavelength",
+        "value": "86 Hz wavelength = 4.0 meters (1\" foam = 0.6% of λ!)"
+      },
+      {
+        "label": "Boundary Physics",
+        "value": "Air velocity = 0 at hard wall; peaks at λ/4 off wall"
+      },
+      {
+        "label": "Fix",
+        "value": "38% listening position + deep corner straddling porous/membrane traps"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "FOAM ON EVERY WALL ≠ ACCURATE BASS",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MUSIC",
+        "headline": "FOAM ON EVERY WALL ≠ ACCURATE BASS",
+        "subtitle": "Thin foam kills treble while 4-meter bass standing waves bounce right through untouched",
+        "body": "A producer covered every wall of a 4m × 4m studio with 1-inch pyramid foam—yet the low-E bass note at 86 Hz boomed +14 dB loud at the desk while 64 Hz vanished into a -18 dB null. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Defective Studio Monitor Woofer\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion. Yet paired evidence across Bare Cube Room, 1\" Wall Foam Only, Desk Move (38% Rule), +Thick Corner Traps, Corner Traps + Helmholtz + DSP shows why that shortcut fails to explain the sharp shift at Bare Cube Room.",
+        "takeaway": "Falsify Defective Studio Monitor Woofer with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner. Once Low-End Frequency Variance (40–150 Hz, ±dB) crosses 5 dB, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 dB boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 18.5 dB peak at Bare Cube Room against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Compute axial, tangential, and oblique room modes ($f_{n_x,n_y,n_z}$), explain why porous absorbers require depth $\\approx \\lambda/4$ (where air particle velocity peaks, not pressure walls), and place thick corner broadband + membrane traps. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Defective Studio Monitor Woofer / Digital EQ Clipping Distortion produce a flawed diagnosis in \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\"?",
+      "options": [
+        "It ignores that Low-End Frequency Variance (40–150 Hz, ±dB) was never measured across Bare Cube Room–1\" Wall Foam Only–Desk Move (38% Rule)–+Thick Corner Traps–Corner Traps + Helmholtz + DSP.",
+        "It assumes 5 dB thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in Music.",
+        "It mistakes surface correlation (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion) for the structural driver (Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam) that actually governs Low-End Frequency Variance (40–150 Hz, ±dB)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Defective Studio Monitor Woofer / Digital EQ Clipping Distortion overlooks Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam, which governs both the Bare Cube Room spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Low-End Frequency Variance (40–150 Hz, ±dB)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MUS-801 · Verified Telemetry",
+      "headline": "Low-End Frequency Variance (40–150 Hz, ±dB) diverged sharply at Bare Cube Room, crossing the 5 dB reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MUS-801 · Extremely Long Dossier",
+          "cards": [
+            {
+              "emoji": "🔊",
+              "label": "PEAK READING",
+              "value": "18.5 dB",
+              "delta": "at Bare Cube Room",
+              "tone": "warning",
+              "detail": "Primary Low-End Frequency Variance (40–150 Hz, ±dB) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 dB",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 dB",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "3.1 dB",
+              "delta": "Corner Traps + Helmholtz + DSP",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened MUS-801 after Low-End Frequency Variance (40–150 Hz, ±dB) broke away from baseline expectations. A producer covered every wall of a 4m × 4m studio with 1-inch pyramid foam—yet the low-E bass note at 86 Hz boomed +14 dB loud at the desk while 64 Hz vanished into a -18 dB null.",
+            "Across the five tracked regimes (Bare Cube Room, 1\" Wall Foam Only, Desk Move (38% Rule), +Thick Corner Traps, Corner Traps + Helmholtz + DSP), Low-End Frequency Variance (40–150 Hz, ±dB) moved from 18.5 dB to a peak of 18.5 dB at Bare Cube Room. Comparing this trajectory against the steady baseline (5 dB) immediately flags Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the baseline telemetry profile, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the baseline telemetry profile generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "LOW-END FREQUENCY VARIANCE (40–150 HZ, ±DB) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (dB)",
+          "y_label": "Low-End Frequency Variance (40–150 Hz, ±dB) (dB)",
+          "labels": [
+            "Bare Cube Room",
+            "1\" Wall Foam Only",
+            "Desk Move (38% Rule)",
+            "+Thick Corner Traps",
+            "Corner Traps + Helmholtz + DSP"
+          ],
+          "series": [
+            {
+              "name": "Observed Low-End Frequency Variance (40–150 Hz, ±dB)",
+              "type": "bar",
+              "values": [
+                18.5,
+                17.8,
+                11.4,
+                6.2,
+                3.1
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 dB"
+          },
+          "caption": "Observe the divergence around Bare Cube Room relative to the 5 dB threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED LOW-END FREQUENCY VARIANCE (40–150 HZ, ±DB) LOG",
+          "subtitle": "Measured in dB",
+          "columns": [
+            "Regime / Interval",
+            "Observed (dB)",
+            "Baseline (dB)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Bare Cube Room",
+                "18.5",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "1\" Wall Foam Only",
+                "17.8",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Desk Move (38% Rule)",
+                "11.4",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "+Thick Corner Traps",
+                "6.2",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Corner Traps + Helmholtz + DSP",
+                "3.1",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 dB for MUS-801."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Low-End Frequency Variance (40–150 Hz, ±dB)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Primary Signal Profile: Low-End Frequency Variance (40–150 Hz, ±dB)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Low-End Frequency Variance (40–150 Hz, ±dB) makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Low-End Frequency Variance (40–150 Hz, ±dB) confirms that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion alone explains the Low-End Frequency Variance (40–150 Hz, ±dB) shift and proves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Defective Studio Monitor Woofer / Digital EQ Clipping Distortion is the misleading diagnostic shortcut; the quantitative evidence points directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Cubic Axial Standing-Wave Mode Stacking Unaf",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MUS-801 · Technical Artifact",
+      "headline": "Tracing where Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 4.0m × 4.0m × 2.5m (stacked axial mode at 43 & 86 Hz).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Bare Cube Room.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Low-End Frequency Variance (40–150 Hz, ±dB) registers 18.5 dB.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the causal bottleneck stage, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the causal bottleneck stage generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "U",
+          "2": "S",
+          "3": "-",
+          "4": "8",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "ACOUSTICAL CONSULTANT",
+          "quote": "Sticking one-inch foam onto a square room to tame 80 Hz bass is like trying to stop an ocean swell with a window screen."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner.",
+          "establishes": "Pinpoints Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion?",
+          "concepts": [
+            "Music",
+            "Acoustics",
+            "Studio Design",
+            "Extremely Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Cross-checking the causal process flow and technical artifact against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion alone explains the Low-End Frequency Variance (40–150 Hz, ±dB) shift and proves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Defective Studio Monitor Woofer / Digital EQ Clipping Distortion is the misleading diagnostic shortcut; the quantitative evidence points directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MUS-801 · Longitudinal Trace",
+      "headline": "How MUS-801 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Music · MUS-801",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (18.5 dB at Bare Cube Room) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam crosses the 5 dB tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Low-End Frequency Variance (40–150 Hz, ±dB) peaks at 18.5 dB (Bare Cube Room), prompting misdirected fixes aimed at Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam and moves readings toward 3.1 dB.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the longitudinal escalation trace, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the longitudinal escalation trace generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam against Defective Studio Monitor Woofer / Digital EQ Clipping Distortion using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion alone explains the Low-End Frequency Variance (40–150 Hz, ±dB) shift and proves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Defective Studio Monitor Woofer / Digital EQ Clipping Distortion is the misleading diagnostic shortcut; the quantitative evidence points directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MUS-801 · Confounder Audit",
+      "headline": "Why Defective Studio Monitor Woofer / Digital EQ Clipping Distortion fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Defective Studio Monitor Woofer",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Low-End Frequency Variance (40–150 Hz, ±dB) stays well within 5 dB",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Cubic Axial Standing-Wave Mode Sta (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Bare Cube Room spike (18.5 dB)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Cubic Axial Standing-Wave Mode Sta",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Bare Cube Room (18.5 dB)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Defective Studio Monitor Woofer",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 1\" Wall Foam Only—ruling out chronic miscalibration.",
+            "Control metrics outside the Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam pathway remained stable throughout the peak window.",
+            "Interventions targeting only Defective Studio Monitor Woofer / Digital EQ Clipping Distortion produced negligible improvement in Low-End Frequency Variance (40–150 Hz, ±dB)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the differential comparison, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the differential comparison generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion alone explains the Low-End Frequency Variance (40–150 Hz, ±dB) shift and proves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Defective Studio Monitor Woofer / Digital EQ Clipping Distortion is the misleading diagnostic shortcut; the quantitative evidence points directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "MUS-801 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 dB",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MUSIC RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MUS-801",
+          "marker_value": "18.5 dB",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Bare Cube Room, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 5 dB",
+          "y_label": "Low-End Frequency Variance (40–150 Hz, ±dB) (dB)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 2.635,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 3.1,
+              "q1": 8.5,
+              "median": 13.1,
+              "q3": 16.3,
+              "max": 18.5
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 dB"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Low-End Frequency Variance (40–150 Hz, ±dB)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Room Size",
+              "value": "4.0m × 4.0m × 2.5m (stacked axial mode at 43 & 86 Hz)"
+            },
+            {
+              "label": "Wavelength",
+              "value": "86 Hz wavelength = 4.0 meters (1\" foam = 0.6% of λ!)"
+            },
+            {
+              "label": "Boundary Physics",
+              "value": "Air velocity = 0 at hard wall; peaks at λ/4 off wall"
+            },
+            {
+              "label": "Fix",
+              "value": "38% listening position + deep corner straddling porous/membrane traps"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly—moving Low-End Frequency Variance (40–150 Hz, ±dB) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Compute axial, tangential, and oblique room modes ($f_{n_x,n_y,n_z}$), explain why porous absorbers require depth $\\approx \\lambda/4$ (where air particle velocity peaks, not pressure walls), and place thick corner broadband + membrane traps. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the severity calibration benchmark, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the severity calibration benchmark generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Low-End Frequency Variance (40–150 Hz, ±dB) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Music"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Low-End Frequency Variance (40–150 Hz, ±dB) (reaching 18.5 dB at Bare Cube Room) support diagnosing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while ruling out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Low-End Frequency Variance (40–150 Hz, ±dB) behavior against baseline expectations and ruled-out confounders confirms Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the primary driver in MUS-801."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "MUS-801 · Stress Matrix",
+      "headline": "Mapping how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Low-End Frequency Variance (40–150 Hz, ±dB)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Bare Cube Room",
+            "1\" Wall Foam Only",
+            "Desk Move (38% Rule)",
+            "+Thick Corner Traps"
+          ],
+          "value_unit": "dB",
+          "matrix": [
+            [
+              3,
+              3,
+              6,
+              8
+            ],
+            [
+              3,
+              8,
+              12,
+              14
+            ],
+            [
+              6,
+              11,
+              15,
+              17
+            ],
+            [
+              8,
+              15,
+              17,
+              19
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Low-End Frequency Variance (40–150 Hz, ±dB) comfortably below 5 dB. Only when two realistic field stressors overlapped simultaneously did Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the two-factor sensitivity sweep, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the two-factor sensitivity sweep generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "18.5 dB",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "17.8 dB",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Bare Cube Room)",
+                "18.5 dB",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "3.1 dB",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Cross-checking the two-factor sensitivity matrix against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Low-End Frequency Variance (40–150 Hz, ±dB) (reaching 18.5 dB at Bare Cube Room) support diagnosing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while ruling out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Low-End Frequency Variance (40–150 Hz, ±dB) behavior against baseline expectations and ruled-out confounders confirms Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the primary driver in MUS-801."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "MUS-801 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Low-End Frequency Variance (40–150 Hz, ±dB)",
+          "center_value": "18.5dB",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Cubic Axial Standing-Wave ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 18.5 dB",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying MUS-801 by exposure regime immediately separates resilient units from the exact pocket suffering Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the stratified tail distribution, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the stratified tail distribution generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Cross-checking the stratified subgroup distributions against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Low-End Frequency Variance (40–150 Hz, ±dB) (reaching 18.5 dB at Bare Cube Room) support diagnosing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while ruling out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Low-End Frequency Variance (40–150 Hz, ±dB) behavior against baseline expectations and ruled-out confounders confirms Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the primary driver in MUS-801."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "MUS-801 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Low-End Frequency Variance (40–150 Hz, ±dB) well below 5 dB.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for MUS-801 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the layered intervention design, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the layered intervention design generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly rather than cosmetically masking Low-End Frequency Variance (40–150 Hz, ±dB).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the layered guardrail architecture against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion alone explains the Low-End Frequency Variance (40–150 Hz, ±dB) shift and proves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Defective Studio Monitor Woofer / Digital EQ Clipping Distortion is the misleading diagnostic shortcut; the quantitative evidence points directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "MUS-801 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "3.1 dB",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across MUS-801",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the post-intervention audit, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the post-intervention audit generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Cross-checking the verification scorecard and residual risk limits against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Low-End Frequency Variance (40–150 Hz, ±dB) (reaching 18.5 dB at Bare Cube Room) support diagnosing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while ruling out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Low-End Frequency Variance (40–150 Hz, ±dB) behavior against baseline expectations and ruled-out confounders confirms Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the primary driver in MUS-801."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "MUS-801 · Capstone Record",
+      "headline": "Generalizing \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" beyond MUS-801",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "FOAM ON EVERY WALL ≠ ACCURATE BASS governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from MUS-801, the lasting lesson is universal: FOAM ON EVERY WALL ≠ ACCURATE BASS. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Music work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-801 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (18.5 → 17.8 → 11.4 → 6.2 → 3.1 dB) against the expected reference (5, 5, 5, 5, 5 dB) reveals a clean inflection window. Notice how Defective Studio Monitor Woofer / Digital EQ Clipping Distortion would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam repeatedly saw Low-End Frequency Variance (40–150 Hz, ±dB) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis.",
+            "Notice also what this evidence does NOT establish on its own: no single chart or table proves causation without cross-checking the baseline clipboard constraints and the absent features documented later in the dossier.",
+            "Taking a deeper mechanistic view of the cross-domain synthesis, consider the counterfactual sensitivity bounds: if Defective Studio Monitor Woofer / Digital EQ Clipping Distortion had truly been the dominant driver, perturbing the primary control variable would have yielded a smooth linear response rather than the sharp threshold divergence observed near 5 dB. Instead, the system exhibits classic coupled-feedback amplification that stays deceptively quiet until structural headroom disappears.",
+            "Cross-checking this record against upstream telemetry and downstream recovery logs highlights an essential diagnostic discipline in Music: separate leading structural indicators from lagging headline summaries. Headline averages routinely stay green through the first two stages of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam precisely because localized stress concentrates in a narrow subset of states before spilling over system-wide.",
+            "From an operational governance perspective, post-mortems of comparable Music incidents show a recurring failure pattern—teams implement cosmetic threshold adjustments or local workarounds around Defective Studio Monitor Woofer / Digital EQ Clipping Distortion, enjoy a brief quiet period during off-peak operation, and then suffer a larger repeat failure when coupled stresses align again.",
+            "Finally, map how the invariants exposed in the cross-domain synthesis generalize beyond MUS-801: whenever \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" holds, rigorous practitioners document explicit falsification criteria, instrument the boundary condition directly, and verify containment under realistic worst-case stress rather than idealized averages."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam in a brand-new system before Low-End Frequency Variance (40–150 Hz, ±dB) spikes?",
+          "concepts": [
+            "Music",
+            "FOAM ON EVERY WALL ≠ ACCURATE BASS",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Defective Studio Monitor Woofer / Digital EQ Clipping Distortion accounts for 100% of the 18.5 dB reading at Bare Cube Room without secondary effects.",
+            "It isolates how Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam shifts Low-End Frequency Variance (40–150 Hz, ±dB) across operational states rather than defaulting to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+            "It demonstrates that abandoning baseline Low-End Frequency Variance (40–150 Hz, ±dB) tracking eliminates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam automatically.",
+            "It shows Low-End Frequency Variance (40–150 Hz, ±dB) stayed completely invariant across all intervals between 3.1 and 18.5 dB."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Low-End Frequency Variance (40–150 Hz, ±dB) trajectory directly to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam instead of stopping at the plausible confounder (Defective Studio Monitor Woofer / Digital EQ Clipping Distortion)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 dB benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Defective Studio Monitor Woofer / Digital EQ Clipping Distortion the sole valid interpretation.",
+            "Treating FOAM ON EVERY WALL ≠ ACCURATE BASS as an equality lets teams skip quantitative verification at Bare Cube Room.",
+            "Raising the Low-End Frequency Variance (40–150 Hz, ±dB) threshold far above 18.5 dB resolves Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 5 dB threshold separates Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 dB benchmark with discriminating signals distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Low-End Frequency Variance (40–150 Hz, ±dB) (reaching 18.5 dB at Bare Cube Room) support diagnosing Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while ruling out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Low-End Frequency Variance (40–150 Hz, ±dB) behavior against baseline expectations and ruled-out confounders confirms Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam as the primary driver in MUS-801."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MUSIC REFERENCE ATLAS",
+    "title": "Music Conceptual Atlas · MUS-801",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\", contrasting Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam against Defective Studio Monitor Woofer / Digital EQ Clipping Distortion across recent Music research.",
+    "systems_and_structures": [
+      {
+        "title": "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam",
+        "summary": "A 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner. Recognizable by threshold crossing in Low-End Frequency Variance (40–150 Hz, ±dB) around 5 dB.",
+        "key_points": [
+          "Peaks sharply at Bare Cube Room (18.5 dB) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Defective Studio Monitor Woofer",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Music.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "FOAM ON EVERY WALL ≠ ACCURATE BASS: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · MUS-801",
+        "subtitle": "Comparative reference profile (dB)",
+        "y_label": "Low-End Frequency Variance (40–150 Hz, ±dB) (dB)",
+        "labels": [
+          "Bare Cube Room",
+          "1\" Wall Foam Only",
+          "Desk Move (38% Rule)",
+          "+Thick Corner Traps",
+          "Corner Traps + Helmholtz + DSP"
+        ],
+        "series": [
+          {
+            "name": "Observed Low-End Frequency Variance (40–150 Hz, ±dB)",
+            "type": "bar",
+            "values": [
+              18.5,
+              17.8,
+              11.4,
+              6.2,
+              3.1
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 5,
+          "label": "Threshold 5 dB"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "3.1 dB",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Cubic Axial Standing-Wave Mo",
+          "Defective Studio Monitor Woofer"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Bare Cube Room",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Music; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam",
+        "definition": "Primary structural driver in MUS-801 responsible for pushing Low-End Frequency Variance (40–150 Hz, ±dB) past 5 dB."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Low-End Frequency Variance (40–150 Hz, ±dB) behaved at Bare Cube Room versus post-mitigation (3.1 dB) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from Defective Studio Monitor Woofer / Digital EQ Clipping Distortion in Music?",
+        "options": [
+          "A sharp threshold crossing in Low-End Frequency Variance (40–150 Hz, ±dB) at Bare Cube Room paired with stable control metrics outside the coupled pathway.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 5 dB alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" matter when designing safeguards for MUS-801?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because Defective Studio Monitor Woofer / Digital EQ Clipping Distortion always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Music are inherently unmeasurable in production.",
+          "Because headline proxy metrics can look healthy even as Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"FOAM ON EVERY WALL ≠ ACCURATE BASS\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Defective Studio Monitor Woofer / Digital EQ Clipping Distortion without baseline controls.",
+          "Single-variable tests eliminate the need to track 5 dB limits.",
+          "Single-variable tests always exaggerate Low-End Frequency Variance (40–150 Hz, ±dB) above observed field peaks."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Low-End Frequency Variance (40–150 Hz, ±dB) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Overall averages automatically filter out Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam without subgroup splits.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort."
+        ],
+        "correct_index": 3,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for MUS-801 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from Bare Cube Room.",
+          "Disabling alerts whenever Low-End Frequency Variance (40–150 Hz, ±dB) approaches 5 dB.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Low-End Frequency Variance (40–150 Hz, ±dB) remains controlled under coupled peak conditions."
+        ],
+        "correct_index": 3,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam evade initial proxy dashboards in \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\"—and what structural guardrail keeps Low-End Frequency Variance (40–150 Hz, ±dB) safely controlled?",
+    "application_and_learning": "Translate \"FOAM ON EVERY WALL ≠ ACCURATE BASS\" into one concrete checklist item you can apply in your own Music work.",
+    "nudges": [
+      "Compare the Bare Cube Room reading (18.5 dB) directly against the 5 dB threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio (20 peer comments)",
+    "channel": "#music-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Music Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam in MUS-801, or is Defective Studio Monitor Woofer the simpler answer?",
+      "body": "I just walked through Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio. On the surface, Defective Studio Monitor Woofer / Digital EQ Clipping Distortion feels like the simplest explanation for Low-End Frequency Variance (40–150 Hz, ±dB) jumping to 18.5 dB at Bare Cube Room. Convince me with hard evidence from the records why we actually need structural changes targeting Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam.",
+      "upvotes": 42
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 34,
+        "body": "Hold on—before blaming Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam exclusively, are we sure Defective Studio Monitor Woofer / Digital EQ Clipping Distortion wasn't quietly amplifying the Bare Cube Room reading of 18.5 dB?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 18,
+        "body": "Both points matter for practice: Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam clearly drove the 5 dB breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 40,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Low-End Frequency Variance (40–150 Hz, ±dB) hits 18.5 dB?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 24,
+        "body": "Hold on—before blaming Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam exclusively, are we sure Defective Studio Monitor Woofer / Digital EQ Clipping Distortion wasn't quietly amplifying the Bare Cube Room reading of 18.5 dB?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 46,
+        "body": "Hold on—before blaming Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam exclusively, are we sure Defective Studio Monitor Woofer / Digital EQ Clipping Distortion wasn't quietly amplifying the Bare Cube Room reading of 18.5 dB?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 30,
+        "body": "Both points matter for practice: Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam clearly drove the 5 dB breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 14,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Low-End Frequency Variance (40–150 Hz, ±dB) hits 18.5 dB?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 36,
+        "body": "Hold on—before blaming Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam exclusively, are we sure Defective Studio Monitor Woofer / Digital EQ Clipping Distortion wasn't quietly amplifying the Bare Cube Room reading of 18.5 dB?",
+        "replies": [
+          {
+            "id": "c15_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "5m ago",
+        "stance": "challenges",
+        "upvotes": 20,
+        "body": "Hold on—before blaming Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam exclusively, are we sure Defective Studio Monitor Woofer / Digital EQ Clipping Distortion wasn't quietly amplifying the Bare Cube Room reading of 18.5 dB?",
+        "replies": [
+          {
+            "id": "c17_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "5m ago",
+        "stance": "nuance",
+        "upvotes": 42,
+        "body": "Both points matter for practice: Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam clearly drove the 5 dB breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c19_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam directly, Low-End Frequency Variance (40–150 Hz, ±dB) recovered toward 3.1 dB, whereas patching Defective Studio Monitor Woofer / Digital EQ Clipping Distortion barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\" resolve the opening debate between Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam and Defective Studio Monitor Woofer / Digital EQ Clipping Distortion?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam explains the paired anomalies and recovery toward 3.1 dB, while warning that ongoing stratified monitoring remains essential.",
+        "Commenters concluded that headline averages alone are sufficient once Low-End Frequency Variance (40–150 Hz, ±dB) dips below 18.5 dB.",
+        "Participants unanimously agreed that Defective Studio Monitor Woofer / Digital EQ Clipping Distortion caused the entire 18.5 dB excursion."
+      ],
+      "correct_index": 1,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 3.1 dB to confirm Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\" dossier (MUS-801), what is the primary root cause of the 18.5 dB spike in Low-End Frequency Variance (40–150 Hz, ±dB)?",
+        "options": [
+          "Defective Studio Monitor Woofer / Digital EQ Clipping Distortion",
+          "Isolated measurement unit conversion error",
+          "Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam uniquely accounts for both the timing at Bare Cube Room and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\" teaches across Music?",
+        "options": [
+          "FOAM ON EVERY WALL ≠ ACCURATE BASS — Thin foam kills treble while 4-meter bass standing waves bounce right through untouched.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Defective Studio Monitor Woofer / Digital EQ Clipping Distortion should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 0,
+        "explanation": "\"FOAM ON EVERY WALL ≠ ACCURATE BASS\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Defective Studio Monitor Woofer / Digital EQ Clipping Distortion?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from MUS-801.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Defective Studio Monitor Woofer / Digital EQ Clipping Distortion directly predicted the exact recovery curve seen after mitigation.",
+          "Because Low-End Frequency Variance (40–150 Hz, ±dB) never exceeded 5 dB during the incident."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Low-End Frequency Variance (40–150 Hz, ±dB) reach its most extreme reading (18.5 dB)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Bare Cube Room (the initial baseline reference point before stress onset).",
+          "Bare Cube Room — highlighting the exact regime where Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam peaked.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 18.5 dB excursion squarely at Bare Cube Room."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They proved that Low-End Frequency Variance (40–150 Hz, ±dB) sensors were offline throughout Bare Cube Room.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Defective Studio Monitor Woofer / Digital EQ Clipping Distortion."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Low-End Frequency Variance (40–150 Hz, ±dB)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam stays intact and will re-trigger under the next peak load.",
+          "Defective Studio Monitor Woofer / Digital EQ Clipping Distortion will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 18.5 dB."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MUS-801 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Bare Cube Room.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Low-End Frequency Variance (40–150 Hz, ±dB) stays controlled relative to 5 dB.",
+          "Remove the 5 dB reference line from dashboards."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does a 1-inch foam tile absorbs crisp 4 kHz treble while remaining 99% transparent to 4-meter-long bass wavelengths—making small square rooms sound *muddier*, not cleaner?",
+        "options": [
+          "Because Music systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MUS-801 to a future Music project, what should be inspected FIRST?",
+        "options": [
+          "Unverified assumptions attributing anomalies to Defective Studio Monitor Woofer / Digital EQ Clipping Distortion.",
+          "Post-hoc excuses dismissing the Bare Cube Room outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (5 dB), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why 1-Inch Acoustic Foam Never Fixed the Boomy Bass in a Home Studio\" over the long term?",
+        "options": [
+          "Optimize solely for Defective Studio Monitor Woofer / Digital EQ Clipping Distortion while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Cubic Axial Standing-Wave Mode Stacking Unaffected by Sub-Wavelength Thin Foam with stratified early-warning alerts and automated guardrails.",
+          "Accept 18.5 dB excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 2,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

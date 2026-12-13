@@ -1,0 +1,1997 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "MUSIC FORENSIC DOSSIER",
+    "domain": "Music",
+    "subject_type": "Mastering",
+    "rotation_label": "Music · Very Long",
+    "case_code": "MUS-803",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · MUS-803 · INVESTIGATIVE",
+    "title": "When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch",
+    "subtitle": "Comparing symmetric FIR linear-phase pre-ringing against causal IIR minimum-phase rotation on steep low-end mastering cuts",
+    "vignette": "A mastering engineer applied a steep 48 dB/oct linear-phase high-pass filter at 35 Hz to \"preserve phase perfection\"—and mysteriously smeared every punchy kick drum into a soft, double-hit thud.",
+    "objective": "Relate steep frequency-domain filter cutoffs to long symmetric time-domain sinc impulse responses (pre-ringing *before* the transient) and match minimum-phase vs. gentle linear-phase slopes to the task.",
+    "why_this_matters": "Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks.",
+    "tags": [
+      "Music",
+      "Mastering",
+      "DSP",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR",
+    "plate_subtitle": "Steep linear-phase filters spill symmetric pre-ringing backward ahead of sharp kick transients",
+    "plate_caption": "Five-slide conceptual briefing for When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "MUSIC BASELINE CLIPBOARD",
+    "subheader": "MUS-803 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Filter Used",
+        "value": "48 dB/oct brickwall Linear-Phase HPF at 35 Hz"
+      },
+      {
+        "label": "Artifact",
+        "value": "42 ms of low-freq pre-ringing BEFORE kick attack"
+      },
+      {
+        "label": "Why Min-Phase Won",
+        "value": "Strictly causal (0 ms pre-ringing; human ear masks post-ring)"
+      },
+      {
+        "label": "Rule",
+        "value": "Use gentle Min-Phase on lows; Linear-Phase only for parallel blends"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · MUSIC",
+        "headline": "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR",
+        "subtitle": "Steep linear-phase filters spill symmetric pre-ringing backward ahead of sharp kick transients",
+        "body": "A mastering engineer applied a steep 48 dB/oct linear-phase high-pass filter at 35 Hz to \"preserve phase perfection\"—and mysteriously smeared every punchy kick drum into a soft, double-hit thud. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Limiter Attack Time Too Fast\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Limiter Attack Time Too Fast / Subwoofer Room Resonance. Yet paired evidence across Linear 48dB/oct, Linear 24dB/oct, Linear 12dB/oct, Min-Phase 24dB/oct, Min-Phase 12dB/oct shows why that shortcut fails to explain the sharp shift at Linear 48dB/oct.",
+        "takeaway": "Falsify Limiter Attack Time Too Fast with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks. Once Pre-Transient Ringing Length (ms at 35 Hz Cut) crosses 5 ms, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 ms boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 42 ms peak at Linear 48dB/oct against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Relate steep frequency-domain filter cutoffs to long symmetric time-domain sinc impulse responses (pre-ringing *before* the transient) and match minimum-phase vs. gentle linear-phase slopes to the task. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Limiter Attack Time Too Fast / Subwoofer Room Resonance produce a flawed diagnosis in \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\"?",
+      "options": [
+        "It assumes 5 ms thresholds apply identically to unrelated domains.",
+        "It ignores that Pre-Transient Ringing Length (ms at 35 Hz Cut) was never measured across Linear 48dB/oct–Linear 24dB/oct–Linear 12dB/oct–Min-Phase 24dB/oct–Min-Phase 12dB/oct.",
+        "It mistakes surface correlation (Limiter Attack Time Too Fast / Subwoofer Room Resonance) for the structural driver (Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing) that actually governs Pre-Transient Ringing Length (ms at 35 Hz Cut).",
+        "It overestimates the importance of baseline clipboard measurements in Music."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Limiter Attack Time Too Fast / Subwoofer Room Resonance overlooks Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing, which governs both the Linear 48dB/oct spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Pre-Transient Ringing Length (ms at 35 Hz Cut)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "MUS-803 · Verified Telemetry",
+      "headline": "Pre-Transient Ringing Length (ms at 35 Hz Cut) diverged sharply at Linear 48dB/oct, crossing the 5 ms reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "MUS-803 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🎛️",
+              "label": "PEAK READING",
+              "value": "42 ms",
+              "delta": "at Linear 48dB/oct",
+              "tone": "warning",
+              "detail": "Primary Pre-Transient Ringing Length (ms at 35 Hz Cut) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 ms",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 ms",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0 ms",
+              "delta": "Min-Phase 12dB/oct",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened MUS-803 after Pre-Transient Ringing Length (ms at 35 Hz Cut) broke away from baseline expectations. A mastering engineer applied a steep 48 dB/oct linear-phase high-pass filter at 35 Hz to \"preserve phase perfection\"—and mysteriously smeared every punchy kick drum into a soft, double-hit thud.",
+            "Across the five tracked regimes (Linear 48dB/oct, Linear 24dB/oct, Linear 12dB/oct, Min-Phase 24dB/oct, Min-Phase 12dB/oct), Pre-Transient Ringing Length (ms at 35 Hz Cut) moved from 42 ms to a peak of 42 ms at Linear 48dB/oct. Comparing this trajectory against the steady baseline (5 ms) immediately flags Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_line",
+          "title": "PRE-TRANSIENT RINGING LENGTH (MS AT 35 HZ CUT) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (ms)",
+          "y_label": "Pre-Transient Ringing Length (ms at 35 Hz Cut) (ms)",
+          "labels": [
+            "Linear 48dB/oct",
+            "Linear 24dB/oct",
+            "Linear 12dB/oct",
+            "Min-Phase 24dB/oct",
+            "Min-Phase 12dB/oct"
+          ],
+          "series": [
+            {
+              "name": "Observed Pre-Transient Ringing Length (ms at 35 Hz Cut)",
+              "type": "bar",
+              "values": [
+                42,
+                19,
+                8,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 ms"
+          },
+          "caption": "Observe the divergence around Linear 48dB/oct relative to the 5 ms threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED PRE-TRANSIENT RINGING LENGTH (MS AT 35 HZ CUT) LOG",
+          "subtitle": "Measured in ms",
+          "columns": [
+            "Regime / Interval",
+            "Observed (ms)",
+            "Baseline (ms)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Linear 48dB/oct",
+                "42",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Linear 24dB/oct",
+                "19",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Linear 12dB/oct",
+                "8",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Min-Phase 24dB/oct",
+                "0",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Min-Phase 12dB/oct",
+                "0",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 ms for MUS-803."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Limiter Attack Time Too Fast / Subwoofer Room Resonance from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Pre-Transient Ringing Length (ms at 35 Hz Cut)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the primary signal chart and table links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Primary Signal Profile: Pre-Transient Ringing Length (ms at 35 Hz Cut)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Cross-checking the primary signal chart and table against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Pre-Transient Ringing Length (ms at 35 Hz Cut) makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Pre-Transient Ringing Length (ms at 35 Hz Cut), paired measurements of Pre-Transient Ringing Length (ms at 35 Hz Cut) (reaching 42 ms at Linear 48dB/oct) support diagnosing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while ruling out Limiter Attack Time Too Fast / Subwoofer Room Resonance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Pre-Transient Ringing Length (ms at 35 Hz Cut) behavior against baseline expectations and ruled-out confounders confirms Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the primary driver in MUS-803."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Steep Symmetric FIR Linear-Phase Filter Crea",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "MUS-803 · Technical Artifact",
+      "headline": "Tracing where Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 48 dB/oct brickwall Linear-Phase HPF at 35 Hz.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Linear 48dB/oct.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Pre-Transient Ringing Length (ms at 35 Hz Cut) registers 42 ms.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "M",
+          "1": "U",
+          "2": "S",
+          "3": "-",
+          "4": "8",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "MASTERING DSP ENGINEER",
+          "quote": "Linear-phase EQ sounds pristine on paper, yet a steep low-end linear cut literally leaks energy backward in time ahead of every kick drum."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks.",
+          "establishes": "Pinpoints Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance?",
+          "concepts": [
+            "Music",
+            "Mastering",
+            "DSP",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Limiter Attack Time Too Fast / Subwoofer Room Resonance alone explains the Pre-Transient Ringing Length (ms at 35 Hz Cut) shift and proves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Limiter Attack Time Too Fast / Subwoofer Room Resonance is the misleading diagnostic shortcut; the quantitative evidence points directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "MUS-803 · Longitudinal Trace",
+      "headline": "How MUS-803 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Music · MUS-803",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (42 ms at Linear 48dB/oct) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing crosses the 5 ms tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Pre-Transient Ringing Length (ms at 35 Hz Cut) peaks at 42 ms (Linear 48dB/oct), prompting misdirected fixes aimed at Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing and moves readings toward 0 ms.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing against Limiter Attack Time Too Fast / Subwoofer Room Resonance using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Limiter Attack Time Too Fast / Subwoofer Room Resonance alone explains the Pre-Transient Ringing Length (ms at 35 Hz Cut) shift and proves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Limiter Attack Time Too Fast / Subwoofer Room Resonance is the misleading diagnostic shortcut; the quantitative evidence points directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "MUS-803 · Confounder Audit",
+      "headline": "Why Limiter Attack Time Too Fast / Subwoofer Room Resonance fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Limiter Attack Time Too Fast",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Pre-Transient Ringing Length (ms at 35 Hz Cut) stays well within 5 ms",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Steep Symmetric FIR Linear-Phase F (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Linear 48dB/oct spike (42 ms)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Steep Symmetric FIR Linear-Phase F",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Linear 48dB/oct (42 ms)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Limiter Attack Time Too Fast",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Linear 24dB/oct—ruling out chronic miscalibration.",
+            "Control metrics outside the Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing pathway remained stable throughout the peak window.",
+            "Interventions targeting only Limiter Attack Time Too Fast / Subwoofer Room Resonance produced negligible improvement in Pre-Transient Ringing Length (ms at 35 Hz Cut)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Pre-Transient Ringing Length (ms at 35 Hz Cut) (reaching 42 ms at Linear 48dB/oct) support diagnosing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while ruling out Limiter Attack Time Too Fast / Subwoofer Room Resonance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Pre-Transient Ringing Length (ms at 35 Hz Cut) behavior against baseline expectations and ruled-out confounders confirms Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the primary driver in MUS-803."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "MUS-803 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 ms",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "MUSIC RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak MUS-803",
+          "marker_value": "42 ms",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Linear 48dB/oct, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bullet",
+          "title": "ACTUAL VS. TARGET BENCHMARK (BULLET GRAPH)",
+          "subtitle": "Target threshold: 5 ms",
+          "items": [
+            {
+              "name": "Pre-Transient Ringing ",
+              "subtitle": "Peak observed",
+              "actual": 42,
+              "target": 5,
+              "ranges": [
+                17,
+                32,
+                48
+              ]
+            },
+            {
+              "name": "Mitigated Output",
+              "subtitle": "Post-intervention",
+              "actual": 0,
+              "target": 5,
+              "ranges": [
+                17,
+                32,
+                48
+              ]
+            },
+            {
+              "name": "Baseline Reference",
+              "subtitle": "Control expectation",
+              "actual": 5,
+              "target": 5,
+              "ranges": [
+                17,
+                32,
+                48
+              ]
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Pre-Transient Ringing Length (ms at 35 Hz Cut)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Filter Used",
+              "value": "48 dB/oct brickwall Linear-Phase HPF at 35 Hz"
+            },
+            {
+              "label": "Artifact",
+              "value": "42 ms of low-freq pre-ringing BEFORE kick attack"
+            },
+            {
+              "label": "Why Min-Phase Won",
+              "value": "Strictly causal (0 ms pre-ringing; human ear masks post-ring)"
+            },
+            {
+              "label": "Rule",
+              "value": "Use gentle Min-Phase on lows; Linear-Phase only for parallel blends"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly—moving Pre-Transient Ringing Length (ms at 35 Hz Cut) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Relate steep frequency-domain filter cutoffs to long symmetric time-domain sinc impulse responses (pre-ringing *before* the transient) and match minimum-phase vs. gentle linear-phase slopes to the task. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Music"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Ignoring pertinent absent features in Severity Calibration makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Severity Calibration, paired measurements of Pre-Transient Ringing Length (ms at 35 Hz Cut) (reaching 42 ms at Linear 48dB/oct) support diagnosing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while ruling out Limiter Attack Time Too Fast / Subwoofer Room Resonance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Pre-Transient Ringing Length (ms at 35 Hz Cut) behavior against baseline expectations and ruled-out confounders confirms Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the primary driver in MUS-803."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "MUS-803 · Stress Matrix",
+      "headline": "Mapping how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Pre-Transient Ringing Length (ms at 35 Hz Cut)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Linear 48dB/oct",
+            "Linear 24dB/oct",
+            "Linear 12dB/oct",
+            "Min-Phase 24dB/oct"
+          ],
+          "value_unit": "ms",
+          "matrix": [
+            [
+              0,
+              0,
+              13,
+              16
+            ],
+            [
+              0,
+              15,
+              23,
+              27
+            ],
+            [
+              12,
+              22,
+              34,
+              38
+            ],
+            [
+              15,
+              29,
+              39,
+              42
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Pre-Transient Ringing Length (ms at 35 Hz Cut) comfortably below 5 ms. Only when two realistic field stressors overlapped simultaneously did Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "42 ms",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "19 ms",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Linear 48dB/oct)",
+                "42 ms",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "0 ms",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the two-factor sensitivity matrix against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Pre-Transient Ringing Length (ms at 35 Hz Cut) (reaching 42 ms at Linear 48dB/oct) support diagnosing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while ruling out Limiter Attack Time Too Fast / Subwoofer Room Resonance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Pre-Transient Ringing Length (ms at 35 Hz Cut) behavior against baseline expectations and ruled-out confounders confirms Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the primary driver in MUS-803."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "MUS-803 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Pre-Transient Ringing Length (ms at 35 Hz Cut)",
+          "y_label": "Pre-Transient Ringing Length (ms at 35 Hz Cut) (ms)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 14.7,
+              "median": 27.3,
+              "q3": 36.1,
+              "max": 42
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 ms"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 42 ms",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying MUS-803 by exposure regime immediately separates resilient units from the exact pocket suffering Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Cross-checking the stratified subgroup distributions against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Limiter Attack Time Too Fast / Subwoofer Room Resonance alone explains the Pre-Transient Ringing Length (ms at 35 Hz Cut) shift and proves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Limiter Attack Time Too Fast / Subwoofer Room Resonance is the misleading diagnostic shortcut; the quantitative evidence points directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "MUS-803 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Pre-Transient Ringing Length (ms at 35 Hz Cut) well below 5 ms.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for MUS-803 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly rather than cosmetically masking Pre-Transient Ringing Length (ms at 35 Hz Cut).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Limiter Attack Time Too Fast / Subwoofer Room Resonance alone explains the Pre-Transient Ringing Length (ms at 35 Hz Cut) shift and proves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Limiter Attack Time Too Fast / Subwoofer Room Resonance is the misleading diagnostic shortcut; the quantitative evidence points directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "MUS-803 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "0 ms",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across MUS-803",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms.",
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Cross-checking the verification scorecard and residual risk limits against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Limiter Attack Time Too Fast / Subwoofer Room Resonance alone explains the Pre-Transient Ringing Length (ms at 35 Hz Cut) shift and proves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Limiter Attack Time Too Fast / Subwoofer Room Resonance is the misleading diagnostic shortcut; the quantitative evidence points directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "MUS-803 · Capstone Record",
+      "headline": "Generalizing \"ZERO PHASE SHIFT ≠ ZERO TIME SMEAR\" beyond MUS-803",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from MUS-803, the lasting lesson is universal: ZERO PHASE SHIFT ≠ ZERO TIME SMEAR. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Music work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Limiter Attack Time Too Fast / Subwoofer Room Resonance, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening MUS-803 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (42 → 19 → 8 → 0 → 0 ms) against the expected reference (5, 5, 5, 5, 5 ms) reveals a clean inflection window. Notice how Limiter Attack Time Too Fast / Subwoofer Room Resonance would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Music, teams that patched symptoms without addressing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing repeatedly saw Pre-Transient Ringing Length (ms at 35 Hz Cut) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing in a brand-new system before Pre-Transient Ringing Length (ms at 35 Hz Cut) spikes?",
+          "concepts": [
+            "Music",
+            "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It isolates how Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing shifts Pre-Transient Ringing Length (ms at 35 Hz Cut) across operational states rather than defaulting to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+            "It shows Pre-Transient Ringing Length (ms at 35 Hz Cut) stayed completely invariant across all intervals between 0 and 42 ms.",
+            "It demonstrates that abandoning baseline Pre-Transient Ringing Length (ms at 35 Hz Cut) tracking eliminates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing automatically.",
+            "It proves Limiter Attack Time Too Fast / Subwoofer Room Resonance accounts for 100% of the 42 ms reading at Linear 48dB/oct without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Pre-Transient Ringing Length (ms at 35 Hz Cut) trajectory directly to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing instead of stopping at the plausible confounder (Limiter Attack Time Too Fast / Subwoofer Room Resonance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 ms benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Pre-Transient Ringing Length (ms at 35 Hz Cut) threshold far above 42 ms resolves Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without altering the underlying system.",
+            "Treating ZERO PHASE SHIFT ≠ ZERO TIME SMEAR as an equality lets teams skip quantitative verification at Linear 48dB/oct.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Limiter Attack Time Too Fast / Subwoofer Room Resonance the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 5 ms threshold separates Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 ms benchmark with discriminating signals distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Pre-Transient Ringing Length (ms at 35 Hz Cut) (reaching 42 ms at Linear 48dB/oct) support diagnosing Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while ruling out Limiter Attack Time Too Fast / Subwoofer Room Resonance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Pre-Transient Ringing Length (ms at 35 Hz Cut) behavior against baseline expectations and ruled-out confounders confirms Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing as the primary driver in MUS-803."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "MUSIC REFERENCE ATLAS",
+    "title": "Music Conceptual Atlas · MUS-803",
+    "orientation": "This reference guide synthesizes the governing principles behind \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\", contrasting Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing against Limiter Attack Time Too Fast / Subwoofer Room Resonance across recent Music research.",
+    "systems_and_structures": [
+      {
+        "title": "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing",
+        "summary": "Eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks. Recognizable by threshold crossing in Pre-Transient Ringing Length (ms at 35 Hz Cut) around 5 ms.",
+        "key_points": [
+          "Peaks sharply at Linear 48dB/oct (42 ms) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Limiter Attack Time Too Fast",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Music.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · MUS-803",
+        "subtitle": "Comparative reference profile (ms)",
+        "y_label": "Pre-Transient Ringing Length (ms at 35 Hz Cut) (ms)",
+        "labels": [
+          "Linear 48dB/oct",
+          "Linear 24dB/oct",
+          "Linear 12dB/oct",
+          "Min-Phase 24dB/oct",
+          "Min-Phase 12dB/oct"
+        ],
+        "series": [
+          {
+            "name": "Observed Pre-Transient Ringing Length (ms at 35 Hz Cut)",
+            "type": "bar",
+            "values": [
+              42,
+              19,
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 5,
+          "label": "Threshold 5 ms"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0 ms",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Steep Symmetric FIR Linear-P",
+          "Limiter Attack Time Too Fast"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Linear 48dB/oct",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Music; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing",
+        "definition": "Primary structural driver in MUS-803 responsible for pushing Pre-Transient Ringing Length (ms at 35 Hz Cut) past 5 ms."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Pre-Transient Ringing Length (ms at 35 Hz Cut) behaved at Linear 48dB/oct versus post-mitigation (0 ms) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from Limiter Attack Time Too Fast / Subwoofer Room Resonance in Music?",
+        "options": [
+          "Raising the 5 ms alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Pre-Transient Ringing Length (ms at 35 Hz Cut) at Linear 48dB/oct paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 2,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"ZERO PHASE SHIFT ≠ ZERO TIME SMEAR\" matter when designing safeguards for MUS-803?",
+        "options": [
+          "Because Limiter Attack Time Too Fast / Subwoofer Room Resonance always dominates once systems exceed initial launch scale.",
+          "Because quantitative baselines in Music are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"ZERO PHASE SHIFT ≠ ZERO TIME SMEAR\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing?",
+        "options": [
+          "Single-variable tests automatically detect Limiter Attack Time Too Fast / Subwoofer Room Resonance without baseline controls.",
+          "Single-variable tests always exaggerate Pre-Transient Ringing Length (ms at 35 Hz Cut) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 5 ms limits."
+        ],
+        "correct_index": 2,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Pre-Transient Ringing Length (ms at 35 Hz Cut) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "Overall averages automatically filter out Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing without subgroup splits.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 0,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for MUS-803 is genuinely durable?",
+        "options": [
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Pre-Transient Ringing Length (ms at 35 Hz Cut) approaches 5 ms.",
+          "Re-running only the low-stress baseline condition from Linear 48dB/oct.",
+          "Independent post-intervention stress testing showing Pre-Transient Ringing Length (ms at 35 Hz Cut) remains controlled under coupled peak conditions."
+        ],
+        "correct_index": 3,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing evade initial proxy dashboards in \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\"—and what structural guardrail keeps Pre-Transient Ringing Length (ms at 35 Hz Cut) safely controlled?",
+    "application_and_learning": "Translate \"ZERO PHASE SHIFT ≠ ZERO TIME SMEAR\" into one concrete checklist item you can apply in your own Music work.",
+    "nudges": [
+      "Compare the Linear 48dB/oct reading (42 ms) directly against the 5 ms threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch (14 peer comments)",
+    "channel": "#music-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Music Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing in MUS-803, or is Limiter Attack Time Too Fast the simpler answer?",
+      "body": "I just walked through When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch. On the surface, Limiter Attack Time Too Fast / Subwoofer Room Resonance feels like the simplest explanation for Pre-Transient Ringing Length (ms at 35 Hz Cut) jumping to 42 ms at Linear 48dB/oct. Convince me with hard evidence from the records why we actually need structural changes targeting Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing.",
+      "upvotes": 44
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 48,
+        "body": "Hold on—before blaming Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing exclusively, are we sure Limiter Attack Time Too Fast / Subwoofer Room Resonance wasn't quietly amplifying the Linear 48dB/oct reading of 42 ms?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 32,
+        "body": "Both points matter for practice: Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing clearly drove the 5 ms breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 16,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Pre-Transient Ringing Length (ms at 35 Hz Cut) hits 42 ms?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 38,
+        "body": "Hold on—before blaming Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing exclusively, are we sure Limiter Attack Time Too Fast / Subwoofer Room Resonance wasn't quietly amplifying the Linear 48dB/oct reading of 42 ms?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 22,
+        "body": "Hold on—before blaming Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing exclusively, are we sure Limiter Attack Time Too Fast / Subwoofer Room Resonance wasn't quietly amplifying the Linear 48dB/oct reading of 42 ms?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 44,
+        "body": "Both points matter for practice: Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing clearly drove the 5 ms breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 28,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Pre-Transient Ringing Length (ms at 35 Hz Cut) hits 42 ms?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 41,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing directly, Pre-Transient Ringing Length (ms at 35 Hz Cut) recovered toward 0 ms, whereas patching Limiter Attack Time Too Fast / Subwoofer Room Resonance barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\" resolve the opening debate between Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing and Limiter Attack Time Too Fast / Subwoofer Room Resonance?",
+      "options": [
+        "Participants unanimously agreed that Limiter Attack Time Too Fast / Subwoofer Room Resonance caused the entire 42 ms excursion.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Pre-Transient Ringing Length (ms at 35 Hz Cut) dips below 42 ms.",
+        "The thread resolves that Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing explains the paired anomalies and recovery toward 0 ms, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0 ms to confirm Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\" dossier (MUS-803), what is the primary root cause of the 42 ms spike in Pre-Transient Ringing Length (ms at 35 Hz Cut)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Limiter Attack Time Too Fast / Subwoofer Room Resonance",
+          "Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing uniquely accounts for both the timing at Linear 48dB/oct and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\" teaches across Music?",
+        "options": [
+          "Limiter Attack Time Too Fast / Subwoofer Room Resonance should always be patched first before collecting baseline data.",
+          "ZERO PHASE SHIFT ≠ ZERO TIME SMEAR — Steep linear-phase filters spill symmetric pre-ringing backward ahead of sharp kick transients.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 1,
+        "explanation": "\"ZERO PHASE SHIFT ≠ ZERO TIME SMEAR\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Limiter Attack Time Too Fast / Subwoofer Room Resonance?",
+        "options": [
+          "Because Pre-Transient Ringing Length (ms at 35 Hz Cut) never exceeded 5 ms during the incident.",
+          "Because Limiter Attack Time Too Fast / Subwoofer Room Resonance directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from MUS-803.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Pre-Transient Ringing Length (ms at 35 Hz Cut) reach its most extreme reading (42 ms)?",
+        "options": [
+          "Linear 48dB/oct (the initial baseline reference point before stress onset).",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Linear 48dB/oct — highlighting the exact regime where Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing peaked.",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 42 ms excursion squarely at Linear 48dB/oct."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Pre-Transient Ringing Length (ms at 35 Hz Cut) sensors were offline throughout Linear 48dB/oct."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Pre-Transient Ringing Length (ms at 35 Hz Cut)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Limiter Attack Time Too Fast / Subwoofer Room Resonance will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 42 ms."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for MUS-803 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Linear 48dB/oct.",
+          "Re-test under realistic stressed conditions and verify Pre-Transient Ringing Length (ms at 35 Hz Cut) stays controlled relative to 5 ms.",
+          "Remove the 5 ms reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does eliminating phase shift isn’t free: linear-phase FIR filters trade causal post-ringing for acausal symmetric **pre-ringing** that smears percussive attacks?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because Music systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from MUS-803 to a future Music project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Limiter Attack Time Too Fast / Subwoofer Room Resonance.",
+          "Baseline clipboard constraints, operating thresholds (5 ms), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the Linear 48dB/oct outlier as irrelevant noise."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"When a \"Transparent\" Linear-Phase Equalizer Ruined the Kick Punch\" over the long term?",
+        "options": [
+          "Accept 42 ms excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Steep Symmetric FIR Linear-Phase Filter Creating Audible Acausal Transient Pre-Ringing with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Limiter Attack Time Too Fast / Subwoofer Room Resonance while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

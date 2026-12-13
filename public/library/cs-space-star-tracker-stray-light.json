@@ -1,0 +1,2000 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "SPACE & ROBOTICS FORENSIC DOSSIER",
+    "domain": "Space & Robotics",
+    "subject_type": "ADCS",
+    "rotation_label": "Space & Robotics · Very Long",
+    "case_code": "SPC-803",
+    "difficulty": "Intermediate",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · SPC-803 · INVESTIGATIVE",
+    "title": "When Earthshine Blinded a Satellite’s Arc-Second Star Camera",
+    "subtitle": "Diagnosing Sun/Earth stray-light keep-out-zone violations in optical star trackers and sizing dual-head orthogonal mounting + black-baffle optics",
+    "vignette": "Every dawn pass in Sun-synchronous orbit, a high-resolution imaging satellite lost fine arc-second pointing for 9 minutes and smeared coastal imagery—even though the Sun was 45° away from the camera bore.",
+    "objective": "Map Solar and Earth-limb stray-light exclusion cones against optical baffle length, explain why CMOS background blooming drowns 6th-magnitude guide stars, and verify dual-head orthogonal star trackers + gyro propagation.",
+    "why_this_matters": "Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard.",
+    "tags": [
+      "Space & Robotics",
+      "ADCS",
+      "Optics",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "SUN OUT OF FRAME ≠ CLEAR STAR FIELD",
+    "plate_subtitle": "Bright Earth-limb albedo scattering inside the baffle drowns faint 6th-magnitude guide stars",
+    "plate_caption": "Five-slide conceptual briefing for When Earthshine Blinded a Satellite’s Arc-Second Star Camera (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "SPACE & ROBOTICS BASELINE CLIPBOARD",
+    "subheader": "SPC-803 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Precision",
+        "value": "2 arcseconds (matching 5–6 mag stars in catalog)"
+      },
+      {
+        "label": "Failure",
+        "value": "Earth bright limb entered 28° exclusion cone at dawn"
+      },
+      {
+        "label": "Why Parallel Failed",
+        "value": "Both heads blinded by same bright horizon simultaneously"
+      },
+      {
+        "label": "Fix",
+        "value": "Mount 2 heads ≥70° apart + deep knife-edge optical baffles"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SUN OUT OF FRAME ≠ CLEAR STAR FIELD",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · SPACE & ROBOTICS",
+        "headline": "SUN OUT OF FRAME ≠ CLEAR STAR FIELD",
+        "subtitle": "Bright Earth-limb albedo scattering inside the baffle drowns faint 6th-magnitude guide stars",
+        "body": "Every dawn pass in Sun-synchronous orbit, a high-resolution imaging satellite lost fine arc-second pointing for 9 minutes and smeared coastal imagery—even though the Sun was 45° away from the camera bore. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Onboard Star Catalog Memory Corruption\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation. Yet paired evidence across 1 Head (Short Baffle), 1 Head (Long Baffle), 1 Head + Gyro Coast, 2 Heads (Parallel), 2 Orthogonal Heads + Baffle shows why that shortcut fails to explain the sharp shift at 2 Orthogonal Heads + Baffle.",
+        "takeaway": "Falsify Onboard Star Catalog Memory Corruption with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard. Once Fine-Pointing Orbit Availability (%) crosses 99 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 99 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 99.9 % peak at 2 Orthogonal Heads + Baffle against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Map Solar and Earth-limb stray-light exclusion cones against optical baffle length, explain why CMOS background blooming drowns 6th-magnitude guide stars, and verify dual-head orthogonal star trackers + gyro propagation. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation produce a flawed diagnosis in \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\"?",
+      "options": [
+        "It assumes 99 % thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in Space & Robotics.",
+        "It ignores that Fine-Pointing Orbit Availability (%) was never measured across 1 Head (Short Baffle)–1 Head (Long Baffle)–1 Head + Gyro Coast–2 Heads (Parallel)–2 Orthogonal Heads + Baffle.",
+        "It mistakes surface correlation (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation) for the structural driver (Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding) that actually governs Fine-Pointing Orbit Availability (%)."
+      ],
+      "correct_index": 3,
+      "explanation": "Blaming Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation overlooks Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding, which governs both the 2 Orthogonal Heads + Baffle spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Fine-Pointing Orbit Availability (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "SPC-803 · Verified Telemetry",
+      "headline": "Fine-Pointing Orbit Availability (%) diverged sharply at 2 Orthogonal Heads + Baffle, crossing the 99 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "SPC-803 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "✨",
+              "label": "PEAK READING",
+              "value": "99.9 %",
+              "delta": "at 2 Orthogonal Heads + Baffle",
+              "tone": "warning",
+              "detail": "Primary Fine-Pointing Orbit Availability (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "99 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "99 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "99.9 %",
+              "delta": "2 Orthogonal Heads + Baffle",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened SPC-803 after Fine-Pointing Orbit Availability (%) broke away from baseline expectations. Every dawn pass in Sun-synchronous orbit, a high-resolution imaging satellite lost fine arc-second pointing for 9 minutes and smeared coastal imagery—even though the Sun was 45° away from the camera bore.",
+            "Across the five tracked regimes (1 Head (Short Baffle), 1 Head (Long Baffle), 1 Head + Gyro Coast, 2 Heads (Parallel), 2 Orthogonal Heads + Baffle), Fine-Pointing Orbit Availability (%) moved from 84 % to a peak of 99.9 % at 2 Orthogonal Heads + Baffle. Comparing this trajectory against the steady baseline (99 %) immediately flags Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "FINE-POINTING ORBIT AVAILABILITY (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Fine-Pointing Orbit Availability (%) (%)",
+          "labels": [
+            "1 Head (Short Baffle)",
+            "1 Head (Long Baffle)",
+            "1 Head + Gyro Coast",
+            "2 Heads (Parallel)",
+            "2 Orthogonal Heads + Baffle"
+          ],
+          "series": [
+            {
+              "name": "Observed Fine-Pointing Orbit Availability (%)",
+              "type": "line",
+              "values": [
+                84,
+                91,
+                95,
+                92,
+                99.9
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                99,
+                99,
+                99,
+                99,
+                99
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 99,
+            "label": "Threshold 99 %"
+          },
+          "caption": "Observe the divergence around 2 Orthogonal Heads + Baffle relative to the 99 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED FINE-POINTING ORBIT AVAILABILITY (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "1 Head (Short Baffle)",
+                "84",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "1 Head (Long Baffle)",
+                "91",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "1 Head + Gyro Coast",
+                "95",
+                "99",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "2 Heads (Parallel)",
+                "92",
+                "99",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "2 Orthogonal Heads + Baffle",
+                "99.9",
+                "99",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 99 % for SPC-803."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Fine-Pointing Orbit Availability (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Primary Signal Profile: Fine-Pointing Orbit Availability (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Fine-Pointing Orbit Availability (%) makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Fine-Pointing Orbit Availability (%) confirms that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation alone explains the Fine-Pointing Orbit Availability (%) shift and proves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation is the misleading diagnostic shortcut; the quantitative evidence points directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Earth-Limb Albedo Stray-Light Intrusion Satu",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "SPC-803 · Technical Artifact",
+      "headline": "Tracing where Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within 2 arcseconds (matching 5–6 mag stars in catalog).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward 2 Orthogonal Heads + Baffle.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Fine-Pointing Orbit Availability (%) registers 99.9 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "S",
+          "1": "P",
+          "2": "C",
+          "3": "-",
+          "4": "8",
+          "5": "0",
+          "6": "3",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "SPACECRAFT ADCS LEAD",
+          "quote": "Trying to read faint sixth-magnitude stars with a sunlit Earth hanging 25 degrees off your lens is like trying to spot fireflies while someone shines a floodlight across your glasses."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard.",
+          "establishes": "Pinpoints Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation?",
+          "concepts": [
+            "Space & Robotics",
+            "ADCS",
+            "Optics",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Cross-checking the causal process flow and technical artifact against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Fine-Pointing Orbit Availability (%) (reaching 99.9 % at 2 Orthogonal Heads + Baffle) support diagnosing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while ruling out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Fine-Pointing Orbit Availability (%) behavior against baseline expectations and ruled-out confounders confirms Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the primary driver in SPC-803."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "SPC-803 · Longitudinal Trace",
+      "headline": "How SPC-803 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "Space & Robotics · SPC-803",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (84 % at 1 Head (Short Baffle)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding crosses the 99 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Fine-Pointing Orbit Availability (%) peaks at 99.9 % (2 Orthogonal Heads + Baffle), prompting misdirected fixes aimed at Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding and moves readings toward 99.9 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding against Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Fine-Pointing Orbit Availability (%) (reaching 99.9 % at 2 Orthogonal Heads + Baffle) support diagnosing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while ruling out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Fine-Pointing Orbit Availability (%) behavior against baseline expectations and ruled-out confounders confirms Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the primary driver in SPC-803."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "SPC-803 · Confounder Audit",
+      "headline": "Why Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Onboard Star Catalog Memory Corruption",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Fine-Pointing Orbit Availability (%) stays well within 99 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Earth-Limb Albedo Stray-Light Intr (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact 2 Orthogonal Heads + Baffle spike (99.9 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Earth-Limb Albedo Stray-Light Intr",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at 2 Orthogonal Heads + Baffle (99.9 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Onboard Star Catalog Memory Corruption",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to 1 Head (Long Baffle)—ruling out chronic miscalibration.",
+            "Control metrics outside the Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding pathway remained stable throughout the peak window.",
+            "Interventions targeting only Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation produced negligible improvement in Fine-Pointing Orbit Availability (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation alone explains the Fine-Pointing Orbit Availability (%) shift and proves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation is the misleading diagnostic shortcut; the quantitative evidence points directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "SPC-803 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 99 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "SPACE & ROBOTICS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak SPC-803",
+          "marker_value": "99.9 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During 2 Orthogonal Heads + Baffle, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 99 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "1 Head (Short Baffle)",
+            "1 Head (Long Baffle)",
+            "1 Head + Gyro Coast",
+            "2 Heads (Parallel)"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              76,
+              88,
+              55,
+              70
+            ],
+            [
+              92,
+              64,
+              101,
+              118
+            ],
+            [
+              51,
+              96,
+              82,
+              91
+            ],
+            [
+              66,
+              125,
+              94,
+              100
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Fine-Pointing Orbit Availability (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Precision",
+              "value": "2 arcseconds (matching 5–6 mag stars in catalog)"
+            },
+            {
+              "label": "Failure",
+              "value": "Earth bright limb entered 28° exclusion cone at dawn"
+            },
+            {
+              "label": "Why Parallel Failed",
+              "value": "Both heads blinded by same bright horizon simultaneously"
+            },
+            {
+              "label": "Fix",
+              "value": "Mount 2 heads ≥70° apart + deep knife-edge optical baffles"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly—moving Fine-Pointing Orbit Availability (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Map Solar and Earth-limb stray-light exclusion cones against optical baffle length, explain why CMOS background blooming drowns 6th-magnitude guide stars, and verify dual-head orthogonal star trackers + gyro propagation. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Fine-Pointing Orbit Availability (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Space & Robotics"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Ignoring pertinent absent features in Severity Calibration makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation alone explains the Fine-Pointing Orbit Availability (%) shift and proves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation is the misleading diagnostic shortcut; the quantitative evidence points directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "SPC-803 · Stress Matrix",
+      "headline": "Mapping how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS INTERACTION BUBBLE MAP",
+          "subtitle": "2D stress sweep across Fine-Pointing Orbit Availability (%)",
+          "x_label": "System Stress Index",
+          "y_label": "Fine-Pointing Orbit Availability (%) (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 84,
+              "r": 10,
+              "label": "1 Head (Short Baffle)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 91,
+              "r": 14,
+              "label": "1 Head (Long Baffle)",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 95,
+              "r": 20,
+              "label": "1 Head + Gyro Coast",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 92,
+              "r": 26,
+              "label": "2 Heads (Parallel)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 99.9,
+              "r": 16,
+              "label": "2 Orthogonal Heads + Baffle",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Fine-Pointing Orbit Availability (%) comfortably below 99 %. Only when two realistic field stressors overlapped simultaneously did Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "84 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "91 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (2 Orthogonal Heads + Baffle)",
+                "99.9 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "99.9 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the two-factor sensitivity matrix against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Fine-Pointing Orbit Availability (%) (reaching 99.9 % at 2 Orthogonal Heads + Baffle) support diagnosing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while ruling out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Fine-Pointing Orbit Availability (%) behavior against baseline expectations and ruled-out confounders confirms Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the primary driver in SPC-803."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "SPC-803 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Fine-Pointing Orbit Availability (%)",
+          "y_label": "Fine-Pointing Orbit Availability (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 71.39999999999999,
+              "q1": 94.05,
+              "median": 99,
+              "q3": 106.92,
+              "max": 118.8
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 84,
+              "q1": 89.6,
+              "median": 94.3,
+              "q3": 97.7,
+              "max": 99.9
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 79.2,
+              "q1": 91.08,
+              "median": 100.98,
+              "q3": 110.88000000000001,
+              "max": 123.75
+            }
+          ],
+          "threshold": {
+            "value": 99,
+            "label": "Threshold 99 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 99.9 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying SPC-803 by exposure regime immediately separates resilient units from the exact pocket suffering Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Cross-checking the stratified subgroup distributions against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Cohort Stratification & Tail Distributions confirms that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation alone explains the Fine-Pointing Orbit Availability (%) shift and proves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation is the misleading diagnostic shortcut; the quantitative evidence points directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "SPC-803 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Fine-Pointing Orbit Availability (%) well below 99 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for SPC-803 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly rather than cosmetically masking Fine-Pointing Orbit Availability (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Intervention Design & Structural Guardrails confirms that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation alone explains the Fine-Pointing Orbit Availability (%) shift and proves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation is the misleading diagnostic shortcut; the quantitative evidence points directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "SPC-803 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "99.9 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "POST-FIX RESILIENCE RADAR PROFILE",
+          "subtitle": "Confirming recovery across SPC-803",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Cross-checking the verification scorecard and residual risk limits against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Fine-Pointing Orbit Availability (%) (reaching 99.9 % at 2 Orthogonal Heads + Baffle) support diagnosing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while ruling out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Fine-Pointing Orbit Availability (%) behavior against baseline expectations and ruled-out confounders confirms Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the primary driver in SPC-803."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "SPC-803 · Capstone Record",
+      "headline": "Generalizing \"SUN OUT OF FRAME ≠ CLEAR STAR FIELD\" beyond SPC-803",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "SUN OUT OF FRAME ≠ CLEAR STAR FIELD governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from SPC-803, the lasting lesson is universal: SUN OUT OF FRAME ≠ CLEAR STAR FIELD. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Space & Robotics work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening SPC-803 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (84 → 91 → 95 → 92 → 99.9 %) against the expected reference (99, 99, 99, 99, 99 %) reveals a clean inflection window. Notice how Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Space & Robotics, teams that patched symptoms without addressing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding repeatedly saw Fine-Pointing Orbit Availability (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding in a brand-new system before Fine-Pointing Orbit Availability (%) spikes?",
+          "concepts": [
+            "Space & Robotics",
+            "SUN OUT OF FRAME ≠ CLEAR STAR FIELD",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation accounts for 100% of the 99.9 % reading at 2 Orthogonal Heads + Baffle without secondary effects.",
+            "It demonstrates that abandoning baseline Fine-Pointing Orbit Availability (%) tracking eliminates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding automatically.",
+            "It isolates how Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding shifts Fine-Pointing Orbit Availability (%) across operational states rather than defaulting to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+            "It shows Fine-Pointing Orbit Availability (%) stayed completely invariant across all intervals between 84 and 99.9 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Fine-Pointing Orbit Availability (%) trajectory directly to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding instead of stopping at the plausible confounder (Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 99 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Fine-Pointing Orbit Availability (%) threshold far above 99.9 % resolves Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without altering the underlying system.",
+            "Treating SUN OUT OF FRAME ≠ CLEAR STAR FIELD as an equality lets teams skip quantitative verification at 2 Orthogonal Heads + Baffle.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 99 % threshold separates Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 99 % benchmark with discriminating signals distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Fine-Pointing Orbit Availability (%) (reaching 99.9 % at 2 Orthogonal Heads + Baffle) support diagnosing Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while ruling out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Fine-Pointing Orbit Availability (%) behavior against baseline expectations and ruled-out confounders confirms Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding as the primary driver in SPC-803."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "SPACE & ROBOTICS REFERENCE ATLAS",
+    "title": "Space & Robotics Conceptual Atlas · SPC-803",
+    "orientation": "This reference guide synthesizes the governing principles behind \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\", contrasting Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding against Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation across recent Space & Robotics research.",
+    "systems_and_structures": [
+      {
+        "title": "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding",
+        "summary": "Star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard. Recognizable by threshold crossing in Fine-Pointing Orbit Availability (%) around 99 %.",
+        "key_points": [
+          "Peaks sharply at 2 Orthogonal Heads + Baffle (99.9 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Onboard Star Catalog Memory Corruption",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Space & Robotics.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SUN OUT OF FRAME ≠ CLEAR STAR FIELD: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · SPC-803",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "99.9 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Earth-Limb Albedo Stray-Ligh",
+          "Onboard Star Catalog Memory Corruption"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near 2 Orthogonal Heads + Baffle",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Space & Robotics; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding",
+        "definition": "Primary structural driver in SPC-803 responsible for pushing Fine-Pointing Orbit Availability (%) past 99 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Fine-Pointing Orbit Availability (%) behaved at 2 Orthogonal Heads + Baffle versus post-mitigation (99.9 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation in Space & Robotics?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Fine-Pointing Orbit Availability (%) at 2 Orthogonal Heads + Baffle paired with stable control metrics outside the coupled pathway.",
+          "Raising the 99 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SUN OUT OF FRAME ≠ CLEAR STAR FIELD\" matter when designing safeguards for SPC-803?",
+        "options": [
+          "Because quantitative baselines in Space & Robotics are inherently unmeasurable in production.",
+          "Because Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"SUN OUT OF FRAME ≠ CLEAR STAR FIELD\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding?",
+        "options": [
+          "Single-variable tests always exaggerate Fine-Pointing Orbit Availability (%) above observed field peaks.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests automatically detect Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation without baseline controls.",
+          "Single-variable tests eliminate the need to track 99 % limits."
+        ],
+        "correct_index": 1,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Fine-Pointing Orbit Availability (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Heavy-tail spikes only occur when measurement sensors drift downward.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Overall averages automatically filter out Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding without subgroup splits."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for SPC-803 is genuinely durable?",
+        "options": [
+          "Re-running only the low-stress baseline condition from 1 Head (Short Baffle).",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Independent post-intervention stress testing showing Fine-Pointing Orbit Availability (%) remains controlled under coupled peak conditions.",
+          "Disabling alerts whenever Fine-Pointing Orbit Availability (%) approaches 99 %."
+        ],
+        "correct_index": 2,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding evade initial proxy dashboards in \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\"—and what structural guardrail keeps Fine-Pointing Orbit Availability (%) safely controlled?",
+    "application_and_learning": "Translate \"SUN OUT OF FRAME ≠ CLEAR STAR FIELD\" into one concrete checklist item you can apply in your own Space & Robotics work.",
+    "nudges": [
+      "Compare the 2 Orthogonal Heads + Baffle reading (99.9 %) directly against the 99 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on When Earthshine Blinded a Satellite’s Arc-Second Star Camera (14 peer comments)",
+    "channel": "#space-robotics-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Space & Robotics Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding in SPC-803, or is Onboard Star Catalog Memory Corruption the simpler answer?",
+      "body": "I just walked through When Earthshine Blinded a Satellite’s Arc-Second Star Camera. On the surface, Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation feels like the simplest explanation for Fine-Pointing Orbit Availability (%) jumping to 99.9 % at 2 Orthogonal Heads + Baffle. Convince me with hard evidence from the records why we actually need structural changes targeting Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding.",
+      "upvotes": 53
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 35,
+        "body": "Hold on—before blaming Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding exclusively, are we sure Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation wasn't quietly amplifying the 2 Orthogonal Heads + Baffle reading of 99.9 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 40,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 19,
+        "body": "Both points matter for practice: Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding clearly drove the 99 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 27,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 41,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Fine-Pointing Orbit Availability (%) hits 99.9 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 45,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 25,
+        "body": "Hold on—before blaming Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding exclusively, are we sure Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation wasn't quietly amplifying the 2 Orthogonal Heads + Baffle reading of 99.9 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 47,
+        "body": "Hold on—before blaming Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding exclusively, are we sure Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation wasn't quietly amplifying the 2 Orthogonal Heads + Baffle reading of 99.9 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 31,
+        "body": "Both points matter for practice: Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding clearly drove the 99 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 37,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 15,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Fine-Pointing Orbit Availability (%) hits 99.9 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 24,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding directly, Fine-Pointing Orbit Availability (%) recovered toward 99.9 %, whereas patching Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\" resolve the opening debate between Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding and Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation?",
+      "options": [
+        "The thread resolves that Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding explains the paired anomalies and recovery toward 99.9 %, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation caused the entire 99.9 % excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Fine-Pointing Orbit Availability (%) dips below 99.9 %.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 99.9 % to confirm Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\" dossier (SPC-803), what is the primary root cause of the 99.9 % spike in Fine-Pointing Orbit Availability (%)?",
+        "options": [
+          "Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation",
+          "Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding",
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding uniquely accounts for both the timing at 2 Orthogonal Heads + Baffle and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\" teaches across Space & Robotics?",
+        "options": [
+          "SUN OUT OF FRAME ≠ CLEAR STAR FIELD — Bright Earth-limb albedo scattering inside the baffle drowns faint 6th-magnitude guide stars.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 0,
+        "explanation": "\"SUN OUT OF FRAME ≠ CLEAR STAR FIELD\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation?",
+        "options": [
+          "Because Fine-Pointing Orbit Availability (%) never exceeded 99 % during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation directly predicted the exact recovery curve seen after mitigation.",
+          "Because clipboard baseline parameters were completely missing from SPC-803."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Fine-Pointing Orbit Availability (%) reach its most extreme reading (99.9 %)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "2 Orthogonal Heads + Baffle — highlighting the exact regime where Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding peaked.",
+          "1 Head (Short Baffle) (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 99.9 % excursion squarely at 2 Orthogonal Heads + Baffle."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+          "They proved that Fine-Pointing Orbit Availability (%) sensors were offline throughout 2 Orthogonal Heads + Baffle."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Fine-Pointing Orbit Availability (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding stays intact and will re-trigger under the next peak load.",
+          "Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation will automatically convert into a beneficial safety margin.",
+          "The baseline clipboard metrics will permanently lock at 84 %.",
+          "System observability will double without adding telemetry instrumentation."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for SPC-803 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching 1 Head (Short Baffle).",
+          "Remove the 99 % reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Fine-Pointing Orbit Availability (%) stays controlled relative to 99 %.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does star trackers achieve astonishing ~2-arcsecond attitude precision by matching faint star triangles—making optical stray light from Earth’s bright limb a constant mission-design hazard?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because Space & Robotics systems behave linearly across every possible scale.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because historical averages always anticipate novel edge cases automatically."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from SPC-803 to a future Space & Robotics project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation.",
+          "Baseline clipboard constraints, operating thresholds (99 %), and subgroup tail behavior.",
+          "Post-hoc excuses dismissing the 2 Orthogonal Heads + Baffle outlier as irrelevant noise."
+        ],
+        "correct_index": 2,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"When Earthshine Blinded a Satellite’s Arc-Second Star Camera\" over the long term?",
+        "options": [
+          "Accept 99.9 % excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Onboard Star Catalog Memory Corruption / Reaction Wheel Torque Saturation while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Earth-Limb Albedo Stray-Light Intrusion Saturating Optical Star-Tracker Centroiding with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
