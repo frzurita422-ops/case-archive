@@ -1,0 +1,1236 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CYBERSECURITY FORENSIC DOSSIER",
+    "domain": "Cybersecurity",
+    "subject_type": "Cloud & DNS",
+    "rotation_label": "Cybersecurity · Brief",
+    "case_code": "CYB-1202",
+    "difficulty": "Introductory",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CYB-1202 · INVESTIGATIVE",
+    "title": "The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies",
+    "subtitle": "How a deleted cloud bucket behind a surviving DNS CNAME lets attackers claim `promo.company.com`, mint valid TLS certs, and harvest wildcard `.company.com` cookies",
+    "vignette": "After shutting down an old GitHub Pages campaign site, the team forgot to delete the `CNAME` record for `events.bank.example`; an attacker claimed the abandoned target name, got a free Let’s Encrypt cert, and hosted a pixel-perfect phishing portal.",
+    "objective": "Trace the dangling-DNS lifecycle across S3, Azure, and CDN endpoints, quantify cookie-scope blast radius (`Domain=.company.com`), and enforce DNS-first teardown + `__Host-` cookie prefixes.",
+    "why_this_matters": "Deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure.",
+    "tags": [
+      "Cybersecurity",
+      "Cloud & DNS",
+      "Subdomain Takeover",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET",
+    "plate_subtitle": "Dangling CNAMEs hand attackers trusted corporate hostnames, valid TLS certs, and wildcard cookies",
+    "plate_caption": "Five-slide conceptual briefing for The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "CYBERSECURITY BASELINE CLIPBOARD",
+    "subheader": "CYB-1202 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Attack Chain",
+        "value": "Delete cloud app -> CNAME stays -> attacker claims cloud name -> valid TLS"
+      },
+      {
+        "label": "Cookie Escalation",
+        "value": "Parent cookies scoped to .company.com leak straight to attacker subdomain"
+      },
+      {
+        "label": "Cookie Shield",
+        "value": "Use __Host- prefix (Secure, Path=/, NO Domain attribute)"
+      },
+      {
+        "label": "Ops Rule",
+        "value": "Always remove DNS record BEFORE tearing down target cloud service"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CYBERSECURITY",
+        "headline": "DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET",
+        "subtitle": "Dangling CNAMEs hand attackers trusted corporate hostnames, valid TLS certs, and wildcard cookies",
+        "body": "After shutting down an old GitHub Pages campaign site, the team forgot to delete the `CNAME` record for `events.bank.example`; an attacker claimed the abandoned target name, got a free Let’s Encrypt cert, and hosted a pixel-perfect phishing portal. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Registrar Account Password Compromise\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Registrar Account Password Compromise / BGP Prefix Hijack. Yet paired evidence across Manual Ad-Hoc Decommission, Quarterly Manual Audit, Automated DNS Sweep Only, IaC Coupled DNS+Cloud Lifecycle, IaC Lifecycle + __Host- Cookies + CAA shows why that shortcut fails to explain the sharp shift at Manual Ad-Hoc Decommission.",
+        "takeaway": "Falsify Registrar Account Password Compromise with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure. Once Vulnerable Dangling Subdomains Across 400 Corporate DNS Records crosses 1 hosts, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 1 hosts boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 19 hosts peak at Manual Ad-Hoc Decommission against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Trace the dangling-DNS lifecycle across S3, Azure, and CDN endpoints, quantify cookie-scope blast radius (`Domain=.company.com`), and enforce DNS-first teardown + `__Host-` cookie prefixes. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Registrar Account Password Compromise / BGP Prefix Hijack produce a flawed diagnosis in \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\"?",
+      "options": [
+        "It ignores that Vulnerable Dangling Subdomains Across 400 Corporate DNS Records was never measured across Manual Ad-Hoc Decommission–Quarterly Manual Audit–Automated DNS Sweep Only–IaC Coupled DNS+Cloud Lifecycle–IaC Lifecycle + __Host- Cookies + CAA.",
+        "It overestimates the importance of baseline clipboard measurements in Cybersecurity.",
+        "It mistakes surface correlation (Registrar Account Password Compromise / BGP Prefix Hijack) for the structural driver (Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover) that actually governs Vulnerable Dangling Subdomains Across 400 Corporate DNS Records.",
+        "It assumes 1 hosts thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Registrar Account Password Compromise / BGP Prefix Hijack overlooks Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover, which governs both the Manual Ad-Hoc Decommission spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Vulnerable Dangling Subdomains Across 400 Corporate DNS Records",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CYB-1202 · Verified Telemetry",
+      "headline": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records diverged sharply at Manual Ad-Hoc Decommission, crossing the 1 hosts reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CYB-1202 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🏷️",
+              "label": "PEAK READING",
+              "value": "19 hosts",
+              "delta": "at Manual Ad-Hoc Decommission",
+              "tone": "warning",
+              "detail": "Primary Vulnerable Dangling Subdomains Across 400 Corporate DNS Records excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "1 hosts",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "1 hosts",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "0 hosts",
+              "delta": "IaC Lifecycle + __Host- Cookies + CAA",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CYB-1202 after Vulnerable Dangling Subdomains Across 400 Corporate DNS Records broke away from baseline expectations. After shutting down an old GitHub Pages campaign site, the team forgot to delete the `CNAME` record for `events.bank.example`; an attacker claimed the abandoned target name, got a free Let’s Encrypt cert, and hosted a pixel-perfect phishing portal.",
+            "Across the five tracked regimes (Manual Ad-Hoc Decommission, Quarterly Manual Audit, Automated DNS Sweep Only, IaC Coupled DNS+Cloud Lifecycle, IaC Lifecycle + __Host- Cookies + CAA), Vulnerable Dangling Subdomains Across 400 Corporate DNS Records moved from 19 hosts to a peak of 19 hosts at Manual Ad-Hoc Decommission. Comparing this trajectory against the steady baseline (1 hosts) immediately flags Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "VULNERABLE DANGLING SUBDOMAINS ACROSS 400 CORPORATE DNS RECORDS ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (hosts)",
+          "y_label": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records (hosts)",
+          "labels": [
+            "Manual Ad-Hoc Decommission",
+            "Quarterly Manual Audit",
+            "Automated DNS Sweep Only",
+            "IaC Coupled DNS+Cloud Lifecycle",
+            "IaC Lifecycle + __Host- Cookies + CAA"
+          ],
+          "series": [
+            {
+              "name": "Observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records",
+              "type": "bar",
+              "values": [
+                19,
+                9,
+                4,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 1,
+            "label": "Threshold 1 hosts"
+          },
+          "caption": "Observe the divergence around Manual Ad-Hoc Decommission relative to the 1 hosts threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED VULNERABLE DANGLING SUBDOMAINS ACROSS 400 CORPORATE DNS RECORDS LOG",
+          "subtitle": "Measured in hosts",
+          "columns": [
+            "Regime / Interval",
+            "Observed (hosts)",
+            "Baseline (hosts)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Manual Ad-Hoc Decommission",
+                "19",
+                "1",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Quarterly Manual Audit",
+                "9",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Automated DNS Sweep Only",
+                "4",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "IaC Coupled DNS+Cloud Lifecycle",
+                "1",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "IaC Lifecycle + __Host- Cookies + CAA",
+                "0",
+                "1",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 1 hosts for CYB-1202."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Registrar Account Password Compromise / BGP Prefix Hijack from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Vulnerable Dangling Subdomains Across 400 Corporate DNS Records\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records across operational states rather than defaulting to Registrar Account Password Compromise / BGP Prefix Hijack.",
+            "It proves Registrar Account Password Compromise / BGP Prefix Hijack accounts for 100% of the 19 hosts reading at Manual Ad-Hoc Decommission without secondary effects.",
+            "It demonstrates that abandoning baseline Vulnerable Dangling Subdomains Across 400 Corporate DNS Records tracking eliminates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover automatically.",
+            "It shows Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stayed completely invariant across all intervals between 0 and 19 hosts."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records trajectory directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover instead of stopping at the plausible confounder (Registrar Account Password Compromise / BGP Prefix Hijack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 hosts benchmark and evidence in \"Primary Signal Profile: Vulnerable Dangling Subdomains Across 400 Corporate DNS Records\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Vulnerable Dangling Subdomains Across 400 Corporate DNS Records makes Registrar Account Password Compromise / BGP Prefix Hijack the sole valid interpretation.",
+            "Raising the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records threshold far above 19 hosts resolves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover without altering the underlying system.",
+            "Treating DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET as an equality lets teams skip quantitative verification at Manual Ad-Hoc Decommission.",
+            "Cross-checking the primary signal chart and table against the 1 hosts threshold separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 1 hosts benchmark with discriminating signals distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Vulnerable Dangling Subdomains Across 400 Corporate DNS Records confirms that Registrar Account Password Compromise / BGP Prefix Hijack alone explains the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records shift and proves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Registrar Account Password Compromise / BGP Prefix Hijack is the misleading diagnostic shortcut; the quantitative evidence points directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Dangling DNS CNAME Resource Reclaim Enabling",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CYB-1202 · Technical Artifact",
+      "headline": "Tracing where Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Delete cloud app -> CNAME stays -> attacker claims cloud name -> valid TLS.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Manual Ad-Hoc Decommission.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records registers 19 hosts.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "Y",
+          "2": "B",
+          "3": "-",
+          "4": "1",
+          "5": "2",
+          "6": "0",
+          "7": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "BUG BOUNTY TRIAGER",
+          "quote": "You don’t need a zero-day to own a Fortune 500 domain when an old marketing CNAME is still pointing at an unclaimed cloud bucket."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure.",
+          "establishes": "Pinpoints Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack?",
+          "concepts": [
+            "Cybersecurity",
+            "Cloud & DNS",
+            "Subdomain Takeover",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It proves Registrar Account Password Compromise / BGP Prefix Hijack accounts for 100% of the 19 hosts reading at Manual Ad-Hoc Decommission without secondary effects.",
+            "It demonstrates that abandoning baseline Vulnerable Dangling Subdomains Across 400 Corporate DNS Records tracking eliminates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover automatically.",
+            "It isolates how Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records across operational states rather than defaulting to Registrar Account Password Compromise / BGP Prefix Hijack.",
+            "It shows Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stayed completely invariant across all intervals between 0 and 19 hosts."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records trajectory directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover instead of stopping at the plausible confounder (Registrar Account Password Compromise / BGP Prefix Hijack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 hosts benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Registrar Account Password Compromise / BGP Prefix Hijack the sole valid interpretation.",
+            "Raising the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records threshold far above 19 hosts resolves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover without altering the underlying system.",
+            "Treating DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET as an equality lets teams skip quantitative verification at Manual Ad-Hoc Decommission.",
+            "Cross-checking the causal process flow and technical artifact against the 1 hosts threshold separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 1 hosts benchmark with discriminating signals distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Vulnerable Dangling Subdomains Across 400 Corporate DNS Records (reaching 19 hosts at Manual Ad-Hoc Decommission) support diagnosing Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover while ruling out Registrar Account Password Compromise / BGP Prefix Hijack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Vulnerable Dangling Subdomains Across 400 Corporate DNS Records behavior against baseline expectations and ruled-out confounders confirms Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover as the primary driver in CYB-1202."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CYB-1202 · Longitudinal Trace",
+      "headline": "How CYB-1202 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Cybersecurity · CYB-1202",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (19 hosts at Manual Ad-Hoc Decommission) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover crosses the 1 hosts tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records peaks at 19 hosts (Manual Ad-Hoc Decommission), prompting misdirected fixes aimed at Registrar Account Password Compromise / BGP Prefix Hijack.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover and moves readings toward 0 hosts.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Registrar Account Password Compromise / BGP Prefix Hijack.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1202 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover against Registrar Account Password Compromise / BGP Prefix Hijack using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Registrar Account Password Compromise / BGP Prefix Hijack accounts for 100% of the 19 hosts reading at Manual Ad-Hoc Decommission without secondary effects.",
+            "It isolates how Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records across operational states rather than defaulting to Registrar Account Password Compromise / BGP Prefix Hijack.",
+            "It shows Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stayed completely invariant across all intervals between 0 and 19 hosts.",
+            "It demonstrates that abandoning baseline Vulnerable Dangling Subdomains Across 400 Corporate DNS Records tracking eliminates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover automatically."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records trajectory directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover instead of stopping at the plausible confounder (Registrar Account Password Compromise / BGP Prefix Hijack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 hosts benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records threshold far above 19 hosts resolves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Registrar Account Password Compromise / BGP Prefix Hijack the sole valid interpretation.",
+            "Treating DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET as an equality lets teams skip quantitative verification at Manual Ad-Hoc Decommission.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 1 hosts threshold separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 1 hosts benchmark with discriminating signals distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Registrar Account Password Compromise / BGP Prefix Hijack alone explains the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records shift and proves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Registrar Account Password Compromise / BGP Prefix Hijack is the misleading diagnostic shortcut; the quantitative evidence points directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CYB-1202 · Confounder Audit",
+      "headline": "Why Registrar Account Password Compromise / BGP Prefix Hijack fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Registrar Account Password Compromise",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stays well within 1 hosts",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Dangling DNS CNAME Resource Reclai (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Manual Ad-Hoc Decommission spike (19 hosts)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Dangling DNS CNAME Resource Reclai",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Manual Ad-Hoc Decommission (19 hosts)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Registrar Account Password Compromise",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Quarterly Manual Audit—ruling out chronic miscalibration.",
+            "Control metrics outside the Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover pathway remained stable throughout the peak window.",
+            "Interventions targeting only Registrar Account Password Compromise / BGP Prefix Hijack produced negligible improvement in Vulnerable Dangling Subdomains Across 400 Corporate DNS Records."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It isolates how Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records across operational states rather than defaulting to Registrar Account Password Compromise / BGP Prefix Hijack.",
+            "It shows Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stayed completely invariant across all intervals between 0 and 19 hosts.",
+            "It demonstrates that abandoning baseline Vulnerable Dangling Subdomains Across 400 Corporate DNS Records tracking eliminates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover automatically.",
+            "It proves Registrar Account Password Compromise / BGP Prefix Hijack accounts for 100% of the 19 hosts reading at Manual Ad-Hoc Decommission without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records trajectory directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover instead of stopping at the plausible confounder (Registrar Account Password Compromise / BGP Prefix Hijack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 hosts benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 1 hosts threshold separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Registrar Account Password Compromise / BGP Prefix Hijack the sole valid interpretation.",
+            "Raising the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records threshold far above 19 hosts resolves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover without altering the underlying system.",
+            "Treating DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET as an equality lets teams skip quantitative verification at Manual Ad-Hoc Decommission."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 1 hosts benchmark with discriminating signals distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Registrar Account Password Compromise / BGP Prefix Hijack alone explains the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records shift and proves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Registrar Account Password Compromise / BGP Prefix Hijack is the misleading diagnostic shortcut; the quantitative evidence points directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "CYB-1202 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 1 hosts",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CYBERSECURITY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CYB-1202",
+          "marker_value": "19 hosts",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Manual Ad-Hoc Decommission, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 1 hosts",
+          "y_label": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records (hosts)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0,
+              "q1": 0.95,
+              "median": 1,
+              "q3": 1.08,
+              "max": 1.2
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 0,
+              "q1": 6.6,
+              "median": 12.3,
+              "q3": 16.3,
+              "max": 19
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 0.8,
+              "q1": 0.92,
+              "median": 1.02,
+              "q3": 1.12,
+              "max": 1.25
+            }
+          ],
+          "threshold": {
+            "value": 1,
+            "label": "Threshold 1 hosts"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Vulnerable Dangling Subdomains Across 400 Corporate DNS Records."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Attack Chain",
+              "value": "Delete cloud app -> CNAME stays -> attacker claims cloud name -> valid TLS"
+            },
+            {
+              "label": "Cookie Escalation",
+              "value": "Parent cookies scoped to .company.com leak straight to attacker subdomain"
+            },
+            {
+              "label": "Cookie Shield",
+              "value": "Use __Host- prefix (Secure, Path=/, NO Domain attribute)"
+            },
+            {
+              "label": "Ops Rule",
+              "value": "Always remove DNS record BEFORE tearing down target cloud service"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover directly—moving Vulnerable Dangling Subdomains Across 400 Corporate DNS Records reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Trace the dangling-DNS lifecycle across S3, Azure, and CDN endpoints, quantify cookie-scope blast radius (`Domain=.company.com`), and enforce DNS-first teardown + `__Host-` cookie prefixes. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Cybersecurity"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It demonstrates that abandoning baseline Vulnerable Dangling Subdomains Across 400 Corporate DNS Records tracking eliminates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover automatically.",
+            "It proves Registrar Account Password Compromise / BGP Prefix Hijack accounts for 100% of the 19 hosts reading at Manual Ad-Hoc Decommission without secondary effects.",
+            "It shows Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stayed completely invariant across all intervals between 0 and 19 hosts.",
+            "It isolates how Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover shifts Vulnerable Dangling Subdomains Across 400 Corporate DNS Records across operational states rather than defaulting to Registrar Account Password Compromise / BGP Prefix Hijack."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records trajectory directly to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover instead of stopping at the plausible confounder (Registrar Account Password Compromise / BGP Prefix Hijack)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 1 hosts benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Registrar Account Password Compromise / BGP Prefix Hijack the sole valid interpretation.",
+            "Raising the Vulnerable Dangling Subdomains Across 400 Corporate DNS Records threshold far above 19 hosts resolves Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 1 hosts threshold separates Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from surface-level confounders.",
+            "Treating DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET as an equality lets teams skip quantitative verification at Manual Ad-Hoc Decommission."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 1 hosts benchmark with discriminating signals distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Vulnerable Dangling Subdomains Across 400 Corporate DNS Records (reaching 19 hosts at Manual Ad-Hoc Decommission) support diagnosing Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover while ruling out Registrar Account Password Compromise / BGP Prefix Hijack as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Vulnerable Dangling Subdomains Across 400 Corporate DNS Records behavior against baseline expectations and ruled-out confounders confirms Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover as the primary driver in CYB-1202."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CYBERSECURITY REFERENCE ATLAS",
+    "title": "Cybersecurity Conceptual Atlas · CYB-1202",
+    "orientation": "This reference guide synthesizes the governing principles behind \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\", contrasting Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover against Registrar Account Password Compromise / BGP Prefix Hijack across recent Cybersecurity research.",
+    "systems_and_structures": [
+      {
+        "title": "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover",
+        "summary": "Deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure. Recognizable by threshold crossing in Vulnerable Dangling Subdomains Across 400 Corporate DNS Records around 1 hosts.",
+        "key_points": [
+          "Peaks sharply at Manual Ad-Hoc Decommission (19 hosts) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Registrar Account Password Compromise",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Cybersecurity.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · CYB-1202",
+        "subtitle": "Comparative reference profile (hosts)",
+        "y_label": "Vulnerable Dangling Subdomains Across 400 Corporate DNS Records (hosts)",
+        "labels": [
+          "Manual Ad-Hoc Decommission",
+          "Quarterly Manual Audit",
+          "Automated DNS Sweep Only",
+          "IaC Coupled DNS+Cloud Lifecycle",
+          "IaC Lifecycle + __Host- Cookies + CAA"
+        ],
+        "series": [
+          {
+            "name": "Observed Vulnerable Dangling Subdomains Across 400 Corporate DNS Records",
+            "type": "bar",
+            "values": [
+              19,
+              9,
+              4,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 1,
+          "label": "Threshold 1 hosts"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "0 hosts",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Dangling DNS CNAME Resource ",
+          "Registrar Account Password Compromise"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Manual Ad-Hoc Decommission",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Cybersecurity; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover",
+        "definition": "Primary structural driver in CYB-1202 responsible for pushing Vulnerable Dangling Subdomains Across 400 Corporate DNS Records past 1 hosts."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Vulnerable Dangling Subdomains Across 400 Corporate DNS Records behaved at Manual Ad-Hoc Decommission versus post-mitigation (0 hosts) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from Registrar Account Password Compromise / BGP Prefix Hijack in Cybersecurity?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 1 hosts alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Vulnerable Dangling Subdomains Across 400 Corporate DNS Records at Manual Ad-Hoc Decommission paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET\" matter when designing safeguards for CYB-1202?",
+        "options": [
+          "Because Registrar Account Password Compromise / BGP Prefix Hijack always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover silently erodes structural margins.",
+          "Because quantitative baselines in Cybersecurity are inherently unmeasurable in production."
+        ],
+        "correct_index": 2,
+        "explanation": "\"DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover evade initial proxy dashboards in \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\"—and what structural guardrail keeps Vulnerable Dangling Subdomains Across 400 Corporate DNS Records safely controlled?",
+    "application_and_learning": "Translate \"DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET\" into one concrete checklist item you can apply in your own Cybersecurity work.",
+    "nudges": [
+      "Compare the Manual Ad-Hoc Decommission reading (19 hosts) directly against the 1 hosts threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Registrar Account Password Compromise / BGP Prefix Hijack.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies (4 peer comments)",
+    "channel": "#cybersecurity-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Cybersecurity Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover in CYB-1202, or is Registrar Account Password Compromise the simpler answer?",
+      "body": "I just walked through The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies. On the surface, Registrar Account Password Compromise / BGP Prefix Hijack feels like the simplest explanation for Vulnerable Dangling Subdomains Across 400 Corporate DNS Records jumping to 19 hosts at Manual Ad-Hoc Decommission. Convince me with hard evidence from the records why we actually need structural changes targeting Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover.",
+      "upvotes": 43
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 28,
+        "body": "Hold on—before blaming Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover exclusively, are we sure Registrar Account Password Compromise / BGP Prefix Hijack wasn't quietly amplifying the Manual Ad-Hoc Decommission reading of 19 hosts?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 32,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover directly, Vulnerable Dangling Subdomains Across 400 Corporate DNS Records recovered toward 0 hosts, whereas patching Registrar Account Password Compromise / BGP Prefix Hijack barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 50,
+        "body": "Both points matter for practice: Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover clearly drove the 1 hosts breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 19,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover directly, Vulnerable Dangling Subdomains Across 400 Corporate DNS Records recovered toward 0 hosts, whereas patching Registrar Account Password Compromise / BGP Prefix Hijack barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\" resolve the opening debate between Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover and Registrar Account Password Compromise / BGP Prefix Hijack?",
+      "options": [
+        "The thread resolves that Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover explains the paired anomalies and recovery toward 0 hosts, while warning that ongoing stratified monitoring remains essential.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Participants unanimously agreed that Registrar Account Password Compromise / BGP Prefix Hijack caused the entire 19 hosts excursion.",
+        "Commenters concluded that headline averages alone are sufficient once Vulnerable Dangling Subdomains Across 400 Corporate DNS Records dips below 19 hosts."
+      ],
+      "correct_index": 0,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 0 hosts to confirm Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\" dossier (CYB-1202), what is the primary root cause of the 19 hosts spike in Vulnerable Dangling Subdomains Across 400 Corporate DNS Records?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover",
+          "Registrar Account Password Compromise / BGP Prefix Hijack",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 1,
+        "explanation": "Across all records, Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover uniquely accounts for both the timing at Manual Ad-Hoc Decommission and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\" teaches across Cybersecurity?",
+        "options": [
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET — Dangling CNAMEs hand attackers trusted corporate hostnames, valid TLS certs, and wildcard cookies.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "Registrar Account Password Compromise / BGP Prefix Hijack should always be patched first before collecting baseline data."
+        ],
+        "correct_index": 1,
+        "explanation": "\"DELETE THE DNS RECORD BEFORE YOU DELETE THE CLOUD BUCKET\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Registrar Account Password Compromise / BGP Prefix Hijack?",
+        "options": [
+          "Because Registrar Account Password Compromise / BGP Prefix Hijack directly predicted the exact recovery curve seen after mitigation.",
+          "Because Vulnerable Dangling Subdomains Across 400 Corporate DNS Records never exceeded 1 hosts during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from CYB-1202."
+        ],
+        "correct_index": 2,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Vulnerable Dangling Subdomains Across 400 Corporate DNS Records reach its most extreme reading (19 hosts)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Manual Ad-Hoc Decommission — highlighting the exact regime where Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover peaked.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Manual Ad-Hoc Decommission (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 1,
+        "explanation": "The primary telemetry log places the 19 hosts excursion squarely at Manual Ad-Hoc Decommission."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Vulnerable Dangling Subdomains Across 400 Corporate DNS Records sensors were offline throughout Manual Ad-Hoc Decommission.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Registrar Account Password Compromise / BGP Prefix Hijack."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Vulnerable Dangling Subdomains Across 400 Corporate DNS Records) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 19 hosts.",
+          "The underlying coupling driving Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover stays intact and will re-trigger under the next peak load.",
+          "System observability will double without adding telemetry instrumentation.",
+          "Registrar Account Password Compromise / BGP Prefix Hijack will automatically convert into a beneficial safety margin."
+        ],
+        "correct_index": 1,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CYB-1202 genuinely works?",
+        "options": [
+          "Test only under zero-load idle conditions matching Manual Ad-Hoc Decommission.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Vulnerable Dangling Subdomains Across 400 Corporate DNS Records stays controlled relative to 1 hosts.",
+          "Remove the 1 hosts reference line from dashboards."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does deleting a cloud resource without deleting its DNS record first leaves a trusted corporate hostname pointing at unclaimed public infrastructure?",
+        "options": [
+          "Because Cybersecurity systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CYB-1202 to a future Cybersecurity project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Post-hoc excuses dismissing the Manual Ad-Hoc Decommission outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Registrar Account Password Compromise / BGP Prefix Hijack.",
+          "Baseline clipboard constraints, operating thresholds (1 hosts), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies\" over the long term?",
+        "options": [
+          "Pair upstream structural prevention of Dangling DNS CNAME Resource Reclaim Enabling Trusted-Subdomain Takeover with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for Registrar Account Password Compromise / BGP Prefix Hijack while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Accept 19 hosts excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 0,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

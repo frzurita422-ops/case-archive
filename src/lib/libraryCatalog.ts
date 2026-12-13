@@ -1,5 +1,5 @@
 /* ============================================================================
-   Case Archive — Demo Library Catalog (656 Pre-Validated JSON Demos · 540 Case Studies · 104 Slide Decks)
+   Case Archive — Demo Library Catalog (756 Pre-Validated JSON Demos · 640 Case Studies · 104 Slide Decks)
    ============================================================================ */
 
 export type LibraryStudioId =
@@ -11880,5 +11880,1805 @@ export const LIBRARY_CATALOG: readonly LibraryDemoItem[] = [
     "stats": "10 Records · 47 Qs · Extremely Long",
     "estimatedTime": "100–140 min",
     "jsonPath": "/library/cs8-lang-historical-sound-shifts-grimm-law.json"
+  },
+  {
+    "slug": "cs9-ai-tokenization-glitch-tokens-arithmetic",
+    "studio": "case-study",
+    "title": "Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"",
+    "subtitle": "Tracing Byte-Pair Encoding (BPE) subword chunking—why models never actually see individual letters unless tokenized digit-by-digit or given code tools",
+    "category": "AI",
+    "level": "Introductory · Brief",
+    "emoji": "🔤",
+    "tags": [
+      "AI",
+      "Tokenization",
+      "BPE",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-ai-tokenization-glitch-tokens-arithmetic.json"
+  },
+  {
+    "slug": "cs9-cyber-cors-credentials-misconfiguration-theft",
+    "studio": "case-study",
+    "title": "Two Lines of CORS Middleware That Let Any Website Read Your Users’ Private Inbox",
+    "subtitle": "Why reflecting `Origin` directly into `Access-Control-Allow-Origin` alongside `Allow-Credentials: true` bypasses the Browser Same-Origin Policy completely",
+    "category": "Cybersecurity",
+    "level": "Introductory · Brief",
+    "emoji": "🌐",
+    "tags": [
+      "Cybersecurity",
+      "Web Security",
+      "CORS",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-cyber-cors-credentials-misconfiguration-theft.json"
+  },
+  {
+    "slug": "cs9-eng-buckling-euler-slender-columns",
+    "studio": "case-study",
+    "title": "Why a High-Strength Steel Strut Snapped Sideways at 20% of Its Material Yield Strength",
+    "subtitle": "Applying Euler’s critical buckling load ($P_{cr} = \\frac{\\pi^2 E I}{(K L)^2}$) to show why stiffness ($E$) and geometry ($I/L^2$)—not alloy yield strength—govern slender compression members",
+    "category": "Engineering",
+    "level": "Introductory · Brief",
+    "emoji": "🏛️",
+    "tags": [
+      "Engineering",
+      "Structural Mechanics",
+      "Euler Buckling",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-eng-buckling-euler-slender-columns.json"
+  },
+  {
+    "slug": "cs9-math-birthday-paradox-hash-collision-sqrt",
+    "studio": "case-study",
+    "title": "Why a 32-Bit ID Collides After Just 77,000 Records—Not 4 Billion",
+    "subtitle": "Deriving the Birthday Bound ($k \\approx 1.18\\sqrt{N}$) for pairwise collisions across UUIDs, database short codes, and cryptographic hash truncation",
+    "category": "Math",
+    "level": "Introductory · Brief",
+    "emoji": "🎂",
+    "tags": [
+      "Math",
+      "Combinatorics",
+      "Birthday Paradox",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-math-birthday-paradox-hash-collision-sqrt.json"
+  },
+  {
+    "slug": "cs9-sci-urban-heat-island-albedo-evapotranspiration",
+    "studio": "case-study",
+    "title": "Why Downtown Stayed 7°C Hotter at Midnight Than the Park Two Kilometers Away",
+    "subtitle": "Comparing asphalt thermal inertia, low solar albedo, and missing tree-canopy latent evapotranspiration—and why tree shade + cool roofs beat misting fans",
+    "category": "Science",
+    "level": "Introductory · Brief",
+    "emoji": "🌇",
+    "tags": [
+      "Science",
+      "Urban Climatology",
+      "Heat Islands",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-sci-urban-heat-island-albedo-evapotranspiration.json"
+  },
+  {
+    "slug": "cs9-med-methemoglobinemia-chocolate-blood-spo2-85",
+    "studio": "case-study",
+    "title": "Blue Lips, Chocolate-Brown Blood, and a Pulse Oximeter Stuck at Exactly 85% Despite 100% Oxygen",
+    "subtitle": "Diagnosing benzocaine-induced methemoglobinemia ($Fe^{2+} \\to Fe^{3+}$), why standard dual-wavelength SpO2 reads ~85%, and rapid reversal with IV methylene blue (unless G6PD-deficient)",
+    "category": "Medicine",
+    "level": "Introductory · Brief",
+    "emoji": "🩸",
+    "tags": [
+      "Medicine",
+      "Emergency Toxicology",
+      "Methemoglobinemia",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-med-methemoglobinemia-chocolate-blood-spo2-85.json"
+  },
+  {
+    "slug": "cs9-psych-planning-fallacy-reference-class-forecasting",
+    "studio": "case-study",
+    "title": "Why Every \"Six-Month\" Software Rewrite Took Eighteen Months: Inside vs. Outside View",
+    "subtitle": "Applying Kahneman & Tversky’s Planning Fallacy and Bent Flyvbjerg’s Reference Class Forecasting to replace optimistic story-building with base-rate project distributions",
+    "category": "Psychology",
+    "level": "Introductory · Brief",
+    "emoji": "📅",
+    "tags": [
+      "Psychology",
+      "Project Estimation",
+      "Planning Fallacy",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-psych-planning-fallacy-reference-class-forecasting.json"
+  },
+  {
+    "slug": "cs9-hist-printing-press-cost-collapse-1450",
+    "studio": "case-study",
+    "title": "How Movable Metal Type Dropped the Price of Knowledge by 85% in Fifty Years",
+    "subtitle": "Tracing Gutenberg’s four-part system (hand-mold alloy punches, oil-based ink, modified wine press, rag paper) that unlocked European scientific standardization and peer review",
+    "category": "History",
+    "level": "Introductory · Brief",
+    "emoji": "📜",
+    "tags": [
+      "History",
+      "Information Revolution",
+      "Gutenberg Press",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-hist-printing-press-cost-collapse-1450.json"
+  },
+  {
+    "slug": "cs9-biz-loss-leader-supermarket-basket-economics",
+    "studio": "case-study",
+    "title": "Why a $4.99 Rotisserie Chicken Loses $40 Million a Year—and Still Makes Billions for the Store",
+    "subtitle": "Analyzing basket-level cross-subsidization, high-visibility Known Value Items (KVIs), and warehouse-club membership fee economics",
+    "category": "Business",
+    "level": "Introductory · Brief",
+    "emoji": "🛒",
+    "tags": [
+      "Business",
+      "Retail Strategy",
+      "Loss Leaders & KVIs",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-biz-loss-leader-supermarket-basket-economics.json"
+  },
+  {
+    "slug": "cs9-music-harmonic-minor-raised-seventh-leading-tone",
+    "studio": "case-study",
+    "title": "Why Composers Invented Three Different Minor Scales Just to Make One Chord Resolve Properly",
+    "subtitle": "Tracing how Natural Minor’s weak minor-v chord motivated raising scale-degree 7 (Harmonic Minor) for dominant pull—and raising degree 6 (Melodic Minor) to smooth the awkward augmented-second leap",
+    "category": "Music",
+    "level": "Introductory · Brief",
+    "emoji": "🎻",
+    "tags": [
+      "Music",
+      "Music Theory",
+      "Minor Scales",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-music-harmonic-minor-raised-seventh-leading-tone.json"
+  },
+  {
+    "slug": "cs9-lang-false-friends-cognate-traps-romance",
+    "studio": "case-study",
+    "title": "Never Say \"Estoy Embarazada\" When You Just Feel Awkward: Semantic Drift & False Friends",
+    "subtitle": "Tracing how shared Latin roots diverged in meaning across English, Spanish, and French (*actual/actualmente, sensible/sensible, library/librairie*)—and how etymology predicts true vs. false cognates",
+    "category": "Languages",
+    "level": "Introductory · Brief",
+    "emoji": "🎭",
+    "tags": [
+      "Languages",
+      "Spanish & French",
+      "False Friends",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-lang-false-friends-cognate-traps-romance.json"
+  },
+  {
+    "slug": "cs9-clim-albedo-feedback-arctic-sea-ice-amplification",
+    "studio": "case-study",
+    "title": "Why the Arctic Is Warming Four Times Faster Than the Rest of the Planet",
+    "subtitle": "Calculating the ice-albedo positive feedback loop (bright sea ice reflecting ~80% sunlight vs. dark open ocean absorbing ~93%) plus lapse-rate vertical trapping",
+    "category": "Climate & Energy",
+    "level": "Introductory · Brief",
+    "emoji": "🧊",
+    "tags": [
+      "Climate & Energy",
+      "Climate Physics",
+      "Arctic Amplification",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-clim-albedo-feedback-arctic-sea-ice-amplification.json"
+  },
+  {
+    "slug": "cs9-space-lagrange-points-jwst-halo-orbit-l2",
+    "studio": "case-study",
+    "title": "Why the James Webb Space Telescope Doesn’t Sit AT L2—It Loops Around Empty Space 1.5 Million km Away",
+    "subtitle": "Understanding the three-body Sun-Earth-L2 saddle-point balance, avoiding Earth’s cold shadow with a giant Halo orbit, and keeping the five-layer sunshield permanently facing Sun, Earth, and Moon",
+    "category": "Space & Robotics",
+    "level": "Introductory · Brief",
+    "emoji": "🔭",
+    "tags": [
+      "Space & Robotics",
+      "Astrodynamics",
+      "Lagrange Points & JWST",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-space-lagrange-points-jwst-halo-orbit-l2.json"
+  },
+  {
+    "slug": "cs9-law-good-samaritan-liability-emergency-aid",
+    "studio": "case-study",
+    "title": "Why Good Samaritan Laws Shield Bystanders Doing CPR—and Where Gross Negligence Draws the Line",
+    "subtitle": "Mapping the public-policy incentive problem that led states to waive ordinary negligence for voluntary emergency rescuers while preserving liability for reckless conduct or paid duty",
+    "category": "Law & Policy",
+    "level": "Introductory · Brief",
+    "emoji": "🚑",
+    "tags": [
+      "Law & Policy",
+      "Tort Law",
+      "Good Samaritan Laws",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-law-good-samaritan-liability-emergency-aid.json"
+  },
+  {
+    "slug": "cs9-econ-comparative-advantage-ricardo-opportunity-cost",
+    "studio": "case-study",
+    "title": "Why the World’s Best Lawyer Still Hires a Paralegal—Even If the Lawyer Types Twice as Fast",
+    "subtitle": "Proving David Ricardo’s Comparative Advantage via opportunity cost rather than absolute productivity—explaining why mutually beneficial trade works even when one party is better at everything",
+    "category": "Economics & FinTech",
+    "level": "Introductory · Brief",
+    "emoji": "🌐",
+    "tags": [
+      "Economics & FinTech",
+      "Trade Theory",
+      "Comparative Advantage",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-econ-comparative-advantage-ricardo-opportunity-cost.json"
+  },
+  {
+    "slug": "cs9-ai-attention-sink-streaming-llm",
+    "studio": "case-study",
+    "title": "Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM",
+    "subtitle": "Discovering Attention Sinks: how softmax’s sum-to-1 constraint forces Transformers to dump unused attention mass onto Token 0—and how keeping 4 sink tokens stabilizes infinite streaming",
+    "category": "AI",
+    "level": "Intermediate · Normal",
+    "emoji": "🚰",
+    "tags": [
+      "AI",
+      "Transformers",
+      "Attention Sinks",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-ai-attention-sink-streaming-llm.json"
+  },
+  {
+    "slug": "cs9-cyber-subdomain-takeover-dangling-cname",
+    "studio": "case-study",
+    "title": "The Forgotten Marketing Subdomain That Stole Parent-Domain Session Cookies",
+    "subtitle": "How a deleted cloud bucket behind a surviving DNS CNAME lets attackers claim `promo.company.com`, mint valid TLS certs, and harvest wildcard `.company.com` cookies",
+    "category": "Cybersecurity",
+    "level": "Introductory · Brief",
+    "emoji": "🏷️",
+    "tags": [
+      "Cybersecurity",
+      "Cloud & DNS",
+      "Subdomain Takeover",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-cyber-subdomain-takeover-dangling-cname.json"
+  },
+  {
+    "slug": "cs9-eng-thermal-expansion-bimetallic-rail-sun-kink",
+    "studio": "case-study",
+    "title": "Sun Kinks: How a 30°C Heatwave Bent 136-Pound Continuous Welded Rail Into an S-Curve",
+    "subtitle": "Calculating restrained thermal stress ($\\sigma = E \\alpha \\Delta T$) in continuous welded railway tracks and how neutral-temperature pre-stretching keeps rails straight in both summer and winter",
+    "category": "Engineering",
+    "level": "Introductory · Brief",
+    "emoji": "🚆",
+    "tags": [
+      "Engineering",
+      "Civil & Rail",
+      "Thermal Stress",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-eng-thermal-expansion-bimetallic-rail-sun-kink.json"
+  },
+  {
+    "slug": "cs9-math-survivorship-bias-wald-bomber-armor",
+    "studio": "case-study",
+    "title": "Put the Armor Where the Bullet Holes AREN’T: Abraham Wald and Censored Selection Bias",
+    "subtitle": "Tracing how conditioning on observed survivors inverts causal conclusions—from WWII bombers to mutual-fund backtests and startup \"traits of billionaires\" advice",
+    "category": "Math",
+    "level": "Introductory · Brief",
+    "emoji": "✈️",
+    "tags": [
+      "Math",
+      "Statistics",
+      "Survivorship Bias",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-math-survivorship-bias-wald-bomber-armor.json"
+  },
+  {
+    "slug": "cs9-sci-bioluminescence-deep-sea-counterillumination",
+    "studio": "case-study",
+    "title": "Glowing to Become Invisible: How Deep-Sea Squid Match Overhead Starlight to Erase Their Own Shadow",
+    "subtitle": "Exploring luciferin-luciferase cold light (>90% quantum efficiency) and ventral photophore counter-illumination in the ocean’s 200–1,000 m twilight zone",
+    "category": "Science",
+    "level": "Introductory · Brief",
+    "emoji": "🦑",
+    "tags": [
+      "Science",
+      "Marine Biology",
+      "Bioluminescence",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-sci-bioluminescence-deep-sea-counterillumination.json"
+  },
+  {
+    "slug": "cs9-med-pseudohyperkalemia-hemolyzed-sample-trap",
+    "studio": "case-study",
+    "title": "A \"Lethal\" Potassium of 7.4 mEq/L With a Completely Normal ECG: Catching Pseudohyperkalemia",
+    "subtitle": "Distinguishing true life-threatening hyperkalemia from test-tube RBC hemolysis, fist-pumping tourniquet draws, and extreme thrombocytosis/leukocytosis before causing dangerous iatrogenic hypokalemia",
+    "category": "Medicine",
+    "level": "Introductory · Brief",
+    "emoji": "🧪",
+    "tags": [
+      "Medicine",
+      "Lab Medicine",
+      "Pseudohyperkalemia",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-med-pseudohyperkalemia-hemolyzed-sample-trap.json"
+  },
+  {
+    "slug": "cs9-psych-choice-overload-jam-paradox-curation",
+    "studio": "case-study",
+    "title": "When Expanding a Menu From 6 Options to 24 Slashed Purchases by 90%",
+    "subtitle": "Mapping the moderators of Choice Overload (Iyengar-Lepper & Scheibehenne meta-analysis): when extra variety delights experts vs. paralyzes novices with anticipated regret",
+    "category": "Psychology",
+    "level": "Intermediate · Normal",
+    "emoji": "🍓",
+    "tags": [
+      "Psychology",
+      "Consumer Psych",
+      "Choice Overload",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-psych-choice-overload-jam-paradox-curation.json"
+  },
+  {
+    "slug": "cs9-hist-double-entry-bookkeeping-pacioli-venice",
+    "studio": "case-study",
+    "title": "How Double-Entry Bookkeeping Turned Italian Family Shops Into Multinational Banks",
+    "subtitle": "Tracing Luca Pacioli’s 1494 Venetian ledger method (`Assets = Liabilities + Equity`) that exposed hidden theft, separated owners from firms, and enabled joint-stock capital markets",
+    "category": "History",
+    "level": "Introductory · Brief",
+    "emoji": "📒",
+    "tags": [
+      "History",
+      "Financial History",
+      "Double-Entry Ledger",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-hist-double-entry-bookkeeping-pacioli-venice.json"
+  },
+  {
+    "slug": "cs9-biz-freemium-paywall-value-metric-conversion",
+    "studio": "case-study",
+    "title": "Two Million Free Users, 0.4% Conversion: Fixing a Misplaced Freemium Paywall",
+    "subtitle": "Why gating core \"aha-moment\" activation starves viral word-of-mouth—while giving away 100% of power-user needs starves conversion—and how scaling usage gates fix both",
+    "category": "Business",
+    "level": "Introductory · Brief",
+    "emoji": "🔓",
+    "tags": [
+      "Business",
+      "Product-Led Growth",
+      "Freemium Pricing",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-biz-freemium-paywall-value-metric-conversion.json"
+  },
+  {
+    "slug": "cs9-music-proximity-effect-cardioid-microphone-boom",
+    "studio": "case-study",
+    "title": "Why Moving Two Inches Closer to a Vocal Mic Doubled the Muddy 120 Hz Bass—Yet Didn’t Happen on an Omnidirectional Mic",
+    "subtitle": "Explaining acoustic pressure-gradient phase delay behind directional cardioid/figure-8 proximity effect—and how mic placement + high-pass filtering preserve crisp vocal clarity",
+    "category": "Music",
+    "level": "Intermediate · Normal",
+    "emoji": "🎙️",
+    "tags": [
+      "Music",
+      "Audio Engineering",
+      "Microphone Physics",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-music-proximity-effect-cardioid-microphone-boom.json"
+  },
+  {
+    "slug": "cs9-lang-spanish-ser-vs-estar-essence-vs-stage",
+    "studio": "case-study",
+    "title": "If \"Permanent vs. Temporary\" Is True, Why Is \"Está Muerto\" Using *Estar*?!",
+    "subtitle": "Replacing the broken \"permanent vs. temporary\" schoolbook myth with the real linguistic rule: classification/identity (*ser*) vs. state/location/comparison-to-norm (*estar*)",
+    "category": "Languages",
+    "level": "Introductory · Brief",
+    "emoji": "🇪🇸",
+    "tags": [
+      "Languages",
+      "Spanish Grammar",
+      "Ser vs Estar",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-lang-spanish-ser-vs-estar-essence-vs-stage.json"
+  },
+  {
+    "slug": "cs9-clim-hvdc-interties-continental-renewable-smoothing",
+    "studio": "case-study",
+    "title": "Why 2,000-Kilometer HVDC Power Lines Cut Renewable Storage Needs in Half",
+    "subtitle": "Comparing AC capacitive/reactive line losses against High-Voltage Direct Current (HVDC, ~3% loss per 1,000 km) to balance sunny deserts, windy plains, and distant coastal cities across time zones",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Normal",
+    "emoji": "🔌",
+    "tags": [
+      "Climate & Energy",
+      "Transmission",
+      "HVDC Macro-Grids",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-clim-hvdc-interties-continental-renewable-smoothing.json"
+  },
+  {
+    "slug": "cs9-space-gravity-assist-oberth-effect-slingshot",
+    "studio": "case-study",
+    "title": "How Voyager Stole Momentum From Jupiter—and Why Firing Rockets Fastest at Closest Approach Gives Free Energy",
+    "subtitle": "Resolving the apparent \"free energy\" paradox of planetary gravity assists (frame transformation to the Sun) and the Oberth Effect ($\\Delta E = v \\Delta v + \\frac{1}{2}\\Delta v^2$)",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Normal",
+    "emoji": "🪐",
+    "tags": [
+      "Space & Robotics",
+      "Orbital Mechanics",
+      "Gravity Assist & Oberth",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-space-gravity-assist-oberth-effect-slingshot.json"
+  },
+  {
+    "slug": "cs9-law-noncompete-clauses-labor-mobility-innovation",
+    "studio": "case-study",
+    "title": "Why Silicon Valley Outpaced Route 128: Non-Compete Bans, Trade Secrets, and Talent Spillovers",
+    "subtitle": "Comparing California’s 1872 statutory ban on employee non-competes (Bus. & Prof. Code §16600) against Massachusetts enforcement—and how NDAs + trade-secret law protect IP without freezing wages",
+    "category": "Law & Policy",
+    "level": "Introductory · Brief",
+    "emoji": "📄",
+    "tags": [
+      "Law & Policy",
+      "Employment Law",
+      "Non-Competes",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-law-noncompete-clauses-labor-mobility-innovation.json"
+  },
+  {
+    "slug": "cs9-econ-tragedy-of-the-commons-ostrom-polycentric-governance",
+    "studio": "case-study",
+    "title": "Beyond Privatization vs. State Control: How Local Communities Prevented the Tragedy of the Commons for Centuries",
+    "subtitle": "Testing Garrett Hardin’s open-access pasture collapse against Nobel laureate Elinor Ostrom’s 8 Design Principles for self-governing fisheries, aquifers, and alpine pastures",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Normal",
+    "emoji": "🐟",
+    "tags": [
+      "Economics & FinTech",
+      "Institutional Econ",
+      "Ostrom & Commons",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-econ-tragedy-of-the-commons-ostrom-polycentric-governance.json"
+  },
+  {
+    "slug": "cs9-ai-embeddings-anisotropy-cone-effect",
+    "studio": "case-study",
+    "title": "Why Two Completely Unrelated Sentences Scored 0.84 Cosine Similarity",
+    "subtitle": "Diagnosing representation anisotropy (the narrow-cone effect) in raw Transformer embeddings and fixing retrieval ranking with contrastive InfoNCE training and whitening",
+    "category": "AI",
+    "level": "Intermediate · Brief",
+    "emoji": "📐",
+    "tags": [
+      "AI",
+      "Embeddings",
+      "Anisotropy",
+      "Brief"
+    ],
+    "stats": "5 Records · 29 Qs · Brief",
+    "estimatedTime": "15–20 min",
+    "jsonPath": "/library/cs9-ai-embeddings-anisotropy-cone-effect.json"
+  },
+  {
+    "slug": "cs9-cyber-race-condition-toctou-double-spend",
+    "studio": "case-study",
+    "title": "Redeeming One $100 Gift Card Seventeen Times in 4 Milliseconds Using HTTP/2 Single-Packet Races",
+    "subtitle": "Dissecting Time-of-Check-to-Time-of-Use (TOCTOU) database race windows and why atomic SQL `UPDATE ... WHERE balance >= X` + idempotency keys beat application-level locks",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Normal",
+    "emoji": "🏎️",
+    "tags": [
+      "Cybersecurity",
+      "Concurrency Bugs",
+      "TOCTOU Race",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-cyber-race-condition-toctou-double-spend.json"
+  },
+  {
+    "slug": "cs9-eng-decoupling-capacitors-pcb-ground-bounce",
+    "studio": "case-study",
+    "title": "Why an MCU Randomly Reset Every Time Its GPIO Bus Switched: Inductance & Ground Bounce",
+    "subtitle": "Analyzing $V = L \\frac{di}{dt}$ across long PCB traces, capacitor self-resonant frequency (SRF), and why tiny 0402 ceramic decoupling caps right next to IC power pins fix mysterious brownouts",
+    "category": "Engineering",
+    "level": "Intermediate · Normal",
+    "emoji": "🔌",
+    "tags": [
+      "Engineering",
+      "PCB & Electronics",
+      "Power Integrity",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-eng-decoupling-capacitors-pcb-ground-bounce.json"
+  },
+  {
+    "slug": "cs9-math-regression-to-the-mean-speed-camera-illusion",
+    "studio": "case-study",
+    "title": "Why Installing Speed Cameras at the \"Worst\" Intersections Always Looked 40% Effective—Even When Unplugged",
+    "subtitle": "Separating genuine intervention impact from statistical Regression to the Mean whenever treatments are targeted strictly at extreme noisy outliers",
+    "category": "Math",
+    "level": "Intermediate · Normal",
+    "emoji": "📉",
+    "tags": [
+      "Math",
+      "Causal Statistics",
+      "Regression to Mean",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-math-regression-to-the-mean-speed-camera-illusion.json"
+  },
+  {
+    "slug": "cs9-sci-mrna-lipid-nanoparticle-endosomal-escape",
+    "studio": "case-study",
+    "title": "98% of mRNA Never Escaped the Cell’s Trash Bag: Solving Lipid Nanoparticle Endosomal Escape",
+    "subtitle": "Tracing ionizable-lipid pKa chemistry ($pK_a \\approx 6.2\\text{–}6.5$) that stays neutral in blood yet turns positively charged inside acidic endosomes to burst mRNA into the cytosol",
+    "category": "Science",
+    "level": "Intermediate · Normal",
+    "emoji": "🧬",
+    "tags": [
+      "Science",
+      "Nanomedicine",
+      "Lipid Nanoparticles",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-sci-mrna-lipid-nanoparticle-endosomal-escape.json"
+  },
+  {
+    "slug": "cs9-med-adrenal-crisis-steroid-withdrawal-shock",
+    "studio": "case-study",
+    "title": "Vasopressor-Resistant Shock After Stopping Prednisone: Unmasking Acute Adrenal Crisis",
+    "subtitle": "Tracing HPA-axis suppression after chronic exogenous glucocorticoids—why norepinephrine fails without permissive cortisol signaling and how IV hydrocortisone restores vascular tone in an hour",
+    "category": "Medicine",
+    "level": "Intermediate · Normal",
+    "emoji": "💉",
+    "tags": [
+      "Medicine",
+      "Endocrinology",
+      "Adrenal Crisis",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-med-adrenal-crisis-steroid-withdrawal-shock.json"
+  },
+  {
+    "slug": "cs9-psych-confirmation-bias-wason-246-falsification",
+    "studio": "case-study",
+    "title": "Why 80% of Scientists Failed Peter Wason’s \"2–4–6\" Rule Puzzle on Their First Guess",
+    "subtitle": "Tracing Positive Test Strategy and confirmation bias—how testing only examples that agree with your favorite hypothesis hides fatal counterexamples until you deliberately try to break it",
+    "category": "Psychology",
+    "level": "Intermediate · Normal",
+    "emoji": "🔎",
+    "tags": [
+      "Psychology",
+      "Scientific Reasoning",
+      "Confirmation Bias",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-psych-confirmation-bias-wason-246-falsification.json"
+  },
+  {
+    "slug": "cs9-hist-haber-bosch-ammonia-fertilizer-population",
+    "studio": "case-study",
+    "title": "Bread From Air: How Haber-Bosch High-Pressure Catalysis Fed Half of Humanity—and Transformed War & Climate",
+    "subtitle": "Breaking the triple-bonded $N \\equiv N$ molecule at 200 atmospheres and 450°C using Carl Bosch’s double-walled steel reactors and osmium/iron catalysts",
+    "category": "History",
+    "level": "Intermediate · Normal",
+    "emoji": "🌾",
+    "tags": [
+      "History",
+      "History of Chemistry",
+      "Haber-Bosch",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-hist-haber-bosch-ammonia-fertilizer-population.json"
+  },
+  {
+    "slug": "cs9-biz-subscription-fatigue-annual-vs-monthly-churn",
+    "studio": "case-study",
+    "title": "Cutting Monthly Churn From 8% to 3.5%—and Why Voluntary Pause Beat Hard Cancellation Flows",
+    "subtitle": "Distinguishing involuntary payment failure (25–40% of SaaS churn) from voluntary cancel intent, and measuring how annual plans, smart dunning, and 1-click pause beat dark-pattern friction",
+    "category": "Business",
+    "level": "Intermediate · Normal",
+    "emoji": "🔄",
+    "tags": [
+      "Business",
+      "Subscriptions",
+      "Churn & Retention",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-biz-subscription-fatigue-annual-vs-monthly-churn.json"
+  },
+  {
+    "slug": "cs9-music-tritone-substitution-jazz-voice-leading",
+    "studio": "case-study",
+    "title": "How Replacing G7 With D♭7 Kept the Exact Same Tension Notes—and Turned the Bass Into Smooth Chromatic Motion",
+    "subtitle": "Proving why two dominant seventh chords a tritone (6 semitones) apart share the exact same 3rd and 7th guide-tone tritone (inverted!) to create effortless chromatic ii–♭II7–I basslines",
+    "category": "Music",
+    "level": "Intermediate · Normal",
+    "emoji": "🎷",
+    "tags": [
+      "Music",
+      "Jazz Harmony",
+      "Tritone Substitution",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-music-tritone-substitution-jazz-voice-leading.json"
+  },
+  {
+    "slug": "cs9-lang-japanese-pitch-accent-hashi-ame-minimal-pairs",
+    "studio": "case-study",
+    "title": "Chopsticks, Bridge, or Edge? How One Japanese Pitch Drop Separates Identical Syllables",
+    "subtitle": "Decoding Tokyo Japanese’s four mora-based pitch-accent patterns (*Heiban, Atamadaka, Nakadaka, Odaka*)—and why English volume-stress habits distort Japanese intelligibility",
+    "category": "Languages",
+    "level": "Intermediate · Normal",
+    "emoji": "🗾",
+    "tags": [
+      "Languages",
+      "Japanese Phonology",
+      "Pitch Accent",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-lang-japanese-pitch-accent-hashi-ame-minimal-pairs.json"
+  },
+  {
+    "slug": "cs9-clim-sodium-ion-vs-lfp-grid-battery-supply",
+    "studio": "case-study",
+    "title": "Zero Lithium, Zero Cobalt, Zero Fire Risk in Cold Weather: Where Sodium-Ion Batteries Win (and Where They Don’t)",
+    "subtitle": "Comparing energy density (Wh/kg), raw-material abundance, -30°C cold retention, and 0-volt shipping safety across NMC, LFP, and emerging Sodium-Ion (Na-ion) chemistries",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Normal",
+    "emoji": "🔋",
+    "tags": [
+      "Climate & Energy",
+      "Batteries",
+      "Sodium-Ion vs LFP",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-clim-sodium-ion-vs-lfp-grid-battery-supply.json"
+  },
+  {
+    "slug": "cs9-space-reaction-wheel-momentum-desaturation-satellites",
+    "studio": "case-study",
+    "title": "How Satellites Aim Without Fuel—and Why Spinning Wheels Eventually Saturate and Need Earth’s Magnetic Field",
+    "subtitle": "Applying conservation of angular momentum to 3-axis reaction wheels, diagnosing solar-pressure secular torque saturation, and dumping momentum via magnetorquers or thrusters",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Normal",
+    "emoji": "🛰️",
+    "tags": [
+      "Space & Robotics",
+      "Spacecraft ADCS",
+      "Reaction Wheels",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-space-reaction-wheel-momentum-desaturation-satellites.json"
+  },
+  {
+    "slug": "cs9-law-strict-product-liability-design-vs-warning-defect",
+    "studio": "case-study",
+    "title": "Why a Giant Warning Sticker Didn’t Save a Manufacturer From a $40M Design-Defect Verdict",
+    "subtitle": "Distinguishing the three strict product-liability defects (Manufacturing, Design, Warning) and applying the Risk-Utility Test (`Reasonable Alternative Design`) to show why safer design beats fine print",
+    "category": "Law & Policy",
+    "level": "Intermediate · Normal",
+    "emoji": "⚠️",
+    "tags": [
+      "Law & Policy",
+      "Product Liability",
+      "Risk-Utility Test",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-law-strict-product-liability-design-vs-warning-defect.json"
+  },
+  {
+    "slug": "cs9-econ-bond-duration-convexity-silicon-valley-bank-2023",
+    "studio": "case-study",
+    "title": "Zero Credit Defaults—Yet Insolvent in 48 Hours: How Unhedged Duration Risk Sank Silicon Valley Bank",
+    "subtitle": "Calculating modified bond duration ($\\Delta P/P \\approx -D_{\\text{mod}} \\Delta y$) to explain how \"risk-free\" 10-year Treasury & MBS bonds lost $15B when interest rates rose +450 bps alongside uninsured flighty deposits",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Normal",
+    "emoji": "🏦",
+    "tags": [
+      "Economics & FinTech",
+      "Banking & Rates",
+      "Duration Risk & SVB",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-econ-bond-duration-convexity-silicon-valley-bank-2023.json"
+  },
+  {
+    "slug": "cs9-ai-batchnorm-train-eval-distribution-bug",
+    "studio": "case-study",
+    "title": "96% Validation Accuracy in Notebooks, 18% Accuracy in Production: The BatchNorm Mode Trap",
+    "subtitle": "Tracing running-statistics lag, tiny micro-batch variance noise, and forgotten `.eval()` switches—and why GroupNorm / LayerNorm / RMSNorm replaced BatchNorm in modern architectures",
+    "category": "AI",
+    "level": "Intermediate · Normal",
+    "emoji": "🧪",
+    "tags": [
+      "AI",
+      "Deep Learning",
+      "Normalization",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-ai-batchnorm-train-eval-distribution-bug.json"
+  },
+  {
+    "slug": "cs9-cyber-passkeys-fido2-phishing-resistance",
+    "studio": "case-study",
+    "title": "Why Adversary-in-the-Middle Proxies Defeated SMS & TOTP MFA—and Why FIDO2 Passkeys Stopped Them Cold",
+    "subtitle": "Comparing bearer 6-digit codes against origin-bound WebAuthn public-key challenges that cryptographically refuse to sign on lookalike phishing domains",
+    "category": "Cybersecurity",
+    "level": "Intermediate · Long",
+    "emoji": "🔐",
+    "tags": [
+      "Cybersecurity",
+      "Authentication",
+      "FIDO2 & Passkeys",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-cyber-passkeys-fido2-phishing-resistance.json"
+  },
+  {
+    "slug": "cs9-eng-battery-dendrites-fast-charging-lithium-plating",
+    "studio": "case-study",
+    "title": "Why Fast-Charging an EV Battery in Sub-Zero Weather Permanently Ruined Its Range in 20 Cycles",
+    "subtitle": "Tracing graphite anode intercalation sluggishness at cold temperatures—how metallic lithium plating grows internal dendrites and why preconditioning heaters preserve cell life",
+    "category": "Engineering",
+    "level": "Intermediate · Normal",
+    "emoji": "🔋",
+    "tags": [
+      "Engineering",
+      "Electrochemistry",
+      "Battery Fast-Charging",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-eng-battery-dendrites-fast-charging-lithium-plating.json"
+  },
+  {
+    "slug": "cs9-math-monte-carlo-importance-sampling-rare-events",
+    "studio": "case-study",
+    "title": "Simulating a 1-in-10-Million Aviation Failure Without Waiting 100 Years of CPU Time",
+    "subtitle": "Why naive Monte Carlo suffers catastrophic relative variance on rare events—and how Importance Sampling + likelihood-ratio reweighting cut compute by 100,000× with zero bias",
+    "category": "Math",
+    "level": "Advanced · Long",
+    "emoji": "🎯",
+    "tags": [
+      "Math",
+      "Stochastic Simulation",
+      "Importance Sampling",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-math-monte-carlo-importance-sampling-rare-events.json"
+  },
+  {
+    "slug": "cs9-sci-antibiotic-persister-cells-vs-resistance",
+    "studio": "case-study",
+    "title": "Genetically Susceptible, Yet Unkillable: Bacterial Persister Dormancy vs. Genetic Resistance",
+    "subtitle": "Distinguishing biphasic kill-curve phenotypic tolerance (dormant persisters with unchanged MIC) from heritable MIC-raising resistance mutations—and how pulsed dosing clears biofilms",
+    "category": "Science",
+    "level": "Intermediate · Normal",
+    "emoji": "🧫",
+    "tags": [
+      "Science",
+      "Microbiology",
+      "Bacterial Persisters",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-sci-antibiotic-persister-cells-vs-resistance.json"
+  },
+  {
+    "slug": "cs9-med-glp1-lean-mass-preservation-resistance",
+    "studio": "case-study",
+    "title": "Losing 20% Body Weight Without Losing Strength: Protecting Skeletal Muscle During GLP-1 Therapy",
+    "subtitle": "Evaluating fat-free mass fractions (25–40% of total weight lost on unguided caloric restriction) vs. high-protein intake + progressive resistance training to prevent sarcopenic rebound",
+    "category": "Medicine",
+    "level": "Intermediate · Long",
+    "emoji": "💪",
+    "tags": [
+      "Medicine",
+      "Metabolic Medicine",
+      "GLP-1 & Muscle",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-med-glp1-lean-mass-preservation-resistance.json"
+  },
+  {
+    "slug": "cs9-psych-flow-state-skill-challenge-balance",
+    "studio": "case-study",
+    "title": "Inside the Flow Channel: Why Too-Easy Tasks Breed Boredom and Too-Hard Tasks Trigger Anxiety",
+    "subtitle": "Mapping Csikszentmihalyi’s 8-channel skill-challenge model, transient hypofrontality, and clear immediate feedback loops in deliberate skill mastery",
+    "category": "Psychology",
+    "level": "Intermediate · Long",
+    "emoji": "🌊",
+    "tags": [
+      "Psychology",
+      "Peak Performance",
+      "Flow State",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-psych-flow-state-skill-challenge-balance.json"
+  },
+  {
+    "slug": "cs9-hist-interchangeable-parts-armory-metrology",
+    "studio": "case-study",
+    "title": "Eli Whitney’s Myth vs. Springfield Armory’s Gauges: How Precision Metrology Created Mass Production",
+    "subtitle": "Why Whitney’s famous 1801 Congress musket demo was hand-filed theater—and how John Hall & Thomas Blanchard’s go/no-go steel gauges actually achieved true interchangeable parts",
+    "category": "History",
+    "level": "Intermediate · Long",
+    "emoji": "⚙️",
+    "tags": [
+      "History",
+      "Industrial History",
+      "Precision Metrology",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-hist-interchangeable-parts-armory-metrology.json"
+  },
+  {
+    "slug": "cs9-biz-platform-cold-start-chicken-and-egg-seeding",
+    "studio": "case-study",
+    "title": "How to Beat the Marketplace Cold-Start Problem Without Burning $50 Million on Blank Ads",
+    "subtitle": "Comparing failed nationwide broad launches against atomic-network hyper-local density, single-player utility (\"Come for the tool, stay for the network\"), and supply-side seeding",
+    "category": "Business",
+    "level": "Intermediate · Normal",
+    "emoji": "🐣",
+    "tags": [
+      "Business",
+      "Network Effects",
+      "Cold-Start Strategy",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-biz-platform-cold-start-chicken-and-egg-seeding.json"
+  },
+  {
+    "slug": "cs9-music-comb-filtering-early-reflections-mixing",
+    "studio": "case-study",
+    "title": "Hollow, Phasey Vocals From Two Milliseconds of Desk Bounce: Diagnosing Acoustic Comb Filtering",
+    "subtitle": "Calculating destructive cancellation notches ($f_n = \\frac{2n-1}{2\\Delta t}$) from hard desk reflections and dual-mic bleed—and applying the 3:1 spacing rule and broadband first-reflection panels",
+    "category": "Music",
+    "level": "Intermediate · Long",
+    "emoji": "🔊",
+    "tags": [
+      "Music",
+      "Acoustics",
+      "Comb Filtering",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-music-comb-filtering-early-reflections-mixing.json"
+  },
+  {
+    "slug": "cs9-lang-mandarin-measure-words-classifiers-semantics",
+    "studio": "case-study",
+    "title": "Why You Can’t Just Say \"Three Fish\" or \"One Table\" in Mandarin: The Visual Geometry of Classifiers",
+    "subtitle": "Mapping Mandarin’s shape- and function-based measure words (`条 tiáo` long/flexible, `张 zhāng` flat, `本 běn` bound, `只 zhī` animals) vs. overusing generic `个 gè`",
+    "category": "Languages",
+    "level": "Intermediate · Normal",
+    "emoji": "🥢",
+    "tags": [
+      "Languages",
+      "Mandarin Chinese",
+      "Measure Words",
+      "Normal"
+    ],
+    "stats": "5 Records · 29 Qs · Normal",
+    "estimatedTime": "25–35 min",
+    "jsonPath": "/library/cs9-lang-mandarin-measure-words-classifiers-semantics.json"
+  },
+  {
+    "slug": "cs9-clim-aviation-saf-efuels-vs-biofuels-land-math",
+    "studio": "case-study",
+    "title": "Why Batteries Can’t Fly Transatlantic—and the Land & Electricity Math of Sustainable Aviation Fuel (SAF)",
+    "subtitle": "Comparing jet fuel’s 12,000 Wh/kg energy density against 300 Wh/kg batteries, waste-oil HEFA supply limits, and Fischer-Tropsch power-to-liquid e-kerosene electricity budgets",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Long",
+    "emoji": "✈️",
+    "tags": [
+      "Climate & Energy",
+      "Aviation",
+      "Sustainable Aviation Fuel",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-clim-aviation-saf-efuels-vs-biofuels-land-math.json"
+  },
+  {
+    "slug": "cs9-space-visual-inertial-odometry-vio-featureless-drift",
+    "studio": "case-study",
+    "title": "How Mars Helicopter Ingenuity Navigated Over Blank Sand Dunes Where Vision Alone Failed",
+    "subtitle": "Analyzing Visual-Inertial Odometry (VIO) scale ambiguity, motion blur, and featureless-terrain tracking dropouts—and how laser altimeters + tightly coupled IMU pre-integration saved autonomous flight",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Long",
+    "emoji": "🚁",
+    "tags": [
+      "Space & Robotics",
+      "Autonomy & SLAM",
+      "Visual-Inertial Odometry",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-space-visual-inertial-odometry-vio-featureless-drift.json"
+  },
+  {
+    "slug": "cs9-law-intellectual-property-patent-trolls-npe-ptab",
+    "studio": "case-study",
+    "title": "Settling for $150,000 Even When the Patent Is Bogus: The Asymmetric Litigation Economics of Patent Trolls",
+    "subtitle": "Analyzing why $3M district-court defense costs forced startups to pay nuisance settlements on vague software patents—and how *Alice* (§101) and PTAB *Inter Partes* Review reshaped patent quality",
+    "category": "Law & Policy",
+    "level": "Intermediate · Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Law & Policy",
+      "Patent Law",
+      "IP Litigation & IPR",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-law-intellectual-property-patent-trolls-npe-ptab.json"
+  },
+  {
+    "slug": "cs9-econ-network-interoperability-cbdc-vs-tokenized-deposits",
+    "studio": "case-study",
+    "title": "Retail CBDCs vs. Tokenized Commercial Bank Deposits: Avoiding Bank Disintermediation in Digital Money",
+    "subtitle": "Analyzing why uncapped central-bank digital wallets could trigger instant digital bank runs during crises—and how tiered holding caps, wholesale CBDCs, and regulated tokenized deposits preserve credit creation",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Long",
+    "emoji": "🏛️",
+    "tags": [
+      "Economics & FinTech",
+      "Digital Money",
+      "CBDC & Tokenization",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-econ-network-interoperability-cbdc-vs-tokenized-deposits.json"
+  },
+  {
+    "slug": "cs9-ai-double-descent-overparameterization-interpolation",
+    "studio": "case-study",
+    "title": "Why Making a Neural Network Ten Times Bigger Actually Reduced Overfitting",
+    "subtitle": "Mapping the Modern Double-Descent curve—why test error spikes sharply right at the interpolation threshold ($P \\approx N$) and then falls again in the overparameterized regime",
+    "category": "AI",
+    "level": "Advanced · Long",
+    "emoji": "📉",
+    "tags": [
+      "AI",
+      "Learning Theory",
+      "Double Descent",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-ai-double-descent-overparameterization-interpolation.json"
+  },
+  {
+    "slug": "cs9-cyber-dnssec-rpki-internet-routing-trust",
+    "studio": "case-study",
+    "title": "Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them",
+    "subtitle": "Tracing how unsigned Border Gateway Protocol announcements let a single rogue ASN divert crypto-wallet and banking prefixes—and how RPKI Route Origin Validation drops invalid routes",
+    "category": "Cybersecurity",
+    "level": "Advanced · Very Long",
+    "emoji": "🗺️",
+    "tags": [
+      "Cybersecurity",
+      "Network Security",
+      "BGP & RPKI",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-cyber-dnssec-rpki-internet-routing-trust.json"
+  },
+  {
+    "slug": "cs9-eng-nyquist-stability-phase-margin-feedback-ringing",
+    "studio": "case-study",
+    "title": "When Adding a \"Smooth\" Software Filter Turned a Stable Drone Into a Wildly Oscillating Pendulum",
+    "subtitle": "Reading Bode gain/phase margins to see how pure time delay and low-pass filter phase lag erode phase margin toward 0°—turning negative feedback into positive oscillation",
+    "category": "Engineering",
+    "level": "Advanced · Long",
+    "emoji": "🎛️",
+    "tags": [
+      "Engineering",
+      "Control Theory",
+      "Bode & Phase Margin",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-eng-nyquist-stability-phase-margin-feedback-ringing.json"
+  },
+  {
+    "slug": "cs9-math-central-bank-kalman-optimal-filtering",
+    "studio": "case-study",
+    "title": "How Optimal Sensor Fusion Beats Every Single Sensor Individually: The Bayesian Kalman Gain",
+    "subtitle": "Deriving inverse-variance precision weighting ($K = P H^T (H P H^T + R)^{-1}$) to blend noisy GPS and drifting accelerometers into sub-meter real-time tracking",
+    "category": "Math",
+    "level": "Intermediate · Long",
+    "emoji": "📡",
+    "tags": [
+      "Math",
+      "Estimation Theory",
+      "Kalman Filter",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-math-central-bank-kalman-optimal-filtering.json"
+  },
+  {
+    "slug": "cs9-sci-casimir-effect-quantum-vacuum-mems-stiction",
+    "studio": "case-study",
+    "title": "When Empty Space Glued Microscopic Silicon Gears Together: The Casimir Force in Nanotech",
+    "subtitle": "Calculating quantum electromagnetic zero-point pressure ($F/A = -\\frac{\\pi^2 \\hbar c}{240 d^4}$) below 100 nanometers and designing surface nanotexturing to prevent MEMS stiction collapse",
+    "category": "Science",
+    "level": "Advanced · Long",
+    "emoji": "⚛️",
+    "tags": [
+      "Science",
+      "Quantum Physics",
+      "Casimir & MEMS",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-sci-casimir-effect-quantum-vacuum-mems-stiction.json"
+  },
+  {
+    "slug": "cs9-med-atrial-fibrillation-rate-vs-rhythm-anticoag",
+    "studio": "case-study",
+    "title": "Why Restoring Normal Sinus Rhythm Does NOT Let You Stop Blood Thinners in Atrial Fibrillation",
+    "subtitle": "Applying CHA2DS2-VASc stroke risk, atrial cardiopathy / silent recurrence biology, and early-rhythm-control insights (EAST-AFNET 4) to prevent catastrophic cardioembolic strokes",
+    "category": "Medicine",
+    "level": "Intermediate · Long",
+    "emoji": "❤️",
+    "tags": [
+      "Medicine",
+      "Cardiology",
+      "Atrial Fibrillation",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-med-atrial-fibrillation-rate-vs-rhythm-anticoag.json"
+  },
+  {
+    "slug": "cs9-psych-dopamine-reward-prediction-error-habituation",
+    "studio": "case-study",
+    "title": "Not the \"Pleasure Molecule\": How Dopamine Encodes Surprise—and Why Variable Schedules Hook the Brain",
+    "subtitle": "Tracing Wolfram Schultz’s Reward Prediction Error ($\\delta = R - \\hat{R}$) in midbrain VTA neurons to distinguish wanting from liking and explain intermittent variable-ratio reinforcement",
+    "category": "Psychology",
+    "level": "Advanced · Very Long",
+    "emoji": "🎰",
+    "tags": [
+      "Psychology",
+      "Neuroscience",
+      "Dopamine & RPE",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-psych-dopamine-reward-prediction-error-habituation.json"
+  },
+  {
+    "slug": "cs9-hist-roman-concrete-self-healing-lime-clasts",
+    "studio": "case-study",
+    "title": "Why 2,000-Year-Old Roman Seawalls Grew Stronger in Saltwater While Modern Concrete Crumbles in 50 Years",
+    "subtitle": "Connecting volcanic pozzolanic ash (Al-tobermorite crystals) and hot-mixed quicklime clasts that dissolve into micro-cracks and self-heal marine piers for millennia",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "🏛️",
+    "tags": [
+      "History",
+      "Ancient Engineering",
+      "Roman Concrete",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-hist-roman-concrete-self-healing-lime-clasts.json"
+  },
+  {
+    "slug": "cs9-biz-airline-revenue-management-yield-buckets",
+    "studio": "case-study",
+    "title": "Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management",
+    "subtitle": "Applying Littlewood’s Rule ($p_L \\ge p_H \\cdot P(D_H > y)$) and EMSR-b nested fare protection to balance empty spoiled seats against late-booking high-willingness-to-pay demand",
+    "category": "Business",
+    "level": "Intermediate · Long",
+    "emoji": "✈️",
+    "tags": [
+      "Business",
+      "Pricing & Revenue",
+      "Yield Management",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-biz-airline-revenue-management-yield-buckets.json"
+  },
+  {
+    "slug": "cs9-music-spectral-masking-arrangement-eq-carving",
+    "studio": "case-study",
+    "title": "Why Turning Up the Vocal Only Made the Mix Louder and Muddier: Auditory Critical-Band Masking",
+    "subtitle": "Applying Bark psychoacoustic critical bands to explain upward frequency masking between bass, piano, guitars, and vocals—and how arrangement + complementary EQ carving create effortless clarity",
+    "category": "Music",
+    "level": "Intermediate · Very Long",
+    "emoji": "🎛️",
+    "tags": [
+      "Music",
+      "Mixing & Psychoacoustics",
+      "Frequency Masking",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-music-spectral-masking-arrangement-eq-carving.json"
+  },
+  {
+    "slug": "cs9-lang-english-great-vowel-shift-spelling-chaos",
+    "studio": "case-study",
+    "title": "Why \"Tough, Though, Through, and Thought\" Don’t Rhyme: Printing Froze English Right Before the Great Vowel Shift",
+    "subtitle": "Tracing the 1400–1700 chain-shift rotation of every English long vowel (`bite, meet, mate, boot, house`) that decoupled modern pronunciation from Caxton-era Middle English spelling",
+    "category": "Languages",
+    "level": "Intermediate · Long",
+    "emoji": "📖",
+    "tags": [
+      "Languages",
+      "English History",
+      "Great Vowel Shift",
+      "Long"
+    ],
+    "stats": "10 Records · 47 Qs · Long",
+    "estimatedTime": "45–60 min",
+    "jsonPath": "/library/cs9-lang-english-great-vowel-shift-spelling-chaos.json"
+  },
+  {
+    "slug": "cs9-clim-agrivoltaics-dual-use-crop-solar-synergy",
+    "studio": "case-study",
+    "title": "Growing More Tomatoes AND More Solar Electricity on the Exact Same Acre: Agrivoltaics Microclimates",
+    "subtitle": "Measuring how elevated bifacial solar panels cut desert crop water loss by 30% while transpiring leaves cool silicon panels by 9°C to boost photovoltaic efficiency",
+    "category": "Climate & Energy",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌻",
+    "tags": [
+      "Climate & Energy",
+      "Agrivoltaics",
+      "Food-Energy Nexus",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-clim-agrivoltaics-dual-use-crop-solar-synergy.json"
+  },
+  {
+    "slug": "cs9-space-soft-robotics-compliant-grippers-jamming",
+    "studio": "case-study",
+    "title": "Picking Up Both a Raw Egg and a Steel Wrench Without Force Sensors: Morphological Computation & Granular Jamming",
+    "subtitle": "How passive elastomeric compliance, Fin-Ray geometry, and vacuum coffee-ground granular jamming replace fragile 50-sensor rigid claws with adaptive, gentle warehouse & food-handling hands",
+    "category": "Space & Robotics",
+    "level": "Intermediate · Very Long",
+    "emoji": "🦾",
+    "tags": [
+      "Space & Robotics",
+      "Soft Robotics",
+      "Compliant Grippers",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-space-soft-robotics-compliant-grippers-jamming.json"
+  },
+  {
+    "slug": "cs9-law-international-maritime-law-unclos-eez-straits",
+    "studio": "case-study",
+    "title": "12 Miles vs. 200 Miles: How UNCLOS Sea Zones Govern Subsea Cables, Fisheries, and Chokepoint Straits",
+    "subtitle": "Mapping Territorial Seas (12 nm), Exclusive Economic Zones (200 nm), High Seas freedoms, and Transit Passage rights through Hormuz, Malacca, and Taiwan Strait under the 1982 Law of the Sea",
+    "category": "Law & Policy",
+    "level": "Intermediate · Very Long",
+    "emoji": "⚓",
+    "tags": [
+      "Law & Policy",
+      "International Law",
+      "UNCLOS & Maritime",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-law-international-maritime-law-unclos-eez-straits.json"
+  },
+  {
+    "slug": "cs9-econ-behavioral-pension-auto-enrollment-save-more-tomorrow",
+    "studio": "case-study",
+    "title": "How Flipping One Checkbox Raised Retirement Participation From 49% to 91%—Without Taking Away Choice",
+    "subtitle": "Evaluating Madrian-Shea Default Auto-Enrollment and Thaler-Benartzi’s *Save More Tomorrow* auto-escalation—plus the hidden trap of anchoring savers too low on a 3% default",
+    "category": "Economics & FinTech",
+    "level": "Intermediate · Very Long",
+    "emoji": "🌱",
+    "tags": [
+      "Economics & FinTech",
+      "Behavioral Finance",
+      "Choice Architecture",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-econ-behavioral-pension-auto-enrollment-save-more-tomorrow.json"
+  },
+  {
+    "slug": "cs9-ai-mechanistic-interpretability-superposition-sae",
+    "studio": "case-study",
+    "title": "Why Single Neurons Respond to Both Golden Retrievers and Python Indentation: Polysemantic Superposition",
+    "subtitle": "Using Johnson-Lindenstrauss almost-orthogonal packing and Sparse Autoencoders (SAEs) to unpack thousands of monosemantic concepts squeezed into tiny residual streams",
+    "category": "AI",
+    "level": "Advanced · Very Long",
+    "emoji": "🔬",
+    "tags": [
+      "AI",
+      "Interpretability",
+      "Sparse Autoencoders",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-ai-mechanistic-interpretability-superposition-sae.json"
+  },
+  {
+    "slug": "cs9-cyber-deserialization-gadget-chains-rce",
+    "studio": "case-study",
+    "title": "Never `pickle.loads()` Untrusted Bytes: How Innocent Classpath Libraries Become Remote Code Execution Gadget Chains",
+    "subtitle": "Dissecting unsafe native object deserialization (Java `ObjectInputStream`, Python `pickle`, PHP `unserialize`) where magic hooks invoke arbitrary OS commands before type checks ever run",
+    "category": "Cybersecurity",
+    "level": "Advanced · Very Long",
+    "emoji": "⛓️",
+    "tags": [
+      "Cybersecurity",
+      "AppSec",
+      "Deserialization RCE",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-cyber-deserialization-gadget-chains-rce.json"
+  },
+  {
+    "slug": "cs9-eng-desalination-reverse-osmosis-brine-fouling",
+    "studio": "case-study",
+    "title": "Cutting Seawater Desalination Energy by 60%: Pressure Exchangers, Concentration Polarization, and Biofouling",
+    "subtitle": "Analyzing osmotic pressure physics ($\\Pi \\approx 27$ bar for seawater), isobaric energy recovery devices, and ultrafiltration pretreatment that drove modern SWRO below 3 kWh/m³",
+    "category": "Engineering",
+    "level": "Intermediate · Very Long",
+    "emoji": "💧",
+    "tags": [
+      "Engineering",
+      "Water Engineering",
+      "Reverse Osmosis",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-eng-desalination-reverse-osmosis-brine-fouling.json"
+  },
+  {
+    "slug": "cs9-math-optimal-transport-wasserstein-distance",
+    "studio": "case-study",
+    "title": "Why KL Divergence Blew Up to Infinity When Two Distributions Didn’t Overlap—and Earth Mover’s Distance Solved It",
+    "subtitle": "Comparing KL/JS divergences against Monge-Kantorovich Wasserstein-1 Optimal Transport and Sinkhorn entropic regularization in generative modeling and economics",
+    "category": "Math",
+    "level": "Advanced · Very Long",
+    "emoji": "🚚",
+    "tags": [
+      "Math",
+      "Optimal Transport",
+      "Wasserstein Distance",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-math-optimal-transport-wasserstein-distance.json"
+  },
+  {
+    "slug": "cs9-sci-epigenetic-clocks-methylation-biological-age",
+    "studio": "case-study",
+    "title": "Same 55th Birthday, Ten-Year Gap in Biological Age: Decoding CpG DNA Methylation Clocks",
+    "subtitle": "Comparing first-generation chronological clocks (Horvath) against mortality-trained second-gen clocks (GrimAge, DunedinPACE) and separating causal aging drivers from passive stochastic drift",
+    "category": "Science",
+    "level": "Advanced · Very Long",
+    "emoji": "🧬",
+    "tags": [
+      "Science",
+      "Longevity Biology",
+      "Epigenetic Clocks",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-sci-epigenetic-clocks-methylation-biological-age.json"
+  },
+  {
+    "slug": "cs9-med-prion-misfolding-seeded-template-amplification",
+    "studio": "case-study",
+    "title": "An Infectious Agent With Zero DNA or RNA: How Misfolded Prion Templates Hijack Healthy Brain Proteins",
+    "subtitle": "Tracing conformational beta-sheet templating ($PrP^C \\to PrP^{Sc}$), autoclave sterilization resistance, and how RT-QuIC amplification enables rapid ante-mortem CJD diagnosis",
+    "category": "Medicine",
+    "level": "Advanced · Very Long",
+    "emoji": "🧠",
+    "tags": [
+      "Medicine",
+      "Neurology",
+      "Prion Biology",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-med-prion-misfolding-seeded-template-amplification.json"
+  },
+  {
+    "slug": "cs9-psych-framing-effect-asian-disease-loss-aversion",
+    "studio": "case-study",
+    "title": "Identical Math, Reversed Choices: Why \"200 Saved\" Picks Certainty While \"400 Die\" Gambles",
+    "subtitle": "Analyzing Tversky & Kahneman’s Risky-Choice Framing and Prospect Theory’s S-shaped value curve—and how dual-frame presentation (both survival AND mortality) immunizes medical and policy decisions",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚖️",
+    "tags": [
+      "Psychology",
+      "Behavioral Economics",
+      "Framing & Prospect Theory",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-psych-framing-effect-asian-disease-loss-aversion.json"
+  },
+  {
+    "slug": "cs9-hist-containerization-malcom-mclean-1956-trade",
+    "studio": "case-study",
+    "title": "The Steel Box That Shrank the Earth: How Standardized 1956 Shipping Containers Cut Port Costs 95%",
+    "subtitle": "Tracing Malcom McLean’s *Ideal X* voyage, twist-lock corner-casting standards (ISO 668), and why break-bulk dock labor—not ocean fuel—was the true bottleneck of global trade",
+    "category": "History",
+    "level": "Intermediate · Very Long",
+    "emoji": "🚢",
+    "tags": [
+      "History",
+      "Global Trade",
+      "Containerization",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-hist-containerization-malcom-mclean-1956-trade.json"
+  },
+  {
+    "slug": "cs9-biz-brand-equity-short-term-performance-ad-trap",
+    "studio": "case-study",
+    "title": "Cutting Brand Ads Lifted Quarter-1 ROAS—and Quietly Starved Year-2 Pipeline",
+    "subtitle": "Applying Binet & Field’s 60/40 Brand-vs-Activation evidence and Ehrenberg-Bass Mental Availability to diagnose why bottom-of-funnel click harvesting hits a wall without top-of-funnel demand creation",
+    "category": "Business",
+    "level": "Intermediate · Very Long",
+    "emoji": "📣",
+    "tags": [
+      "Business",
+      "Marketing Strategy",
+      "Brand vs Performance",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-biz-brand-equity-short-term-performance-ad-trap.json"
+  },
+  {
+    "slug": "cs9-music-karplus-strong-physical-modeling-synthesis",
+    "studio": "case-study",
+    "title": "Conjuring a Realistic Plucked Guitar String From 10 Milliseconds of Pure White Noise and a Two-Line Delay Loop",
+    "subtitle": "Deriving the Karplus-Strong digital waveguide algorithm: how a fractional delay line plus a one-pole low-pass averaging filter reproduces exact acoustic string dispersion and high-frequency damping",
+    "category": "Music",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🎸",
+    "tags": [
+      "Music",
+      "Sound Synthesis",
+      "Physical Modeling",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-music-karplus-strong-physical-modeling-synthesis.json"
+  },
+  {
+    "slug": "cs9-lang-sign-language-spatial-grammar-classifiers",
+    "studio": "case-study",
+    "title": "Not \"English With Hands\": How ASL Uses 3D Space, Facial Grammar, and Simultaneous Aspect",
+    "subtitle": "Analyzing William Stokoe’s five phonological parameters (handshape, location, movement, orientation, non-manual markers), spatial pronoun indexing, and Nicaraguan Sign Language’s spontaneous genesis",
+    "category": "Languages",
+    "level": "Intermediate · Very Long",
+    "emoji": "🤟",
+    "tags": [
+      "Languages",
+      "Sign Linguistics",
+      "ASL & Spatial Grammar",
+      "Very Long"
+    ],
+    "stats": "10 Records · 47 Qs · Very Long",
+    "estimatedTime": "65–90 min",
+    "jsonPath": "/library/cs9-lang-sign-language-spatial-grammar-classifiers.json"
+  },
+  {
+    "slug": "cs9-clim-marine-cloud-brightening-geoengineering-risks",
+    "studio": "case-study",
+    "title": "Spraying Seawater Mist Into Ocean Clouds: The Twomey Physics and Governance Dilemmas of Solar Geoengineering",
+    "subtitle": "Evaluating Marine Cloud Brightening (MCB) droplet-size albedo physics ($r_e$ reduction at constant liquid water) against regional precipitation teleconnections, termination shock, and moral-hazard governance",
+    "category": "Climate & Energy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "☁️",
+    "tags": [
+      "Climate & Energy",
+      "Climate Intervention",
+      "Marine Cloud Brightening",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-clim-marine-cloud-brightening-geoengineering-risks.json"
+  },
+  {
+    "slug": "cs9-space-rocket-propellant-isp-vs-thrust-to-weight",
+    "studio": "case-study",
+    "title": "Why Hydrogen Wins in Deep Space Yet Dense Kerosene & Methane Rule the Launchpad: The $I_{sp}$ vs. Density Trade",
+    "subtitle": "Evaluating the Tsiolkovsky Rocket Equation ($\\Delta v = I_{sp} g_0 \\ln(m_0/m_f)$) alongside propellant bulk density, tank dry-mass fraction, gravity losses, and full-flow staged combustion (Methalox)",
+    "category": "Space & Robotics",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🚀",
+    "tags": [
+      "Space & Robotics",
+      "Rocket Propulsion",
+      "Tsiolkovsky & Methalox",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-space-rocket-propellant-isp-vs-thrust-to-weight.json"
+  },
+  {
+    "slug": "cs9-law-administrative-agency-deference-loper-bright",
+    "studio": "case-study",
+    "title": "Who Interprets Ambiguous Tech & Environmental Statutes After *Loper Bright* Overturned *Chevron* Deference?",
+    "subtitle": "Tracing 40 years of federal regulatory law—from 1984 *Chevron* agency deference to 2024 *Loper Bright* independent judicial review, *Skidmore* persuasive weight, and Congressional drafting precision",
+    "category": "Law & Policy",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚖️",
+    "tags": [
+      "Law & Policy",
+      "Administrative Law",
+      "Chevron & Loper Bright",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-law-administrative-agency-deference-loper-bright.json"
+  },
+  {
+    "slug": "cs9-econ-yield-curve-inversion-term-premium-recession-signal",
+    "studio": "case-study",
+    "title": "When Short-Term Rates Paid More Than 10-Year Bonds: Decoding Yield-Curve Inversions—and Why 2022–2024 Defied the Streak",
+    "subtitle": "Decomposing long-term yields into Expected Short-Rate Path + Term Premium (ACM model) to explain both why 10Y–3M inversions preceded 8 straight recessions AND why disinflation + locked-in fixed mortgages broke the mechanical rule",
+    "category": "Economics & FinTech",
+    "level": "Advanced · Extremely Long",
+    "emoji": "📈",
+    "tags": [
+      "Economics & FinTech",
+      "Macro & Bonds",
+      "Yield Curve Inversion",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-econ-yield-curve-inversion-term-premium-recession-signal.json"
+  },
+  {
+    "slug": "cs9-ai-multimodal-clip-modality-gap-hallucination",
+    "studio": "case-study",
+    "title": "When Vision-Language Models Ignored the Image and Answered From Language Priors Alone",
+    "subtitle": "Tracing the CLIP cone modality gap, low-resolution ViT patch blindness, and how high-res dynamic tiling + visual-grounding DPO cut object hallucination in VLMs",
+    "category": "AI",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🖼️",
+    "tags": [
+      "AI",
+      "Multimodal VLMs",
+      "Visual Hallucination",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-ai-multimodal-clip-modality-gap-hallucination.json"
+  },
+  {
+    "slug": "cs9-cyber-ebpf-runtime-kernel-detection-evasion",
+    "studio": "case-study",
+    "title": "Why Fileless Memory-Only Malware Dodged Antivirus—and How Kernel eBPF Tracing Caught Every Syscall",
+    "subtitle": "Comparing fragile user-space `LD_PRELOAD` hooks against Linux kernel-verified eBPF tracepoints (`execve`, `memfd_create`, LSM hooks) for tamper-resistant runtime detection",
+    "category": "Cybersecurity",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🐝",
+    "tags": [
+      "Cybersecurity",
+      "Linux Kernel",
+      "eBPF & Fileless EDR",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-cyber-ebpf-runtime-kernel-detection-evasion.json"
+  },
+  {
+    "slug": "cs9-eng-distributed-consensus-split-brain-raft",
+    "studio": "case-study",
+    "title": "Split-Brain at 3 AM: Why an Even-Node Cluster Accepted Conflicting Writes During a Network Partition",
+    "subtitle": "Proving quorum intersection ($Q_1 + Q_2 > N$), Raft term-fencing tokens, and why 3-node or 5-node consensus beats 2-node active-active failover under asymmetric partitions",
+    "category": "Engineering",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🖥️",
+    "tags": [
+      "Engineering",
+      "Distributed Systems",
+      "Raft & Split-Brain",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-eng-distributed-consensus-split-brain-raft.json"
+  },
+  {
+    "slug": "cs9-math-spectral-graph-clustering-laplacian-cheeger",
+    "studio": "case-study",
+    "title": "Cutting a Million-Node Network Along Its Natural Fault Line Using the Second Eigenvalue",
+    "subtitle": "Applying the Graph Laplacian ($L = D - A$), Fiedler vector partitioning, and Cheeger’s inequality to uncover communities, power-grid bottlenecks, and non-convex clusters",
+    "category": "Math",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🕸️",
+    "tags": [
+      "Math",
+      "Spectral Graph Theory",
+      "Graph Laplacian",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-math-spectral-graph-clustering-laplacian-cheeger.json"
+  },
+  {
+    "slug": "cs9-sci-tokamak-disruption-runaway-electrons-fusion",
+    "studio": "case-study",
+    "title": "When a 15-Million-Amp Fusion Plasma Quenched in 20 Milliseconds—and Fired a Relativistic Electron Beam",
+    "subtitle": "Analyzing tokamak vertical displacement events (VDEs), Dreicer/avalanche runaway electrons, and how shattered-pellet cryogenic injection + AI disruption predictors protect fusion first walls",
+    "category": "Science",
+    "level": "Advanced · Extremely Long",
+    "emoji": "☀️",
+    "tags": [
+      "Science",
+      "Fusion Energy",
+      "Tokamak Disruptions",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-sci-tokamak-disruption-runaway-electrons-fusion.json"
+  },
+  {
+    "slug": "cs9-med-acute-kidney-injury-pre-renal-vs-atn-fena",
+    "studio": "case-study",
+    "title": "When Diuretics Fooled FENa Into Misdiagnosing Pre-Renal Dehydration as Tubular Necrosis",
+    "subtitle": "Integrating urine microscopy (muddy brown casts), Fractional Excretion of Urea (FEUrea), and renal hemodynamic autoregulation (NSAID + ACEi \"triple whammy\") to manage AKI precisely",
+    "category": "Medicine",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🫘",
+    "tags": [
+      "Medicine",
+      "Nephrology",
+      "AKI & Triple Whammy",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-med-acute-kidney-injury-pre-renal-vs-atn-fena.json"
+  },
+  {
+    "slug": "cs9-psych-stereotype-threat-working-memory-load",
+    "studio": "case-study",
+    "title": "How Identity Anxiety Steals Working-Memory Bandwidth—and What Replicates vs. What Doesn’t",
+    "subtitle": "Dissecting Schmader’s Integrated Process Model (physiological arousal + performance monitoring consuming executive working memory) alongside large-scale replication audits and values-affirmation boundary conditions",
+    "category": "Psychology",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🧠",
+    "tags": [
+      "Psychology",
+      "Cognitive & Social Psych",
+      "Working Memory & Replication",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-psych-stereotype-threat-working-memory-load.json"
+  },
+  {
+    "slug": "cs9-hist-antikythera-mechanism-epicyclic-astronomy",
+    "studio": "case-study",
+    "title": "An Analog Astronomical Computer From 100 BCE: Decoding the Pin-and-Slot Epicycle Gears of Antikythera",
+    "subtitle": "Using 3D X-ray micro-CT tomography to reconstruct the 30+ bronze gears that modeled the Moon’s elliptical speed anomaly (Hipparchus) and 19-year Metonic / 223-month Saros eclipse cycles",
+    "category": "History",
+    "level": "Advanced · Extremely Long",
+    "emoji": "⚙️",
+    "tags": [
+      "History",
+      "Ancient Science",
+      "Antikythera Mechanism",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-hist-antikythera-mechanism-epicyclic-astronomy.json"
+  },
+  {
+    "slug": "cs9-biz-capital-allocation-roic-vs-wacc-value-destruction",
+    "studio": "case-study",
+    "title": "Growing Revenue 35% a Year While Destroying Shareholder Value: ROIC Below WACC",
+    "subtitle": "Proving mathematically why revenue growth creates value ONLY when Return on Invested Capital exceeds Weighted Average Cost of Capital ($\\text{ROIC} > \\text{WACC}$)—and turns negative-spread growth into a value incinerator",
+    "category": "Business",
+    "level": "Advanced · Extremely Long",
+    "emoji": "💼",
+    "tags": [
+      "Business",
+      "Corporate Finance",
+      "ROIC vs WACC",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-biz-capital-allocation-roic-vs-wacc-value-destruction.json"
+  },
+  {
+    "slug": "cs9-lang-bilingual-code-switching-matrix-language-frame",
+    "studio": "case-study",
+    "title": "Not \"Broken Language\": The Strict Syntactic Rules Governing Bilingual Code-Switching",
+    "subtitle": "Applying Carol Myers-Scotton’s Matrix Language Frame (MLF) and Poplack’s Equivalence Constraint to show why fluent Spanglish/Franglais follows ironclad grammatical boundaries",
+    "category": "Languages",
+    "level": "Advanced · Extremely Long",
+    "emoji": "🌍",
+    "tags": [
+      "Languages",
+      "Bilingualism",
+      "Code-Switching Syntax",
+      "Extremely Long"
+    ],
+    "stats": "10 Records · 47 Qs · Extremely Long",
+    "estimatedTime": "100–140 min",
+    "jsonPath": "/library/cs9-lang-bilingual-code-switching-matrix-language-frame.json"
   }
 ];

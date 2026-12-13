@@ -1,0 +1,1255 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FORENSIC DOSSIER",
+    "domain": "AI",
+    "subject_type": "Transformers",
+    "rotation_label": "AI · Normal",
+    "case_code": "AI-1202",
+    "difficulty": "Intermediate",
+    "estimated_time": "25–35 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · AI-1202 · INVESTIGATIVE",
+    "title": "Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM",
+    "subtitle": "Discovering Attention Sinks: how softmax’s sum-to-1 constraint forces Transformers to dump unused attention mass onto Token 0—and how keeping 4 sink tokens stabilizes infinite streaming",
+    "vignette": "Deploying a sliding-window KV cache to stream infinite chat transcripts caused perplexity to explode from 6.1 to 5,200 the exact moment Token 0 rolled off the left edge of the window.",
+    "objective": "Explain why softmax forces attention weights to sum to 1 even when no relevant key exists, proving how retaining the first 4 \"sink\" KV tokens restores stable streaming perplexity over millions of tokens.",
+    "why_this_matters": "Understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers.",
+    "tags": [
+      "AI",
+      "Transformers",
+      "Attention Sinks",
+      "Normal",
+      "Normal"
+    ],
+    "plate_title": "SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO",
+    "plate_subtitle": "Keeping just four initial sink tokens stabilizes sliding-window KV streaming indefinitely",
+    "plate_caption": "Five-slide conceptual briefing for Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM (Normal · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-1202 · Normal Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Shocking Clue",
+        "value": "Perplexity stayed 6.1 until token 4,097 dropped token 0 -> jumped to 5,200"
+      },
+      {
+        "label": "Why Token 0",
+        "value": "Every later token can see Token 0 -> becomes universal \"no-op\" attention dump"
+      },
+      {
+        "label": "StreamingLLM Fix",
+        "value": "Pin [4 sink tokens] + [sliding recent window] in KV cache"
+      },
+      {
+        "label": "Vision Twin",
+        "value": "ViT \"register tokens\" solve the exact same outlier-patch artifact"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO",
+        "subtitle": "Keeping just four initial sink tokens stabilizes sliding-window KV streaming indefinitely",
+        "body": "Deploying a sliding-window KV cache to stream infinite chat transcripts caused perplexity to explode from 6.1 to 5,200 the exact moment Token 0 rolled off the left edge of the window. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"RoPE Position Wraparound Overflow\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error. Yet paired evidence across Naive Sliding Window (Drop Tok 0), Recompute Full Window (Slow), Keep 1 Sink Token + Window, Keep 4 Sink Tokens (StreamingLLM), Dedicated Learnable Sink Token shows why that shortcut fails to explain the sharp shift at Naive Sliding Window (Drop Tok 0).",
+        "takeaway": "Falsify RoPE Position Wraparound Overflow with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers. Once Streaming Perplexity at Token 20,000 (Lower Better) crosses 10 PPL, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 10 PPL boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 5200 PPL peak at Naive Sliding Window (Drop Tok 0) against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain why softmax forces attention weights to sum to 1 even when no relevant key exists, proving how retaining the first 4 \"sink\" KV tokens restores stable streaming perplexity over millions of tokens. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error produce a flawed diagnosis in \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\"?",
+      "options": [
+        "It mistakes surface correlation (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error) for the structural driver (Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens) that actually governs Streaming Perplexity at Token 20,000 (Lower Better).",
+        "It assumes 10 PPL thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in AI.",
+        "It ignores that Streaming Perplexity at Token 20,000 (Lower Better) was never measured across Naive Sliding Window (Drop Tok 0)–Recompute Full Window (Slow)–Keep 1 Sink Token + Window–Keep 4 Sink Tokens (StreamingLLM)–Dedicated Learnable Sink Token."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error overlooks Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens, which governs both the Naive Sliding Window (Drop Tok 0) spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Streaming Perplexity at Token 20,000 (Lower Better)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-1202 · Verified Telemetry",
+      "headline": "Streaming Perplexity at Token 20,000 (Lower Better) diverged sharply at Naive Sliding Window (Drop Tok 0), crossing the 10 PPL reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-1202 · Normal Dossier",
+          "cards": [
+            {
+              "emoji": "🚰",
+              "label": "PEAK READING",
+              "value": "5200 PPL",
+              "delta": "at Naive Sliding Window (Drop Tok 0)",
+              "tone": "warning",
+              "detail": "Primary Streaming Perplexity at Token 20,000 (Lower Better) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "10 PPL",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "10 PPL",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "6 PPL",
+              "delta": "Dedicated Learnable Sink Token",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened AI-1202 after Streaming Perplexity at Token 20,000 (Lower Better) broke away from baseline expectations. Deploying a sliding-window KV cache to stream infinite chat transcripts caused perplexity to explode from 6.1 to 5,200 the exact moment Token 0 rolled off the left edge of the window.",
+            "Across the five tracked regimes (Naive Sliding Window (Drop Tok 0), Recompute Full Window (Slow), Keep 1 Sink Token + Window, Keep 4 Sink Tokens (StreamingLLM), Dedicated Learnable Sink Token), Streaming Perplexity at Token 20,000 (Lower Better) moved from 5200 PPL to a peak of 5200 PPL at Naive Sliding Window (Drop Tok 0). Comparing this trajectory against the steady baseline (10 PPL) immediately flags Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1202 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar_horizontal",
+          "title": "STREAMING PERPLEXITY AT TOKEN 20,000 (LOWER BETTER) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (PPL)",
+          "y_label": "Streaming Perplexity at Token 20,000 (Lower Better) (PPL)",
+          "labels": [
+            "Naive Sliding Window (Drop Tok 0)",
+            "Recompute Full Window (Slow)",
+            "Keep 1 Sink Token + Window",
+            "Keep 4 Sink Tokens (StreamingLLM)",
+            "Dedicated Learnable Sink Token"
+          ],
+          "series": [
+            {
+              "name": "Observed Streaming Perplexity at Token 20,000 (Lower Better)",
+              "type": "bar",
+              "values": [
+                5200,
+                6.3,
+                8.9,
+                6.2,
+                6
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                10,
+                10,
+                10,
+                10,
+                10
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 10,
+            "label": "Threshold 10 PPL"
+          },
+          "caption": "Observe the divergence around Naive Sliding Window (Drop Tok 0) relative to the 10 PPL threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED STREAMING PERPLEXITY AT TOKEN 20,000 (LOWER BETTER) LOG",
+          "subtitle": "Measured in PPL",
+          "columns": [
+            "Regime / Interval",
+            "Observed (PPL)",
+            "Baseline (PPL)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Naive Sliding Window (Drop Tok 0)",
+                "5200",
+                "10",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Recompute Full Window (Slow)",
+                "6.3",
+                "10",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Keep 1 Sink Token + Window",
+                "8.9",
+                "10",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Keep 4 Sink Tokens (StreamingLLM)",
+                "6.2",
+                "10",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Dedicated Learnable Sink Token",
+                "6",
+                "10",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 10 PPL for AI-1202."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Streaming Perplexity at Token 20,000 (Lower Better)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Streaming Perplexity at Token 20,000 (Lower Better) stayed completely invariant across all intervals between 6 and 5200 PPL.",
+            "It proves RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error accounts for 100% of the 5200 PPL reading at Naive Sliding Window (Drop Tok 0) without secondary effects.",
+            "It isolates how Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens shifts Streaming Perplexity at Token 20,000 (Lower Better) across operational states rather than defaulting to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+            "It demonstrates that abandoning baseline Streaming Perplexity at Token 20,000 (Lower Better) tracking eliminates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the primary signal chart and table links the observed Streaming Perplexity at Token 20,000 (Lower Better) trajectory directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens instead of stopping at the plausible confounder (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 PPL benchmark and evidence in \"Primary Signal Profile: Streaming Perplexity at Token 20,000 (Lower Better)\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Primary Signal Profile: Streaming Perplexity at Token 20,000 (Lower Better) makes RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error the sole valid interpretation.",
+            "Cross-checking the primary signal chart and table against the 10 PPL threshold separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from surface-level confounders.",
+            "Raising the Streaming Perplexity at Token 20,000 (Lower Better) threshold far above 5200 PPL resolves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens without altering the underlying system.",
+            "Treating SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO as an equality lets teams skip quantitative verification at Naive Sliding Window (Drop Tok 0)."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 10 PPL benchmark with discriminating signals distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Streaming Perplexity at Token 20,000 (Lower Better) confirms that RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error alone explains the Streaming Perplexity at Token 20,000 (Lower Better) shift and proves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error is the misleading diagnostic shortcut; the quantitative evidence points directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Softmax Sum-to-One Attention Sink Dependency",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-1202 · Technical Artifact",
+      "headline": "Tracing where Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Perplexity stayed 6.1 until token 4,097 dropped token 0 -> jumped to 5,200.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Naive Sliding Window (Drop Tok 0).",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Streaming Perplexity at Token 20,000 (Lower Better) registers 5200 PPL.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1202 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "1",
+          "4": "2",
+          "5": "0",
+          "6": "2",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "TRANSFORMER MECHANICS RESEARCHER",
+          "quote": "The first token wasn’t semantically important at all—it was simply the quiet corner where softmax dumped leftover probability mass so it didn’t disturb real tokens."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers.",
+          "establishes": "Pinpoints Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error?",
+          "concepts": [
+            "AI",
+            "Transformers",
+            "Attention Sinks",
+            "Normal"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Streaming Perplexity at Token 20,000 (Lower Better) tracking eliminates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens automatically.",
+            "It proves RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error accounts for 100% of the 5200 PPL reading at Naive Sliding Window (Drop Tok 0) without secondary effects.",
+            "It shows Streaming Perplexity at Token 20,000 (Lower Better) stayed completely invariant across all intervals between 6 and 5200 PPL.",
+            "It isolates how Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens shifts Streaming Perplexity at Token 20,000 (Lower Better) across operational states rather than defaulting to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Streaming Perplexity at Token 20,000 (Lower Better) trajectory directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens instead of stopping at the plausible confounder (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 PPL benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the causal process flow and technical artifact against the 10 PPL threshold separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from surface-level confounders.",
+            "Treating SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO as an equality lets teams skip quantitative verification at Naive Sliding Window (Drop Tok 0).",
+            "Raising the Streaming Perplexity at Token 20,000 (Lower Better) threshold far above 5200 PPL resolves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error the sole valid interpretation."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 PPL benchmark with discriminating signals distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error alone explains the Streaming Perplexity at Token 20,000 (Lower Better) shift and proves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error is the misleading diagnostic shortcut; the quantitative evidence points directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-1202 · Longitudinal Trace",
+      "headline": "How AI-1202 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "DIAGNOSTIC CONFIRMATION FUNNEL",
+          "subtitle": "AI · AI-1202",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (5200 PPL at Naive Sliding Window (Drop Tok 0)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens crosses the 10 PPL tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Streaming Perplexity at Token 20,000 (Lower Better) peaks at 5200 PPL (Naive Sliding Window (Drop Tok 0)), prompting misdirected fixes aimed at RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens and moves readings toward 6 PPL.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1202 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens against RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error accounts for 100% of the 5200 PPL reading at Naive Sliding Window (Drop Tok 0) without secondary effects.",
+            "It shows Streaming Perplexity at Token 20,000 (Lower Better) stayed completely invariant across all intervals between 6 and 5200 PPL.",
+            "It isolates how Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens shifts Streaming Perplexity at Token 20,000 (Lower Better) across operational states rather than defaulting to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+            "It demonstrates that abandoning baseline Streaming Perplexity at Token 20,000 (Lower Better) tracking eliminates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Streaming Perplexity at Token 20,000 (Lower Better) trajectory directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens instead of stopping at the plausible confounder (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 PPL benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the multi-axis chart and timeline sequence against the 10 PPL threshold separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from surface-level confounders.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error the sole valid interpretation.",
+            "Treating SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO as an equality lets teams skip quantitative verification at Naive Sliding Window (Drop Tok 0).",
+            "Raising the Streaming Perplexity at Token 20,000 (Lower Better) threshold far above 5200 PPL resolves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 10 PPL benchmark with discriminating signals distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error alone explains the Streaming Perplexity at Token 20,000 (Lower Better) shift and proves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error is the misleading diagnostic shortcut; the quantitative evidence points directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-1202 · Confounder Audit",
+      "headline": "Why RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure RoPE Position Wraparound Overflow",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Streaming Perplexity at Token 20,000 (Lower Better) stays well within 10 PPL",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Softmax Sum-to-One Attention Sink  (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Naive Sliding Window (Drop Tok 0) spike (5200 PPL)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Softmax Sum-to-One Attention Sink ",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Naive Sliding Window (Drop Tok 0) (5200 PPL)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "RoPE Position Wraparound Overflow",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Recompute Full Window (Slow)—ruling out chronic miscalibration.",
+            "Control metrics outside the Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens pathway remained stable throughout the peak window.",
+            "Interventions targeting only RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error produced negligible improvement in Streaming Perplexity at Token 20,000 (Lower Better)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1202 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Streaming Perplexity at Token 20,000 (Lower Better) stayed completely invariant across all intervals between 6 and 5200 PPL.",
+            "It proves RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error accounts for 100% of the 5200 PPL reading at Naive Sliding Window (Drop Tok 0) without secondary effects.",
+            "It isolates how Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens shifts Streaming Perplexity at Token 20,000 (Lower Better) across operational states rather than defaulting to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+            "It demonstrates that abandoning baseline Streaming Perplexity at Token 20,000 (Lower Better) tracking eliminates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Streaming Perplexity at Token 20,000 (Lower Better) trajectory directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens instead of stopping at the plausible confounder (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 PPL benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO as an equality lets teams skip quantitative verification at Naive Sliding Window (Drop Tok 0).",
+            "Raising the Streaming Perplexity at Token 20,000 (Lower Better) threshold far above 5200 PPL resolves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens without altering the underlying system.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 10 PPL threshold separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 10 PPL benchmark with discriminating signals distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+        },
+        {
+          "type": "true_false",
+          "question": "In Differential Diagnosis & Ruled-Out Confounders, paired measurements of Streaming Perplexity at Token 20,000 (Lower Better) (reaching 5200 PPL at Naive Sliding Window (Drop Tok 0)) support diagnosing Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens while ruling out RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Streaming Perplexity at Token 20,000 (Lower Better) behavior against baseline expectations and ruled-out confounders confirms Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens as the primary driver in AI-1202."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "AI-1202 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 10 PPL",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-1202",
+          "marker_value": "5200 PPL",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Naive Sliding Window (Drop Tok 0), the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS VS. IMPACT CLUSTER MAP (BUBBLE CHART)",
+          "subtitle": "Target threshold: 10 PPL",
+          "x_label": "System Stress Index",
+          "y_label": "Streaming Perplexity at Token 20,000 (Lower Better) (PPL)",
+          "points": [
+            {
+              "x": 18,
+              "y": 5200,
+              "r": 10,
+              "label": "Naive Sliding Window (Drop Tok 0)",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 6.3,
+              "r": 14,
+              "label": "Recompute Full Window (Slow)",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 8.9,
+              "r": 20,
+              "label": "Keep 1 Sink Token + Window",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 6.2,
+              "r": 26,
+              "label": "Keep 4 Sink Tokens (StreamingLLM)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 6,
+              "r": 16,
+              "label": "Dedicated Learnable Sink Token",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Streaming Perplexity at Token 20,000 (Lower Better)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Shocking Clue",
+              "value": "Perplexity stayed 6.1 until token 4,097 dropped token 0 -> jumped to 5,200"
+            },
+            {
+              "label": "Why Token 0",
+              "value": "Every later token can see Token 0 -> becomes universal \"no-op\" attention dump"
+            },
+            {
+              "label": "StreamingLLM Fix",
+              "value": "Pin [4 sink tokens] + [sliding recent window] in KV cache"
+            },
+            {
+              "label": "Vision Twin",
+              "value": "ViT \"register tokens\" solve the exact same outlier-patch artifact"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens directly—moving Streaming Perplexity at Token 20,000 (Lower Better) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain why softmax forces attention weights to sum to 1 even when no relevant key exists, proving how retaining the first 4 \"sink\" KV tokens restores stable streaming perplexity over millions of tokens. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening AI-1202 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Streaming Perplexity at Token 20,000 (Lower Better) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It shows Streaming Perplexity at Token 20,000 (Lower Better) stayed completely invariant across all intervals between 6 and 5200 PPL.",
+            "It demonstrates that abandoning baseline Streaming Perplexity at Token 20,000 (Lower Better) tracking eliminates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens automatically.",
+            "It proves RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error accounts for 100% of the 5200 PPL reading at Naive Sliding Window (Drop Tok 0) without secondary effects.",
+            "It isolates how Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens shifts Streaming Perplexity at Token 20,000 (Lower Better) across operational states rather than defaulting to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Streaming Perplexity at Token 20,000 (Lower Better) trajectory directly to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens instead of stopping at the plausible confounder (RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 10 PPL benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO as an equality lets teams skip quantitative verification at Naive Sliding Window (Drop Tok 0).",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error the sole valid interpretation.",
+            "Raising the Streaming Perplexity at Token 20,000 (Lower Better) threshold far above 5200 PPL resolves Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 10 PPL threshold separates Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 10 PPL benchmark with discriminating signals distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Streaming Perplexity at Token 20,000 (Lower Better) (reaching 5200 PPL at Naive Sliding Window (Drop Tok 0)) support diagnosing Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens while ruling out RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Streaming Perplexity at Token 20,000 (Lower Better) behavior against baseline expectations and ruled-out confounders confirms Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens as the primary driver in AI-1202."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-1202",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\", contrasting Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens against RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens",
+        "summary": "Understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers. Recognizable by threshold crossing in Streaming Perplexity at Token 20,000 (Lower Better) around 10 PPL.",
+        "key_points": [
+          "Peaks sharply at Naive Sliding Window (Drop Tok 0) (5200 PPL) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: RoPE Position Wraparound Overflow",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-1202",
+        "subtitle": "Comparative reference profile (PPL)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "6 PPL",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Softmax Sum-to-One Attention",
+          "RoPE Position Wraparound Overflow"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Naive Sliding Window (Drop Tok 0)",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens",
+        "definition": "Primary structural driver in AI-1202 responsible for pushing Streaming Perplexity at Token 20,000 (Lower Better) past 10 PPL."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Streaming Perplexity at Token 20,000 (Lower Better) behaved at Naive Sliding Window (Drop Tok 0) versus post-mitigation (6 PPL) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error in AI?",
+        "options": [
+          "A sharp threshold crossing in Streaming Perplexity at Token 20,000 (Lower Better) at Naive Sliding Window (Drop Tok 0) paired with stable control metrics outside the coupled pathway.",
+          "Raising the 10 PPL alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO\" matter when designing safeguards for AI-1202?",
+        "options": [
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error always dominates once systems exceed initial launch scale.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens evade initial proxy dashboards in \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\"—and what structural guardrail keeps Streaming Perplexity at Token 20,000 (Lower Better) safely controlled?",
+    "application_and_learning": "Translate \"SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the Naive Sliding Window (Drop Tok 0) reading (5200 PPL) directly against the 10 PPL threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM (6 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens in AI-1202, or is RoPE Position Wraparound Overflow the simpler answer?",
+      "body": "I just walked through Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM. On the surface, RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error feels like the simplest explanation for Streaming Perplexity at Token 20,000 (Lower Better) jumping to 5200 PPL at Naive Sliding Window (Drop Tok 0). Convince me with hard evidence from the records why we actually need structural changes targeting Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens.",
+      "upvotes": 36
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 17,
+        "body": "Hold on—before blaming Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens exclusively, are we sure RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error wasn't quietly amplifying the Naive Sliding Window (Drop Tok 0) reading of 5200 PPL?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 28,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens directly, Streaming Perplexity at Token 20,000 (Lower Better) recovered toward 6 PPL, whereas patching RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 39,
+        "body": "Both points matter for practice: Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens clearly drove the 10 PPL breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 46,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens directly, Streaming Perplexity at Token 20,000 (Lower Better) recovered toward 6 PPL, whereas patching RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 23,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Streaming Perplexity at Token 20,000 (Lower Better) hits 5200 PPL?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 33,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens directly, Streaming Perplexity at Token 20,000 (Lower Better) recovered toward 6 PPL, whereas patching RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\" resolve the opening debate between Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens and RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Streaming Perplexity at Token 20,000 (Lower Better) dips below 5200 PPL.",
+        "Participants unanimously agreed that RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error caused the entire 5200 PPL excursion.",
+        "The thread resolves that Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens explains the paired anomalies and recovery toward 6 PPL, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 6 PPL to confirm Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\" dossier (AI-1202), what is the primary root cause of the 5200 PPL spike in Streaming Perplexity at Token 20,000 (Lower Better)?",
+        "options": [
+          "RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error",
+          "Random white noise independent of operating regime",
+          "Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens",
+          "Isolated measurement unit conversion error"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens uniquely accounts for both the timing at Naive Sliding Window (Drop Tok 0) and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\" teaches across AI?",
+        "options": [
+          "RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO — Keeping just four initial sink tokens stabilizes sliding-window KV streaming indefinitely.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 2,
+        "explanation": "\"SOFTMAX NEEDS A TRASH CAN—AND IT PICKED TOKEN ZERO\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from AI-1202.",
+          "Because Streaming Perplexity at Token 20,000 (Lower Better) never exceeded 10 PPL during the incident.",
+          "Because RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error directly predicted the exact recovery curve seen after mitigation.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls."
+        ],
+        "correct_index": 3,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Streaming Perplexity at Token 20,000 (Lower Better) reach its most extreme reading (5200 PPL)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Naive Sliding Window (Drop Tok 0) (the initial baseline reference point before stress onset).",
+          "Naive Sliding Window (Drop Tok 0) — highlighting the exact regime where Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 5200 PPL excursion squarely at Naive Sliding Window (Drop Tok 0)."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Streaming Perplexity at Token 20,000 (Lower Better) sensors were offline throughout Naive Sliding Window (Drop Tok 0).",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 0,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Streaming Perplexity at Token 20,000 (Lower Better)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The underlying coupling driving Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens stays intact and will re-trigger under the next peak load.",
+          "RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 5200 PPL."
+        ],
+        "correct_index": 0,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-1202 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Re-test under realistic stressed conditions and verify Streaming Perplexity at Token 20,000 (Lower Better) stays controlled relative to 10 PPL.",
+          "Test only under zero-load idle conditions matching Naive Sliding Window (Drop Tok 0).",
+          "Remove the 10 PPL reference line from dashboards."
+        ],
+        "correct_index": 1,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does understanding softmax’s normalization quirk unlocked zero-retraining infinite-stream LLMs and inspired explicit learnable register tokens in Vision Transformers?",
+        "options": [
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because AI systems behave linearly across every possible scale."
+        ],
+        "correct_index": 0,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-1202 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Baseline clipboard constraints, operating thresholds (10 PPL), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error.",
+          "Post-hoc excuses dismissing the Naive Sliding Window (Drop Tok 0) outlier as irrelevant noise."
+        ],
+        "correct_index": 0,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why Evicting the Very First Token Collapsed a Sliding-Window Streaming LLM\" over the long term?",
+        "options": [
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Softmax Sum-to-One Attention Sink Dependency on Initial KV Cache Tokens with stratified early-warning alerts and automated guardrails.",
+          "Optimize solely for RoPE Position Wraparound Overflow / FP16 KV-Cache Quantization Error while leaving Stage-03 coupling unchanged.",
+          "Accept 5200 PPL excursions as unavoidable whenever traffic rises."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

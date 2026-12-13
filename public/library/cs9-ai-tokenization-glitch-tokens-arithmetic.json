@@ -1,0 +1,1224 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "AI FIELD BRIEFING",
+    "domain": "AI",
+    "subject_type": "Tokenization",
+    "rotation_label": "AI · Brief",
+    "case_code": "AI-1201",
+    "difficulty": "Introductory",
+    "estimated_time": "15–20 min"
+  },
+  "case_briefing": {
+    "kicker": "PRACTICAL CASE BRIEF · AI-1201 · CONVERSATIONAL",
+    "title": "Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"",
+    "subtitle": "Tracing Byte-Pair Encoding (BPE) subword chunking—why models never actually see individual letters unless tokenized digit-by-digit or given code tools",
+    "vignette": "A flagship frontier model proved Stokes’ Theorem cleanly yet insisted \"strawberry\" contains only two \"r\"s because BPE merged `straw` and `berry` into opaque integer IDs.",
+    "objective": "Explain how BPE merges frequent character sequences into single token IDs, why subword opacity degrades character counting and 4-digit addition, and how single-digit tokenization + scratchpads fix it.",
+    "why_this_matters": "Many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs.",
+    "tags": [
+      "AI",
+      "Tokenization",
+      "BPE",
+      "Brief",
+      "Brief"
+    ],
+    "plate_title": "SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS",
+    "plate_subtitle": "Splitting characters or offloading exact counting to code removes BPE perceptual blind spots",
+    "plate_caption": "Five-slide conceptual briefing for Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\" (Brief · 5 Records)."
+  },
+  "clipboard": {
+    "header": "AI BASELINE CLIPBOARD",
+    "subheader": "AI-1201 · Brief Dossier (5 Records)",
+    "rows": [
+      {
+        "label": "Root Cause",
+        "value": "\"strawberry\" -> [straw][berry] (2 integers, not 10 letters)"
+      },
+      {
+        "label": "Same Bug",
+        "value": "3-digit chunks hurt multi-digit carry math -> modern models split 1-digit"
+      },
+      {
+        "label": "Fix 1",
+        "value": "Ask model to spell out spaced letters before counting"
+      },
+      {
+        "label": "Fix 2",
+        "value": "Route deterministic string/math checks to sandboxed Python"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–05."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · AI",
+        "headline": "SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS",
+        "subtitle": "Splitting characters or offloading exact counting to code removes BPE perceptual blind spots",
+        "body": "A flagship frontier model proved Stokes’ Theorem cleanly yet insisted \"strawberry\" contains only two \"r\"s because BPE merged `straw` and `berry` into opaque integer IDs. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Insufficient Parameter Depth\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone. Yet paired evidence across Standard Multi-Char BPE Direct, BPE + Few-Shot Examples, BPE + Explicit Letter-Split CoT, Byte-Level Tokenizer, BPE + Python Tool Verification shows why that shortcut fails to explain the sharp shift at BPE + Python Tool Verification.",
+        "takeaway": "Falsify Insufficient Parameter Depth with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs. Once Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) crosses 90 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 90 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 100 % peak at BPE + Python Tool Verification against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain how BPE merges frequent character sequences into single token IDs, why subword opacity degrades character counting and 4-digit addition, and how single-digit tokenization + scratchpads fix it. Pass the Final Check below to unlock full progress tracking across all 5 records.",
+        "takeaway": "Target Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Insufficient Parameter Depth / Low Pretraining Compute Budget Alone produce a flawed diagnosis in \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\"?",
+      "options": [
+        "It ignores that Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) was never measured across Standard Multi-Char BPE Direct–BPE + Few-Shot Examples–BPE + Explicit Letter-Split CoT–Byte-Level Tokenizer–BPE + Python Tool Verification.",
+        "It mistakes surface correlation (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone) for the structural driver (Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure) that actually governs Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%).",
+        "It assumes 90 % thresholds apply identically to unrelated domains.",
+        "It overestimates the importance of baseline clipboard measurements in AI."
+      ],
+      "correct_index": 1,
+      "explanation": "Blaming Insufficient Parameter Depth / Low Pretraining Compute Budget Alone overlooks Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure, which governs both the BPE + Python Tool Verification spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "AI-1201 · Verified Telemetry",
+      "headline": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) diverged sharply at BPE + Python Tool Verification, crossing the 90 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "AI-1201 · Brief Dossier",
+          "cards": [
+            {
+              "emoji": "🔤",
+              "label": "PEAK READING",
+              "value": "100 %",
+              "delta": "at BPE + Python Tool Verification",
+              "tone": "warning",
+              "detail": "Primary Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "90 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "90 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "100 %",
+              "delta": "BPE + Python Tool Verification",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Here is the plain-English puzzle at the heart of AI-1201: A flagship frontier model proved Stokes’ Theorem cleanly yet insisted \"strawberry\" contains only two \"r\"s because BPE merged `straw` and `berry` into opaque integer IDs.",
+            "Across the five tracked regimes (Standard Multi-Char BPE Direct, BPE + Few-Shot Examples, BPE + Explicit Letter-Split CoT, Byte-Level Tokenizer, BPE + Python Tool Verification), Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) moved from 38 % to a peak of 100 % at BPE + Python Tool Verification. Comparing this trajectory against the steady baseline (90 %) immediately flags Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure as a prime suspect."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "CHARACTER-COUNTING & REVERSE-SPELLING ACCURACY ACROSS 200 WORDS (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) (%)",
+          "labels": [
+            "Standard Multi-Char BPE Direct",
+            "BPE + Few-Shot Examples",
+            "BPE + Explicit Letter-Split CoT",
+            "Byte-Level Tokenizer",
+            "BPE + Python Tool Verification"
+          ],
+          "series": [
+            {
+              "name": "Observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)",
+              "type": "bar",
+              "values": [
+                38,
+                52,
+                89,
+                96,
+                100
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                90,
+                90,
+                90,
+                90,
+                90
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 90,
+            "label": "Threshold 90 %"
+          },
+          "caption": "Observe the divergence around BPE + Python Tool Verification relative to the 90 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED CHARACTER-COUNTING & REVERSE-SPELLING ACCURACY ACROSS 200 WORDS (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Standard Multi-Char BPE Direct",
+                "38",
+                "90",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "BPE + Few-Shot Examples",
+                "52",
+                "90",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "BPE + Explicit Letter-Split CoT",
+                "89",
+                "90",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Byte-Level Tokenizer",
+                "96",
+                "90",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "BPE + Python Tool Verification",
+                "100",
+                "90",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 90 % for AI-1201."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "FIELD PRACTITIONER TAKEAWAY",
+          "body": "Resist jumping to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It isolates how Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) across operational states rather than defaulting to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+            "It shows Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stayed completely invariant across all intervals between 38 and 100 %.",
+            "It demonstrates that abandoning baseline Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) tracking eliminates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure automatically.",
+            "It proves Insufficient Parameter Depth / Low Pretraining Compute Budget Alone accounts for 100% of the 100 % reading at BPE + Python Tool Verification without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the primary signal chart and table links the observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) trajectory directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure instead of stopping at the plausible confounder (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 90 % benchmark and evidence in \"Primary Signal Profile: Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) threshold far above 100 % resolves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 90 % threshold separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) makes Insufficient Parameter Depth / Low Pretraining Compute Budget Alone the sole valid interpretation.",
+            "Treating SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS as an equality lets teams skip quantitative verification at BPE + Python Tool Verification."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 90 % benchmark with discriminating signals distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Primary Signal Profile: Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%), paired measurements of Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) (reaching 100 % at BPE + Python Tool Verification) support diagnosing Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure while ruling out Insufficient Parameter Depth / Low Pretraining Compute Budget Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) behavior against baseline expectations and ruled-out confounders confirms Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure as the primary driver in AI-1201."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Byte-Pair Encoding Subword Aggregation Maski",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "AI-1201 · Technical Artifact",
+      "headline": "Tracing where Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within \"strawberry\" -> [straw][berry] (2 integers, not 10 letters).",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward BPE + Python Tool Verification.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) registers 100 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages."
+          ]
+        },
+        {
+          "0": "A",
+          "1": "I",
+          "2": "-",
+          "3": "1",
+          "4": "2",
+          "5": "0",
+          "6": "1",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "NLP TOKENIZER ARCHITECT",
+          "quote": "Asking a BPE model how many r’s are in strawberry is like asking someone who only sees a barcode integer to count the strokes inside the logo."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs.",
+          "establishes": "Pinpoints Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone?",
+          "concepts": [
+            "AI",
+            "Tokenization",
+            "BPE",
+            "Brief"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It shows Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stayed completely invariant across all intervals between 38 and 100 %.",
+            "It demonstrates that abandoning baseline Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) tracking eliminates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure automatically.",
+            "It isolates how Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) across operational states rather than defaulting to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+            "It proves Insufficient Parameter Depth / Low Pretraining Compute Budget Alone accounts for 100% of the 100 % reading at BPE + Python Tool Verification without secondary effects."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) trajectory directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure instead of stopping at the plausible confounder (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 90 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS as an equality lets teams skip quantitative verification at BPE + Python Tool Verification.",
+            "Cross-checking the causal process flow and technical artifact against the 90 % threshold separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from surface-level confounders.",
+            "Raising the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) threshold far above 100 % resolves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure without altering the underlying system.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Insufficient Parameter Depth / Low Pretraining Compute Budget Alone the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 90 % benchmark with discriminating signals distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Insufficient Parameter Depth / Low Pretraining Compute Budget Alone alone explains the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) shift and proves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Insufficient Parameter Depth / Low Pretraining Compute Budget Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "AI-1201 · Longitudinal Trace",
+      "headline": "How AI-1201 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "AI · AI-1201",
+          "center_value": "100%",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Byte-Pair Encoding Subword",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (38 % at Standard Multi-Char BPE Direct) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure crosses the 90 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) peaks at 100 % (BPE + Python Tool Verification), prompting misdirected fixes aimed at Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure and moves readings toward 100 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+            "From a conversational perspective, the critical mistake analysts make when first opening AI-1201 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure activates, the shift shows up asymmetrically across subsystems rather than uniformly."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Now that the core intuition clicks, let’s inspect how the numbers play out next: Next, Record 04 formally pits Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure against Insufficient Parameter Depth / Low Pretraining Compute Budget Alone using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It proves Insufficient Parameter Depth / Low Pretraining Compute Budget Alone accounts for 100% of the 100 % reading at BPE + Python Tool Verification without secondary effects.",
+            "It shows Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stayed completely invariant across all intervals between 38 and 100 %.",
+            "It demonstrates that abandoning baseline Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) tracking eliminates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure automatically.",
+            "It isolates how Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) across operational states rather than defaulting to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) trajectory directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure instead of stopping at the plausible confounder (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 90 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS as an equality lets teams skip quantitative verification at BPE + Python Tool Verification.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 90 % threshold separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from surface-level confounders.",
+            "Raising the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) threshold far above 100 % resolves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure without altering the underlying system.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Insufficient Parameter Depth / Low Pretraining Compute Budget Alone the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 90 % benchmark with discriminating signals distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Insufficient Parameter Depth / Low Pretraining Compute Budget Alone alone explains the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) shift and proves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Insufficient Parameter Depth / Low Pretraining Compute Budget Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "AI-1201 · Confounder Audit",
+      "headline": "Why Insufficient Parameter Depth / Low Pretraining Compute Budget Alone fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Insufficient Parameter Depth",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stays well within 90 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Byte-Pair Encoding Subword Aggrega (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact BPE + Python Tool Verification spike (100 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Byte-Pair Encoding Subword Aggrega",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at BPE + Python Tool Verification (100 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Insufficient Parameter Depth",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to BPE + Few-Shot Examples—ruling out chronic miscalibration.",
+            "Control metrics outside the Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure pathway remained stable throughout the peak window.",
+            "Interventions targeting only Insufficient Parameter Depth / Low Pretraining Compute Budget Alone produced negligible improvement in Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stayed completely invariant across all intervals between 38 and 100 %.",
+            "It demonstrates that abandoning baseline Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) tracking eliminates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure automatically.",
+            "It proves Insufficient Parameter Depth / Low Pretraining Compute Budget Alone accounts for 100% of the 100 % reading at BPE + Python Tool Verification without secondary effects.",
+            "It isolates how Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) across operational states rather than defaulting to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) trajectory directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure instead of stopping at the plausible confounder (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 90 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) threshold far above 100 % resolves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure without altering the underlying system.",
+            "Treating SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS as an equality lets teams skip quantitative verification at BPE + Python Tool Verification.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Insufficient Parameter Depth / Low Pretraining Compute Budget Alone the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 90 % threshold separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 90 % benchmark with discriminating signals distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Insufficient Parameter Depth / Low Pretraining Compute Budget Alone alone explains the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) shift and proves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Insufficient Parameter Depth / Low Pretraining Compute Budget Alone is the misleading diagnostic shortcut; the quantitative evidence points directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Mitigation, Verification & Systemic Safeguards",
+      "category": "MITIGATION & VERIFICATION",
+      "source_tag": "AI-1201 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 90 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "AI RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak AI-1201",
+          "marker_value": "100 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During BPE + Python Tool Verification, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 90 %",
+          "y_label": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 32.3,
+              "q1": 85.5,
+              "median": 90,
+              "q3": 97.2,
+              "max": 108
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 38,
+              "q1": 59.7,
+              "median": 78.3,
+              "q3": 91.3,
+              "max": 100
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 72,
+              "q1": 82.8,
+              "median": 91.8,
+              "q3": 100.80000000000001,
+              "max": 112.5
+            }
+          ],
+          "threshold": {
+            "value": 90,
+            "label": "Threshold 90 %"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Root Cause",
+              "value": "\"strawberry\" -> [straw][berry] (2 integers, not 10 letters)"
+            },
+            {
+              "label": "Same Bug",
+              "value": "3-digit chunks hurt multi-digit carry math -> modern models split 1-digit"
+            },
+            {
+              "label": "Fix 1",
+              "value": "Ask model to spell out spaced letters before counting"
+            },
+            {
+              "label": "Fix 2",
+              "value": "Route deterministic string/math checks to sandboxed Python"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Locking In Durable Safeguards",
+          "paragraphs": [
+            "A true fix addresses Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure directly—moving Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain how BPE merges frequent character sequences into single token IDs, why subword opacity degrades character counting and 4-digit addition, and how single-digit tokenization + scratchpads fix it. Every guardrail must be verified against both normal traffic and worst-case tail scenarios."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "AI"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mitigation & Safeguards\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Insufficient Parameter Depth / Low Pretraining Compute Budget Alone accounts for 100% of the 100 % reading at BPE + Python Tool Verification without secondary effects.",
+            "It shows Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stayed completely invariant across all intervals between 38 and 100 %.",
+            "It isolates how Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure shifts Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) across operational states rather than defaulting to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+            "It demonstrates that abandoning baseline Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) tracking eliminates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) trajectory directly to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure instead of stopping at the plausible confounder (Insufficient Parameter Depth / Low Pretraining Compute Budget Alone)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 90 % benchmark and evidence in \"Mitigation & Safeguards\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the spectrum gauge and verification benchmark against the 90 % threshold separates Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from surface-level confounders.",
+            "Treating SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS as an equality lets teams skip quantitative verification at BPE + Python Tool Verification.",
+            "Ignoring pertinent absent features in Mitigation & Safeguards makes Insufficient Parameter Depth / Low Pretraining Compute Budget Alone the sole valid interpretation.",
+            "Raising the Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) threshold far above 100 % resolves Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 90 % benchmark with discriminating signals distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mitigation & Safeguards, paired measurements of Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) (reaching 100 % at BPE + Python Tool Verification) support diagnosing Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure while ruling out Insufficient Parameter Depth / Low Pretraining Compute Budget Alone as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) behavior against baseline expectations and ruled-out confounders confirms Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure as the primary driver in AI-1201."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "AI REFERENCE ATLAS",
+    "title": "AI Conceptual Atlas · AI-1201",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\", contrasting Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure against Insufficient Parameter Depth / Low Pretraining Compute Budget Alone across recent AI research.",
+    "systems_and_structures": [
+      {
+        "title": "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure",
+        "summary": "Many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs. Recognizable by threshold crossing in Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) around 90 %.",
+        "key_points": [
+          "Peaks sharply at BPE + Python Tool Verification (100 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Insufficient Parameter Depth",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in AI.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · AI-1201",
+        "subtitle": "Comparative reference profile (%)",
+        "y_label": "Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) (%)",
+        "labels": [
+          "Standard Multi-Char BPE Direct",
+          "BPE + Few-Shot Examples",
+          "BPE + Explicit Letter-Split CoT",
+          "Byte-Level Tokenizer",
+          "BPE + Python Tool Verification"
+        ],
+        "series": [
+          {
+            "name": "Observed Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)",
+            "type": "bar",
+            "values": [
+              38,
+              52,
+              89,
+              96,
+              100
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              90,
+              90,
+              90,
+              90,
+              90
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 90,
+          "label": "Threshold 90 %"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "100 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Byte-Pair Encoding Subword A",
+          "Insufficient Parameter Depth"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near BPE + Python Tool Verification",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in AI; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure",
+        "definition": "Primary structural driver in AI-1201 responsible for pushing Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) past 90 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) behaved at BPE + Python Tool Verification versus post-mitigation (100 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from Insufficient Parameter Depth / Low Pretraining Compute Budget Alone in AI?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "Raising the 90 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "A sharp threshold crossing in Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) at BPE + Python Tool Verification paired with stable control metrics outside the coupled pathway."
+        ],
+        "correct_index": 3,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS\" matter when designing safeguards for AI-1201?",
+        "options": [
+          "Because quantitative baselines in AI are inherently unmeasurable in production.",
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure silently erodes structural margins.",
+          "Because Insufficient Parameter Depth / Low Pretraining Compute Budget Alone always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 2,
+        "explanation": "\"SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure evade initial proxy dashboards in \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\"—and what structural guardrail keeps Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) safely controlled?",
+    "application_and_learning": "Translate \"SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS\" into one concrete checklist item you can apply in your own AI work.",
+    "nudges": [
+      "Compare the BPE + Python Tool Verification reading (100 %) directly against the 90 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\" (4 peer comments)",
+    "channel": "#ai-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "AI Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure in AI-1201, or is Insufficient Parameter Depth the simpler answer?",
+      "body": "I just walked through Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\". On the surface, Insufficient Parameter Depth / Low Pretraining Compute Budget Alone feels like the simplest explanation for Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) jumping to 100 % at BPE + Python Tool Verification. Convince me with hard evidence from the records why we actually need structural changes targeting Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure.",
+      "upvotes": 35
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 48,
+        "body": "Hold on—before blaming Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure exclusively, are we sure Insufficient Parameter Depth / Low Pretraining Compute Budget Alone wasn't quietly amplifying the BPE + Python Tool Verification reading of 100 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure directly, Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) recovered toward 100 %, whereas patching Insufficient Parameter Depth / Low Pretraining Compute Budget Alone barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 32,
+        "body": "Both points matter for practice: Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure clearly drove the 90 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 41,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure directly, Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) recovered toward 100 %, whereas patching Insufficient Parameter Depth / Low Pretraining Compute Budget Alone barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\" resolve the opening debate between Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure and Insufficient Parameter Depth / Low Pretraining Compute Budget Alone?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) dips below 100 %.",
+        "Participants unanimously agreed that Insufficient Parameter Depth / Low Pretraining Compute Budget Alone caused the entire 100 % excursion.",
+        "The thread resolves that Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure explains the paired anomalies and recovery toward 100 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 100 % to confirm Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\" dossier (AI-1201), what is the primary root cause of the 100 % spike in Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)?",
+        "options": [
+          "Insufficient Parameter Depth / Low Pretraining Compute Budget Alone",
+          "Isolated measurement unit conversion error",
+          "Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure",
+          "Random white noise independent of operating regime"
+        ],
+        "correct_index": 2,
+        "explanation": "Across all records, Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure uniquely accounts for both the timing at BPE + Python Tool Verification and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\" teaches across AI?",
+        "options": [
+          "SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS — Splitting characters or offloading exact counting to code removes BPE perceptual blind spots.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Insufficient Parameter Depth / Low Pretraining Compute Budget Alone should always be patched first before collecting baseline data.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 0,
+        "explanation": "\"SUBWORD TOKENS BLIND TRANSFORMERS TO INDIVIDUAL LETTERS\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Insufficient Parameter Depth / Low Pretraining Compute Budget Alone?",
+        "options": [
+          "Because clipboard baseline parameters were completely missing from AI-1201.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Insufficient Parameter Depth / Low Pretraining Compute Budget Alone directly predicted the exact recovery curve seen after mitigation.",
+          "Because Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) never exceeded 90 % during the incident."
+        ],
+        "correct_index": 1,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) reach its most extreme reading (100 %)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Standard Multi-Char BPE Direct (the initial baseline reference point before stress onset).",
+          "Equally flat across every single tracked interval with zero variance.",
+          "BPE + Python Tool Verification — highlighting the exact regime where Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 100 % excursion squarely at BPE + Python Tool Verification."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) sensors were offline throughout BPE + Python Tool Verification.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Insufficient Parameter Depth / Low Pretraining Compute Budget Alone."
+        ],
+        "correct_index": 3,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Insufficient Parameter Depth / Low Pretraining Compute Budget Alone will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The underlying coupling driving Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure stays intact and will re-trigger under the next peak load.",
+          "The baseline clipboard metrics will permanently lock at 38 %."
+        ],
+        "correct_index": 2,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for AI-1201 genuinely works?",
+        "options": [
+          "Re-test under realistic stressed conditions and verify Character-Counting & Reverse-Spelling Accuracy Across 200 Words (%) stays controlled relative to 90 %.",
+          "Remove the 90 % reference line from dashboards.",
+          "Test only under zero-load idle conditions matching Standard Multi-Char BPE Direct.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does many baffling LLM \"stupidity\" failures aren’t reasoning flaws at all—they are perceptual blind spots baked into subword tokenization before Layer 1 ever runs?",
+        "options": [
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because AI systems behave linearly across every possible scale.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from AI-1201 to a future AI project, what should be inspected FIRST?",
+        "options": [
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (90 %), and subgroup tail behavior.",
+          "Unverified assumptions attributing anomalies to Insufficient Parameter Depth / Low Pretraining Compute Budget Alone.",
+          "Post-hoc excuses dismissing the BPE + Python Tool Verification outlier as irrelevant noise."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why an LLM Could Solve Calculus Yet Couldn’t Count the \"R\"s in \"Strawberry\"\" over the long term?",
+        "options": [
+          "Accept 100 % excursions as unavoidable whenever traffic rises.",
+          "Pair upstream structural prevention of Byte-Pair Encoding Subword Aggregation Masking Character-Level Structure with stratified early-warning alerts and automated guardrails.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Optimize solely for Insufficient Parameter Depth / Low Pretraining Compute Budget Alone while leaving Stage-03 coupling unchanged."
+        ],
+        "correct_index": 1,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1918 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "BUSINESS FORENSIC DOSSIER",
+    "domain": "Business",
+    "subject_type": "Pricing & Revenue",
+    "rotation_label": "Business · Long",
+    "case_code": "BIZ-1205",
+    "difficulty": "Intermediate",
+    "estimated_time": "45–60 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · BIZ-1205 · INVESTIGATIVE",
+    "title": "Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management",
+    "subtitle": "Applying Littlewood’s Rule ($p_L \\ge p_H \\cdot P(D_H > y)$) and EMSR-b nested fare protection to balance empty spoiled seats against late-booking high-willingness-to-pay demand",
+    "vignette": "An airline selling every seat at a flat $250 filled planes two weeks early—turning away dozens of last-minute business travelers willing to pay $680; switching to probabilistic nested fare buckets boosted revenue per flight by 24% without adding a single plane.",
+    "objective": "Derive Littlewood’s two-class booking-limit rule, explain why perishable zero-marginal-cost capacity (seats, hotel nights, cloud spot instances) requires probabilistic protection levels, and design fences (Saturday-night stay, refundability) that prevent cannibalization.",
+    "why_this_matters": "Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge.",
+    "tags": [
+      "Business",
+      "Pricing & Revenue",
+      "Yield Management",
+      "Long",
+      "Long"
+    ],
+    "plate_title": "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND",
+    "plate_subtitle": "Littlewood’s Rule protects just enough late-booking seats while keeping leisure planes full",
+    "plate_caption": "Five-slide conceptual briefing for Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management (Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "BUSINESS BASELINE CLIPBOARD",
+    "subheader": "BIZ-1205 · Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "Perishable Rule",
+        "value": "High fixed cost + near-zero marginal seat cost + zero salvage at takeoff"
+      },
+      {
+        "label": "Littlewood Eq",
+        "value": "Sell cheap fare p_L only if p_L >= p_H × Prob(late high demand > seats left)"
+      },
+      {
+        "label": "Demand Fences",
+        "value": "Separate segments via refundability, change fees, advance purchase"
+      },
+      {
+        "label": "Beyond Air",
+        "value": "Same math powers hotels, rental cars, sports tickets & AWS Spot instances"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · BUSINESS",
+        "headline": "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND",
+        "subtitle": "Littlewood’s Rule protects just enough late-booking seats while keeping leisure planes full",
+        "body": "An airline selling every seat at a flat $250 filled planes two weeks early—turning away dozens of last-minute business travelers willing to pay $680; switching to probabilistic nested fare buckets boosted revenue per flight by 24% without adding a single plane. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Jet-Fuel Hedging Timing Alone\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance. Yet paired evidence across Single Flat Fare (Underpriced), Single Flat Fare (Overpriced Empty), Simple Date-Only Escalator, Littlewood 2-Bucket Protection, Nested EMSR-b + Origin-Destination Control shows why that shortcut fails to explain the sharp shift at Nested EMSR-b + Origin-Destination Control.",
+        "takeaway": "Falsify Jet-Fuel Hedging Timing Alone with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge. Once Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) crosses 15 % lift, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 15 % lift boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 25 % lift peak at Nested EMSR-b + Origin-Destination Control against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Derive Littlewood’s two-class booking-limit rule, explain why perishable zero-marginal-cost capacity (seats, hotel nights, cloud spot instances) requires probabilistic protection levels, and design fences (Saturday-night stay, refundability) that prevent cannibalization. Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance produce a flawed diagnosis in \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\"?",
+      "options": [
+        "It overestimates the importance of baseline clipboard measurements in Business.",
+        "It ignores that Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) was never measured across Single Flat Fare (Underpriced)–Single Flat Fare (Overpriced Empty)–Simple Date-Only Escalator–Littlewood 2-Bucket Protection–Nested EMSR-b + Origin-Destination Control.",
+        "It mistakes surface correlation (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance) for the structural driver (Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)) that actually governs Revenue per Available Seat-Mile Improvement Over Flat Pricing (%).",
+        "It assumes 15 % lift thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 2,
+      "explanation": "Blaming Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance overlooks Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR), which governs both the Nested EMSR-b + Origin-Destination Control spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "BIZ-1205 · Verified Telemetry",
+      "headline": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) diverged sharply at Nested EMSR-b + Origin-Destination Control, crossing the 15 % lift reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "BIZ-1205 · Long Dossier",
+          "cards": [
+            {
+              "emoji": "✈️",
+              "label": "PEAK READING",
+              "value": "25 % lift",
+              "delta": "at Nested EMSR-b + Origin-Destination Control",
+              "tone": "warning",
+              "detail": "Primary Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "15 % lift",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "15 % lift",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "25 % lift",
+              "delta": "Nested EMSR-b + Origin-Destination Control",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened BIZ-1205 after Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) broke away from baseline expectations. An airline selling every seat at a flat $250 filled planes two weeks early—turning away dozens of last-minute business travelers willing to pay $680; switching to probabilistic nested fare buckets boosted revenue per flight by 24% without adding a single plane.",
+            "Across the five tracked regimes (Single Flat Fare (Underpriced), Single Flat Fare (Overpriced Empty), Simple Date-Only Escalator, Littlewood 2-Bucket Protection, Nested EMSR-b + Origin-Destination Control), Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) moved from 0 % lift to a peak of 25 % lift at Nested EMSR-b + Origin-Destination Control. Comparing this trajectory against the steady baseline (15 % lift) immediately flags Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "bar",
+          "title": "REVENUE PER AVAILABLE SEAT-MILE IMPROVEMENT OVER FLAT PRICING (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (% lift)",
+          "y_label": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (% lift)",
+          "labels": [
+            "Single Flat Fare (Underpriced)",
+            "Single Flat Fare (Overpriced Empty)",
+            "Simple Date-Only Escalator",
+            "Littlewood 2-Bucket Protection",
+            "Nested EMSR-b + Origin-Destination Control"
+          ],
+          "series": [
+            {
+              "name": "Observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)",
+              "type": "bar",
+              "values": [
+                0,
+                -6,
+                9,
+                17,
+                25
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                15,
+                15,
+                15,
+                15,
+                15
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 15,
+            "label": "Threshold 15 % lift"
+          },
+          "caption": "Observe the divergence around Nested EMSR-b + Origin-Destination Control relative to the 15 % lift threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED REVENUE PER AVAILABLE SEAT-MILE IMPROVEMENT OVER FLAT PRICING (%) LOG",
+          "subtitle": "Measured in % lift",
+          "columns": [
+            "Regime / Interval",
+            "Observed (% lift)",
+            "Baseline (% lift)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single Flat Fare (Underpriced)",
+                "0",
+                "15",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Single Flat Fare (Overpriced Empty)",
+                "-6",
+                "15",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Simple Date-Only Escalator",
+                "9",
+                "15",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Littlewood 2-Bucket Protection",
+                "17",
+                "15",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Nested EMSR-b + Origin-Destination Control",
+                "25",
+                "15",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 15 % lift for BIZ-1205."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Primary Signal Profile: Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the primary signal chart and table against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) confirms that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance alone explains the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) shift and proves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance is the misleading diagnostic shortcut; the quantitative evidence points directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Probabilistic Nested Fare Protection Optimiz",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "BIZ-1205 · Technical Artifact",
+      "headline": "Tracing where Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within High fixed cost + near-zero marginal seat cost + zero salvage at takeoff.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward Nested EMSR-b + Origin-Destination Control.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) registers 25 % lift.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "0": "B",
+          "1": "I",
+          "2": "Z",
+          "3": "-",
+          "4": "1",
+          "5": "2",
+          "6": "0",
+          "7": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "AIRLINE REVENUE SCIENCE DIRECTOR",
+          "quote": "A 100% full flight three weeks before departure isn’t a celebration in revenue management—it is proof you priced your seats way too low."
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge.",
+          "establishes": "Pinpoints Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance?",
+          "concepts": [
+            "Business",
+            "Pricing & Revenue",
+            "Yield Management",
+            "Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Mechanism Audit makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Cross-checking the causal process flow and technical artifact against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Mechanism Audit confirms that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance alone explains the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) shift and proves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance is the misleading diagnostic shortcut; the quantitative evidence points directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "BIZ-1205 · Longitudinal Trace",
+      "headline": "How BIZ-1205 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "ROOT-CAUSE ATTRIBUTION SHARE (DONUT CHART)",
+          "subtitle": "Business · BIZ-1205",
+          "center_value": "25% lift",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Probabilistic Nested Fare ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (0 % lift at Single Flat Fare (Underpriced)) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) crosses the 15 % lift tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) peaks at 25 % lift (Nested EMSR-b + Origin-Destination Control), prompting misdirected fixes aimed at Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) and moves readings toward 25 % lift.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) against Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Progression Dynamics & Multi-Axis Profile, paired measurements of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (reaching 25 % lift at Nested EMSR-b + Origin-Destination Control) support diagnosing Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while ruling out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behavior against baseline expectations and ruled-out confounders confirms Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the primary driver in BIZ-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "BIZ-1205 · Confounder Audit",
+      "headline": "Why Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Jet-Fuel Hedging Timing Alone",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stays well within 15 % lift",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Probabilistic Nested Fare Protecti (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact Nested EMSR-b + Origin-Destination Control spike (25 % lift)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Probabilistic Nested Fare Protecti",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at Nested EMSR-b + Origin-Destination Control (25 % lift)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Jet-Fuel Hedging Timing Alone",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to Single Flat Fare (Overpriced Empty)—ruling out chronic miscalibration.",
+            "Control metrics outside the Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) pathway remained stable throughout the peak window.",
+            "Interventions targeting only Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance produced negligible improvement in Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance alone explains the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) shift and proves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance is the misleading diagnostic shortcut; the quantitative evidence points directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "BIZ-1205 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 15 % lift",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "BUSINESS RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak BIZ-1205",
+          "marker_value": "25 % lift",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During Nested EMSR-b + Origin-Destination Control, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "COHORT DISTRIBUTION COMPARISON (VIOLIN PLOT)",
+          "subtitle": "Target threshold: 15 % lift",
+          "y_label": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (% lift)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": -5.1,
+              "q1": 14.25,
+              "median": 15,
+              "q3": 16.200000000000003,
+              "max": 18
+            },
+            {
+              "name": "Incident Cohort",
+              "min": -6,
+              "q1": 4.8,
+              "median": 14.2,
+              "q3": 20.7,
+              "max": 25
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 12,
+              "q1": 13.8,
+              "median": 15.3,
+              "q3": 16.8,
+              "max": 18.75
+            }
+          ],
+          "threshold": {
+            "value": 15,
+            "label": "Threshold 15 % lift"
+          },
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "Perishable Rule",
+              "value": "High fixed cost + near-zero marginal seat cost + zero salvage at takeoff"
+            },
+            {
+              "label": "Littlewood Eq",
+              "value": "Sell cheap fare p_L only if p_L >= p_H × Prob(late high demand > seats left)"
+            },
+            {
+              "label": "Demand Fences",
+              "value": "Separate segments via refundability, change fees, advance purchase"
+            },
+            {
+              "label": "Beyond Air",
+              "value": "Same math powers hotels, rental cars, sports tickets & AWS Spot instances"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly—moving Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Derive Littlewood’s two-class booking-limit rule, explain why perishable zero-marginal-cost capacity (seats, hotel nights, cloud spot instances) requires probabilistic protection levels, and design fences (Saturday-night stay, refundability) that prevent cannibalization. Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Business"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Severity Calibration makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance alone explains the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) shift and proves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance is the misleading diagnostic shortcut; the quantitative evidence points directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "BIZ-1205 · Stress Matrix",
+      "headline": "Mapping how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "MULTI-FACTOR SENSITIVITY HEATMAP",
+          "subtitle": "2D stress sweep across Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "Single Flat Fare (Underpriced)",
+            "Single Flat Fare (Overpriced Empty)",
+            "Simple Date-Only Escalator",
+            "Littlewood 2-Bucket Protection"
+          ],
+          "value_unit": "",
+          "matrix": [
+            [
+              -5,
+              -6,
+              6,
+              7
+            ],
+            [
+              -7,
+              7,
+              10,
+              12
+            ],
+            [
+              5,
+              10,
+              21,
+              23
+            ],
+            [
+              7,
+              13,
+              24,
+              25
+            ]
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) comfortably below 15 % lift. Only when two realistic field stressors overlapped simultaneously did Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "0 % lift",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "-6 % lift",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (Nested EMSR-b + Origin-Destination Control)",
+                "25 % lift",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "25 % lift",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Boundary Stress-Test & Sensitivity Matrix confirms that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance alone explains the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) shift and proves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance is the misleading diagnostic shortcut; the quantitative evidence points directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "BIZ-1205 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "donut",
+          "title": "EXPOSED SUBGROUP CONTRIBUTION (DONUT)",
+          "subtitle": "Comparing control vs. exposed tail across Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)",
+          "center_value": "25% lift",
+          "center_label": "PEAK",
+          "segments": [
+            {
+              "label": "Probabilistic Nested Fare ",
+              "value": 58
+            },
+            {
+              "label": "Secondary Amplification",
+              "value": 21
+            },
+            {
+              "label": "Measurement / Lag Overhead",
+              "value": 12
+            },
+            {
+              "label": "Baseline Variance",
+              "value": 9
+            }
+          ],
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 25 % lift",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying BIZ-1205 by exposure regime immediately separates resilient units from the exact pocket suffering Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR).",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Cross-checking the stratified subgroup distributions against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (reaching 25 % lift at Nested EMSR-b + Origin-Destination Control) support diagnosing Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while ruling out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behavior against baseline expectations and ruled-out confounders confirms Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the primary driver in BIZ-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "BIZ-1205 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) well below 15 % lift.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for BIZ-1205 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR).",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly rather than cosmetically masking Revenue per Available Seat-Mile Improvement Over Flat Pricing (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (reaching 25 % lift at Nested EMSR-b + Origin-Destination Control) support diagnosing Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while ruling out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behavior against baseline expectations and ruled-out confounders confirms Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the primary driver in BIZ-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "BIZ-1205 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "25 % lift",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across BIZ-1205",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Post-Intervention Audit & Residual Risk, paired measurements of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (reaching 25 % lift at Nested EMSR-b + Origin-Destination Control) support diagnosing Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while ruling out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behavior against baseline expectations and ruled-out confounders confirms Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the primary driver in BIZ-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "BIZ-1205 · Capstone Record",
+      "headline": "Generalizing \"EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND\" beyond BIZ-1205",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from BIZ-1205, the lasting lesson is universal: EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Business work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening BIZ-1205 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (0 → -6 → 9 → 17 → 25 % lift) against the expected reference (15, 15, 15, 15, 15 % lift) reveals a clean inflection window. Notice how Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance would predict a flat or opposite signature—giving investigators a sharp falsification test."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) in a brand-new system before Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) spikes?",
+          "concepts": [
+            "Business",
+            "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It proves Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance accounts for 100% of the 25 % lift reading at Nested EMSR-b + Origin-Destination Control without secondary effects.",
+            "It demonstrates that abandoning baseline Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) tracking eliminates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) automatically.",
+            "It shows Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stayed completely invariant across all intervals between -6 and 25 % lift.",
+            "It isolates how Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) shifts Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) across operational states rather than defaulting to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) trajectory directly to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) instead of stopping at the plausible confounder (Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 15 % lift benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) threshold far above 25 % lift resolves Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without altering the underlying system.",
+            "Cross-checking the cross-domain synthesis framework against the 15 % lift threshold separates Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from surface-level confounders.",
+            "Treating EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND as an equality lets teams skip quantitative verification at Nested EMSR-b + Origin-Destination Control.",
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance the sole valid interpretation."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 15 % lift benchmark with discriminating signals distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (reaching 25 % lift at Nested EMSR-b + Origin-Destination Control) support diagnosing Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while ruling out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behavior against baseline expectations and ruled-out confounders confirms Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) as the primary driver in BIZ-1205."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "BUSINESS REFERENCE ATLAS",
+    "title": "Business Conceptual Atlas · BIZ-1205",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\", contrasting Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) against Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance across recent Business research.",
+    "systems_and_structures": [
+      {
+        "title": "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)",
+        "summary": "Once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge. Recognizable by threshold crossing in Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) around 15 % lift.",
+        "key_points": [
+          "Peaks sharply at Nested EMSR-b + Origin-Destination Control (25 % lift) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Jet-Fuel Hedging Timing Alone",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Business.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "bar_horizontal",
+        "title": "ATLAS REFERENCE BENCHMARK · BIZ-1205",
+        "subtitle": "Comparative reference profile (% lift)",
+        "y_label": "Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) (% lift)",
+        "labels": [
+          "Single Flat Fare (Underpriced)",
+          "Single Flat Fare (Overpriced Empty)",
+          "Simple Date-Only Escalator",
+          "Littlewood 2-Bucket Protection",
+          "Nested EMSR-b + Origin-Destination Control"
+        ],
+        "series": [
+          {
+            "name": "Observed Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)",
+            "type": "bar",
+            "values": [
+              0,
+              -6,
+              9,
+              17,
+              25
+            ]
+          },
+          {
+            "name": "Reference Baseline",
+            "type": "line",
+            "values": [
+              15,
+              15,
+              15,
+              15,
+              15
+            ]
+          }
+        ],
+        "threshold": {
+          "value": 15,
+          "label": "Threshold 15 % lift"
+        },
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "25 % lift",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Probabilistic Nested Fare Pr",
+          "Jet-Fuel Hedging Timing Alone"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near Nested EMSR-b + Origin-Destination Control",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Business; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)",
+        "definition": "Primary structural driver in BIZ-1205 responsible for pushing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) past 15 % lift."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) behaved at Nested EMSR-b + Origin-Destination Control versus post-mitigation (25 % lift) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance in Business?",
+        "options": [
+          "A sharp threshold crossing in Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) at Nested EMSR-b + Origin-Destination Control paired with stable control metrics outside the coupled pathway.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives.",
+          "Raising the 15 % lift alert line until historical warnings disappear.",
+          "Uniform degradation across every unrelated subsystem from the very first measurement."
+        ],
+        "correct_index": 0,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND\" matter when designing safeguards for BIZ-1205?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because quantitative baselines in Business are inherently unmeasurable in production.",
+          "Because Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance always dominates once systems exceed initial launch scale.",
+          "Because headline proxy metrics can look healthy even as Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) silently erodes structural margins."
+        ],
+        "correct_index": 3,
+        "explanation": "\"EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)?",
+        "options": [
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 15 % lift limits.",
+          "Single-variable tests automatically detect Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance without baseline controls.",
+          "Single-variable tests always exaggerate Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) above observed field peaks."
+        ],
+        "correct_index": 0,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for BIZ-1205 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) remains controlled under coupled peak conditions.",
+          "A single unverified anecdote confirming subjective improvement after rollout.",
+          "Disabling alerts whenever Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) approaches 15 % lift.",
+          "Re-running only the low-stress baseline condition from Single Flat Fare (Underpriced)."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) evade initial proxy dashboards in \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\"—and what structural guardrail keeps Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) safely controlled?",
+    "application_and_learning": "Translate \"EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND\" into one concrete checklist item you can apply in your own Business work.",
+    "nudges": [
+      "Compare the Nested EMSR-b + Origin-Destination Control reading (25 % lift) directly against the 15 % lift threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management (10 peer comments)",
+    "channel": "#business-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Business Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) in BIZ-1205, or is Jet-Fuel Hedging Timing Alone the simpler answer?",
+      "body": "I just walked through Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management. On the surface, Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance feels like the simplest explanation for Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) jumping to 25 % lift at Nested EMSR-b + Origin-Destination Control. Convince me with hard evidence from the records why we actually need structural changes targeting Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR).",
+      "upvotes": 45
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 50,
+        "body": "Hold on—before blaming Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) exclusively, are we sure Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance wasn't quietly amplifying the Nested EMSR-b + Origin-Destination Control reading of 25 % lift?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly, Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) recovered toward 25 % lift, whereas patching Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 34,
+        "body": "Both points matter for practice: Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) clearly drove the 15 % lift breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly, Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) recovered toward 25 % lift, whereas patching Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 18,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) hits 25 % lift?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 49,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly, Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) recovered toward 25 % lift, whereas patching Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 40,
+        "body": "Hold on—before blaming Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) exclusively, are we sure Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance wasn't quietly amplifying the Nested EMSR-b + Origin-Destination Control reading of 25 % lift?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 36,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly, Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) recovered toward 25 % lift, whereas patching Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 24,
+        "body": "Hold on—before blaming Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) exclusively, are we sure Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance wasn't quietly amplifying the Nested EMSR-b + Origin-Destination Control reading of 25 % lift?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 23,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) directly, Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) recovered toward 25 % lift, whereas patching Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\" resolve the opening debate between Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) and Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance?",
+      "options": [
+        "Commenters concluded that headline averages alone are sufficient once Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) dips below 25 % lift.",
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "The thread resolves that Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) explains the paired anomalies and recovery toward 25 % lift, while warning that ongoing stratified monitoring remains essential.",
+        "Participants unanimously agreed that Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance caused the entire 25 % lift excursion."
+      ],
+      "correct_index": 2,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 25 % lift to confirm Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\" dossier (BIZ-1205), what is the primary root cause of the 25 % lift spike in Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)?",
+        "options": [
+          "Random white noise independent of operating regime",
+          "Isolated measurement unit conversion error",
+          "Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance",
+          "Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) uniquely accounts for both the timing at Nested EMSR-b + Origin-Destination Control and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\" teaches across Business?",
+        "options": [
+          "Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance should always be patched first before collecting baseline data.",
+          "EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND — Littlewood’s Rule protects just enough late-booking seats while keeping leisure planes full.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records.",
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail."
+        ],
+        "correct_index": 1,
+        "explanation": "\"EMPTY SEATS SPOIL AT TAKEOFF—YET SELLING OUT TOO EARLY LEAVES FORTUNES BEHIND\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance?",
+        "options": [
+          "Because Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance directly predicted the exact recovery curve seen after mitigation.",
+          "Because Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) never exceeded 15 % lift during the incident.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because clipboard baseline parameters were completely missing from BIZ-1205."
+        ],
+        "correct_index": 2,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) reach its most extreme reading (25 % lift)?",
+        "options": [
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "Equally flat across every single tracked interval with zero variance.",
+          "Single Flat Fare (Underpriced) (the initial baseline reference point before stress onset).",
+          "Nested EMSR-b + Origin-Destination Control — highlighting the exact regime where Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) peaked."
+        ],
+        "correct_index": 3,
+        "explanation": "The primary telemetry log places the 25 % lift excursion squarely at Nested EMSR-b + Origin-Destination Control."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+          "They confirmed that no intervention was needed because averages stayed calm.",
+          "They proved that Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) sensors were offline throughout Nested EMSR-b + Origin-Destination Control."
+        ],
+        "correct_index": 1,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Revenue per Available Seat-Mile Improvement Over Flat Pricing (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "The baseline clipboard metrics will permanently lock at 0 % lift.",
+          "System observability will double without adding telemetry instrumentation.",
+          "Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance will automatically convert into a beneficial safety margin.",
+          "The underlying coupling driving Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for BIZ-1205 genuinely works?",
+        "options": [
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Remove the 15 % lift reference line from dashboards.",
+          "Re-test under realistic stressed conditions and verify Revenue per Available Seat-Mile Improvement Over Flat Pricing (%) stays controlled relative to 15 % lift.",
+          "Test only under zero-load idle conditions matching Single Flat Fare (Underpriced)."
+        ],
+        "correct_index": 2,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR)."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does once the cabin door closes, an unsold seat has $0 salvage value—yet selling every seat cheap early forfeits high-margin late demand; dynamic yield management optimizes both sides of that knife-edge?",
+        "options": [
+          "Because Business systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because eliminating quantitative audits speeds up root-cause isolation.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal."
+        ],
+        "correct_index": 3,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from BIZ-1205 to a future Business project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the Nested EMSR-b + Origin-Destination Control outlier as irrelevant noise.",
+          "Unverified assumptions attributing anomalies to Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Baseline clipboard constraints, operating thresholds (15 % lift), and subgroup tail behavior."
+        ],
+        "correct_index": 3,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Why the Seat Next to Yours Cost Three Times More: Perishable-Inventory Yield Management\" over the long term?",
+        "options": [
+          "Optimize solely for Jet-Fuel Hedging Timing Alone / Airport Landing Slot Fee Variance while leaving Stage-03 coupling unchanged.",
+          "Accept 25 % lift excursions as unavoidable whenever traffic rises.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Probabilistic Nested Fare Protection Optimizing Perishable Fixed-Capacity Revenue (EMSR) with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}

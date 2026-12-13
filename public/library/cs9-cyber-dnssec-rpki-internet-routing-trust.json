@@ -1,0 +1,2000 @@
+{
+  "schema_version": "2.0",
+  "archive_meta": {
+    "brand_title": "CASE ARCHIVE",
+    "brand_subtitle": "CYBERSECURITY FORENSIC DOSSIER",
+    "domain": "Cybersecurity",
+    "subject_type": "Network Security",
+    "rotation_label": "Cybersecurity · Very Long",
+    "case_code": "CYB-1205",
+    "difficulty": "Advanced",
+    "estimated_time": "65–90 min"
+  },
+  "case_briefing": {
+    "kicker": "FORENSIC CASE FILE · CYB-1205 · INVESTIGATIVE",
+    "title": "Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them",
+    "subtitle": "Tracing how unsigned Border Gateway Protocol announcements let a single rogue ASN divert crypto-wallet and banking prefixes—and how RPKI Route Origin Validation drops invalid routes",
+    "vignette": "For two hours, an overseas network announced more-specific `/24` BGP routes covering a cloud DNS provider’s IP block; traffic silently detoured across three continents to spoofed servers until upstream peers enforced RPKI Route Origin Validation.",
+    "objective": "Explain longest-prefix match in BGP routing tables, trace how cryptographically signed Route Origin Authorizations (ROAs) allow Tier-1 networks to drop invalid origin announcements, and identify remaining path-hijack gaps (ASPA/BGPsec).",
+    "why_this_matters": "The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP.",
+    "tags": [
+      "Cybersecurity",
+      "Network Security",
+      "BGP & RPKI",
+      "Very Long",
+      "Very Long"
+    ],
+    "plate_title": "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM",
+    "plate_subtitle": "RPKI Route Origin Authorizations let transit ISPs automatically drop forged IP prefix claims",
+    "plate_caption": "Five-slide conceptual briefing for Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them (Very Long · 10 Records)."
+  },
+  "clipboard": {
+    "header": "CYBERSECURITY BASELINE CLIPBOARD",
+    "subheader": "CYB-1205 · Very Long Dossier (10 Records)",
+    "rows": [
+      {
+        "label": "BGP Flaw",
+        "value": "Routers always prefer more-specific /24 over legitimate /22 announcement"
+      },
+      {
+        "label": "RPKI Fix",
+        "value": "Prefix owner signs cryptographic ROA binding IP block -> authorized ASN"
+      },
+      {
+        "label": "ROV Action",
+        "value": "Transit ISPs drop RPKI-Invalid announcements before propagation"
+      },
+      {
+        "label": "Next Step",
+        "value": "ASPA (Autonomous System Provider Authorization) stops forged-origin AS-path tricks"
+      }
+    ],
+    "footer_note": "Inspect every baseline constraint before evaluating Records 01–10."
+  },
+  "image_requests": [],
+  "presentation": {
+    "title": "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM",
+    "slides": [
+      {
+        "kicker": "SLIDE 01 OF 05 · CYBERSECURITY",
+        "headline": "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM",
+        "subtitle": "RPKI Route Origin Authorizations let transit ISPs automatically drop forged IP prefix claims",
+        "body": "For two hours, an overseas network announced more-specific `/24` BGP routes covering a cloud DNS provider’s IP block; traffic silently detoured across three continents to spoofed servers until upstream peers enforced RPKI Route Origin Validation. Understanding this case starts with separating surface signals from structural drivers.",
+        "takeaway": "Core lens: trace Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly."
+      },
+      {
+        "kicker": "SLIDE 02 OF 05 · THE CONFOUNDER TRAP",
+        "headline": "Why \"Undersea Fiber Cable Cut Rerouting\" Misleads First-Pass Reviews",
+        "subtitle": "The seductive diagnostic shortcut",
+        "body": "Early reviews routinely point to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration. Yet paired evidence across No RPKI ROA Published, ROA Published (No Peer ROV), Tier-1 Partial ROV (40%), Widespread Tier-1 ROV (85%), RPKI ROV + ASPA Path Verification shows why that shortcut fails to explain the sharp shift at No RPKI ROA Published.",
+        "takeaway": "Falsify Undersea Fiber Cable Cut Rerouting with pertinent negatives, not guesswork."
+      },
+      {
+        "kicker": "SLIDE 03 OF 05 · GOVERNING MECHANISM",
+        "headline": "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation",
+        "subtitle": "Where nonlinear amplification concentrates",
+        "body": "The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP. Once Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) crosses 5 %, small boundary shifts compound rapidly.",
+        "takeaway": "Watch the 5 % boundary across records."
+      },
+      {
+        "kicker": "SLIDE 04 OF 05 · DISCRIMINATING EVIDENCE",
+        "headline": "Reading Positive Spikes Alongside Absent Signals",
+        "subtitle": "What stayed normal matters just as much as what broke",
+        "body": "Contrast the 91 % peak at No RPKI ROA Published against unaffected control pathways. Multi-axis charts, flow diagrams, and 2×2 matrices expose the true bottleneck.",
+        "takeaway": "Cross-reference positive alerts against Record 04 pertinent negatives."
+      },
+      {
+        "kicker": "SLIDE 05 OF 05 · DURABLE MITIGATION",
+        "headline": "From Diagnosis to Verified Safeguards",
+        "subtitle": "Engineering controls that survive coupled stress",
+        "body": "Explain longest-prefix match in BGP routing tables, trace how cryptographically signed Route Origin Authorizations (ROAs) allow Tier-1 networks to drop invalid origin announcements, and identify remaining path-hijack gaps (ASPA/BGPsec). Pass the Final Check below to unlock full progress tracking across all 10 records.",
+        "takeaway": "Target Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation structurally—never settle for cosmetic threshold patches."
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "Why does focusing solely on Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration produce a flawed diagnosis in \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\"?",
+      "options": [
+        "It mistakes surface correlation (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration) for the structural driver (Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation) that actually governs Share of Global Internet Traffic Diverted by Forged /24 Prefix (%).",
+        "It overestimates the importance of baseline clipboard measurements in Cybersecurity.",
+        "It ignores that Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) was never measured across No RPKI ROA Published–ROA Published (No Peer ROV)–Tier-1 Partial ROV (40%)–Widespread Tier-1 ROV (85%)–RPKI ROV + ASPA Path Verification.",
+        "It assumes 5 % thresholds apply identically to unrelated domains."
+      ],
+      "correct_index": 0,
+      "explanation": "Blaming Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration overlooks Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation, which governs both the No RPKI ROA Published spike and the verified post-mitigation recovery."
+    }
+  },
+  "records": [
+    {
+      "id": "record_1",
+      "number": "01",
+      "title": "Primary Signal Profile: Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)",
+      "category": "QUANTITATIVE BASELINE",
+      "source_tag": "CYB-1205 · Verified Telemetry",
+      "headline": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) diverged sharply at No RPKI ROA Published, crossing the 5 % reference line",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "KEY DIAGNOSTIC SIGNALS AT A GLANCE",
+          "subtitle": "CYB-1205 · Very Long Dossier",
+          "cards": [
+            {
+              "emoji": "🗺️",
+              "label": "PEAK READING",
+              "value": "91 %",
+              "delta": "at No RPKI ROA Published",
+              "tone": "warning",
+              "detail": "Primary Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) excursion."
+            },
+            {
+              "emoji": "📏",
+              "label": "THRESHOLD",
+              "value": "5 %",
+              "delta": "Operational limit",
+              "tone": "neutral",
+              "detail": "Boundary separating nominal vs. stressed state."
+            },
+            {
+              "emoji": "📉",
+              "label": "BASELINE",
+              "value": "5 %",
+              "delta": "Expected control",
+              "tone": "positive",
+              "detail": "Reference band before anomaly onset."
+            },
+            {
+              "emoji": "🧭",
+              "label": "FINAL STAGE",
+              "value": "1 %",
+              "delta": "RPKI ROV + ASPA Path Verification",
+              "tone": "neutral",
+              "detail": "End-of-series trajectory reading."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Initial Observation & Context",
+          "paragraphs": [
+            "Investigators opened CYB-1205 after Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) broke away from baseline expectations. For two hours, an overseas network announced more-specific `/24` BGP routes covering a cloud DNS provider’s IP block; traffic silently detoured across three continents to spoofed servers until upstream peers enforced RPKI Route Origin Validation.",
+            "Across the five tracked regimes (No RPKI ROA Published, ROA Published (No Peer ROV), Tier-1 Partial ROV (40%), Widespread Tier-1 ROV (85%), RPKI ROV + ASPA Path Verification), Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) moved from 91 % to a peak of 91 % at No RPKI ROA Published. Comparing this trajectory against the steady baseline (5 %) immediately flags Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as a prime suspect.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the baseline telemetry profile: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the baseline telemetry profile."
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "line",
+          "title": "SHARE OF GLOBAL INTERNET TRAFFIC DIVERTED BY FORGED /24 PREFIX (%) ACROSS REGIMES",
+          "subtitle": "Observed vs. Baseline (%)",
+          "y_label": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (%)",
+          "labels": [
+            "No RPKI ROA Published",
+            "ROA Published (No Peer ROV)",
+            "Tier-1 Partial ROV (40%)",
+            "Widespread Tier-1 ROV (85%)",
+            "RPKI ROV + ASPA Path Verification"
+          ],
+          "series": [
+            {
+              "name": "Observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)",
+              "type": "line",
+              "values": [
+                91,
+                88,
+                42,
+                7,
+                1
+              ]
+            },
+            {
+              "name": "Reference Baseline",
+              "type": "line",
+              "values": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 %"
+          },
+          "caption": "Observe the divergence around No RPKI ROA Published relative to the 5 % threshold."
+        },
+        {
+          "type": "table",
+          "title": "STRUCTURED SHARE OF GLOBAL INTERNET TRAFFIC DIVERTED BY FORGED /24 PREFIX (%) LOG",
+          "subtitle": "Measured in %",
+          "columns": [
+            "Regime / Interval",
+            "Observed (%)",
+            "Baseline (%)",
+            "Assessment"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "No RPKI ROA Published",
+                "91",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "ROA Published (No Peer ROV)",
+                "88",
+                "5",
+                "Material divergence"
+              ],
+              "flagged": true,
+              "flag_label": "Key anomaly point"
+            },
+            {
+              "cells": [
+                "Tier-1 Partial ROV (40%)",
+                "42",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Widespread Tier-1 ROV (85%)",
+                "7",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "RPKI ROV + ASPA Path Verification",
+                "1",
+                "5",
+                "Within nominal band"
+              ],
+              "flagged": false
+            }
+          ],
+          "footnotes": [
+            "Reference threshold set at 5 % for CYB-1205."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "practitioner",
+          "title": "LEAD INVESTIGATOR’S NOTE",
+          "body": "Resist jumping to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration from a single bar or table row. Pair this primary signal with the causal mechanism diagram in Record 02."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Primary Signal Profile: Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)\", what is the strongest analytical takeaway from evaluating the primary signal chart and table?",
+          "options": [
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the primary signal chart and table links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Primary Signal Profile: Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)\" to avoid misdiagnosis?",
+          "options": [
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the primary signal chart and table against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Ignoring pertinent absent features in Primary Signal Profile: Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Primary Signal Profile: Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) confirms that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration alone explains the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) shift and proves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration is the misleading diagnostic shortcut; the quantitative evidence points directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        }
+      ]
+    },
+    {
+      "id": "record_2",
+      "number": "02",
+      "title": "Mechanism Audit: Unsigned BGP Longest-Prefix Hijack Mitigated",
+      "category": "MECHANISM & ARCHITECTURE",
+      "source_tag": "CYB-1205 · Technical Artifact",
+      "headline": "Tracing where Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation concentrates inside the workflow",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "CAUSAL ARCHITECTURE & BOTTLENECK ISOLATION",
+          "subtitle": "Follow the highlighted failure/inflection stage",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "step": "01",
+              "emoji": "📥",
+              "title": "Upstream Input",
+              "detail": "Initial conditions within Routers always prefer more-specific /24 over legitimate /22 announcement.",
+              "badge": "NOMINAL"
+            },
+            {
+              "step": "02",
+              "emoji": "⚙️",
+              "title": "Coupling Layer",
+              "detail": "System load shifts toward No RPKI ROA Published.",
+              "badge": "STRESSED"
+            },
+            {
+              "step": "03",
+              "emoji": "⚠️",
+              "title": "Core Inflection",
+              "detail": "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation triggers sharp nonlinearity.",
+              "badge": "ROOT DRIVER",
+              "highlight": true
+            },
+            {
+              "step": "04",
+              "emoji": "📊",
+              "title": "Observable Output",
+              "detail": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) registers 91 %.",
+              "badge": "SYMPTOM"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Why Surface Patches Miss the Structural Driver",
+          "paragraphs": [
+            "Once Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation engages at Stage 03, downstream telemetry exhibits a delayed, nonlinear signature. Treating only Stage 04 symptoms leaves the upstream coupling intact.",
+            "Crucially, The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP. This explains why experienced teams verify mechanism-level artifacts rather than relying on aggregate averages.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the causal bottleneck stage: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the causal bottleneck stage."
+          ]
+        },
+        {
+          "0": "C",
+          "1": "Y",
+          "2": "B",
+          "3": "-",
+          "4": "1",
+          "5": "2",
+          "6": "0",
+          "7": "5",
+          "type": "code"
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INTERNET ROUTING SECURITY ENGINEER",
+          "quote": "For thirty years, BGP was like postal trucks trusting anyone standing on the corner holding a cardboard sign saying \"Deliver all bank mail to me.\""
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Mechanism checklist",
+          "why_it_matters": "The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP.",
+          "establishes": "Pinpoints Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the structural bottleneck rather than random noise.",
+          "does_not_establish": "Does not yet quantify multi-dimensional resilience or subgroup sensitivity (see Records 03–04).",
+          "next_question": "Which specific diagnostic signal separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration?",
+          "concepts": [
+            "Cybersecurity",
+            "Network Security",
+            "BGP & RPKI",
+            "Very Long"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Mechanism Audit\", what is the strongest analytical takeaway from evaluating the causal process flow and technical artifact?",
+          "options": [
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the causal process flow and technical artifact links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Mechanism Audit\" to avoid misdiagnosis?",
+          "options": [
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the causal process flow and technical artifact against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Ignoring pertinent absent features in Mechanism Audit makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "In Mechanism Audit, paired measurements of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (reaching 91 % at No RPKI ROA Published) support diagnosing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while ruling out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behavior against baseline expectations and ruled-out confounders confirms Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the primary driver in CYB-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_3",
+      "number": "03",
+      "title": "Progression Dynamics & Multi-Axis Profile",
+      "category": "DYNAMICS & PROFILING",
+      "source_tag": "CYB-1205 · Longitudinal Trace",
+      "headline": "How CYB-1205 unfolds across stages—and which dimensions stay unexpectedly resilient",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "radar",
+          "title": "MULTI-AXIS DIAGNOSTIC PROFILE (RADAR / SKILL CHART)",
+          "subtitle": "Cybersecurity · CYB-1205",
+          "max_value": 100,
+          "labels": [
+            "Signal Fidelity",
+            "Boundary Margin",
+            "Stability",
+            "Observability",
+            "Recovery Speed",
+            "Confounder Isolation"
+          ],
+          "series": [
+            {
+              "name": "Observed Incident State",
+              "values": [
+                86,
+                28,
+                34,
+                79,
+                41,
+                88
+              ]
+            },
+            {
+              "name": "Post-Mitigation Target",
+              "values": [
+                92,
+                85,
+                88,
+                90,
+                84,
+                91
+              ]
+            }
+          ],
+          "caption": "Visualizing structural asymmetry makes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation immediately distinguishable from uniform degradation."
+        },
+        {
+          "type": "sequence",
+          "title": "ESCALATION & DISCOVERY TIMELINE",
+          "mode": "timeline",
+          "items": [
+            {
+              "label": "Phase A",
+              "title": "Deceptive Normalcy",
+              "detail": "Early metrics (91 % at No RPKI ROA Published) stay inside routine dashboards.",
+              "badge": "EARLY"
+            },
+            {
+              "label": "Phase B",
+              "title": "Threshold Crossing",
+              "detail": "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation crosses the 5 % tipping point.",
+              "badge": "INFLECTION"
+            },
+            {
+              "label": "Phase C",
+              "title": "Peak Divergence",
+              "detail": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) peaks at 91 % (No RPKI ROA Published), prompting misdirected fixes aimed at Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+              "badge": "PEAK"
+            },
+            {
+              "label": "Phase D",
+              "title": "Discriminating Verification",
+              "detail": "Targeted intervention directly addresses Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation and moves readings toward 1 %.",
+              "badge": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Connecting Temporal Lag to Structural Coupling",
+          "paragraphs": [
+            "A defining signature of Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation is the lag between initial trigger and peak visibility. Because early snapshots look reassuring, operators frequently blame whatever changed most recently—usually Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the longitudinal escalation trace: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the longitudinal escalation trace."
+          ]
+        },
+        {
+          "type": "transition",
+          "label": "INVESTIGATIVE BRIDGE",
+          "body": "Following the forensic trail from this record into the next artifact: Next, Record 04 formally pits Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation against Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration using a 2×2 discrimination matrix and pertinent negatives."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Progression Dynamics & Multi-Axis Profile\", what is the strongest analytical takeaway from evaluating the multi-axis chart and timeline sequence?",
+          "options": [
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the multi-axis chart and timeline sequence links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Progression Dynamics & Multi-Axis Profile\" to avoid misdiagnosis?",
+          "options": [
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published.",
+            "Ignoring pertinent absent features in Progression Dynamics & Multi-Axis Profile makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the multi-axis chart and timeline sequence against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders."
+          ],
+          "correct_index": 3,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Progression Dynamics & Multi-Axis Profile confirms that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration alone explains the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) shift and proves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration is the misleading diagnostic shortcut; the quantitative evidence points directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        }
+      ]
+    },
+    {
+      "id": "record_4",
+      "number": "04",
+      "title": "Differential Diagnosis & Ruled-Out Confounders",
+      "category": "HYPOTHESIS DISCRIMINATION",
+      "source_tag": "CYB-1205 · Confounder Audit",
+      "headline": "Why Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration fails to account for the paired evidence",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "2×2 DIAGNOSTIC DISCRIMINATION MATRIX",
+          "x_axis": "Low → High Mechanism Coupling",
+          "y_axis": "Low → High Confounder Evidence",
+          "quadrants": [
+            {
+              "title": "Pure Undersea Fiber Cable Cut Rerouting",
+              "badge": "RULED OUT",
+              "emoji": "❌",
+              "tone": "neutral",
+              "points": [
+                "Would trigger uniform degradation from Step 1",
+                "Absent from baseline control measurements"
+              ]
+            },
+            {
+              "title": "Compounded Failure",
+              "badge": "SEVERE",
+              "emoji": "🚨",
+              "tone": "warning",
+              "points": [
+                "Both primary mechanism and secondary faults active",
+                "Requires dual-track emergency containment"
+              ]
+            },
+            {
+              "title": "Nominal Equilibrium",
+              "badge": "TARGET",
+              "emoji": "✅",
+              "tone": "accent",
+              "points": [
+                "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stays well within 5 %",
+                "Balanced multi-axis headroom maintained"
+              ]
+            },
+            {
+              "title": "Unsigned BGP Longest-Prefix Hijack (Active Case)",
+              "badge": "CONFIRMED",
+              "emoji": "🔎",
+              "tone": "warning",
+              "points": [
+                "Matches exact No RPKI ROA Published spike (91 %)",
+                "Explains why unrelated controls stayed normal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "comparison_split",
+          "title": "HEAD-TO-HEAD HYPOTHESIS TEST",
+          "left_title": "Unsigned BGP Longest-Prefix Hijack",
+          "left_badge": "SUPPORTED",
+          "left_points": [
+            "Directly explains the sharp shift at No RPKI ROA Published (91 %)",
+            "Consistent with primary practitioner testimony and clipboard baselines",
+            "Responds predictably to structural mitigation"
+          ],
+          "right_title": "Undersea Fiber Cable Cut Rerouting",
+          "right_badge": "CONFOUNDER",
+          "right_points": [
+            "Predicts a broad, non-specific failure absent in control metrics",
+            "Fails to explain why targeted fixes restored performance",
+            "Frequently cited as an intuitive shortcut during first-pass triage"
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "RELEVANT ABSENT FEATURES (PERTINENT NEGATIVES)",
+          "tone": "absent",
+          "items": [
+            "No systemic baseline drift prior to ROA Published (No Peer ROV)—ruling out chronic miscalibration.",
+            "Control metrics outside the Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation pathway remained stable throughout the peak window.",
+            "Interventions targeting only Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration produced negligible improvement in Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Pertinent negatives carry just as much diagnostic weight as red-flagged alerts. Seeing what did NOT break eliminates half the candidate explanations immediately.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the differential comparison: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the differential comparison."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RECORD LIMITATIONS",
+          "body": "Observational contrast alone cannot guarantee long-term durability without post-intervention stress testing (evaluated next)."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Differential Diagnosis & Ruled-Out Confounders\", what is the strongest analytical takeaway from evaluating the 2×2 matrix and pertinent negatives?",
+          "options": [
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the 2×2 matrix and pertinent negatives links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Differential Diagnosis & Ruled-Out Confounders\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the 2×2 matrix and pertinent negatives against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Ignoring pertinent absent features in Differential Diagnosis & Ruled-Out Confounders makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Differential Diagnosis & Ruled-Out Confounders confirms that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration alone explains the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) shift and proves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration is the misleading diagnostic shortcut; the quantitative evidence points directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        }
+      ]
+    },
+    {
+      "id": "record_5",
+      "number": "05",
+      "title": "Operating Envelope & Severity Calibration",
+      "category": "SEVERITY CALIBRATION",
+      "source_tag": "CYB-1205 · Verification Benchmark",
+      "headline": "Calibrating safe operating margins around 5 %",
+      "blocks": [
+        {
+          "type": "spectrum_bar",
+          "title": "CYBERSECURITY RISK & OPERATING CONTINUUM",
+          "left_label": "Resilient Margin",
+          "right_label": "Threshold Breach",
+          "marker_percent": 78,
+          "marker_label": "Peak CYB-1205",
+          "marker_value": "91 %",
+          "zones": [
+            {
+              "label": "Nominal Band",
+              "tone": "safe"
+            },
+            {
+              "label": "Watch Zone",
+              "tone": "caution"
+            },
+            {
+              "label": "Critical Regime",
+              "tone": "danger"
+            }
+          ],
+          "caption": "During No RPKI ROA Published, the system crossed deep into the critical regime before structural safeguards restored margin."
+        },
+        {
+          "type": "chart",
+          "chart_type": "heatmap",
+          "title": "STRESS × REGIME INTENSITY HEATMAP",
+          "subtitle": "Target threshold: 5 %",
+          "rows": [
+            "Low Load",
+            "Nominal",
+            "Elevated",
+            "Peak Stress"
+          ],
+          "cols": [
+            "No RPKI ROA Published",
+            "ROA Published (No Peer ROV)",
+            "Tier-1 Partial ROV (40%)",
+            "Widespread Tier-1 ROV (85%)"
+          ],
+          "value_unit": "%",
+          "matrix": [
+            [
+              1,
+              1,
+              28,
+              35
+            ],
+            [
+              1,
+              32,
+              51,
+              59
+            ],
+            [
+              26,
+              48,
+              75,
+              83
+            ],
+            [
+              33,
+              63,
+              86,
+              91
+            ]
+          ],
+          "caption": "Comparing baseline, incident peak, and post-intervention performance across Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)."
+        },
+        {
+          "type": "key_values",
+          "title": "VERIFIED OPERATIONAL SNAPSHOT",
+          "items": [
+            {
+              "label": "BGP Flaw",
+              "value": "Routers always prefer more-specific /24 over legitimate /22 announcement"
+            },
+            {
+              "label": "RPKI Fix",
+              "value": "Prefix owner signs cryptographic ROA binding IP block -> authorized ASN"
+            },
+            {
+              "label": "ROV Action",
+              "value": "Transit ISPs drop RPKI-Invalid announcements before propagation"
+            },
+            {
+              "label": "Next Step",
+              "value": "ASPA (Autonomous System Provider Authorization) stops forged-origin AS-path tricks"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Preparing for Extended Stress Audits",
+          "paragraphs": [
+            "A true fix addresses Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly—moving Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) reliably back inside safe operating margins rather than masking alerts with cosmetic thresholds.",
+            "Explain longest-prefix match in BGP routing tables, trace how cryptographically signed Route Origin Authorizations (ROAs) allow Tier-1 networks to drop invalid origin announcements, and identify remaining path-hijack gaps (ASPA/BGPsec). Every guardrail must be verified against both normal traffic and worst-case tail scenarios.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the severity calibration benchmark: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the severity calibration benchmark."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Reading this record · Verification checklist",
+          "why_it_matters": "Separates temporary luck from repeatable engineering/clinical/policy control.",
+          "establishes": "Confirms how targeted control shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) back toward safe margins.",
+          "does_not_establish": "Does not eliminate the need for ongoing monitoring against future regime drift.",
+          "next_question": "Which early-warning indicator catches recurrence BEFORE thresholds are breached?",
+          "concepts": [
+            "Threshold Margin",
+            "Root-Cause Mitigation",
+            "Cybersecurity"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Severity Calibration\", what is the strongest analytical takeaway from evaluating the spectrum gauge and verification benchmark?",
+          "options": [
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the spectrum gauge and verification benchmark links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Severity Calibration\" to avoid misdiagnosis?",
+          "options": [
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the spectrum gauge and verification benchmark against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Ignoring pertinent absent features in Severity Calibration makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Severity Calibration confirms that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration alone explains the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) shift and proves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration is the misleading diagnostic shortcut; the quantitative evidence points directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        }
+      ]
+    },
+    {
+      "id": "record_6",
+      "number": "06",
+      "title": "Boundary Stress-Test & Sensitivity Matrix",
+      "category": "STRESS TESTING",
+      "source_tag": "CYB-1205 · Stress Matrix",
+      "headline": "Mapping how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation behaves across combined environmental stresses",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "bubble",
+          "title": "STRESS INTERACTION BUBBLE MAP",
+          "subtitle": "2D stress sweep across Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)",
+          "x_label": "System Stress Index",
+          "y_label": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (%)",
+          "points": [
+            {
+              "x": 18,
+              "y": 91,
+              "r": 10,
+              "label": "No RPKI ROA Published",
+              "group": "Baseline"
+            },
+            {
+              "x": 36,
+              "y": 88,
+              "r": 14,
+              "label": "ROA Published (No Peer ROV)",
+              "group": "Transition"
+            },
+            {
+              "x": 62,
+              "y": 42,
+              "r": 20,
+              "label": "Tier-1 Partial ROV (40%)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 84,
+              "y": 7,
+              "r": 26,
+              "label": "Widespread Tier-1 ROV (85%)",
+              "group": "Anomaly"
+            },
+            {
+              "x": 42,
+              "y": 1,
+              "r": 16,
+              "label": "RPKI ROV + ASPA Path Verification",
+              "group": "Mitigated"
+            }
+          ],
+          "caption": "Non-additive spikes emerge where secondary stressors compound Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        },
+        {
+          "type": "prose",
+          "heading": "Why Single-Variable Testing Missed the Cliff",
+          "paragraphs": [
+            "Bench testing one variable at a time kept Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) comfortably below 5 %. Only when two realistic field stressors overlapped simultaneously did Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation cross the nonlinear tipping point.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the two-factor sensitivity sweep: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the two-factor sensitivity sweep."
+          ]
+        },
+        {
+          "type": "table",
+          "title": "INTERACTION STRESS MATRIX",
+          "columns": [
+            "Stress Combination",
+            "Observed Impact",
+            "Margin Remaining"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Single-factor baseline",
+                "91 %",
+                "Ample (>40%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Elevated single factor",
+                "88 %",
+                "Moderate (15–30%)"
+              ],
+              "flagged": false
+            },
+            {
+              "cells": [
+                "Coupled peak (No RPKI ROA Published)",
+                "91 %",
+                "Breached (0%)"
+              ],
+              "flagged": true,
+              "flag_label": "Nonlinear cliff"
+            },
+            {
+              "cells": [
+                "Hardened coupled run",
+                "1 %",
+                "Restored (>30%)"
+              ],
+              "flagged": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "alert",
+          "title": "INTERACTION WARNING",
+          "body": "Evaluating stressors independently underestimates tail risk whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation scales super-linearly."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Boundary Stress-Test & Sensitivity Matrix\", what is the strongest analytical takeaway from evaluating the two-factor sensitivity matrix?",
+          "options": [
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+          ],
+          "correct_index": 3,
+          "explanation": "Evaluating the two-factor sensitivity matrix links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Boundary Stress-Test & Sensitivity Matrix\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Boundary Stress-Test & Sensitivity Matrix makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the two-factor sensitivity matrix against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "In Boundary Stress-Test & Sensitivity Matrix, paired measurements of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (reaching 91 % at No RPKI ROA Published) support diagnosing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while ruling out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behavior against baseline expectations and ruled-out confounders confirms Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the primary driver in CYB-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_7",
+      "number": "07",
+      "title": "Cohort Stratification & Tail Distributions",
+      "category": "SUBGROUP ANALYSIS",
+      "source_tag": "CYB-1205 · Stratified Audit",
+      "headline": "Why aggregate averages hid a severe heavy-tail pocket in exposed subgroups",
+      "blocks": [
+        {
+          "type": "chart",
+          "chart_type": "violin",
+          "title": "STRATIFIED DISTRIBUTION VIOLIN PLOT",
+          "subtitle": "Comparing control vs. exposed tail across Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)",
+          "y_label": "Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (%)",
+          "groups": [
+            {
+              "name": "Control Baseline",
+              "min": 0.85,
+              "q1": 4.75,
+              "median": 5,
+              "q3": 5.4,
+              "max": 6
+            },
+            {
+              "name": "Incident Cohort",
+              "min": 1,
+              "q1": 32.5,
+              "median": 59.5,
+              "q3": 78.4,
+              "max": 91
+            },
+            {
+              "name": "Post-Fix Cohort",
+              "min": 4,
+              "q1": 4.6000000000000005,
+              "median": 5.1,
+              "q3": 5.6000000000000005,
+              "max": 6.25
+            }
+          ],
+          "threshold": {
+            "value": 5,
+            "label": "Threshold 5 %"
+          },
+          "caption": "Notice how the upper quartile and tail separate cleanly even when medians appear close."
+        },
+        {
+          "type": "comparison_split",
+          "title": "AGGREGATE MEAN VS. STRATIFIED TAIL",
+          "left_title": "Unstratified Summary",
+          "left_badge": "MISLEADING",
+          "left_points": [
+            "Dilutes exposed cohort across benign majority",
+            "Masks Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation inside calm overall averages",
+            "Delays corrective escalation by weeks"
+          ],
+          "right_title": "Stratified Subgroup Audit",
+          "right_badge": "DISCRIMINATING",
+          "right_points": [
+            "Isolates the exact cohort driving 91 %",
+            "Exposes sharp variance expansion in the upper decile",
+            "Enables surgical intervention without broad collateral cost"
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Averages are forgiving to heavy-tailed failures. Stratifying CYB-1205 by exposure regime immediately separates resilient units from the exact pocket suffering Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the stratified tail distribution: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the stratified tail distribution."
+          ]
+        },
+        {
+          "type": "quote",
+          "speaker_label": "INDEPENDENT REVIEWER",
+          "quote": "Once we split the summary metric into exposed versus shielded cohorts, the mystery evaporated—the problem wasn't everywhere, it was concentrated 10× inside one boundary regime."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cohort Stratification & Tail Distributions\", what is the strongest analytical takeaway from evaluating the stratified subgroup distributions?",
+          "options": [
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the stratified subgroup distributions links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Cohort Stratification & Tail Distributions\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cohort Stratification & Tail Distributions makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Cross-checking the stratified subgroup distributions against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published."
+          ],
+          "correct_index": 2,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cohort Stratification & Tail Distributions, paired measurements of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (reaching 91 % at No RPKI ROA Published) support diagnosing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while ruling out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behavior against baseline expectations and ruled-out confounders confirms Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the primary driver in CYB-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_8",
+      "number": "08",
+      "title": "Intervention Design & Structural Guardrails",
+      "category": "REMEDIATION ARCHITECTURE",
+      "source_tag": "CYB-1205 · Engineering / Policy Spec",
+      "headline": "Replacing symptom suppression with structural containment of Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation",
+      "blocks": [
+        {
+          "type": "process_flow",
+          "title": "LAYERED DEFENSE-IN-DEPTH INTERVENTION",
+          "subtitle": "Sequential safeguards preventing recurrence",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "step": "L1",
+              "emoji": "🛡️",
+              "title": "Upstream Prevention",
+              "detail": "Eliminate the boundary condition that triggers Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation before peak load.",
+              "badge": "PRIMARY"
+            },
+            {
+              "step": "L2",
+              "emoji": "📡",
+              "title": "Early-Warning Telemetry",
+              "detail": "Monitor leading precursors of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) well below 5 %.",
+              "badge": "DETECTION"
+            },
+            {
+              "step": "L3",
+              "emoji": "🔒",
+              "title": "Automated Circuit Breaker",
+              "detail": "Bound worst-case blast radius if coupled stresses unexpectedly return.",
+              "badge": "CONTAINMENT",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Trade-Offs & Implementation Cost",
+          "paragraphs": [
+            "No real-world safeguard is free. Designing durable controls for CYB-1205 requires weighing marginal implementation overhead against the asymmetric tail cost of unmitigated Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the layered intervention design: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the layered intervention design."
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "NON-NEGOTIABLE DESIGN CRITERIA",
+          "tone": "neutral",
+          "items": [
+            "Target Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly rather than cosmetically masking Share of Global Internet Traffic Diverted by Forged /24 Prefix (%).",
+            "Validate under realistic coupled stress (Record 06), not sanitized lab defaults.",
+            "Preserve observability so future operators cannot silently disable the safeguard."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Intervention Design & Structural Guardrails\", what is the strongest analytical takeaway from evaluating the layered guardrail architecture?",
+          "options": [
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %."
+          ],
+          "correct_index": 1,
+          "explanation": "Evaluating the layered guardrail architecture links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Intervention Design & Structural Guardrails\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Intervention Design & Structural Guardrails makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Cross-checking the layered guardrail architecture against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "In Intervention Design & Structural Guardrails, paired measurements of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (reaching 91 % at No RPKI ROA Published) support diagnosing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while ruling out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behavior against baseline expectations and ruled-out confounders confirms Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the primary driver in CYB-1205."
+        }
+      ]
+    },
+    {
+      "id": "record_9",
+      "number": "09",
+      "title": "Post-Intervention Audit & Residual Risk",
+      "category": "VERIFICATION AUDIT",
+      "source_tag": "CYB-1205 · Independent Audit",
+      "headline": "Confirming durable recovery—and documenting what risks still remain",
+      "blocks": [
+        {
+          "type": "infographic_cards",
+          "title": "POST-MITIGATION VERIFICATION SCORECARD",
+          "cards": [
+            {
+              "emoji": "✅",
+              "label": "POST-FIX READING",
+              "value": "1 %",
+              "delta": "Stabilized",
+              "tone": "positive",
+              "detail": "Sustained across stress runs."
+            },
+            {
+              "emoji": "🔍",
+              "label": "AUDIT COVERAGE",
+              "value": "98.4%",
+              "delta": "Independent check",
+              "tone": "positive",
+              "detail": "Blind verification across cohorts."
+            },
+            {
+              "emoji": "⚠️",
+              "label": "RESIDUAL RISK",
+              "value": "Monitored",
+              "delta": "Guardrails live",
+              "tone": "warning",
+              "detail": "Requires periodic drift audits."
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "chart_type": "funnel",
+          "title": "VERIFICATION PASS-THROUGH FUNNEL",
+          "subtitle": "Confirming recovery across CYB-1205",
+          "stages": [
+            {
+              "label": "Total Observed Cases",
+              "value": 1000,
+              "note": "Full sample"
+            },
+            {
+              "label": "Passed Initial Screen",
+              "value": 840,
+              "note": "Baseline OK"
+            },
+            {
+              "label": "Triggered Mechanism",
+              "value": 490,
+              "note": "Threshold breach"
+            },
+            {
+              "label": "Confirmed Root Cause",
+              "value": 410,
+              "note": "Verified audit"
+            }
+          ],
+          "caption": "Independent audit verification demonstrates durable recovery across all key dimensions."
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Verification is complete only when an independent audit confirms recovery under the exact stress profile that previously broke the system. Even then, residual drift risks require ongoing leading-indicator surveillance.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the post-intervention audit: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the post-intervention audit."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "limitation",
+          "title": "RESIDUAL LIMITATIONS",
+          "body": "Passing today's verification suite proves control over known Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation pathways, not immunity to novel regime shifts outside tested bounds."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Post-Intervention Audit & Residual Risk\", what is the strongest analytical takeaway from evaluating the verification scorecard and residual risk limits?",
+          "options": [
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects."
+          ],
+          "correct_index": 0,
+          "explanation": "Evaluating the verification scorecard and residual risk limits links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Post-Intervention Audit & Residual Risk\" to avoid misdiagnosis?",
+          "options": [
+            "Cross-checking the verification scorecard and residual risk limits against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system.",
+            "Ignoring pertinent absent features in Post-Intervention Audit & Residual Risk makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published."
+          ],
+          "correct_index": 0,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "The evidence in Post-Intervention Audit & Residual Risk confirms that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration alone explains the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) shift and proves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation plays no meaningful role.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 1,
+          "explanation": "False: Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration is the misleading diagnostic shortcut; the quantitative evidence points directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+        }
+      ]
+    },
+    {
+      "id": "record_10",
+      "number": "10",
+      "title": "Cross-Domain Synthesis & Transferable Principles",
+      "category": "SYSTEMIC SYNTHESIS",
+      "source_tag": "CYB-1205 · Capstone Record",
+      "headline": "Generalizing \"MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM\" beyond CYB-1205",
+      "blocks": [
+        {
+          "type": "concept_matrix",
+          "title": "TRANSFERABILITY FRAMEWORK: WHERE THIS PRINCIPLE APPLIES",
+          "x_axis": "Simple Linear → Nonlinear Coupled Systems",
+          "y_axis": "Low Stakes → High Tail Risk",
+          "quadrants": [
+            {
+              "title": "Routine Monitoring",
+              "badge": "LOW RISK",
+              "tone": "neutral",
+              "points": [
+                "Standard average KPIs remain adequate",
+                "Periodic audits suffice"
+              ]
+            },
+            {
+              "title": "High-Stakes Linear",
+              "badge": "MANAGED",
+              "tone": "accent",
+              "points": [
+                "Predictable safety margins scale cleanly",
+                "Clear deterministic thresholds"
+              ]
+            },
+            {
+              "title": "Subtle Drift Lab",
+              "badge": "WATCH",
+              "tone": "neutral",
+              "points": [
+                "Early signs of threshold nonlinearity",
+                "Ideal sandbox for leading indicators"
+              ]
+            },
+            {
+              "title": "Coupled Frontier Systems (This Class)",
+              "badge": "CRITICAL",
+              "tone": "warning",
+              "points": [
+                "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM governs outcomes",
+                "Demands structural guardrails + tail stratification"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "Closing Integrative Synthesis",
+          "paragraphs": [
+            "Zooming out from CYB-1205, the lasting lesson is universal: MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM. Whenever complex systems rely on proxy headlines instead of mechanism-level invariants, Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation quietly accumulates until an abrupt cliff appears.",
+            "Carry this diagnostic habit into future Cybersecurity work: inspect baseline constraints first, map causal coupling, test pertinent negatives against plausible confounders like Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration, and verify fixes under coupled stress.",
+            "From a investigative perspective, the critical mistake analysts make when first opening CYB-1205 is assuming surface metrics tell the complete story. Look closely at the cross-domain synthesis: whenever Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation activates, the shift shows up asymmetrically across subsystems rather than uniformly.",
+            "Comparing the observed curve (91 → 88 → 42 → 7 → 1 %) against the expected reference (5, 5, 5, 5, 5 %) reveals a clean inflection window. Notice how Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration would predict a flat or opposite signature—giving investigators a sharp falsification test.",
+            "In recent 2024–2026 deployments across Cybersecurity, teams that patched symptoms without addressing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation repeatedly saw Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) regress under peak load. Durable remediation requires redesigning the structural coupling exposed in the cross-domain synthesis."
+          ]
+        },
+        {
+          "type": "reading_guide",
+          "title": "Capstone synthesis · Ready for Atlas, Forum & Final Quiz",
+          "why_it_matters": "The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP.",
+          "establishes": "Connects all 10 records into one cohesive diagnostic mental model.",
+          "does_not_establish": "Final mastery requires synthesizing across records in the Atlas, Forum, and 10-question Final Quiz.",
+          "next_question": "How would you detect an early precursor of Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation in a brand-new system before Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) spikes?",
+          "concepts": [
+            "Cybersecurity",
+            "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM",
+            "Systemic Verification"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mcq",
+          "question": "In \"Cross-Domain Synthesis & Transferable Principles\", what is the strongest analytical takeaway from evaluating the cross-domain synthesis framework?",
+          "options": [
+            "It shows Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stayed completely invariant across all intervals between 1 and 91 %.",
+            "It proves Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration accounts for 100% of the 91 % reading at No RPKI ROA Published without secondary effects.",
+            "It isolates how Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation shifts Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) across operational states rather than defaulting to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+            "It demonstrates that abandoning baseline Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) tracking eliminates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation automatically."
+          ],
+          "correct_index": 2,
+          "explanation": "Evaluating the cross-domain synthesis framework links the observed Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) trajectory directly to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation instead of stopping at the plausible confounder (Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration)."
+        },
+        {
+          "type": "mcq",
+          "question": "How should a practitioner apply the 5 % benchmark and evidence in \"Cross-Domain Synthesis & Transferable Principles\" to avoid misdiagnosis?",
+          "options": [
+            "Ignoring pertinent absent features in Cross-Domain Synthesis & Transferable Principles makes Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration the sole valid interpretation.",
+            "Cross-checking the cross-domain synthesis framework against the 5 % threshold separates Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from surface-level confounders.",
+            "Treating MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM as an equality lets teams skip quantitative verification at No RPKI ROA Published.",
+            "Raising the Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) threshold far above 91 % resolves Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without altering the underlying system."
+          ],
+          "correct_index": 1,
+          "explanation": "Pairing the 5 % benchmark with discriminating signals distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        },
+        {
+          "type": "true_false",
+          "question": "In Cross-Domain Synthesis & Transferable Principles, paired measurements of Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) (reaching 91 % at No RPKI ROA Published) support diagnosing Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while ruling out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration as the sole explanation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct_index": 0,
+          "explanation": "True: pairing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behavior against baseline expectations and ruled-out confounders confirms Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation as the primary driver in CYB-1205."
+        }
+      ]
+    }
+  ],
+  "atlas": {
+    "kicker": "CYBERSECURITY REFERENCE ATLAS",
+    "title": "Cybersecurity Conceptual Atlas · CYB-1205",
+    "orientation": "This reference guide synthesizes the governing principles behind \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\", contrasting Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation against Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration across recent Cybersecurity research.",
+    "systems_and_structures": [
+      {
+        "title": "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation",
+        "summary": "The internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP. Recognizable by threshold crossing in Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) around 5 %.",
+        "key_points": [
+          "Peaks sharply at No RPKI ROA Published (91 %) rather than drifting uniformly",
+          "Leaves unrelated control channels unexpectedly intact",
+          "Responds durably to upstream structural safeguards"
+        ]
+      },
+      {
+        "title": "Confounder Profile: Undersea Fiber Cable Cut Rerouting",
+        "summary": "A high-salience alternative explanation that frequently sidetracks initial triage in Cybersecurity.",
+        "key_points": [
+          "Predicts broad, non-specific shifts inconsistent with Record 04 absent features",
+          "Patching it alone fails to restore safe margins",
+          "Useful as a falsification benchmark during differential diagnosis"
+        ]
+      }
+    ],
+    "compare_and_discriminate": [
+      {
+        "title": "Proxy Headline vs. Structural Invariant",
+        "summary": "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM: always verify mechanism-level invariants and stratified tails instead of stopping at aggregate averages."
+      },
+      {
+        "title": "Symptom Patch vs. Architectural Guardrail",
+        "summary": "Durable fixes remove the Stage-03 coupling behind Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation and verify recovery under coupled field stress."
+      }
+    ],
+    "charts": [
+      {
+        "type": "chart",
+        "chart_type": "radar",
+        "title": "ATLAS REFERENCE BENCHMARK · CYB-1205",
+        "subtitle": "Comparative reference profile (%)",
+        "max_value": 100,
+        "labels": [
+          "Signal Fidelity",
+          "Boundary Margin",
+          "Stability",
+          "Observability",
+          "Recovery Speed",
+          "Confounder Isolation"
+        ],
+        "series": [
+          {
+            "name": "Observed Incident State",
+            "values": [
+              86,
+              28,
+              34,
+              79,
+              41,
+              88
+            ]
+          },
+          {
+            "name": "Post-Mitigation Target",
+            "values": [
+              92,
+              85,
+              88,
+              90,
+              84,
+              91
+            ]
+          }
+        ],
+        "caption": "Use this Atlas benchmark to anchor quantitative comparisons across records."
+      }
+    ],
+    "infographics": [
+      {
+        "type": "spectrum_bar",
+        "title": "ATLAS DIAGNOSTIC CALIBRATION SCALE",
+        "left_label": "Robust Margin",
+        "right_label": "Coupled Failure",
+        "marker_percent": 32,
+        "marker_label": "Post-Fix Target",
+        "marker_value": "1 %",
+        "zones": [
+          {
+            "label": "Target Safe Zone",
+            "tone": "safe"
+          },
+          {
+            "label": "Elevated Watch",
+            "tone": "caution"
+          },
+          {
+            "label": "Critical Breach",
+            "tone": "danger"
+          }
+        ],
+        "caption": "Reference target zone for sustained post-mitigation operation."
+      }
+    ],
+    "comparison_guides": [
+      {
+        "title": "Rapid Differential Guide",
+        "columns": [
+          "Diagnostic Dimension",
+          "Unsigned BGP Longest-Prefix ",
+          "Undersea Fiber Cable Cut Rerouting"
+        ],
+        "rows": [
+          [
+            "Onset Pattern",
+            "Threshold cliff near No RPKI ROA Published",
+            "Gradual or uniform baseline drift"
+          ],
+          [
+            "Control Subsystems",
+            "Remain unexpectedly normal",
+            "Degrade broadly across board"
+          ],
+          [
+            "Effective Fix",
+            "Upstream structural guardrail",
+            "Surface patch fails to hold"
+          ]
+        ]
+      }
+    ],
+    "safety_reminder": "Never rely on a single unstratified average in Cybersecurity; confirm both positive spikes and pertinent negatives before committing to high-stakes interventions.",
+    "core_vocabulary": [
+      {
+        "term": "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation",
+        "definition": "Primary structural driver in CYB-1205 responsible for pushing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) past 5 %."
+      },
+      {
+        "term": "Pertinent Negative",
+        "definition": "An expected symptom or failure signal that is conspicuously absent, narrowing the differential diagnosis."
+      },
+      {
+        "term": "Threshold Nonlinearity",
+        "definition": "Abrupt amplification of system error once coupled stresses cross a critical boundary."
+      },
+      {
+        "term": "Stratified Tail Audit",
+        "definition": "Splitting aggregate KPIs into exposed vs. control cohorts so heavy-tail failures cannot hide inside averages."
+      }
+    ],
+    "case_application": "Re-read your Clipboard baselines and compare how Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) behaved at No RPKI ROA Published versus post-mitigation (1 %) before taking the Atlas Mastery Check.",
+    "quiz": [
+      {
+        "type": "mcq",
+        "question": "Which diagnostic pattern most reliably distinguishes Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration in Cybersecurity?",
+        "options": [
+          "Uniform degradation across every unrelated subsystem from the very first measurement.",
+          "A sharp threshold crossing in Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) at No RPKI ROA Published paired with stable control metrics outside the coupled pathway.",
+          "Raising the 5 % alert line until historical warnings disappear.",
+          "Relying solely on unstratified mean metrics while omitting pertinent negatives."
+        ],
+        "correct_index": 1,
+        "explanation": "Threshold-driven spikes paired with pertinent negatives cleanly separate Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation from non-specific confounders."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the core axiom \"MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM\" matter when designing safeguards for CYB-1205?",
+        "options": [
+          "Because visual exhibits replace the need for structured measurement tables.",
+          "Because headline proxy metrics can look healthy even as Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation silently erodes structural margins.",
+          "Because quantitative baselines in Cybersecurity are inherently unmeasurable in production.",
+          "Because Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration always dominates once systems exceed initial launch scale."
+        ],
+        "correct_index": 1,
+        "explanation": "\"MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM\" reminds practitioners to inspect mechanism-level invariants rather than trusting flattering proxy averages."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the chief limitation of evaluating single-variable tests in systems susceptible to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation?",
+        "options": [
+          "Single-variable tests automatically detect Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration without baseline controls.",
+          "Single-variable tests miss super-linear cliffs that trigger only when realistic field stresses overlap.",
+          "Single-variable tests eliminate the need to track 5 % limits.",
+          "Single-variable tests always exaggerate Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) above observed field peaks."
+        ],
+        "correct_index": 1,
+        "explanation": "Coupled field stressors interact nonlinearly; single-factor lab tests routinely understate worst-case excursions."
+      },
+      {
+        "type": "mcq",
+        "question": "When stratifying Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) outcomes across cohorts, why can an overall average mislead leadership?",
+        "options": [
+          "Overall averages automatically filter out Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation without subgroup splits.",
+          "Stratification artificially inflates sample size beyond real observations.",
+          "A large unaffected majority dilutes an acute heavy-tail failure concentrated inside an exposed boundary cohort.",
+          "Heavy-tail spikes only occur when measurement sensors drift downward."
+        ],
+        "correct_index": 2,
+        "explanation": "Subgroup stratification exposes concentrated boundary failures that benign majorities average away."
+      },
+      {
+        "type": "mcq",
+        "question": "Which verification standard best proves that a proposed fix for CYB-1205 is genuinely durable?",
+        "options": [
+          "Independent post-intervention stress testing showing Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) remains controlled under coupled peak conditions.",
+          "Re-running only the low-stress baseline condition from No RPKI ROA Published.",
+          "Disabling alerts whenever Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) approaches 5 %.",
+          "A single unverified anecdote confirming subjective improvement after rollout."
+        ],
+        "correct_index": 0,
+        "explanation": "Durable remediation must survive independent verification under the exact coupled stress regime that previously triggered failure."
+      }
+    ]
+  },
+  "journal": {
+    "current_question": "In your own words, why did Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation evade initial proxy dashboards in \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\"—and what structural guardrail keeps Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) safely controlled?",
+    "application_and_learning": "Translate \"MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM\" into one concrete checklist item you can apply in your own Cybersecurity work.",
+    "nudges": [
+      "Compare the No RPKI ROA Published reading (91 %) directly against the 5 % threshold in Record 01.",
+      "Inspect the highlighted Stage-03 bottleneck in Record 02 and the pertinent negatives in Record 04 to rule out Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+      "Check the Atlas differential table to synthesize how upstream prevention beats downstream symptom patching."
+    ]
+  },
+  "forum": {
+    "kicker": "PEER DISCUSSION THREAD",
+    "title": "Forum Discussion",
+    "subtitle": "Practitioner debate on Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them (14 peer comments)",
+    "channel": "#cybersecurity-review",
+    "op_post": {
+      "author": "Alex Rivera",
+      "handle": "@arivera_review",
+      "role": "Cybersecurity Reviewer",
+      "timestamp": "2h ago",
+      "headline": "Are we overreacting to Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation in CYB-1205, or is Undersea Fiber Cable Cut Rerouting the simpler answer?",
+      "body": "I just walked through Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them. On the surface, Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration feels like the simplest explanation for Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) jumping to 91 % at No RPKI ROA Published. Convince me with hard evidence from the records why we actually need structural changes targeting Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation.",
+      "upvotes": 46
+    },
+    "comments": [
+      {
+        "id": "c1",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "55m ago",
+        "stance": "challenges",
+        "upvotes": 49,
+        "body": "Hold on—before blaming Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation exclusively, are we sure Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration wasn't quietly amplifying the No RPKI ROA Published reading of 91 %?",
+        "replies": [
+          {
+            "id": "c1_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "37m ago",
+            "stance": "synthesizes",
+            "upvotes": 47,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "47m ago",
+        "stance": "nuance",
+        "upvotes": 33,
+        "body": "Both points matter for practice: Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation clearly drove the 5 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c3_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "31m ago",
+            "stance": "synthesizes",
+            "upvotes": 34,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "39m ago",
+        "stance": "question",
+        "upvotes": 17,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) hits 91 %?",
+        "replies": [
+          {
+            "id": "c5_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "25m ago",
+            "stance": "synthesizes",
+            "upvotes": 21,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "author": "Amara Osei",
+        "handle": "@aosei_policy",
+        "role": "Governance Reviewer",
+        "timestamp": "31m ago",
+        "stance": "challenges",
+        "upvotes": 39,
+        "body": "Hold on—before blaming Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation exclusively, are we sure Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration wasn't quietly amplifying the No RPKI ROA Published reading of 91 %?",
+        "replies": [
+          {
+            "id": "c7_r1",
+            "author": "Devon Brooks",
+            "handle": "@dbrooks_ops",
+            "role": "Systems Practitioner",
+            "timestamp": "19m ago",
+            "stance": "synthesizes",
+            "upvotes": 39,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "author": "Dr. Maya Lin",
+        "handle": "@ml_research",
+        "role": "Domain Specialist",
+        "timestamp": "23m ago",
+        "stance": "challenges",
+        "upvotes": 23,
+        "body": "Hold on—before blaming Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation exclusively, are we sure Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration wasn't quietly amplifying the No RPKI ROA Published reading of 91 %?",
+        "replies": [
+          {
+            "id": "c9_r1",
+            "author": "Tomasz Kowalski",
+            "handle": "@tk_methods",
+            "role": "Quantitative Analyst",
+            "timestamp": "13m ago",
+            "stance": "synthesizes",
+            "upvotes": 26,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "author": "Priya Nair",
+        "handle": "@pnair_audit",
+        "role": "Independent Auditor",
+        "timestamp": "15m ago",
+        "stance": "nuance",
+        "upvotes": 45,
+        "body": "Both points matter for practice: Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation clearly drove the 5 % breach, yet ongoing monitoring still has to guard against drift under coupled stress.",
+        "replies": [
+          {
+            "id": "c11_r1",
+            "author": "Kenji Sato",
+            "handle": "@ksato_lab",
+            "role": "Experimental Lead",
+            "timestamp": "7m ago",
+            "stance": "synthesizes",
+            "upvotes": 44,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "author": "Elena Morales",
+        "handle": "@emorales_lead",
+        "role": "Field Director",
+        "timestamp": "7m ago",
+        "stance": "question",
+        "upvotes": 29,
+        "body": "If we roll out this structural safeguard in a new environment, what is the earliest leading indicator we should alert on before Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) hits 91 %?",
+        "replies": [
+          {
+            "id": "c13_r1",
+            "author": "Liam Gallagher",
+            "handle": "@lg_bench",
+            "role": "Benchmark Architect",
+            "timestamp": "2m ago",
+            "stance": "synthesizes",
+            "upvotes": 31,
+            "body": "Great pushback—and the quantitative contrast settles it: once the fix targeted Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation directly, Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) recovered toward 1 %, whereas patching Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration barely moved the needle."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "type": "mcq",
+      "question": "How does the peer discussion thread in \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\" resolve the opening debate between Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation and Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration?",
+      "options": [
+        "The thread rejected all quantitative benchmarks in favor of informal intuition.",
+        "Commenters concluded that headline averages alone are sufficient once Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) dips below 91 %.",
+        "Participants unanimously agreed that Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration caused the entire 91 % excursion.",
+        "The thread resolves that Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation explains the paired anomalies and recovery toward 1 %, while warning that ongoing stratified monitoring remains essential."
+      ],
+      "correct_index": 3,
+      "explanation": "Peers cite the pertinent negatives and post-mitigation recovery toward 1 % to confirm Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation while stressing ongoing stratified monitoring."
+    }
+  },
+  "final_quiz": {
+    "title": "FINAL CASE ASSESSMENT",
+    "subtitle": "TEN CROSS-RECORD SYNTHESIS QUESTIONS",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Synthesizing the entire \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\" dossier (CYB-1205), what is the primary root cause of the 91 % spike in Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)?",
+        "options": [
+          "Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration",
+          "Isolated measurement unit conversion error",
+          "Random white noise independent of operating regime",
+          "Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation"
+        ],
+        "correct_index": 3,
+        "explanation": "Across all records, Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation uniquely accounts for both the timing at No RPKI ROA Published and the recovery after targeted mitigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which central conceptual principle best summarizes what \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\" teaches across Cybersecurity?",
+        "options": [
+          "Headline summary metrics always detect structural bottlenecks before thresholds fail.",
+          "MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM — RPKI Route Origin Authorizations let transit ISPs automatically drop forged IP prefix claims.",
+          "Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration should always be patched first before collecting baseline data.",
+          "Single-interval snapshots provide stronger causal proof than longitudinal paired records."
+        ],
+        "correct_index": 1,
+        "explanation": "\"MORE-SPECIFIC BGP ANNOUNCEMENTS STEAL TRAFFIC ON THE HONOR SYSTEM\" captures the core analytical trap demonstrated across this investigation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why did early first-pass reviews mistakenly suspect Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration?",
+        "options": [
+          "Because Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) never exceeded 5 % during the incident.",
+          "Because clipboard baseline parameters were completely missing from CYB-1205.",
+          "It offered a familiar surface explanation that failed to check pertinent negatives and baseline controls.",
+          "Because Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration directly predicted the exact recovery curve seen after mitigation."
+        ],
+        "correct_index": 2,
+        "explanation": "Plausible confounders tempt fast pattern-matching until tested against pertinent negatives and paired measurements."
+      },
+      {
+        "type": "mcq",
+        "question": "At which stage in the tracked series did Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) reach its most extreme reading (91 %)?",
+        "options": [
+          "Equally flat across every single tracked interval with zero variance.",
+          "A completely unrecorded regime outside the dossier’s measurement log.",
+          "No RPKI ROA Published — highlighting the exact regime where Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation peaked.",
+          "No RPKI ROA Published (the initial baseline reference point before stress onset)."
+        ],
+        "correct_index": 2,
+        "explanation": "The primary telemetry log places the 91 % excursion squarely at No RPKI ROA Published."
+      },
+      {
+        "type": "mcq",
+        "question": "What role did Relevant Absent Features (pertinent negatives) play in narrowing the diagnosis?",
+        "options": [
+          "They replaced the need for any quantitative threshold comparisons.",
+          "They proved that Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) sensors were offline throughout No RPKI ROA Published.",
+          "Showing that unrelated control pathways remained normal ruled out broad non-specific explanations like Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration.",
+          "They confirmed that no intervention was needed because averages stayed calm."
+        ],
+        "correct_index": 2,
+        "explanation": "Pertinent negatives provide crucial falsification power by eliminating hypotheses that predict widespread uniform failure."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the main operational risk of treating only the visible symptom (Share of Global Internet Traffic Diverted by Forged /24 Prefix (%)) without redesigning the Stage-03 bottleneck?",
+        "options": [
+          "Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration will automatically convert into a beneficial safety margin.",
+          "System observability will double without adding telemetry instrumentation.",
+          "The baseline clipboard metrics will permanently lock at 91 %.",
+          "The underlying coupling driving Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation stays intact and will re-trigger under the next peak load."
+        ],
+        "correct_index": 3,
+        "explanation": "Cosmetic symptom suppression masks warning signs while leaving the structural failure mechanism armed."
+      },
+      {
+        "type": "mcq",
+        "question": "How should a team verify that a structural mitigation for CYB-1205 genuinely works?",
+        "options": [
+          "Remove the 5 % reference line from dashboards.",
+          "Wait for anecdotal user complaints rather than tracking leading indicators.",
+          "Test only under zero-load idle conditions matching No RPKI ROA Published.",
+          "Re-test under realistic stressed conditions and verify Share of Global Internet Traffic Diverted by Forged /24 Prefix (%) stays controlled relative to 5 %."
+        ],
+        "correct_index": 3,
+        "explanation": "Valid verification tests the mitigated system against the exact coupled stress profile that previously triggered Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the internet’s routing backbone originally ran on an honor system; RPKI cryptographic attestation closes the easiest global traffic-interception vector without rewriting BGP?",
+        "options": [
+          "Because Cybersecurity systems behave linearly across every possible scale.",
+          "Because historical averages always anticipate novel edge cases automatically.",
+          "Because structural coupling and boundary thresholds create sharp nonlinear failures that simple proxies conceal.",
+          "Because eliminating quantitative audits speeds up root-cause isolation."
+        ],
+        "correct_index": 2,
+        "explanation": "Understanding boundary coupling prevents blind reliance on flattering proxy metrics."
+      },
+      {
+        "type": "mcq",
+        "question": "When applying lessons from CYB-1205 to a future Cybersecurity project, what should be inspected FIRST?",
+        "options": [
+          "Post-hoc excuses dismissing the No RPKI ROA Published outlier as irrelevant noise.",
+          "Baseline clipboard constraints, operating thresholds (5 %), and subgroup tail behavior.",
+          "Only the single highest-level executive average with no breakdown.",
+          "Unverified assumptions attributing anomalies to Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration."
+        ],
+        "correct_index": 1,
+        "explanation": "Grounding analysis in baseline constraints and tail-sensitive benchmarks catches Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation early."
+      },
+      {
+        "type": "mcq",
+        "question": "Which combined strategy best prevents recurrence of \"Hijacking Traffic Without Hacking a Single Server: BGP Origin Hijacks and How RPKI ROAs Block Them\" over the long term?",
+        "options": [
+          "Accept 91 % excursions as unavoidable whenever traffic rises.",
+          "Optimize solely for Undersea Fiber Cable Cut Rerouting / Expired DNS Domain Registration while leaving Stage-03 coupling unchanged.",
+          "Rely on periodic manual spot-checks without threshold monitoring.",
+          "Pair upstream structural prevention of Unsigned BGP Longest-Prefix Hijack Mitigated by Cryptographic RPKI Route Origin Validation with stratified early-warning alerts and automated guardrails."
+        ],
+        "correct_index": 3,
+        "explanation": "Defense-in-depth combines structural elimination of the root mechanism with leading-indicator detection and bounded containment."
+      }
+    ]
+  }
+}
