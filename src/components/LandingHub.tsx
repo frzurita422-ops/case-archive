@@ -185,9 +185,7 @@ export function LandingHub() {
                 <span style={{ background: activeThemeDef.swatches[0] }} />
                 <span style={{ background: activeThemeDef.swatches[2] }} />
               </span>
-              <span className="landing-theme-trigger-label">
-                {activeThemeDef.isDark ? `🌙 ${activeThemeDef.name}` : activeThemeDef.name}
-              </span>
+              <span className="landing-theme-trigger-label">{activeThemeDef.name}</span>
               <span className="landing-theme-chevron" aria-hidden="true">
                 {themeMenuOpen ? '▴' : '▾'}
               </span>
@@ -215,9 +213,7 @@ export function LandingHub() {
                           <span key={i} style={{ background: hex }} />
                         ))}
                       </span>
-                      <span className="landing-theme-option-name">
-                        {t.isDark ? `🌙 ${t.name}` : t.name}
-                      </span>
+                      <span className="landing-theme-option-name">{t.name}</span>
                       {isActive && (
                         <span className="landing-theme-check" aria-hidden="true">
                           ✓

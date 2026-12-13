@@ -7,7 +7,6 @@ export type ThemeId =
   | 'judicial-parchment'
   | 'studio-blueprint'
   | 'terracotta-press'
-  | 'midnight-archive'
   | 'nordic-frost'
   | 'oxford-burgundy'
   | 'kyoto-matcha'
@@ -18,11 +17,6 @@ export type ThemeId =
   | 'rosewood-atelier'
   | 'alpine-pine'
   | 'indigo-inkwell'
-  | 'obsidian-emerald'
-  | 'espresso-noir'
-  | 'abyssal-cobalt'
-  | 'amethyst-dusk'
-  | 'copper-foundry'
   | 'verdigris-patina'
   | 'sakura-washi'
   | 'sunlit-olive'
@@ -35,14 +29,7 @@ export type ThemeId =
   | 'cedar-library'
   | 'arctic-silver'
   | 'coral-sand'
-  | 'moss-botanical'
-  | 'crimson-velvet'
-  | 'arctic-midnight'
-  | 'jade-temple'
-  | 'volcanic-ash'
-  | 'nordic-spruce'
-  | 'royal-obsidian'
-  | 'sepia-darkroom';
+  | 'moss-botanical';
 
 export interface QuizQuestion {
   type?: 'mcq' | 'true_false';

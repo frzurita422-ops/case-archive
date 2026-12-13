@@ -7,7 +7,6 @@ export interface ThemeDefinition {
   name: string;
   desc: string;
   swatches: [string, string, string, string];
-  isDark?: boolean;
 }
 
 export const THEMES: ThemeDefinition[] = [
@@ -34,13 +33,6 @@ export const THEMES: ThemeDefinition[] = [
     name: 'Editorial Terracotta',
     desc: 'Warm blush sand, alabaster, espresso & clay',
     swatches: ['#eadbd3', '#fcf8f5', '#8e3b2e', '#a37b5a'],
-  },
-  {
-    id: 'midnight-archive',
-    name: 'Midnight Archive',
-    desc: 'Dark obsidian slate, chalk ink, sage & bronze',
-    swatches: ['#141c20', '#1e272c', '#69b595', '#e67c6b'],
-    isDark: true,
   },
   {
     id: 'nordic-frost',
@@ -101,41 +93,6 @@ export const THEMES: ThemeDefinition[] = [
     name: 'Indigo Inkwell',
     desc: 'Calligraphy rag paper, pearl folio, deep indigo & vermilion',
     swatches: ['#dce1f0', '#f8f9fd', '#2e3f8f', '#b43e2f'],
-  },
-  {
-    id: 'obsidian-emerald',
-    name: 'Obsidian Emerald',
-    desc: 'Deep carbon charcoal, chalk text, vivid emerald & gold',
-    swatches: ['#101816', '#182420', '#4cc38a', '#e09f56'],
-    isDark: true,
-  },
-  {
-    id: 'espresso-noir',
-    name: 'Espresso Noir',
-    desc: 'Dark roasted walnut, warm parchment ink & gilded caramel',
-    swatches: ['#1c1613', '#271f1b', '#d99b52', '#df6d5b'],
-    isDark: true,
-  },
-  {
-    id: 'abyssal-cobalt',
-    name: 'Abyssal Cobalt',
-    desc: 'Deep ocean midnight, crisp silver text & luminous sky blue',
-    swatches: ['#101827', '#182338', '#5fa8f5', '#eb7a67'],
-    isDark: true,
-  },
-  {
-    id: 'amethyst-dusk',
-    name: 'Amethyst Dusk',
-    desc: 'Twilight plum velvet, soft pearl ink & radiant orchid',
-    swatches: ['#191424', '#231d33', '#b388eb', '#e58a7b'],
-    isDark: true,
-  },
-  {
-    id: 'copper-foundry',
-    name: 'Copper Foundry',
-    desc: 'Dark iron slate, warm cream ink & burnished copper',
-    swatches: ['#191817', '#242220', '#df8552', '#64b89c'],
-    isDark: true,
   },
   {
     id: 'verdigris-patina',
@@ -215,67 +172,15 @@ export const THEMES: ThemeDefinition[] = [
     desc: 'Woodland wash, cream herbarium, velvet moss & amber',
     swatches: ['#dbe3d3', '#f9faf4', '#385e2b', '#9c621c'],
   },
-  {
-    id: 'crimson-velvet',
-    name: 'Crimson Velvet',
-    desc: 'Deep merlot noir, warm cream ink, ruby rose & gold',
-    swatches: ['#1e1216', '#2b1920', '#e06b82', '#deb062'],
-    isDark: true,
-  },
-  {
-    id: 'arctic-midnight',
-    name: 'Arctic Midnight',
-    desc: 'Glacial dark steel, frost white ink & luminous ice cyan',
-    swatches: ['#101b22', '#172730', '#58c4dc', '#e6846e'],
-    isDark: true,
-  },
-  {
-    id: 'jade-temple',
-    name: 'Jade Temple',
-    desc: 'Deep lacquer charcoal, silk cream & imperial jade green',
-    swatches: ['#101c1a', '#182a27', '#44c4a1', '#e09a56'],
-    isDark: true,
-  },
-  {
-    id: 'volcanic-ash',
-    name: 'Volcanic Ash',
-    desc: 'Basalt slate night, crisp chalk ink & ember tangerine',
-    swatches: ['#171618', '#232124', '#eb7c49', '#67b89f'],
-    isDark: true,
-  },
-  {
-    id: 'nordic-spruce',
-    name: 'Nordic Spruce',
-    desc: 'Deep boreal forest night, birch ink & luminous pine',
-    swatches: ['#111b17', '#1a2922', '#64c28f', '#df9b5a'],
-    isDark: true,
-  },
-  {
-    id: 'royal-obsidian',
-    name: 'Royal Obsidian',
-    desc: 'Midnight sapphire noir, pearl ink & gilded antique gold',
-    swatches: ['#111524', '#1a2036', '#e0b354', '#72a8f0'],
-    isDark: true,
-  },
-  {
-    id: 'sepia-darkroom',
-    name: 'Sepia Darkroom',
-    desc: 'Warm film darkroom, parchment cream & amber safelight',
-    swatches: ['#1c1814', '#29231d', '#d9a452', '#d9715b'],
-    isDark: true,
-  },
 ];
-
-const DARK_THEME_SET = new Set<ThemeId>(
-  THEMES.filter((t) => t.isDark).map((t) => t.id)
-);
 
 export function isValidThemeId(id: string): id is ThemeId {
   return THEMES.some((t) => t.id === id);
 }
 
-export function isDarkTheme(id: ThemeId): boolean {
-  return DARK_THEME_SET.has(id);
+export function isDarkTheme(_id: ThemeId): boolean {
+  void _id;
+  return false;
 }
 
 export function pickRandomTheme(exclude?: ThemeId): ThemeId {
@@ -292,10 +197,7 @@ export function applyDocumentTheme(themeId: ThemeId): ThemeId {
     } else {
       document.documentElement.setAttribute('data-theme', chosen.id);
     }
-    document.documentElement.setAttribute(
-      'data-theme-mode',
-      chosen.isDark ? 'dark' : 'light'
-    );
+    document.documentElement.setAttribute('data-theme-mode', 'light');
   }
   return chosen.id;
 }
