@@ -3,6 +3,7 @@ import type { AppState } from '@/lib/stateStore';
 import { applyTheme, renderThemePicker } from '@/lib/themeManager';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
+import { createDoubleBackExitGuard } from '@/lib/backGuard';
 import { clearSavedSession, restoreSessionIntoState, saveSession } from '@/lib/sessionStorage';
 import type { ImageSlotContext } from '@/lib/imageSlots';
 import type { DictionaryLoaderContext } from '@/lib/dictionaryLoader';
@@ -64,14 +65,28 @@ export function createHomePageRuntime(
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   let detailStack: DetailViewEntry[] = [];
 
-  const showToast = (msg: string) => {
+  const showToast = (msg: string, durationMs = 2600, variant: 'default' | 'warn' = 'default') => {
     const el = getElementById('toast');
     if (!el) return;
     el.textContent = msg;
+    el.classList.toggle('toast-warn', variant === 'warn');
     el.classList.remove('hidden');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    toastTimer = setTimeout(() => {
+      el.classList.add('hidden');
+      el.classList.remove('toast-warn');
+    }, durationMs);
   };
+
+  const hideToast = () => {
+    const el = getElementById('toast');
+    if (!el) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    el.classList.add('hidden');
+    el.classList.remove('toast-warn');
+  };
+
+  let backGuard: ReturnType<typeof createDoubleBackExitGuard> | null = null;
 
   const getCompletedCount = () => getCompletedItemCount(state);
   const getTotalSections = () => getTotalSectionCount(state);
@@ -114,6 +129,7 @@ export function createHomePageRuntime(
     getElementById('app-header')?.classList.toggle('hidden', name === 'home');
     getElementById('screen-briefing')?.classList.toggle('hidden', name !== 'briefing');
     getElementById('screen-workspace')?.classList.toggle('hidden', name !== 'workspace');
+    backGuard?.sync();
     persist();
   };
 
@@ -448,6 +464,14 @@ export function createHomePageRuntime(
   return {
     showToast,
     bindEvents: () => {
+      backGuard = createDoubleBackExitGuard({
+        isActive: () =>
+          Boolean(state.caseData) &&
+          (state.activeScreen === 'briefing' || state.activeScreen === 'workspace'),
+        onWarn: (msg, durationMs) => showToast(msg, durationMs, 'warn'),
+        onClearWarn: hideToast,
+      });
+
       const restored = restoreSessionIntoState(state);
       state.theme = loadGlobalTheme(state.theme);
       renderThemePicker(state.theme, getElementById, selectTheme);
@@ -463,6 +487,7 @@ export function createHomePageRuntime(
           showScreen('home');
         }
       }
+      backGuard.sync();
 
       const cleanup = bindAppEvents(eventBindingsCtx);
 
@@ -482,7 +507,11 @@ export function createHomePageRuntime(
           showToast('Could not load demo file from Library.');
         });
 
-      return cleanup;
+      return () => {
+        backGuard?.destroy();
+        backGuard = null;
+        cleanup();
+      };
     },
   };
 }

@@ -26,10 +26,10 @@ export async function consumeLibraryQueryParam(
   const item = findLibraryItemBySlug(slug);
   if (!item || item.studio !== expectedStudio) return null;
 
-  // Clean URL immediately so reloads preserve state cleanly
+  // Clean URL immediately while preserving Next.js App Router history state
   url.searchParams.delete('library');
   const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
-  window.history.replaceState({}, '', cleanUrl);
+  window.history.replaceState(window.history.state, '', cleanUrl);
 
   const res = await fetch(item.jsonPath, { cache: 'no-store' });
   if (!res.ok) {

@@ -43,6 +43,7 @@ import {
 } from '@/lib/slideStorage';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
+import { useDoubleBackExitGuard } from '@/lib/backGuard';
 import { isValidThemeId, THEMES } from '@/lib/themeManager';
 import { copyText, downloadText } from '@/lib/formatters';
 
@@ -92,11 +93,13 @@ export function SlideStudio() {
 
   const toastTimerRef = useRef<number | null>(null);
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, durationMs = 2600) => {
     setToastMessage(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), durationMs);
   }, []);
+
+  useDoubleBackExitGuard(viewMode === 'studio' && Boolean(deck), showToast);
 
   // Hydrate saved studio session + IndexedDB images + shared global theme
   useEffect(() => {
@@ -469,7 +472,11 @@ export function SlideStudio() {
 
   return (
     <div className="slides-root">
-      {toastMessage && <div className="toast no-print">{toastMessage}</div>}
+      {toastMessage && (
+        <div className={`toast no-print ${toastMessage.startsWith('⚠') ? 'toast-warn' : ''}`}>
+          {toastMessage}
+        </div>
+      )}
 
       {/* Prompt Preview Modal */}
       {previewOpen && (

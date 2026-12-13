@@ -8,6 +8,7 @@ import { BrandWordmark } from '@/components/BrandWordmark';
 import { CareerPathDocument } from '@/components/CareerPathDocument';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
+import { useDoubleBackExitGuard } from '@/lib/backGuard';
 import { CAREER_PATH_GENERATOR_PROMPT } from '@/lib/careerPathPrompt';
 import {
   countCareerPathTopics,
@@ -53,13 +54,15 @@ export default function CareerPathPage() {
   const toastTimerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, durationMs = 2600) => {
     setToastMessage(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
-    }, 2600);
+    }, durationMs);
   }, []);
+
+  useDoubleBackExitGuard(viewMode === 'viewer' && Boolean(careerPath), showToast);
 
   // Restore saved Career Path session, screen & shared global theme after hydration
   useEffect(() => {
@@ -259,7 +262,11 @@ export default function CareerPathPage() {
 
   return (
     <div className="career-page-root">
-      {toastMessage && <div className="toast">{toastMessage}</div>}
+      {toastMessage && (
+        <div className={`toast ${toastMessage.startsWith('⚠') ? 'toast-warn' : ''}`}>
+          {toastMessage}
+        </div>
+      )}
 
       <main className="home-shell career-shell">
         <header className="home-topbar no-print">

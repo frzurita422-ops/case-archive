@@ -44,6 +44,7 @@ import { buildStageHtml, isLightBgSlide, MODE_LABELS } from '@/lib/cuedeck/stage
 import { createCueDeckAnnotationController } from '@/lib/cuedeck/annotationEngine';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
+import { createDoubleBackExitGuard } from '@/lib/backGuard';
 
 function createInitialCueDeckState(): CueDeckState {
   const docTheme =
@@ -189,14 +190,24 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
   const $ = <T extends HTMLElement = HTMLElement>(id: string): T | null =>
     root.querySelector<T>(`#${id}`);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg: string, durationMs = 2600) => {
     const el = $('cd-toast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), durationMs);
   };
+
+  const backGuard = createDoubleBackExitGuard({
+    isActive: () =>
+      Boolean(state.data) && (state.currentView === 'media' || state.currentView === 'studio'),
+    onWarn: (msg, durationMs) => showToast(msg, durationMs),
+    onClearWarn: () => {
+      const el = $('cd-toast');
+      el?.classList.remove('show');
+    },
+  });
 
   const saveSession = () => {
     saveCueDeckSession({
@@ -379,6 +390,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
       requestAnimationFrame(() => annotCtrl.resizeAnnotCanvas());
     }
     if (persist) saveSession();
+    backGuard.sync();
   };
 
   /* -------------------------------------------------------------------------
@@ -2100,6 +2112,7 @@ export function createCueDeckRuntime(root: HTMLElement): () => void {
   void restoreSession();
 
   return () => {
+    backGuard.destroy();
     ac.abort();
     clearRevealTimers();
     clearActiveTransition();

@@ -10,6 +10,7 @@ import { SocialMemeLibraryModal } from '@/components/SocialMemeLibraryModal';
 import { SOCIAL_MEDIA_GENERATOR_PROMPT } from '@/lib/socialMediaPrompt';
 import { loadGlobalTheme, saveGlobalTheme } from '@/lib/globalTheme';
 import { consumeLibraryQueryParam } from '@/lib/libraryLoader';
+import { useDoubleBackExitGuard } from '@/lib/backGuard';
 import {
   countAllFeedComments,
   countVisualSvgPosts,
@@ -60,11 +61,13 @@ export default function SocialMediaPage() {
   const toastTimerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, durationMs = 2600) => {
     setToastMessage(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), durationMs);
   }, []);
+
+  useDoubleBackExitGuard(viewMode === 'feed' && Boolean(feed), showToast);
 
   useEffect(() => {
     const saved = loadSavedSocialState();
@@ -308,7 +311,11 @@ export default function SocialMediaPage() {
 
   return (
     <div className="social-page-root">
-      {toastMessage && <div className="toast">{toastMessage}</div>}
+      {toastMessage && (
+        <div className={`toast ${toastMessage.startsWith('⚠') ? 'toast-warn' : ''}`}>
+          {toastMessage}
+        </div>
+      )}
 
       <main className="home-shell social-shell">
         <header className="home-topbar">
