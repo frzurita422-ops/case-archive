@@ -234,6 +234,14 @@ export function LandingHub() {
           >
             🎲 Random
           </button>
+
+          <Link
+            href="/login"
+            className="btn btn-primary btn-sm"
+            title="Sign in or open your SaaS Dashboard"
+          >
+            🔐 Sign In
+          </Link>
         </div>
       </header>
 
