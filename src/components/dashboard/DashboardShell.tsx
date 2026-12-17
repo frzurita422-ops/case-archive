@@ -29,7 +29,7 @@ export function DashboardShell() {
   const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<DashboardTab>('home');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Data collections
   const [cases, setCases] = useState<CaseStudyMetaRow[]>([]);
@@ -118,6 +118,15 @@ export function DashboardShell() {
     }, 0);
     return () => window.clearTimeout(t);
   }, [loadAll]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawerOpen]);
 
   const handleSignOut = async () => {
     const supabase = createSupabaseBrowserClient();
@@ -296,7 +305,7 @@ export function DashboardShell() {
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
-    setMobileMenuOpen(false);
+    setDrawerOpen(false);
   };
 
   return (
@@ -305,11 +314,12 @@ export function DashboardShell() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <button
             type="button"
-            className="btn btn-secondary btn-sm saas-mobile-menu-btn"
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="btn btn-secondary btn-sm saas-menu-trigger"
+            aria-expanded={drawerOpen}
+            aria-label="Toggle dashboard navigation menu"
+            onClick={() => setDrawerOpen((v) => !v)}
           >
-            {mobileMenuOpen ? '✕ Menu' : '☰ Menu'}
+            ☰ Menu
           </button>
           <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
             <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
@@ -367,13 +377,31 @@ export function DashboardShell() {
         </div>
       )}
 
-      <div className="saas-layout">
-        {/* Left Sidebar Menu */}
-        <aside
-          className={`saas-sidebar ${mobileMenuOpen ? 'is-mobile-open' : ''}`}
-          aria-label="Dashboard navigation"
-        >
-          <span className="saas-sidebar-label">Dashboard Hub</span>
+      {/* Collapsible Slide-Out Left Drawer */}
+      <div
+        className={`saas-drawer-backdrop ${drawerOpen ? 'is-open' : ''}`}
+        onClick={() => setDrawerOpen(false)}
+        aria-hidden={!drawerOpen}
+      />
+      <aside
+        className={`saas-sidebar ${drawerOpen ? 'is-open' : ''}`}
+        aria-label="Dashboard navigation"
+        aria-hidden={!drawerOpen}
+      >
+        <div className="saas-drawer-header">
+          <span className="micro-label" style={{ fontWeight: 700 }}>
+            NAVIGATION
+          </span>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            aria-label="Close navigation menu"
+            onClick={() => setDrawerOpen(false)}
+          >
+            ✕
+          </button>
+        </div>
+        <span className="saas-sidebar-label">Dashboard Hub</span>
           <button
             type="button"
             className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
@@ -425,7 +453,7 @@ export function DashboardShell() {
                 className="btn btn-primary btn-sm"
                 style={{ width: '100%', justifyContent: 'center' }}
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  setDrawerOpen(false);
                   setShowCreator(true);
                 }}
               >
@@ -471,8 +499,9 @@ export function DashboardShell() {
               </button>
             </>
           )}
-        </aside>
+      </aside>
 
+      <div className="saas-layout">
         {/* Main Content Panel */}
         <section className="saas-main-panel">
           {banner && (
