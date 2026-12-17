@@ -358,7 +358,17 @@ export function DashboardShell() {
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
           </button>
-          <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
+          <Link
+            href={profile ? '/dashboard' : '/'}
+            className="wordmark-link"
+            title={profile ? 'Return to Dashboard Home' : 'Return to Case Archive Landing Page'}
+            onClick={(e) => {
+              if (profile) {
+                e.preventDefault();
+                selectTab('home');
+              }
+            }}
+          >
             <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
           </Link>
         </div>
@@ -457,7 +467,7 @@ export function DashboardShell() {
               className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
               onClick={() => selectTab('assignments')}
             >
-              <span>📋 Assigned to Me</span>
+              <span>📋 My Activities</span>
               <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
             </button>
             <button
