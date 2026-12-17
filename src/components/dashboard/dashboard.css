@@ -186,7 +186,149 @@
   line-height: 1.1;
 }
 
-/* Dashboard Nav Tabs */
+/* Dashboard Central Hub + Sidebar Shell */
+.saas-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.saas-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  flex: 1 0 auto;
+  margin-top: 16px;
+}
+
+.saas-sidebar {
+  position: sticky;
+  top: 18px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saas-sidebar-label {
+  padding: 4px 10px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.saas-sidebar-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.saas-sidebar-item:hover {
+  background: var(--bg-soft, rgba(0, 0, 0, 0.04));
+  color: var(--ink-primary);
+}
+
+.saas-sidebar-item.active {
+  background: var(--accent, #25644a);
+  color: #fff;
+}
+
+.saas-sidebar-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-soft, rgba(0, 0, 0, 0.06));
+  color: var(--ink-secondary);
+}
+
+.saas-sidebar-item.active .saas-sidebar-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.saas-sidebar-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 8px 4px;
+}
+
+.saas-main-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.saas-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.saas-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 13px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.saas-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #25644a);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.saas-mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .saas-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .saas-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .saas-sidebar {
+    position: static;
+    display: none;
+  }
+
+  .saas-sidebar.is-mobile-open {
+    display: flex;
+  }
+}
+
+/* Dashboard Nav Tabs (legacy utility) */
 .saas-nav-bar {
   display: flex;
   flex-wrap: wrap;

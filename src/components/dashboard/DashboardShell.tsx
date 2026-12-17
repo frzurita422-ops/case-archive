@@ -17,7 +17,7 @@ import type {
   ProfileRow,
 } from '@/types/saas';
 
-type DashboardTab = 'cases' | 'library' | 'users' | 'assignments' | 'students';
+type DashboardTab = 'home' | 'cases' | 'library' | 'users' | 'assignments' | 'students';
 
 const LIB_PAGE_SIZE = 18;
 
@@ -28,7 +28,8 @@ export function DashboardShell() {
   const [confirmBannerDismissed, setConfirmBannerDismissed] = useState<boolean>(false);
   const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<DashboardTab>('cases');
+  const [activeTab, setActiveTab] = useState<DashboardTab>('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Data collections
   const [cases, setCases] = useState<CaseStudyMetaRow[]>([]);
@@ -61,7 +62,7 @@ export function DashboardShell() {
       setProfile(currentProfile);
       setEmailConfirmed(Boolean(meJson.emailConfirmed));
       if (isInitial) {
-        setActiveTab(currentProfile.role === 'admin' ? 'cases' : 'assignments');
+        setActiveTab('home');
       }
 
       const [casesRes, assignRes, adminUsersRes] = await Promise.all([
@@ -291,13 +292,29 @@ export function DashboardShell() {
   const isAdmin = profile.role === 'admin';
   const isInstructor = profile.role === 'instructor';
   const eligibleAssignRecipients = isAdmin ? users : linkedStudents;
+  const publishedCount = cases.filter((c) => c.status === 'published').length;
+
+  const selectTab = (tab: DashboardTab) => {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
 
   return (
-    <main className="home-shell">
+    <main className="home-shell saas-shell">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
-          <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm saas-mobile-menu-btn"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((v) => !v)}
+          >
+            {mobileMenuOpen ? '✕ Menu' : '☰ Menu'}
+          </button>
+          <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
+            <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
+          </Link>
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span className={`saas-role-pill saas-role-${profile.role}`}>
             {profile.role === 'admin' ? '👑 Admin' : profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
@@ -322,7 +339,7 @@ export function DashboardShell() {
             gap: '12px',
             flexWrap: 'wrap',
             marginTop: '12px',
-            marginBottom: '8px',
+            marginBottom: '0',
           }}
         >
           <span>
@@ -350,130 +367,323 @@ export function DashboardShell() {
         </div>
       )}
 
-      <section className="home-hero" style={{ marginBottom: '20px' }}>
-        <span className="serif-italic home-kicker">
-          {isAdmin
-            ? '👑 Admin Control Center · Create, inspect, publish & assign Case Studies'
-            : isInstructor
-              ? '🎓 Instructor Workspace · Inspect assigned Case Studies & assign to your students'
-              : '👤 Learner Dashboard · Your assigned Case Studies & Library'}
-        </span>
-        <h1 className="serif-title home-headline" style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}>
-          {isAdmin
-            ? 'Manage courses, instructors, and learners.'
-            : isInstructor
-              ? 'Guide your assigned learners.'
-              : 'Your guided case study workspace.'}
-        </h1>
-      </section>
-
-      {/* Role KPI Strip */}
-      <section className="saas-kpi-grid">
-        <div className="saas-kpi-card">
-          <span className="micro-label">PUBLISHED LIBRARY CASES</span>
-          <div className="saas-kpi-val">
-            {cases.filter((c) => c.status === 'published').length}
-          </div>
-        </div>
-        {isAdmin && (
-          <>
-            <div className="saas-kpi-card">
-              <span className="micro-label">TOTAL USERS</span>
-              <div className="saas-kpi-val">{users.length}</div>
-            </div>
-            <div className="saas-kpi-card">
-              <span className="micro-label">INSTRUCTORS</span>
-              <div className="saas-kpi-val">
-                {users.filter((u) => u.role === 'instructor').length}
-              </div>
-            </div>
-            <div className="saas-kpi-card">
-              <span className="micro-label">ACTIVE ASSIGNMENTS</span>
-              <div className="saas-kpi-val">{assignments.length}</div>
-            </div>
-          </>
-        )}
-        {isInstructor && (
-          <>
-            <div className="saas-kpi-card">
-              <span className="micro-label">ASSIGNED TO ME (BY ADMIN)</span>
-              <div className="saas-kpi-val">{myDirectAssignments.length}</div>
-            </div>
-            <div className="saas-kpi-card">
-              <span className="micro-label">MY LINKED STUDENTS</span>
-              <div className="saas-kpi-val">{linkedStudents.length}</div>
-            </div>
-          </>
-        )}
-        {profile.role === 'user' && (
-          <div className="saas-kpi-card">
-            <span className="micro-label">MY ASSIGNED CASES</span>
-            <div className="saas-kpi-val">{myDirectAssignments.length}</div>
-          </div>
-        )}
-      </section>
-
-      {banner && (
-        <div className={`saas-alert ${banner.type === 'ok' ? 'saas-alert-ok' : 'saas-alert-error'}`}>
-          {banner.text}
-        </div>
-      )}
-
-      {/* Role-Specific Navigation Tabs */}
-      <nav className="saas-nav-bar" aria-label="Dashboard sections">
-        {isAdmin && (
-          <button
-            type="button"
-            className={`saas-nav-tab ${activeTab === 'cases' ? 'active' : ''}`}
-            onClick={() => setActiveTab('cases')}
-          >
-            🔎 Case Studies ({cases.length})
-          </button>
-        )}
-        {!isAdmin && (
-          <button
-            type="button"
-            className={`saas-nav-tab ${activeTab === 'assignments' ? 'active' : ''}`}
-            onClick={() => setActiveTab('assignments')}
-          >
-            📋 {isInstructor ? 'Assigned to Me' : 'My Assigned Cases'} ({myDirectAssignments.length})
-          </button>
-        )}
-        <button
-          type="button"
-          className={`saas-nav-tab ${activeTab === 'library' ? 'active' : ''}`}
-          onClick={() => setActiveTab('library')}
+      <div className="saas-layout">
+        {/* Left Sidebar Menu */}
+        <aside
+          className={`saas-sidebar ${mobileMenuOpen ? 'is-mobile-open' : ''}`}
+          aria-label="Dashboard navigation"
         >
-          📚 Dashboard Library ({cases.filter((c) => c.status === 'published').length})
-        </button>
-        {isAdmin && (
-          <>
-            <button
-              type="button"
-              className={`saas-nav-tab ${activeTab === 'users' ? 'active' : ''}`}
-              onClick={() => setActiveTab('users')}
-            >
-              👥 Users &amp; Instructors ({users.length})
-            </button>
-            <button
-              type="button"
-              className={`saas-nav-tab ${activeTab === 'assignments' ? 'active' : ''}`}
-              onClick={() => setActiveTab('assignments')}
-            >
-              📌 Assignments ({assignments.length})
-            </button>
-          </>
-        )}
-        {isInstructor && (
+          <span className="saas-sidebar-label">Dashboard Hub</span>
           <button
             type="button"
-            className={`saas-nav-tab ${activeTab === 'students' ? 'active' : ''}`}
-            onClick={() => setActiveTab('students')}
+            className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
+            onClick={() => selectTab('home')}
           >
-            🎓 My Students ({linkedStudents.length})
+            <span>🏠 Home</span>
           </button>
-        )}
-      </nav>
+
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'library' ? 'active' : ''}`}
+            onClick={() => selectTab('library')}
+          >
+            <span>📚 Library</span>
+            <span className="saas-sidebar-count">{publishedCount}</span>
+          </button>
+
+          {isAdmin && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Administration</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
+                onClick={() => selectTab('cases')}
+              >
+                <span>🔎 Case Studies</span>
+                <span className="saas-sidebar-count">{cases.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
+                onClick={() => selectTab('users')}
+              >
+                <span>👥 Users &amp; Instructors</span>
+                <span className="saas-sidebar-count">{users.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📌 Assignments</span>
+                <span className="saas-sidebar-count">{assignments.length}</span>
+              </button>
+              <div className="saas-sidebar-divider" />
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                style={{ width: '100%', justifyContent: 'center' }}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setShowCreator(true);
+                }}
+              >
+                + New Case Study
+              </button>
+            </>
+          )}
+
+          {isInstructor && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Teaching</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📋 Assigned to Me</span>
+                <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
+                onClick={() => selectTab('students')}
+              >
+                <span>🎓 My Students</span>
+                <span className="saas-sidebar-count">{linkedStudents.length}</span>
+              </button>
+            </>
+          )}
+
+          {profile.role === 'user' && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Learning</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📋 My Assignments</span>
+                <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+              </button>
+            </>
+          )}
+        </aside>
+
+        {/* Main Content Panel */}
+        <section className="saas-main-panel">
+          {banner && (
+            <div
+              className={`saas-alert ${banner.type === 'ok' ? 'saas-alert-ok' : 'saas-alert-error'}`}
+              style={{ marginBottom: 0 }}
+            >
+              {banner.text}
+            </div>
+          )}
+
+          {/* ===================== CENTRAL HUB: HOME ===================== */}
+          {activeTab === 'home' && (
+            <>
+              <article className="paper-card">
+                <div className="card-body">
+                  <span className="serif-italic home-kicker">
+                    {isAdmin
+                      ? '👑 Admin Central Hub · Guided Training Operations'
+                      : isInstructor
+                        ? '🎓 Instructor Hub · Guided Training & Coaching'
+                        : '👤 Learner Hub · Your Guided Case Study Workspace'}
+                  </span>
+                  <h1
+                    className="serif-title home-headline"
+                    style={{ fontSize: 'clamp(26px, 3.6vw, 38px)', marginBottom: '8px' }}
+                  >
+                    Welcome back, {profile.full_name || profile.email.split('@')[0]}.
+                  </h1>
+                  <p className="saas-muted" style={{ margin: 0, maxWidth: '640px' }}>
+                    {isAdmin
+                      ? 'Use the sidebar menu or quick-launch cards below to manage Case Studies, browse the Library, onboard Users & Instructors, and assign training.'
+                      : isInstructor
+                        ? 'Review Case Studies assigned to you by the Admin, inspect them, and assign targeted training to your linked students.'
+                        : 'Launch Case Studies assigned to you by your instructor or explore available investigations in the Library.'}
+                  </p>
+                </div>
+              </article>
+
+              {/* Role KPI Strip */}
+              <section className="saas-kpi-grid" style={{ marginBottom: 0 }}>
+                <div className="saas-kpi-card">
+                  <span className="micro-label">PUBLISHED LIBRARY CASES</span>
+                  <div className="saas-kpi-val">{publishedCount}</div>
+                </div>
+                {isAdmin && (
+                  <>
+                    <div className="saas-kpi-card">
+                      <span className="micro-label">TOTAL USERS</span>
+                      <div className="saas-kpi-val">{users.length}</div>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <span className="micro-label">INSTRUCTORS</span>
+                      <div className="saas-kpi-val">
+                        {users.filter((u) => u.role === 'instructor').length}
+                      </div>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <span className="micro-label">ACTIVE ASSIGNMENTS</span>
+                      <div className="saas-kpi-val">{assignments.length}</div>
+                    </div>
+                  </>
+                )}
+                {isInstructor && (
+                  <>
+                    <div className="saas-kpi-card">
+                      <span className="micro-label">ASSIGNED TO ME (BY ADMIN)</span>
+                      <div className="saas-kpi-val">{myDirectAssignments.length}</div>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <span className="micro-label">MY LINKED STUDENTS</span>
+                      <div className="saas-kpi-val">{linkedStudents.length}</div>
+                    </div>
+                  </>
+                )}
+                {profile.role === 'user' && (
+                  <div className="saas-kpi-card">
+                    <span className="micro-label">MY ASSIGNED CASES</span>
+                    <div className="saas-kpi-val">{myDirectAssignments.length}</div>
+                  </div>
+                )}
+              </section>
+
+              {/* Quick Hub Cards */}
+              <section className="saas-hub-grid" aria-label="Dashboard services">
+                <button
+                  type="button"
+                  className="saas-hub-card"
+                  onClick={() => selectTab('library')}
+                >
+                  <div>
+                    <span className="micro-label">📚 LIBRARY</span>
+                    <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                      Case Study Library
+                    </h3>
+                    <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                      Browse {publishedCount} published Case Studies stored in Supabase to inspect or assign.
+                    </p>
+                  </div>
+                  <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                    Open Library →
+                  </span>
+                </button>
+
+                {isAdmin && (
+                  <>
+                    <button
+                      type="button"
+                      className="saas-hub-card"
+                      onClick={() => selectTab('cases')}
+                    >
+                      <div>
+                        <span className="micro-label">🔎 CONTENT ENGINE</span>
+                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                          Case Studies Manager
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                          Create new Case Studies from JSON, inspect live, publish to Library, or delete.
+                        </p>
+                      </div>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                        Manage Case Studies →
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="saas-hub-card"
+                      onClick={() => selectTab('users')}
+                    >
+                      <div>
+                        <span className="micro-label">👥 DIRECTORY</span>
+                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                          Users &amp; Instructors
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                          Create or delete accounts, set roles, and link specific learners to Instructors.
+                        </p>
+                      </div>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                        Manage Users →
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="saas-hub-card"
+                      onClick={() => selectTab('assignments')}
+                    >
+                      <div>
+                        <span className="micro-label">📌 DISPATCH</span>
+                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                          Assignments Overview
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                          Track every Case Study assigned to Instructors and Learners across the platform.
+                        </p>
+                      </div>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                        View Assignments →
+                      </span>
+                    </button>
+                  </>
+                )}
+
+                {!isAdmin && (
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('assignments')}
+                  >
+                    <div>
+                      <span className="micro-label">📋 TRAINING QUEUE</span>
+                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                        {isInstructor ? 'Assigned to Me' : 'My Assigned Case Studies'}
+                      </h3>
+                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                        {isInstructor
+                          ? 'Inspect Case Studies sent by Admin and assign them to your linked students.'
+                          : 'Open and work through Case Studies assigned specifically to you.'}
+                      </p>
+                    </div>
+                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                      Open Queue →
+                    </span>
+                  </button>
+                )}
+
+                {isInstructor && (
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('students')}
+                  >
+                    <div>
+                      <span className="micro-label">🎓 ROSTER</span>
+                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                        My Linked Students
+                      </h3>
+                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                        View learners linked to your account and manage their assigned Case Studies.
+                      </p>
+                    </div>
+                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                      View Students →
+                    </span>
+                  </button>
+                )}
+              </section>
+            </>
+          )}
 
       {/* ===================== ADMIN TAB: CASE STUDIES TABLE ===================== */}
       {isAdmin && activeTab === 'cases' && (
@@ -1017,6 +1227,17 @@ export function DashboardShell() {
           }}
         />
       )}
+        </section>
+      </div>
+
+      <footer className="home-footer">
+        <span className="micro-label">
+          CASE ARCHIVE · SAAS DASHBOARD · {publishedCount} PUBLISHED CASE STUDIES
+        </span>
+        <span className="micro-label">
+          SUPABASE AUTH &amp; POSTGRES · ROLE-BASED GUIDED TRAINING
+        </span>
+      </footer>
     </main>
   );
 }

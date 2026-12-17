@@ -94,7 +94,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="home-shell">
+    <main className="home-shell saas-shell">
       <header className="home-topbar">
         <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
           <BrandWordmark title="CASE ARCHIVE" subtitle="TRAINING PORTAL" />
@@ -213,6 +213,11 @@ export default function LoginPage() {
           </div>
         </article>
       </section>
+
+      <footer className="home-footer">
+        <span className="micro-label">CASE ARCHIVE · GUIDED TRAINING PORTAL</span>
+        <span className="micro-label">SUPABASE AUTH · ROLE-BASED SAAS WORKSPACE</span>
+      </footer>
     </main>
   );
 }
