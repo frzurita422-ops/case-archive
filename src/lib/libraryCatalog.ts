@@ -3,7 +3,6 @@
    ============================================================================ */
 
 export type LibraryStudioId =
-  | 'course'
   | 'case-study'
   | 'slide-studio'
   | 'career-path'
@@ -39,17 +38,6 @@ export interface LibraryDemoItem {
 }
 
 export const LIBRARY_STUDIOS: readonly LibraryStudioMeta[] = [
-  {
-    id: 'course',
-    label: 'Course',
-    shortLabel: 'Courses',
-    emoji: '🎓',
-    route: '/courses',
-    ctaLabel: 'Open Course →',
-    accentHex: '#1d4ed8',
-    softBgHex: '#eff6ff',
-    borderHex: '#93c5fd',
-  },
   {
     id: 'case-study',
     label: 'Case Study',

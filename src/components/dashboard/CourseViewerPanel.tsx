@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
-import type { CaseStudyMetaRow, CourseRow } from '@/types/saas';
+import type { CaseStudyMetaRow, CourseProgressStatus, CourseRow } from '@/types/saas';
 
 interface CourseViewerPanelProps {
   course: CourseRow;
@@ -11,16 +11,20 @@ interface CourseViewerPanelProps {
   onBack: () => void;
   canAssign?: boolean;
   onAssign?: (course: CourseRow) => void;
+  progressStatus?: CourseProgressStatus;
+  onChangeProgress?: (courseId: string, nextStatus: CourseProgressStatus) => void;
   fromDashboard?: boolean;
 }
 
 export function CourseViewerPanel({
   course,
   cases,
-  backLabel = '← Back to Library',
+  backLabel = '← Back to Courses',
   onBack,
   canAssign = false,
   onAssign,
+  progressStatus,
+  onChangeProgress,
   fromDashboard = true,
 }: CourseViewerPanelProps) {
   const caseMap = useMemo(() => {
@@ -44,7 +48,30 @@ export function CourseViewerPanel({
               {course.emoji} {course.title}
             </strong>
           </div>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            {progressStatus && onChangeProgress && (
+              <>
+                <span className={`saas-status-pill saas-progress-${progressStatus}`}>
+                  {progressStatus === 'completed'
+                    ? '✓ Completed'
+                    : progressStatus === 'in_progress'
+                      ? '● In Progress'
+                      : '○ Pending'}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() =>
+                    onChangeProgress(
+                      course.id,
+                      progressStatus === 'completed' ? 'in_progress' : 'completed'
+                    )
+                  }
+                >
+                  {progressStatus === 'completed' ? 'Mark In Progress' : '✓ Mark Completed'}
+                </button>
+              </>
+            )}
             {canAssign && onAssign && (
               <button
                 type="button"

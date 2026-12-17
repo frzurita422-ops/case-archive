@@ -17,6 +17,8 @@ import type {
   CaseAssignmentRow,
   CaseStudyMetaRow,
   CourseAssignmentRow,
+  CourseProgressRow,
+  CourseProgressStatus,
   CourseRow,
   InstructorStudentLink,
   ProfileRow,
@@ -25,6 +27,7 @@ import type {
 type DashboardTab =
   | 'home'
   | 'cases'
+  | 'courses'
   | 'course-studio'
   | 'course-view'
   | 'create-case'
@@ -32,8 +35,6 @@ type DashboardTab =
   | 'users'
   | 'assignments'
   | 'students';
-
-type LibraryTypeFilter = 'all' | 'courses' | 'cases';
 
 const TABLE_PAGE_SIZE = 10;
 const LIB_PAGE_SIZE = 18;
@@ -53,6 +54,7 @@ export function DashboardShell() {
   const [courses, setCourses] = useState<CourseRow[]>([]);
   const [assignments, setAssignments] = useState<CaseAssignmentRow[]>([]);
   const [courseAssignments, setCourseAssignments] = useState<CourseAssignmentRow[]>([]);
+  const [courseProgress, setCourseProgress] = useState<CourseProgressRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -61,7 +63,10 @@ export function DashboardShell() {
   // UI filters & modals
   const [caseSearch, setCaseSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Topics');
-  const [libraryTypeFilter, setLibraryTypeFilter] = useState<LibraryTypeFilter>('all');
+  const [courseSearch, setCourseSearch] = useState('');
+  const [courseCategoryFilter, setCourseCategoryFilter] = useState('All Topics');
+  const [courseStatusFilter, setCourseStatusFilter] = useState<'all' | CourseProgressStatus>('all');
+  const [coursesHubPage, setCoursesHubPage] = useState(1);
   const [tablePage, setTablePage] = useState(1);
   const [assignTablePage, setAssignTablePage] = useState(1);
   const [courseAssignTablePage, setCourseAssignTablePage] = useState(1);
@@ -69,7 +74,9 @@ export function DashboardShell() {
   const [libPage, setLibPage] = useState(1);
   const [creatorReturnTab, setCreatorReturnTab] = useState<'cases' | 'library'>('cases');
   const [viewingCourse, setViewingCourse] = useState<CourseRow | null>(null);
-  const [courseViewerReturnTab, setCourseViewerReturnTab] = useState<'library' | 'course-studio' | 'assignments'>('library');
+  const [courseViewerReturnTab, setCourseViewerReturnTab] = useState<
+    'courses' | 'course-studio' | 'assignments'
+  >('courses');
   const [assignTarget, setAssignTarget] = useState<CaseStudyMetaRow | null>(null);
   const [assignCourseTarget, setAssignCourseTarget] = useState<CourseRow | null>(null);
   const [banner, setBanner] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
@@ -91,15 +98,17 @@ export function DashboardShell() {
         setActiveTab('home');
       }
 
-      const [casesRes, coursesRes, assignRes, courseAssignRes, adminUsersRes] = await Promise.all([
-        fetch('/api/case-studies', { cache: 'no-store' }),
-        fetch('/api/courses', { cache: 'no-store' }),
-        fetch('/api/assignments', { cache: 'no-store' }),
-        fetch('/api/course-assignments', { cache: 'no-store' }),
-        currentProfile.role === 'admin'
-          ? fetch('/api/admin/users', { cache: 'no-store' })
-          : Promise.resolve(null),
-      ]);
+      const [casesRes, coursesRes, assignRes, courseAssignRes, courseProgRes, adminUsersRes] =
+        await Promise.all([
+          fetch('/api/case-studies', { cache: 'no-store' }),
+          fetch('/api/courses', { cache: 'no-store' }),
+          fetch('/api/assignments', { cache: 'no-store' }),
+          fetch('/api/course-assignments', { cache: 'no-store' }),
+          fetch('/api/course-progress', { cache: 'no-store' }),
+          currentProfile.role === 'admin'
+            ? fetch('/api/admin/users', { cache: 'no-store' })
+            : Promise.resolve(null),
+        ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
       if (casesRes.ok) {
@@ -122,6 +131,10 @@ export function DashboardShell() {
       if (courseAssignRes.ok) {
         const caj = await courseAssignRes.json();
         setCourseAssignments(caj.courseAssignments ?? []);
+      }
+      if (courseProgRes.ok) {
+        const cpj = await courseProgRes.json();
+        setCourseProgress(cpj.progress ?? []);
       }
       if (adminUsersRes && adminUsersRes.ok) {
         const uj = await adminUsersRes.json();
@@ -283,12 +296,82 @@ export function DashboardShell() {
     }
   };
 
+  const progressLookup = useMemo(() => {
+    const map = new Map<string, CourseProgressStatus>();
+    for (const row of courseProgress) {
+      map.set(`${row.user_id}:${row.course_id}`, row.status);
+    }
+    return map;
+  }, [courseProgress]);
+
+  const getCourseProgress = useCallback(
+    (courseId: string, userId?: string): CourseProgressStatus => {
+      const uid = userId || profile?.id;
+      if (!uid) return 'pending';
+      return progressLookup.get(`${uid}:${courseId}`) || 'pending';
+    },
+    [progressLookup, profile]
+  );
+
+  const handleUpdateCourseProgress = async (
+    courseId: string,
+    nextStatus: CourseProgressStatus
+  ) => {
+    if (!profile) return;
+    // Optimistic update
+    setCourseProgress((prev) => {
+      const idx = prev.findIndex((p) => p.course_id === courseId && p.user_id === profile.id);
+      const now = new Date().toISOString();
+      const updated: CourseProgressRow = {
+        id: idx >= 0 ? prev[idx].id : `temp-${courseId}`,
+        course_id: courseId,
+        user_id: profile.id,
+        status: nextStatus,
+        opened_at: nextStatus === 'pending' ? null : now,
+        completed_at: nextStatus === 'completed' ? now : null,
+        updated_at: now,
+      };
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy[idx] = updated;
+        return copy;
+      }
+      return [updated, ...prev];
+    });
+
+    try {
+      const res = await fetch('/api/course-progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ course_id: courseId, status: nextStatus }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.item) {
+          setCourseProgress((prev) => {
+            const filtered = prev.filter(
+              (p) => !(p.course_id === courseId && p.user_id === profile.id)
+            );
+            return [json.item as CourseProgressRow, ...filtered];
+          });
+        }
+      }
+    } catch {
+      // Keep optimistic state on transient error
+    }
+  };
+
   const categories = useMemo(() => {
     const set = new Set<string>(['All Topics']);
     for (const c of cases) if (c.category) set.add(c.category);
+    return Array.from(set);
+  }, [cases]);
+
+  const courseCategories = useMemo(() => {
+    const set = new Set<string>(['All Topics']);
     for (const cr of courses) if (cr.category) set.add(cr.category);
     return Array.from(set);
-  }, [cases, courses]);
+  }, [courses]);
 
   const filteredCases = useMemo(() => {
     const q = caseSearch.trim().toLowerCase();
@@ -309,11 +392,14 @@ export function DashboardShell() {
     [filteredCases]
   );
 
-  const publishedCourses = useMemo(() => {
-    const q = caseSearch.trim().toLowerCase();
+  const filteredPublishedCourses = useMemo(() => {
+    const q = courseSearch.trim().toLowerCase();
     return courses.filter((cr) => {
       if (cr.status !== 'published') return false;
-      if (categoryFilter !== 'All Topics' && cr.category !== categoryFilter) return false;
+      if (courseCategoryFilter !== 'All Topics' && cr.category !== courseCategoryFilter) return false;
+      if (courseStatusFilter !== 'all' && getCourseProgress(cr.id) !== courseStatusFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         cr.title.toLowerCase().includes(q) ||
@@ -323,19 +409,7 @@ export function DashboardShell() {
         cr.length_tier.toLowerCase().includes(q)
       );
     });
-  }, [courses, caseSearch, categoryFilter]);
-
-  const combinedLibraryItems = useMemo(() => {
-    const courseEntries =
-      libraryTypeFilter === 'cases'
-        ? []
-        : publishedCourses.map((course) => ({ kind: 'course' as const, course }));
-    const caseEntries =
-      libraryTypeFilter === 'courses'
-        ? []
-        : publishedCases.map((item) => ({ kind: 'case' as const, item }));
-    return [...courseEntries, ...caseEntries];
-  }, [libraryTypeFilter, publishedCourses, publishedCases]);
+  }, [courses, courseSearch, courseCategoryFilter, courseStatusFilter, getCourseProgress]);
 
   // Assignments directly TO the current user/instructor
   const myDirectAssignments = useMemo(() => {
@@ -417,9 +491,19 @@ export function DashboardShell() {
     safeStudentsPage * TABLE_PAGE_SIZE
   );
 
-  const libTotalPages = Math.max(1, Math.ceil(combinedLibraryItems.length / LIB_PAGE_SIZE));
+  const coursesHubTotalPages = Math.max(
+    1,
+    Math.ceil(filteredPublishedCourses.length / TABLE_PAGE_SIZE)
+  );
+  const safeCoursesHubPage = Math.min(coursesHubPage, coursesHubTotalPages);
+  const pagedHubCourses = filteredPublishedCourses.slice(
+    (safeCoursesHubPage - 1) * TABLE_PAGE_SIZE,
+    safeCoursesHubPage * TABLE_PAGE_SIZE
+  );
+
+  const libTotalPages = Math.max(1, Math.ceil(publishedCases.length / LIB_PAGE_SIZE));
   const safeLibPage = Math.min(libPage, libTotalPages);
-  const pagedLibraryItems = combinedLibraryItems.slice(
+  const pagedLibraryCases = publishedCases.slice(
     (safeLibPage - 1) * LIB_PAGE_SIZE,
     safeLibPage * LIB_PAGE_SIZE
   );
@@ -450,8 +534,11 @@ export function DashboardShell() {
 
   const openCourseViewer = (
     course: CourseRow,
-    returnTab: 'library' | 'course-studio' | 'assignments'
+    returnTab: 'courses' | 'course-studio' | 'assignments'
   ) => {
+    if (getCourseProgress(course.id) === 'pending') {
+      void handleUpdateCourseProgress(course.id, 'in_progress');
+    }
     setViewingCourse(course);
     setCourseViewerReturnTab(returnTab);
     setActiveTab('course-view');
@@ -543,7 +630,16 @@ export function DashboardShell() {
           onClick={() => selectTab('library')}
         >
           <span>📚 Library</span>
-          <span className="saas-sidebar-count">{publishedCount + publishedCoursesCount}</span>
+          <span className="saas-sidebar-count">{publishedCount}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`saas-sidebar-item ${activeTab === 'courses' ? 'active' : ''}`}
+          onClick={() => selectTab('courses')}
+        >
+          <span>🎓 Courses</span>
+          <span className="saas-sidebar-count">{publishedCoursesCount}</span>
         </button>
 
         {isAdmin && (
@@ -770,6 +866,25 @@ export function DashboardShell() {
                   </div>
                   <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
                     Open Library →
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="saas-hub-card"
+                  onClick={() => selectTab('courses')}
+                >
+                  <div>
+                    <span className="micro-label">🎓 COURSES</span>
+                    <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                      Structured Courses
+                    </h3>
+                    <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                      Access {publishedCoursesCount} modular Courses, open modules, and track Pending, In Progress, or Completed status.
+                    </p>
+                  </div>
+                  <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                    Open Courses →
                   </span>
                 </button>
 
@@ -1089,36 +1204,27 @@ export function DashboardShell() {
         </article>
       )}
 
-      {/* ===================== DASHBOARD LIBRARY TAB (ALL ROLES) ===================== */}
+      {/* ===================== DASHBOARD LIBRARY TAB (ALL ROLES — CASE STUDIES ONLY) ===================== */}
       {activeTab === 'library' && (
         <article className="paper-card">
           <div className="card-band">
             <div>
-              <span className="micro-label">SUPABASE TRAINING LIBRARY</span>
+              <span className="micro-label">SUPABASE CASE STUDY LIBRARY</span>
               <strong style={{ display: 'block', fontSize: '15px' }}>
-                Browse Courses &amp; Case Studies ({combinedLibraryItems.length})
+                Browse &amp; Inspect Available Case Studies ({publishedCases.length})
               </strong>
             </div>
             {isAdmin && (
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => selectTab('course-studio')}
-                >
-                  🎓 Course Studio
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => {
-                    setCreatorReturnTab('library');
-                    selectTab('create-case');
-                  }}
-                >
-                  + Add Case Study
-                </button>
-              </div>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  setCreatorReturnTab('library');
+                  selectTab('create-case');
+                }}
+              >
+                + Add Case Study
+              </button>
             )}
           </div>
           <div className="card-body">
@@ -1126,28 +1232,14 @@ export function DashboardShell() {
               <input
                 type="search"
                 className="saas-input"
-                style={{ maxWidth: '300px' }}
-                placeholder="Search courses & case studies…"
+                style={{ maxWidth: '340px' }}
+                placeholder="Search case studies…"
                 value={caseSearch}
                 onChange={(e) => {
                   setCaseSearch(e.target.value);
                   setLibPage(1);
                 }}
               />
-              <select
-                className="saas-select"
-                style={{ width: 'auto' }}
-                aria-label="Filter library by type"
-                value={libraryTypeFilter}
-                onChange={(e) => {
-                  setLibraryTypeFilter(e.target.value as LibraryTypeFilter);
-                  setLibPage(1);
-                }}
-              >
-                <option value="all">All ({publishedCourses.length + publishedCases.length})</option>
-                <option value="courses">🎓 Courses ({publishedCourses.length})</option>
-                <option value="cases">🔎 Case Studies ({publishedCases.length})</option>
-              </select>
               <select
                 className="saas-select"
                 style={{ width: 'auto' }}
@@ -1166,68 +1258,11 @@ export function DashboardShell() {
             </div>
 
             <div className="saas-card-grid">
-              {pagedLibraryItems.map((entry) => {
-                if (entry.kind === 'course') {
-                  const course = entry.course;
-                  const canAssignCourse =
-                    isAdmin || (isInstructor && instructorAssignableCourseIds.has(course.id));
-                  return (
-                    <div key={`course-${course.id}`} className="saas-case-card">
-                      <div>
-                        <div className="saas-case-card-top">
-                          <span className="micro-label">
-                            🎓 COURSE · {course.category}
-                          </span>
-                          <span className="saas-chip">
-                            {course.module_count}{' '}
-                            {course.module_count === 1 ? 'Module' : 'Modules'}
-                          </span>
-                        </div>
-                        <h3 className="serif-title saas-case-title">
-                          {course.emoji} {course.title}
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
-                          {course.subtitle}
-                        </p>
-                        <div className="saas-chip-row">
-                          <span className="saas-chip">{course.level}</span>
-                          <span className="saas-chip">{course.length_tier}</span>
-                          <span className="saas-chip">
-                            {course.activity_count} Case Stud
-                            {course.activity_count === 1 ? 'y' : 'ies'}
-                          </span>
-                          {course.estimated_time && (
-                            <span className="saas-chip">{course.estimated_time}</span>
-                          )}
-                        </div>
-                      </div>
-                      <div className="saas-row-actions">
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => openCourseViewer(course, 'library')}
-                        >
-                          {profile.role === 'user' ? 'Open Course →' : 'Inspect Course →'}
-                        </button>
-                        {canAssignCourse && (
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            onClick={() => setAssignCourseTarget(course)}
-                          >
-                            Assign
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                }
-
-                const c = entry.item;
+              {pagedLibraryCases.map((c) => {
                 const canAssign =
                   isAdmin || (isInstructor && instructorAssignableCaseIds.has(c.id));
                 return (
-                  <div key={`case-${c.id}`} className="saas-case-card">
+                  <div key={c.id} className="saas-case-card">
                     <div>
                       <div className="saas-case-card-top">
                         <span className="micro-label">
@@ -1266,9 +1301,9 @@ export function DashboardShell() {
               })}
             </div>
 
-            {pagedLibraryItems.length === 0 && (
+            {pagedLibraryCases.length === 0 && (
               <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                No published Courses or Case Studies match this filter yet.
+                No published Case Studies match this filter yet.
               </p>
             )}
 
@@ -1301,6 +1336,198 @@ export function DashboardShell() {
         </article>
       )}
 
+      {/* ===================== DASHBOARD HUB TAB: COURSES (ALL ROLES) ===================== */}
+      {activeTab === 'courses' && (
+        <article className="paper-card">
+          <div className="card-band">
+            <div>
+              <span className="micro-label">DASHBOARD HUB · STRUCTURED COURSES</span>
+              <strong style={{ display: 'block', fontSize: '15px' }}>
+                Courses &amp; Progress Tracker ({filteredPublishedCourses.length})
+              </strong>
+            </div>
+            {isAdmin && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => selectTab('course-studio')}
+              >
+                + Manage in Course Studio
+              </button>
+            )}
+          </div>
+          <div className="card-body">
+            <div className="saas-toolbar">
+              <input
+                type="search"
+                className="saas-input"
+                style={{ maxWidth: '300px' }}
+                placeholder="Search courses by title, category, level…"
+                value={courseSearch}
+                onChange={(e) => {
+                  setCourseSearch(e.target.value);
+                  setCoursesHubPage(1);
+                }}
+              />
+              <select
+                className="saas-select"
+                style={{ width: 'auto' }}
+                value={courseCategoryFilter}
+                onChange={(e) => {
+                  setCourseCategoryFilter(e.target.value);
+                  setCoursesHubPage(1);
+                }}
+              >
+                {courseCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+              <select
+                className="saas-select"
+                style={{ width: 'auto' }}
+                aria-label="Filter courses by progress status"
+                value={courseStatusFilter}
+                onChange={(e) => {
+                  setCourseStatusFilter(e.target.value as 'all' | CourseProgressStatus);
+                  setCoursesHubPage(1);
+                }}
+              >
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <div className="saas-table-wrap">
+              <table className="saas-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Category</th>
+                    <th>Modules</th>
+                    <th>Progress</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pagedHubCourses.map((course) => {
+                    const status = getCourseProgress(course.id);
+                    const canAssignCourse =
+                      isAdmin || (isInstructor && instructorAssignableCourseIds.has(course.id));
+                    return (
+                      <tr key={course.id}>
+                        <td>
+                          <strong>
+                            {course.emoji} {course.title}
+                          </strong>
+                          <div className="saas-muted" style={{ fontSize: '12px' }}>
+                            {course.level} · {course.length_tier} · {course.activity_count} Case Stud
+                            {course.activity_count === 1 ? 'y' : 'ies'}
+                            {course.estimated_time ? ` · ${course.estimated_time}` : ''}
+                          </div>
+                        </td>
+                        <td>{course.category}</td>
+                        <td>
+                          {course.module_count} {course.module_count === 1 ? 'Module' : 'Modules'}
+                        </td>
+                        <td>
+                          <span className={`saas-status-pill saas-progress-${status}`}>
+                            {status === 'completed'
+                              ? '✓ Completed'
+                              : status === 'in_progress'
+                                ? '● In Progress'
+                                : '○ Pending'}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="saas-row-actions">
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => openCourseViewer(course, 'courses')}
+                            >
+                              Open →
+                            </button>
+                            <select
+                              className="saas-select"
+                              aria-label={`Change progress status for ${course.title}`}
+                              style={{ width: 'auto', padding: '4px 8px', fontSize: '12px' }}
+                              value={status}
+                              onChange={(e) =>
+                                handleUpdateCourseProgress(
+                                  course.id,
+                                  e.target.value as CourseProgressStatus
+                                )
+                              }
+                            >
+                              <option value="pending">Pending</option>
+                              <option value="in_progress">In Progress</option>
+                              <option value="completed">Completed</option>
+                            </select>
+                            {canAssignCourse && (
+                              <button
+                                type="button"
+                                className="saas-icon-btn saas-icon-btn-primary"
+                                data-tooltip="Assign Course"
+                                aria-label="Assign Course"
+                                onClick={() => setAssignCourseTarget(course)}
+                              >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                  <circle cx="9" cy="7" r="4" />
+                                  <line x1="19" y1="8" x2="19" y2="14" />
+                                  <line x1="22" y1="11" x2="16" y2="11" />
+                                </svg>
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {pagedHubCourses.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="saas-muted" style={{ textAlign: 'center', padding: '26px' }}>
+                        No published Courses match this filter yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {coursesHubTotalPages > 1 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                <span className="micro-label">
+                  PAGE {safeCoursesHubPage} OF {coursesHubTotalPages} ({filteredPublishedCourses.length} COURSES · {TABLE_PAGE_SIZE} PER PAGE)
+                </span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeCoursesHubPage <= 1}
+                    onClick={() => setCoursesHubPage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeCoursesHubPage >= coursesHubTotalPages}
+                    onClick={() => setCoursesHubPage((p) => Math.min(coursesHubTotalPages, p + 1))}
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </article>
+      )}
+
       {/* ===================== ADMIN TAB: COURSE STUDIO ===================== */}
       {isAdmin && activeTab === 'course-studio' && (
         <CourseStudioPanel
@@ -1323,13 +1550,15 @@ export function DashboardShell() {
               ? '← Back to Course Studio'
               : courseViewerReturnTab === 'assignments'
                 ? '← Back to My Activities'
-                : '← Back to Library'
+                : '← Back to Courses'
           }
           onBack={() => selectTab(courseViewerReturnTab)}
           canAssign={
             isAdmin || (isInstructor && instructorAssignableCourseIds.has(viewingCourse.id))
           }
           onAssign={(course) => setAssignCourseTarget(course)}
+          progressStatus={getCourseProgress(viewingCourse.id)}
+          onChangeProgress={handleUpdateCourseProgress}
           fromDashboard={true}
         />
       )}
@@ -1364,6 +1593,7 @@ export function DashboardShell() {
                     <tr>
                       <th>Course</th>
                       <th>Recipient</th>
+                      <th>Progress</th>
                       <th>Assigned By</th>
                       <th>Due Date</th>
                       <th>Notes</th>
@@ -1371,47 +1601,59 @@ export function DashboardShell() {
                     </tr>
                   </thead>
                   <tbody>
-                    {pagedCourseAssignments.map((a) => (
-                      <tr key={a.id}>
-                        <td>
-                          <strong>
-                            {a.course?.emoji || '🎓'} {a.course?.title || a.course_id}
-                          </strong>
-                          {a.course && (
-                            <div className="saas-muted" style={{ fontSize: '12px' }}>
-                              {a.course.module_count} Modules · {a.course.activity_count} Case Studies
-                            </div>
-                          )}
-                        </td>
-                        <td>
-                          {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
-                          {a.assignee?.role && (
-                            <span className={`saas-role-pill saas-role-${a.assignee.role}`}>
-                              {a.assignee.role}
+                    {pagedCourseAssignments.map((a) => {
+                      const stStatus = getCourseProgress(a.course_id, a.assignee_id);
+                      return (
+                        <tr key={a.id}>
+                          <td>
+                            <strong>
+                              {a.course?.emoji || '🎓'} {a.course?.title || a.course_id}
+                            </strong>
+                            {a.course && (
+                              <div className="saas-muted" style={{ fontSize: '12px' }}>
+                                {a.course.module_count} Modules · {a.course.activity_count} Case Studies
+                              </div>
+                            )}
+                          </td>
+                          <td>
+                            {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
+                            {a.assignee?.role && (
+                              <span className={`saas-role-pill saas-role-${a.assignee.role}`}>
+                                {a.assignee.role}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            <span className={`saas-status-pill saas-progress-${stStatus}`}>
+                              {stStatus === 'completed'
+                                ? '✓ Completed'
+                                : stStatus === 'in_progress'
+                                  ? '● In Progress'
+                                  : '○ Pending'}
                             </span>
-                          )}
-                        </td>
-                        <td className="saas-muted">
-                          {a.assigner?.full_name || a.assigner?.email || '—'}
-                        </td>
-                        <td className="saas-muted">{a.due_date || '—'}</td>
-                        <td className="saas-muted">{a.notes || '—'}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="btn btn-sm saas-btn-danger"
-                            disabled={busyId === a.id}
-                            onClick={() => handleRemoveCourseAssignment(a.id)}
-                          >
-                            Remove
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                          <td className="saas-muted">
+                            {a.assigner?.full_name || a.assigner?.email || '—'}
+                          </td>
+                          <td className="saas-muted">{a.due_date || '—'}</td>
+                          <td className="saas-muted">{a.notes || '—'}</td>
+                          <td>
+                            <button
+                              type="button"
+                              className="btn btn-sm saas-btn-danger"
+                              disabled={busyId === a.id}
+                              onClick={() => handleRemoveCourseAssignment(a.id)}
+                            >
+                              Remove
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
                     {pagedCourseAssignments.length === 0 && (
                       <tr>
-                        <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '22px' }}>
-                          No Course assignments yet. Open <strong>Course Studio</strong> or the Library to assign a Course.
+                        <td colSpan={7} className="saas-muted" style={{ textAlign: 'center', padding: '22px' }}>
+                          No Course assignments yet. Open <strong>Course Studio</strong> or the Courses tab to assign a Course.
                         </td>
                       </tr>
                     )}
@@ -1779,26 +2021,38 @@ export function DashboardShell() {
                             <span className="saas-muted">None assigned yet</span>
                           ) : (
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                              {stCourseAssignments.map((a) => (
-                                <span key={`ca-${a.id}`} className="saas-chip">
-                                  🎓 {a.course?.title || a.course_id}
-                                  <button
-                                    type="button"
-                                    style={{
-                                      marginLeft: '6px',
-                                      border: 'none',
-                                      background: 'transparent',
-                                      cursor: 'pointer',
-                                      color: '#b91c1c',
-                                      fontWeight: 700,
-                                    }}
-                                    title="Remove course assignment"
-                                    onClick={() => handleRemoveCourseAssignment(a.id)}
-                                  >
-                                    ×
-                                  </button>
-                                </span>
-                              ))}
+                              {stCourseAssignments.map((a) => {
+                                const stStatus = getCourseProgress(a.course_id, st.id);
+                                const statusTag =
+                                  stStatus === 'completed'
+                                    ? '✓ Completed'
+                                    : stStatus === 'in_progress'
+                                      ? 'In Progress'
+                                      : 'Pending';
+                                return (
+                                  <span key={`ca-${a.id}`} className="saas-chip">
+                                    🎓 {a.course?.title || a.course_id} ·{' '}
+                                    <span className={`saas-status-pill saas-progress-${stStatus}`} style={{ fontSize: '10px', padding: '1px 6px' }}>
+                                      {statusTag}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      style={{
+                                        marginLeft: '6px',
+                                        border: 'none',
+                                        background: 'transparent',
+                                        cursor: 'pointer',
+                                        color: '#b91c1c',
+                                        fontWeight: 700,
+                                      }}
+                                      title="Remove course assignment"
+                                      onClick={() => handleRemoveCourseAssignment(a.id)}
+                                    >
+                                      ×
+                                    </button>
+                                  </span>
+                                );
+                              })}
                               {stAssignments.map((a) => (
                                 <span key={a.id} className="saas-chip">
                                   {a.case_study?.title || a.case_study_id}

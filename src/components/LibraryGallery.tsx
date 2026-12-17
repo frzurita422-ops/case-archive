@@ -11,7 +11,7 @@ import {
   type LibraryDemoItem,
   type LibraryStudioId,
 } from '@/lib/libraryCatalog';
-import type { CaseStudyMetaRow, CourseRow } from '@/types/saas';
+import type { CaseStudyMetaRow } from '@/types/saas';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import {
   getOfflineCacheStatus,
@@ -162,31 +162,11 @@ export function LibraryGallery() {
     }, 0);
 
     let cancelled = false;
-    Promise.all([
-      fetch('/api/case-studies?status=published', { cache: 'no-store' }).then((res) =>
-        res.ok ? res.json() : { items: [] }
-      ),
-      fetch('/api/courses?status=published', { cache: 'no-store' }).then((res) =>
-        res.ok ? res.json() : { items: [] }
-      ),
-    ])
-      .then(([csJson, courseJson]: [{ items?: CaseStudyMetaRow[] }, { items?: CourseRow[] }]) => {
+    fetch('/api/case-studies?status=published', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .then((json: { items?: CaseStudyMetaRow[] }) => {
         if (cancelled) return;
-        const mappedCourses: LibraryDemoItem[] = (courseJson.items ?? []).map((row) => ({
-          id: row.id,
-          slug: row.slug,
-          studio: 'course',
-          title: row.title,
-          subtitle: row.subtitle,
-          category: row.category,
-          level: `${row.level} · ${row.length_tier}`,
-          emoji: row.emoji || '🎓',
-          tags: row.tags || [],
-          stats: `${row.module_count} ${row.module_count === 1 ? 'Module' : 'Modules'} · ${row.activity_count} Case Stud${row.activity_count === 1 ? 'y' : 'ies'}`,
-          estimatedTime: row.estimated_time || '',
-          jsonPath: `/api/courses/${encodeURIComponent(row.slug)}`,
-        }));
-        const mappedCases: LibraryDemoItem[] = (csJson.items ?? []).map((row) => ({
+        const mapped: LibraryDemoItem[] = (json.items ?? []).map((row) => ({
           id: row.id,
           slug: row.slug,
           studio: 'case-study',
@@ -200,10 +180,9 @@ export function LibraryGallery() {
           estimatedTime: row.estimated_time || '',
           jsonPath: `/api/case-studies/${encodeURIComponent(row.slug)}`,
         }));
-        const combined = [...mappedCourses, ...mappedCases];
-        setCatalogItems(combined);
+        setCatalogItems(mapped);
         setCatalogLoading(false);
-        return getOfflineCacheStatus(mappedCases);
+        return getOfflineCacheStatus(mapped);
       })
       .then((status) => {
         if (!cancelled && status) setOfflineStatus(status);
@@ -628,10 +607,7 @@ export function LibraryGallery() {
         <section className="lib-grid" aria-label="Demo library cards">
           {displayedItems.map((item) => {
             const studio = getLibraryStudioMeta(item.studio);
-            const targetHref =
-              item.studio === 'course'
-                ? `/courses?slug=${encodeURIComponent(item.slug)}`
-                : `${studio.route}?library=${encodeURIComponent(item.slug)}`;
+            const targetHref = `${studio.route}?library=${encodeURIComponent(item.slug)}`;
             const cardStyle = {
               ['--card-accent' as string]: studio.accentHex,
               ['--card-soft' as string]: studio.softBgHex,

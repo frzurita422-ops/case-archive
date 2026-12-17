@@ -109,3 +109,15 @@ export interface CourseAssignmentRow {
   assignee?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
   assigner?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
 }
+
+export type CourseProgressStatus = 'pending' | 'in_progress' | 'completed';
+
+export interface CourseProgressRow {
+  id: string;
+  course_id: string;
+  user_id: string;
+  status: CourseProgressStatus;
+  opened_at: string | null;
+  completed_at: string | null;
+  updated_at: string;
+}
