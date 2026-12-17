@@ -11,6 +11,8 @@ interface AdminUsersPanelProps {
   onRefresh: () => Promise<void>;
 }
 
+const TABLE_PAGE_SIZE = 10;
+
 export function AdminUsersPanel({
   currentUserId,
   users,
@@ -20,6 +22,8 @@ export function AdminUsersPanel({
 }: AdminUsersPanelProps) {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState<'all' | UserRole>('all');
+  const [usersPage, setUsersPage] = useState(1);
+  const [linksPage, setLinksPage] = useState(1);
   const [showCreate, setShowCreate] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -53,6 +57,20 @@ export function AdminUsersPanel({
       );
     });
   }, [users, search, roleFilter]);
+
+  const usersTotalPages = Math.max(1, Math.ceil(filteredUsers.length / TABLE_PAGE_SIZE));
+  const safeUsersPage = Math.min(usersPage, usersTotalPages);
+  const pagedUsers = filteredUsers.slice(
+    (safeUsersPage - 1) * TABLE_PAGE_SIZE,
+    safeUsersPage * TABLE_PAGE_SIZE
+  );
+
+  const linksTotalPages = Math.max(1, Math.ceil(instructorLinks.length / TABLE_PAGE_SIZE));
+  const safeLinksPage = Math.min(linksPage, linksTotalPages);
+  const pagedLinks = instructorLinks.slice(
+    (safeLinksPage - 1) * TABLE_PAGE_SIZE,
+    safeLinksPage * TABLE_PAGE_SIZE
+  );
 
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -205,7 +223,13 @@ export function AdminUsersPanel({
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={() => setShowCreate(true)}
+            onClick={() => {
+              setFullName('');
+              setEmail('');
+              setPassword('');
+              setRole('user');
+              setShowCreate(true);
+            }}
           >
             + Create User
           </button>
@@ -219,7 +243,10 @@ export function AdminUsersPanel({
               style={{ maxWidth: '320px' }}
               placeholder="Search name or email…"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setUsersPage(1);
+              }}
             />
             <div className="saas-auth-tabs">
               {(['all', 'admin', 'instructor', 'user'] as const).map((r) => (
@@ -227,7 +254,10 @@ export function AdminUsersPanel({
                   key={r}
                   type="button"
                   className={`saas-tab-btn ${roleFilter === r ? 'active' : ''}`}
-                  onClick={() => setRoleFilter(r)}
+                  onClick={() => {
+                    setRoleFilter(r);
+                    setUsersPage(1);
+                  }}
                 >
                   {r === 'all' ? 'All' : r.charAt(0).toUpperCase() + r.slice(1)}
                 </button>
@@ -247,7 +277,7 @@ export function AdminUsersPanel({
                 </tr>
               </thead>
               <tbody>
-                {filteredUsers.map((u) => (
+                {pagedUsers.map((u) => (
                   <tr key={u.id}>
                     <td>
                       <strong>{u.full_name || '—'}</strong>
@@ -288,7 +318,7 @@ export function AdminUsersPanel({
                     </td>
                   </tr>
                 ))}
-                {filteredUsers.length === 0 && (
+                {pagedUsers.length === 0 && (
                   <tr>
                     <td colSpan={5} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
                       No matching users found.
@@ -298,6 +328,32 @@ export function AdminUsersPanel({
               </tbody>
             </table>
           </div>
+
+          {usersTotalPages > 1 && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+              <span className="micro-label">
+                PAGE {safeUsersPage} OF {usersTotalPages} ({filteredUsers.length} USERS · {TABLE_PAGE_SIZE} PER PAGE)
+              </span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeUsersPage <= 1}
+                  onClick={() => setUsersPage((p) => Math.max(1, p - 1))}
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeUsersPage >= usersTotalPages}
+                  onClick={() => setUsersPage((p) => Math.min(usersTotalPages, p + 1))}
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </article>
 
@@ -364,7 +420,7 @@ export function AdminUsersPanel({
                 </tr>
               </thead>
               <tbody>
-                {instructorLinks.map((lnk) => {
+                {pagedLinks.map((lnk) => {
                   const inst = userMap.get(lnk.instructor_id);
                   const st = userMap.get(lnk.student_id);
                   return (
@@ -389,7 +445,7 @@ export function AdminUsersPanel({
                     </tr>
                   );
                 })}
-                {instructorLinks.length === 0 && (
+                {pagedLinks.length === 0 && (
                   <tr>
                     <td colSpan={4} className="saas-muted" style={{ textAlign: 'center', padding: '18px' }}>
                       No instructor–student links yet. Create an Instructor and a User above, then link them here.
@@ -399,6 +455,32 @@ export function AdminUsersPanel({
               </tbody>
             </table>
           </div>
+
+          {linksTotalPages > 1 && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+              <span className="micro-label">
+                PAGE {safeLinksPage} OF {linksTotalPages} ({instructorLinks.length} LINKS · {TABLE_PAGE_SIZE} PER PAGE)
+              </span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeLinksPage <= 1}
+                  onClick={() => setLinksPage((p) => Math.max(1, p - 1))}
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeLinksPage >= linksTotalPages}
+                  onClick={() => setLinksPage((p) => Math.min(linksTotalPages, p + 1))}
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </article>
 
@@ -420,11 +502,15 @@ export function AdminUsersPanel({
               </button>
             </div>
             <div className="card-body">
-              <form onSubmit={handleCreateUser} className="saas-form">
+              <form onSubmit={handleCreateUser} className="saas-form" autoComplete="off">
                 <label className="saas-field">
                   <span className="micro-label">FULL NAME</span>
                   <input
                     type="text"
+                    name="create-member-fullname"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
                     className="saas-input"
                     placeholder="e.g., Carlos Mendoza"
                     value={fullName}
@@ -436,6 +522,10 @@ export function AdminUsersPanel({
                   <span className="micro-label">EMAIL</span>
                   <input
                     type="email"
+                    name="create-member-email"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
                     className="saas-input"
                     placeholder="carlos@company.com"
                     value={email}
@@ -447,6 +537,10 @@ export function AdminUsersPanel({
                   <span className="micro-label">INITIAL PASSWORD</span>
                   <input
                     type="password"
+                    name="create-member-initial-secret"
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
                     className="saas-input"
                     placeholder="At least 6 characters"
                     minLength={6}

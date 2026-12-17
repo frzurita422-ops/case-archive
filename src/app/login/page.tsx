@@ -153,14 +153,17 @@ export default function LoginPage() {
             {error && <div className="saas-alert saas-alert-error">{error}</div>}
             {notice && <div className="saas-alert saas-alert-ok">{notice}</div>}
 
-            <form onSubmit={handleSubmit} className="saas-form">
+            <form onSubmit={handleSubmit} className="saas-form" method="post" autoComplete="on">
               {mode === 'signup' && (
-                <label className="saas-field">
+                <label className="saas-field" htmlFor="auth-fullname">
                   <span className="micro-label">FULL NAME</span>
                   <input
+                    id="auth-fullname"
+                    name="name"
                     type="text"
                     className="saas-input"
                     placeholder="e.g., Ana Morales"
+                    autoComplete="name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     required
@@ -168,22 +171,26 @@ export default function LoginPage() {
                 </label>
               )}
 
-              <label className="saas-field">
+              <label className="saas-field" htmlFor="auth-email">
                 <span className="micro-label">EMAIL ADDRESS</span>
                 <input
+                  id="auth-email"
+                  name="email"
                   type="email"
                   className="saas-input"
                   placeholder="you@company.com"
-                  autoComplete="email"
+                  autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                 />
               </label>
 
-              <label className="saas-field">
+              <label className="saas-field" htmlFor="auth-password">
                 <span className="micro-label">PASSWORD</span>
                 <input
+                  id="auth-password"
+                  name="password"
                   type="password"
                   className="saas-input"
                   placeholder="At least 6 characters"

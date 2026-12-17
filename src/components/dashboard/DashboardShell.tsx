@@ -19,6 +19,7 @@ import type {
 
 type DashboardTab = 'home' | 'cases' | 'library' | 'users' | 'assignments' | 'students';
 
+const TABLE_PAGE_SIZE = 10;
 const LIB_PAGE_SIZE = 18;
 
 export function DashboardShell() {
@@ -43,6 +44,8 @@ export function DashboardShell() {
   const [caseSearch, setCaseSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Topics');
   const [tablePage, setTablePage] = useState(1);
+  const [assignTablePage, setAssignTablePage] = useState(1);
+  const [studentsTablePage, setStudentsTablePage] = useState(1);
   const [libPage, setLibPage] = useState(1);
   const [showCreator, setShowCreator] = useState(false);
   const [assignTarget, setAssignTarget] = useState<CaseStudyMetaRow | null>(null);
@@ -270,12 +273,33 @@ export function DashboardShell() {
     return assignments.filter((a) => a.assignee_id !== profile.id);
   }, [assignments, profile]);
 
-  // Pagination helpers
-  const tableTotalPages = Math.max(1, Math.ceil(filteredCases.length / LIB_PAGE_SIZE));
+  // Pagination helpers (10 per page for all Dashboard tables; Library stays at 18)
+  const tableTotalPages = Math.max(1, Math.ceil(filteredCases.length / TABLE_PAGE_SIZE));
   const safeTablePage = Math.min(tablePage, tableTotalPages);
   const pagedTableCases = filteredCases.slice(
-    (safeTablePage - 1) * LIB_PAGE_SIZE,
-    safeTablePage * LIB_PAGE_SIZE
+    (safeTablePage - 1) * TABLE_PAGE_SIZE,
+    safeTablePage * TABLE_PAGE_SIZE
+  );
+
+  const assignTotalPages = Math.max(1, Math.ceil(assignments.length / TABLE_PAGE_SIZE));
+  const safeAssignPage = Math.min(assignTablePage, assignTotalPages);
+  const pagedAssignments = assignments.slice(
+    (safeAssignPage - 1) * TABLE_PAGE_SIZE,
+    safeAssignPage * TABLE_PAGE_SIZE
+  );
+
+  const myDirectAssignTotalPages = Math.max(1, Math.ceil(myDirectAssignments.length / TABLE_PAGE_SIZE));
+  const safeMyDirectAssignPage = Math.min(assignTablePage, myDirectAssignTotalPages);
+  const pagedMyDirectAssignments = myDirectAssignments.slice(
+    (safeMyDirectAssignPage - 1) * TABLE_PAGE_SIZE,
+    safeMyDirectAssignPage * TABLE_PAGE_SIZE
+  );
+
+  const studentsTotalPages = Math.max(1, Math.ceil(linkedStudents.length / TABLE_PAGE_SIZE));
+  const safeStudentsPage = Math.min(studentsTablePage, studentsTotalPages);
+  const pagedLinkedStudents = linkedStudents.slice(
+    (safeStudentsPage - 1) * TABLE_PAGE_SIZE,
+    safeStudentsPage * TABLE_PAGE_SIZE
   );
 
   const libTotalPages = Math.max(1, Math.ceil(publishedCases.length / LIB_PAGE_SIZE));
@@ -1060,7 +1084,7 @@ export function DashboardShell() {
                   </tr>
                 </thead>
                 <tbody>
-                  {assignments.map((a) => (
+                  {pagedAssignments.map((a) => (
                     <tr key={a.id}>
                       <td>
                         <strong>
@@ -1092,7 +1116,7 @@ export function DashboardShell() {
                       </td>
                     </tr>
                   ))}
-                  {assignments.length === 0 && (
+                  {pagedAssignments.length === 0 && (
                     <tr>
                       <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
                         No assignments yet. Use the <strong>Assign</strong> button on any published Case Study.
@@ -1102,6 +1126,32 @@ export function DashboardShell() {
                 </tbody>
               </table>
             </div>
+
+            {assignTotalPages > 1 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                <span className="micro-label">
+                  PAGE {safeAssignPage} OF {assignTotalPages} ({assignments.length} ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                </span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeAssignPage <= 1}
+                    onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeAssignPage >= assignTotalPages}
+                    onClick={() => setAssignTablePage((p) => Math.min(assignTotalPages, p + 1))}
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </article>
       )}
@@ -1122,7 +1172,7 @@ export function DashboardShell() {
           </div>
           <div className="card-body">
             <div className="saas-card-grid">
-              {myDirectAssignments.map((a) => {
+              {pagedMyDirectAssignments.map((a) => {
                 const c = a.case_study;
                 if (!c) return null;
                 return (
@@ -1172,6 +1222,32 @@ export function DashboardShell() {
                   : 'You have no assigned Case Studies yet. Check back soon or explore the Dashboard Library tab!'}
               </p>
             )}
+
+            {myDirectAssignTotalPages > 1 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                <span className="micro-label">
+                  PAGE {safeMyDirectAssignPage} OF {myDirectAssignTotalPages} ({myDirectAssignments.length} ASSIGNED · {TABLE_PAGE_SIZE} PER PAGE)
+                </span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeMyDirectAssignPage <= 1}
+                    onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeMyDirectAssignPage >= myDirectAssignTotalPages}
+                    onClick={() => setAssignTablePage((p) => Math.min(myDirectAssignTotalPages, p + 1))}
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </article>
       )}
@@ -1198,7 +1274,7 @@ export function DashboardShell() {
                   </tr>
                 </thead>
                 <tbody>
-                  {linkedStudents.map((st) => {
+                  {pagedLinkedStudents.map((st) => {
                     const stAssignments = instructorSentAssignments.filter(
                       (a) => a.assignee_id === st.id
                     );
@@ -1239,7 +1315,7 @@ export function DashboardShell() {
                       </tr>
                     );
                   })}
-                  {linkedStudents.length === 0 && (
+                  {pagedLinkedStudents.length === 0 && (
                     <tr>
                       <td colSpan={3} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
                         No users have been linked to your Instructor account yet. Ask an Admin to link students in the Users tab.
@@ -1249,6 +1325,32 @@ export function DashboardShell() {
                 </tbody>
               </table>
             </div>
+
+            {studentsTotalPages > 1 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                <span className="micro-label">
+                  PAGE {safeStudentsPage} OF {studentsTotalPages} ({linkedStudents.length} STUDENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                </span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeStudentsPage <= 1}
+                    onClick={() => setStudentsTablePage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeStudentsPage >= studentsTotalPages}
+                    onClick={() => setStudentsTablePage((p) => Math.min(studentsTotalPages, p + 1))}
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </article>
       )}
