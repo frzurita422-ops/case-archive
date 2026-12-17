@@ -68,3 +68,44 @@ export interface PendingDraftInspection {
   record_count: number;
   is_public_demo: boolean;
 }
+
+export interface CourseModule {
+  id: string;
+  title: string;
+  description?: string;
+  case_study_ids: string[];
+}
+
+export interface CourseRow {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  level: string;
+  length_tier: string;
+  emoji: string;
+  tags: string[];
+  estimated_time: string;
+  module_count: number;
+  activity_count: number;
+  modules: CourseModule[];
+  status: 'draft' | 'published';
+  is_public_demo: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface CourseAssignmentRow {
+  id: string;
+  course_id: string;
+  assignee_id: string;
+  assigned_by: string | null;
+  due_date: string | null;
+  notes: string;
+  created_at: string;
+  course?: CourseRow;
+  assignee?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
+  assigner?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
+}

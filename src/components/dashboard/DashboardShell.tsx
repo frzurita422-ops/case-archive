@@ -10,9 +10,14 @@ import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
+import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
+import { CourseStudioPanel } from '@/components/dashboard/CourseStudioPanel';
+import { CourseViewerPanel } from '@/components/dashboard/CourseViewerPanel';
 import type {
   CaseAssignmentRow,
   CaseStudyMetaRow,
+  CourseAssignmentRow,
+  CourseRow,
   InstructorStudentLink,
   ProfileRow,
 } from '@/types/saas';
@@ -20,11 +25,15 @@ import type {
 type DashboardTab =
   | 'home'
   | 'cases'
+  | 'course-studio'
+  | 'course-view'
   | 'create-case'
   | 'library'
   | 'users'
   | 'assignments'
   | 'students';
+
+type LibraryTypeFilter = 'all' | 'courses' | 'cases';
 
 const TABLE_PAGE_SIZE = 10;
 const LIB_PAGE_SIZE = 18;
@@ -41,7 +50,9 @@ export function DashboardShell() {
 
   // Data collections
   const [cases, setCases] = useState<CaseStudyMetaRow[]>([]);
+  const [courses, setCourses] = useState<CourseRow[]>([]);
   const [assignments, setAssignments] = useState<CaseAssignmentRow[]>([]);
+  const [courseAssignments, setCourseAssignments] = useState<CourseAssignmentRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -50,12 +61,17 @@ export function DashboardShell() {
   // UI filters & modals
   const [caseSearch, setCaseSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Topics');
+  const [libraryTypeFilter, setLibraryTypeFilter] = useState<LibraryTypeFilter>('all');
   const [tablePage, setTablePage] = useState(1);
   const [assignTablePage, setAssignTablePage] = useState(1);
+  const [courseAssignTablePage, setCourseAssignTablePage] = useState(1);
   const [studentsTablePage, setStudentsTablePage] = useState(1);
   const [libPage, setLibPage] = useState(1);
   const [creatorReturnTab, setCreatorReturnTab] = useState<'cases' | 'library'>('cases');
+  const [viewingCourse, setViewingCourse] = useState<CourseRow | null>(null);
+  const [courseViewerReturnTab, setCourseViewerReturnTab] = useState<'library' | 'course-studio' | 'assignments'>('library');
   const [assignTarget, setAssignTarget] = useState<CaseStudyMetaRow | null>(null);
+  const [assignCourseTarget, setAssignCourseTarget] = useState<CourseRow | null>(null);
   const [banner, setBanner] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -75,9 +91,11 @@ export function DashboardShell() {
         setActiveTab('home');
       }
 
-      const [casesRes, assignRes, adminUsersRes] = await Promise.all([
+      const [casesRes, coursesRes, assignRes, courseAssignRes, adminUsersRes] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
+        fetch('/api/courses', { cache: 'no-store' }),
         fetch('/api/assignments', { cache: 'no-store' }),
+        fetch('/api/course-assignments', { cache: 'no-store' }),
         currentProfile.role === 'admin'
           ? fetch('/api/admin/users', { cache: 'no-store' })
           : Promise.resolve(null),
@@ -89,6 +107,10 @@ export function DashboardShell() {
         loadedCases = cj.items ?? [];
         setCases(loadedCases);
       }
+      if (coursesRes.ok) {
+        const crj = await coursesRes.json();
+        setCourses(crj.items ?? []);
+      }
       if (assignRes.ok) {
         const aj = await assignRes.json();
         setAssignments(aj.assignments ?? []);
@@ -96,6 +118,10 @@ export function DashboardShell() {
         if (currentProfile.role === 'instructor') {
           setInstructorLinks(aj.instructorLinks ?? []);
         }
+      }
+      if (courseAssignRes.ok) {
+        const caj = await courseAssignRes.json();
+        setCourseAssignments(caj.courseAssignments ?? []);
       }
       if (adminUsersRes && adminUsersRes.ok) {
         const uj = await adminUsersRes.json();
@@ -238,11 +264,31 @@ export function DashboardShell() {
     }
   };
 
+  const handleRemoveCourseAssignment = async (assignmentId: string) => {
+    setBusyId(assignmentId);
+    setBanner(null);
+    try {
+      const res = await fetch(`/api/course-assignments?id=${encodeURIComponent(assignmentId)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        setBanner({ type: 'error', text: json.error || 'Could not remove course assignment.' });
+        return;
+      }
+      setCourseAssignments((prev) => prev.filter((a) => a.id !== assignmentId));
+      setBanner({ type: 'ok', text: 'Course assignment removed.' });
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const categories = useMemo(() => {
     const set = new Set<string>(['All Topics']);
     for (const c of cases) if (c.category) set.add(c.category);
+    for (const cr of courses) if (cr.category) set.add(cr.category);
     return Array.from(set);
-  }, [cases]);
+  }, [cases, courses]);
 
   const filteredCases = useMemo(() => {
     const q = caseSearch.trim().toLowerCase();
@@ -263,22 +309,64 @@ export function DashboardShell() {
     [filteredCases]
   );
 
+  const publishedCourses = useMemo(() => {
+    const q = caseSearch.trim().toLowerCase();
+    return courses.filter((cr) => {
+      if (cr.status !== 'published') return false;
+      if (categoryFilter !== 'All Topics' && cr.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        cr.title.toLowerCase().includes(q) ||
+        cr.subtitle.toLowerCase().includes(q) ||
+        cr.category.toLowerCase().includes(q) ||
+        cr.level.toLowerCase().includes(q) ||
+        cr.length_tier.toLowerCase().includes(q)
+      );
+    });
+  }, [courses, caseSearch, categoryFilter]);
+
+  const combinedLibraryItems = useMemo(() => {
+    const courseEntries =
+      libraryTypeFilter === 'cases'
+        ? []
+        : publishedCourses.map((course) => ({ kind: 'course' as const, course }));
+    const caseEntries =
+      libraryTypeFilter === 'courses'
+        ? []
+        : publishedCases.map((item) => ({ kind: 'case' as const, item }));
+    return [...courseEntries, ...caseEntries];
+  }, [libraryTypeFilter, publishedCourses, publishedCases]);
+
   // Assignments directly TO the current user/instructor
   const myDirectAssignments = useMemo(() => {
     if (!profile) return [];
     return assignments.filter((a) => a.assignee_id === profile.id);
   }, [assignments, profile]);
 
-  // Case IDs assigned to this instructor (so they can forward-assign them to their linked students)
+  const myDirectCourseAssignments = useMemo(() => {
+    if (!profile) return [];
+    return courseAssignments.filter((a) => a.assignee_id === profile.id);
+  }, [courseAssignments, profile]);
+
+  // Case & Course IDs assigned to this instructor (so they can forward-assign them to their linked students)
   const instructorAssignableCaseIds = useMemo(() => {
     return new Set(myDirectAssignments.map((a) => a.case_study_id));
   }, [myDirectAssignments]);
+
+  const instructorAssignableCourseIds = useMemo(() => {
+    return new Set(myDirectCourseAssignments.map((a) => a.course_id));
+  }, [myDirectCourseAssignments]);
 
   // Assignments this instructor sent to their linked students
   const instructorSentAssignments = useMemo(() => {
     if (!profile) return [];
     return assignments.filter((a) => a.assignee_id !== profile.id);
   }, [assignments, profile]);
+
+  const instructorSentCourseAssignments = useMemo(() => {
+    if (!profile) return [];
+    return courseAssignments.filter((a) => a.assignee_id !== profile.id);
+  }, [courseAssignments, profile]);
 
   // Pagination helpers (10 per page for all Dashboard tables; Library stays at 18)
   const tableTotalPages = Math.max(1, Math.ceil(filteredCases.length / TABLE_PAGE_SIZE));
@@ -295,11 +383,31 @@ export function DashboardShell() {
     safeAssignPage * TABLE_PAGE_SIZE
   );
 
+  const courseAssignTotalPages = Math.max(1, Math.ceil(courseAssignments.length / TABLE_PAGE_SIZE));
+  const safeCourseAssignPage = Math.min(courseAssignTablePage, courseAssignTotalPages);
+  const pagedCourseAssignments = courseAssignments.slice(
+    (safeCourseAssignPage - 1) * TABLE_PAGE_SIZE,
+    safeCourseAssignPage * TABLE_PAGE_SIZE
+  );
+
   const myDirectAssignTotalPages = Math.max(1, Math.ceil(myDirectAssignments.length / TABLE_PAGE_SIZE));
   const safeMyDirectAssignPage = Math.min(assignTablePage, myDirectAssignTotalPages);
   const pagedMyDirectAssignments = myDirectAssignments.slice(
     (safeMyDirectAssignPage - 1) * TABLE_PAGE_SIZE,
     safeMyDirectAssignPage * TABLE_PAGE_SIZE
+  );
+
+  const myDirectCourseAssignTotalPages = Math.max(
+    1,
+    Math.ceil(myDirectCourseAssignments.length / TABLE_PAGE_SIZE)
+  );
+  const safeMyDirectCourseAssignPage = Math.min(
+    courseAssignTablePage,
+    myDirectCourseAssignTotalPages
+  );
+  const pagedMyDirectCourseAssignments = myDirectCourseAssignments.slice(
+    (safeMyDirectCourseAssignPage - 1) * TABLE_PAGE_SIZE,
+    safeMyDirectCourseAssignPage * TABLE_PAGE_SIZE
   );
 
   const studentsTotalPages = Math.max(1, Math.ceil(linkedStudents.length / TABLE_PAGE_SIZE));
@@ -309,9 +417,9 @@ export function DashboardShell() {
     safeStudentsPage * TABLE_PAGE_SIZE
   );
 
-  const libTotalPages = Math.max(1, Math.ceil(publishedCases.length / LIB_PAGE_SIZE));
+  const libTotalPages = Math.max(1, Math.ceil(combinedLibraryItems.length / LIB_PAGE_SIZE));
   const safeLibPage = Math.min(libPage, libTotalPages);
-  const pagedLibraryCases = publishedCases.slice(
+  const pagedLibraryItems = combinedLibraryItems.slice(
     (safeLibPage - 1) * LIB_PAGE_SIZE,
     safeLibPage * LIB_PAGE_SIZE
   );
@@ -333,9 +441,20 @@ export function DashboardShell() {
   const isInstructor = profile.role === 'instructor';
   const eligibleAssignRecipients = isAdmin ? users : linkedStudents;
   const publishedCount = cases.filter((c) => c.status === 'published').length;
+  const publishedCoursesCount = courses.filter((c) => c.status === 'published').length;
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
+    setDrawerOpen(false);
+  };
+
+  const openCourseViewer = (
+    course: CourseRow,
+    returnTab: 'library' | 'course-studio' | 'assignments'
+  ) => {
+    setViewingCourse(course);
+    setCourseViewerReturnTab(returnTab);
+    setActiveTab('course-view');
     setDrawerOpen(false);
   };
 
@@ -424,7 +543,7 @@ export function DashboardShell() {
           onClick={() => selectTab('library')}
         >
           <span>📚 Library</span>
-          <span className="saas-sidebar-count">{publishedCount}</span>
+          <span className="saas-sidebar-count">{publishedCount + publishedCoursesCount}</span>
         </button>
 
         {isAdmin && (
@@ -441,6 +560,14 @@ export function DashboardShell() {
             </button>
             <button
               type="button"
+              className={`saas-sidebar-item ${activeTab === 'course-studio' ? 'active' : ''}`}
+              onClick={() => selectTab('course-studio')}
+            >
+              <span>🎓 Course Studio</span>
+              <span className="saas-sidebar-count">{courses.length}</span>
+            </button>
+            <button
+              type="button"
               className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
               onClick={() => selectTab('users')}
             >
@@ -453,7 +580,9 @@ export function DashboardShell() {
               onClick={() => selectTab('assignments')}
             >
               <span>📌 Assignments</span>
-              <span className="saas-sidebar-count">{assignments.length}</span>
+              <span className="saas-sidebar-count">
+                {assignments.length + courseAssignments.length}
+              </span>
             </button>
           </>
         )}
@@ -468,7 +597,9 @@ export function DashboardShell() {
               onClick={() => selectTab('assignments')}
             >
               <span>📋 My Activities</span>
-              <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+              <span className="saas-sidebar-count">
+                {myDirectAssignments.length + myDirectCourseAssignments.length}
+              </span>
             </button>
             <button
               type="button"
@@ -660,6 +791,25 @@ export function DashboardShell() {
                       </div>
                       <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
                         Manage Case Studies →
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="saas-hub-card"
+                      onClick={() => selectTab('course-studio')}
+                    >
+                      <div>
+                        <span className="micro-label">🎓 COURSE STUDIO</span>
+                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                          Course Builder
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                          Organize Library Case Studies into multi-module Courses, publish, and assign.
+                        </p>
+                      </div>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                        Open Course Studio →
                       </span>
                     </button>
 
@@ -944,22 +1094,31 @@ export function DashboardShell() {
         <article className="paper-card">
           <div className="card-band">
             <div>
-              <span className="micro-label">SUPABASE CASE STUDY LIBRARY</span>
+              <span className="micro-label">SUPABASE TRAINING LIBRARY</span>
               <strong style={{ display: 'block', fontSize: '15px' }}>
-                Browse &amp; Inspect Available Case Studies ({publishedCases.length})
+                Browse Courses &amp; Case Studies ({combinedLibraryItems.length})
               </strong>
             </div>
             {isAdmin && (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => {
-                  setCreatorReturnTab('library');
-                  selectTab('create-case');
-                }}
-              >
-                + Add Case Study
-              </button>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => selectTab('course-studio')}
+                >
+                  🎓 Course Studio
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    setCreatorReturnTab('library');
+                    selectTab('create-case');
+                  }}
+                >
+                  + Add Case Study
+                </button>
+              </div>
             )}
           </div>
           <div className="card-body">
@@ -967,14 +1126,28 @@ export function DashboardShell() {
               <input
                 type="search"
                 className="saas-input"
-                style={{ maxWidth: '340px' }}
-                placeholder="Search library…"
+                style={{ maxWidth: '300px' }}
+                placeholder="Search courses & case studies…"
                 value={caseSearch}
                 onChange={(e) => {
                   setCaseSearch(e.target.value);
                   setLibPage(1);
                 }}
               />
+              <select
+                className="saas-select"
+                style={{ width: 'auto' }}
+                aria-label="Filter library by type"
+                value={libraryTypeFilter}
+                onChange={(e) => {
+                  setLibraryTypeFilter(e.target.value as LibraryTypeFilter);
+                  setLibPage(1);
+                }}
+              >
+                <option value="all">All ({publishedCourses.length + publishedCases.length})</option>
+                <option value="courses">🎓 Courses ({publishedCourses.length})</option>
+                <option value="cases">🔎 Case Studies ({publishedCases.length})</option>
+              </select>
               <select
                 className="saas-select"
                 style={{ width: 'auto' }}
@@ -993,11 +1166,68 @@ export function DashboardShell() {
             </div>
 
             <div className="saas-card-grid">
-              {pagedLibraryCases.map((c) => {
+              {pagedLibraryItems.map((entry) => {
+                if (entry.kind === 'course') {
+                  const course = entry.course;
+                  const canAssignCourse =
+                    isAdmin || (isInstructor && instructorAssignableCourseIds.has(course.id));
+                  return (
+                    <div key={`course-${course.id}`} className="saas-case-card">
+                      <div>
+                        <div className="saas-case-card-top">
+                          <span className="micro-label">
+                            🎓 COURSE · {course.category}
+                          </span>
+                          <span className="saas-chip">
+                            {course.module_count}{' '}
+                            {course.module_count === 1 ? 'Module' : 'Modules'}
+                          </span>
+                        </div>
+                        <h3 className="serif-title saas-case-title">
+                          {course.emoji} {course.title}
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
+                          {course.subtitle}
+                        </p>
+                        <div className="saas-chip-row">
+                          <span className="saas-chip">{course.level}</span>
+                          <span className="saas-chip">{course.length_tier}</span>
+                          <span className="saas-chip">
+                            {course.activity_count} Case Stud
+                            {course.activity_count === 1 ? 'y' : 'ies'}
+                          </span>
+                          {course.estimated_time && (
+                            <span className="saas-chip">{course.estimated_time}</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="saas-row-actions">
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => openCourseViewer(course, 'library')}
+                        >
+                          {profile.role === 'user' ? 'Open Course →' : 'Inspect Course →'}
+                        </button>
+                        {canAssignCourse && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => setAssignCourseTarget(course)}
+                          >
+                            Assign
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                const c = entry.item;
                 const canAssign =
                   isAdmin || (isInstructor && instructorAssignableCaseIds.has(c.id));
                 return (
-                  <div key={c.id} className="saas-case-card">
+                  <div key={`case-${c.id}`} className="saas-case-card">
                     <div>
                       <div className="saas-case-card-top">
                         <span className="micro-label">
@@ -1036,9 +1266,9 @@ export function DashboardShell() {
               })}
             </div>
 
-            {pagedLibraryCases.length === 0 && (
+            {pagedLibraryItems.length === 0 && (
               <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                No published Case Studies match this filter yet.
+                No published Courses or Case Studies match this filter yet.
               </p>
             )}
 
@@ -1071,6 +1301,39 @@ export function DashboardShell() {
         </article>
       )}
 
+      {/* ===================== ADMIN TAB: COURSE STUDIO ===================== */}
+      {isAdmin && activeTab === 'course-studio' && (
+        <CourseStudioPanel
+          courses={courses}
+          cases={cases}
+          onRefresh={loadAll}
+          onBanner={setBanner}
+          onAssignCourse={(course) => setAssignCourseTarget(course)}
+          onInspectCourse={(course) => openCourseViewer(course, 'course-studio')}
+        />
+      )}
+
+      {/* ===================== DEDICATED VIEW: COURSE VIEWER ===================== */}
+      {activeTab === 'course-view' && viewingCourse && (
+        <CourseViewerPanel
+          course={viewingCourse}
+          cases={cases}
+          backLabel={
+            courseViewerReturnTab === 'course-studio'
+              ? '← Back to Course Studio'
+              : courseViewerReturnTab === 'assignments'
+                ? '← Back to My Activities'
+                : '← Back to Library'
+          }
+          onBack={() => selectTab(courseViewerReturnTab)}
+          canAssign={
+            isAdmin || (isInstructor && instructorAssignableCourseIds.has(viewingCourse.id))
+          }
+          onAssign={(course) => setAssignCourseTarget(course)}
+          fromDashboard={true}
+        />
+      )}
+
       {/* ===================== ADMIN TAB: USERS & INSTRUCTORS ===================== */}
       {isAdmin && activeTab === 'users' && (
         <AdminUsersPanel
@@ -1084,7 +1347,107 @@ export function DashboardShell() {
 
       {/* ===================== ASSIGNMENTS TAB (ADMIN TABLE / INSTRUCTOR & USER CARDS) ===================== */}
       {activeTab === 'assignments' && isAdmin && (
-        <article className="paper-card">
+        <>
+          <article className="paper-card">
+            <div className="card-band">
+              <div>
+                <span className="micro-label">ASSIGNED COURSES</span>
+                <strong style={{ display: 'block', fontSize: '15px' }}>
+                  Assigned Modular Courses ({courseAssignments.length})
+                </strong>
+              </div>
+            </div>
+            <div className="card-body">
+              <div className="saas-table-wrap">
+                <table className="saas-table">
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Recipient</th>
+                      <th>Assigned By</th>
+                      <th>Due Date</th>
+                      <th>Notes</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pagedCourseAssignments.map((a) => (
+                      <tr key={a.id}>
+                        <td>
+                          <strong>
+                            {a.course?.emoji || '🎓'} {a.course?.title || a.course_id}
+                          </strong>
+                          {a.course && (
+                            <div className="saas-muted" style={{ fontSize: '12px' }}>
+                              {a.course.module_count} Modules · {a.course.activity_count} Case Studies
+                            </div>
+                          )}
+                        </td>
+                        <td>
+                          {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
+                          {a.assignee?.role && (
+                            <span className={`saas-role-pill saas-role-${a.assignee.role}`}>
+                              {a.assignee.role}
+                            </span>
+                          )}
+                        </td>
+                        <td className="saas-muted">
+                          {a.assigner?.full_name || a.assigner?.email || '—'}
+                        </td>
+                        <td className="saas-muted">{a.due_date || '—'}</td>
+                        <td className="saas-muted">{a.notes || '—'}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="btn btn-sm saas-btn-danger"
+                            disabled={busyId === a.id}
+                            onClick={() => handleRemoveCourseAssignment(a.id)}
+                          >
+                            Remove
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {pagedCourseAssignments.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '22px' }}>
+                          No Course assignments yet. Open <strong>Course Studio</strong> or the Library to assign a Course.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {courseAssignTotalPages > 1 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                  <span className="micro-label">
+                    PAGE {safeCourseAssignPage} OF {courseAssignTotalPages} ({courseAssignments.length} COURSE ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                  </span>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={safeCourseAssignPage <= 1}
+                      onClick={() => setCourseAssignTablePage((p) => Math.max(1, p - 1))}
+                    >
+                      ← Prev
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={safeCourseAssignPage >= courseAssignTotalPages}
+                      onClick={() => setCourseAssignTablePage((p) => Math.min(courseAssignTotalPages, p + 1))}
+                    >
+                      Next →
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+
+          <article className="paper-card">
           <div className="card-band">
             <div>
               <span className="micro-label">ALL ACTIVE ASSIGNMENTS</span>
@@ -1177,10 +1540,110 @@ export function DashboardShell() {
             )}
           </div>
         </article>
+        </>
       )}
 
       {activeTab === 'assignments' && !isAdmin && (
-        <article className="paper-card">
+        <>
+          {myDirectCourseAssignments.length > 0 && (
+            <article className="paper-card">
+              <div className="card-band">
+                <div>
+                  <span className="micro-label">
+                    {isInstructor ? 'COURSES ASSIGNED BY ADMIN TO YOU' : 'YOUR ASSIGNED COURSES'}
+                  </span>
+                  <strong style={{ display: 'block', fontSize: '15px' }}>
+                    {isInstructor
+                      ? `Courses Ready to Inspect or Assign (${myDirectCourseAssignments.length})`
+                      : `My Assigned Courses (${myDirectCourseAssignments.length})`}
+                  </strong>
+                </div>
+              </div>
+              <div className="card-body">
+                <div className="saas-card-grid">
+                  {pagedMyDirectCourseAssignments.map((a) => {
+                    const cr = a.course;
+                    if (!cr) return null;
+                    return (
+                      <div key={a.id} className="saas-case-card">
+                        <div>
+                          <div className="saas-case-card-top">
+                            <span className="micro-label">
+                              🎓 COURSE · {cr.category}
+                            </span>
+                            <span className="saas-chip">
+                              {cr.module_count} {cr.module_count === 1 ? 'Module' : 'Modules'}
+                            </span>
+                          </div>
+                          <h3 className="serif-title saas-case-title">
+                            {cr.emoji} {cr.title}
+                          </h3>
+                          <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
+                            {cr.subtitle}
+                          </p>
+                          <div className="saas-chip-row">
+                            <span className="saas-chip">{cr.level}</span>
+                            <span className="saas-chip">{cr.length_tier}</span>
+                            {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
+                          </div>
+                          {a.notes && (
+                            <div className="saas-alert saas-alert-ok" style={{ marginTop: '10px', marginBottom: 0, padding: '7px 10px', fontSize: '12px' }}>
+                              <strong>Note:</strong> {a.notes}
+                            </div>
+                          )}
+                        </div>
+                        <div className="saas-row-actions">
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => openCourseViewer(cr, 'assignments')}
+                          >
+                            {isInstructor ? 'Inspect Course →' : 'Open Course →'}
+                          </button>
+                          {isInstructor && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => setAssignCourseTarget(cr)}
+                            >
+                              Assign to Students
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {myDirectCourseAssignTotalPages > 1 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                    <span className="micro-label">
+                      PAGE {safeMyDirectCourseAssignPage} OF {myDirectCourseAssignTotalPages} ({myDirectCourseAssignments.length} COURSES · {TABLE_PAGE_SIZE} PER PAGE)
+                    </span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeMyDirectCourseAssignPage <= 1}
+                        onClick={() => setCourseAssignTablePage((p) => Math.max(1, p - 1))}
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeMyDirectCourseAssignPage >= myDirectCourseAssignTotalPages}
+                        onClick={() => setCourseAssignTablePage((p) => Math.min(myDirectCourseAssignTotalPages, p + 1))}
+                      >
+                        Next →
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </article>
+          )}
+
+          <article className="paper-card">
           <div className="card-band">
             <div>
               <span className="micro-label">
@@ -1273,6 +1736,7 @@ export function DashboardShell() {
             )}
           </div>
         </article>
+        </>
       )}
 
       {/* ===================== INSTRUCTOR TAB: MY LINKED STUDENTS ===================== */}
@@ -1301,6 +1765,9 @@ export function DashboardShell() {
                     const stAssignments = instructorSentAssignments.filter(
                       (a) => a.assignee_id === st.id
                     );
+                    const stCourseAssignments = instructorSentCourseAssignments.filter(
+                      (a) => a.assignee_id === st.id
+                    );
                     return (
                       <tr key={st.id}>
                         <td>
@@ -1308,10 +1775,30 @@ export function DashboardShell() {
                         </td>
                         <td>{st.email}</td>
                         <td>
-                          {stAssignments.length === 0 ? (
+                          {stAssignments.length === 0 && stCourseAssignments.length === 0 ? (
                             <span className="saas-muted">None assigned yet</span>
                           ) : (
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                              {stCourseAssignments.map((a) => (
+                                <span key={`ca-${a.id}`} className="saas-chip">
+                                  🎓 {a.course?.title || a.course_id}
+                                  <button
+                                    type="button"
+                                    style={{
+                                      marginLeft: '6px',
+                                      border: 'none',
+                                      background: 'transparent',
+                                      cursor: 'pointer',
+                                      color: '#b91c1c',
+                                      fontWeight: 700,
+                                    }}
+                                    title="Remove course assignment"
+                                    onClick={() => handleRemoveCourseAssignment(a.id)}
+                                  >
+                                    ×
+                                  </button>
+                                </span>
+                              ))}
                               {stAssignments.map((a) => (
                                 <span key={a.id} className="saas-chip">
                                   {a.case_study?.title || a.case_study_id}
@@ -1408,6 +1895,22 @@ export function DashboardShell() {
             setBanner({
               type: 'ok',
               text: `Assigned "${assignTarget.title}" successfully.`,
+            });
+            await loadAll();
+          }}
+        />
+      )}
+
+      {assignCourseTarget && (
+        <AssignCourseModal
+          course={assignCourseTarget}
+          assignerRole={profile.role}
+          eligibleRecipients={eligibleAssignRecipients}
+          onClose={() => setAssignCourseTarget(null)}
+          onAssigned={async () => {
+            setBanner({
+              type: 'ok',
+              text: `Assigned course "${assignCourseTarget.title}" successfully.`,
             });
             await loadAll();
           }}
