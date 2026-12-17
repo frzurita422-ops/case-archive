@@ -22,12 +22,10 @@ import {
 
 const PAGE_SIZE = 12;
 const READ_STORAGE_KEY = 'case_archive_library_read_v1';
-const SORT_ORDER_STORAGE_KEY = 'case_archive_library_sort_order_v1';
 const SHUFFLE_SEED_STORAGE_KEY = 'case_archive_library_shuffle_seed_v1';
 const VIEW_MODE_STORAGE_KEY = 'case_archive_library_view_mode_v1';
 
 type ReadFilterMode = 'all' | 'unread' | 'read';
-type SortOrderMode = 'random' | 'normal';
 type DisplayViewMode = 'pagination' | 'feed';
 
 function generateRandomSeed(previousSeed?: number): number {
@@ -36,26 +34,6 @@ function generateRandomSeed(previousSeed?: number): number {
     next = ((next + 104729) % 0x7fffffff) + 1;
   }
   return next;
-}
-
-function loadSortOrder(): SortOrderMode {
-  if (typeof window === 'undefined') return 'random';
-  try {
-    const raw = window.localStorage.getItem(SORT_ORDER_STORAGE_KEY);
-    if (raw === 'normal' || raw === 'random') return raw;
-  } catch {
-    // Ignore storage read errors
-  }
-  return 'random';
-}
-
-function saveSortOrder(mode: SortOrderMode) {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(SORT_ORDER_STORAGE_KEY, mode);
-  } catch {
-    // Ignore storage write errors
-  }
 }
 
 function loadOrCreateShuffleSeed(): number {
@@ -151,7 +129,6 @@ export function LibraryGallery() {
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
   const [showTopics, setShowTopics] = useState<boolean>(false);
   const [readFilter, setReadFilter] = useState<ReadFilterMode>('unread');
-  const [sortOrder, setSortOrder] = useState<SortOrderMode>('random');
   const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [viewMode, setViewMode] = useState<DisplayViewMode>('pagination');
   const [feedCount, setFeedCount] = useState<number>(PAGE_SIZE);
@@ -174,13 +151,11 @@ export function LibraryGallery() {
   useEffect(() => {
     loadGlobalTheme('clinical-sage');
     const savedRead = loadReadSlugs();
-    const savedSortOrder = loadSortOrder();
     const savedSeed = loadOrCreateShuffleSeed();
     const savedViewMode = loadViewMode();
     const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
     const t = window.setTimeout(() => {
       setReadSlugs(savedRead);
-      setSortOrder(savedSortOrder);
       setShuffleSeed(savedSeed);
       setViewMode(savedViewMode);
       setIsOnline(onlineNow);
@@ -264,11 +239,11 @@ export function LibraryGallery() {
   }, [catalogItems]);
 
   const orderedCatalog = useMemo(() => {
-    if (sortOrder === 'normal' || shuffleSeed === 0) {
+    if (shuffleSeed === 0) {
       return catalogItems;
     }
     return shuffleWithSeed(catalogItems, shuffleSeed);
-  }, [catalogItems, sortOrder, shuffleSeed]);
+  }, [catalogItems, shuffleSeed]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -299,21 +274,10 @@ export function LibraryGallery() {
     setFeedCount(PAGE_SIZE);
   };
 
-  const handleToggleSortOrder = () => {
-    const nextMode: SortOrderMode = sortOrder === 'random' ? 'normal' : 'random';
-    setSortOrder(nextMode);
-    saveSortOrder(nextMode);
-    resetPaging();
-  };
-
   const handleRefreshRandomOrder = () => {
     const freshSeed = generateRandomSeed(shuffleSeed);
     setShuffleSeed(freshSeed);
     saveShuffleSeed(freshSeed);
-    if (sortOrder !== 'random') {
-      setSortOrder('random');
-      saveSortOrder('random');
-    }
     resetPaging();
   };
 
@@ -571,32 +535,15 @@ export function LibraryGallery() {
           >
             {viewMode === 'feed' ? '📜 Feed' : '📄 Pages'}
           </button>
-          <div className="lib-order-group" role="group" aria-label="Display order controls">
-            <button
-              type="button"
-              className={`lib-order-toggle ${sortOrder === 'random' ? 'is-random' : ''}`}
-              aria-pressed={sortOrder === 'random'}
-              title={
-                sortOrder === 'random'
-                  ? 'Showing saved random order — click to switch to normal order'
-                  : 'Showing normal order — click to return to your saved random order'
-              }
-              onClick={handleToggleSortOrder}
-            >
-              {sortOrder === 'random' ? '🔀 Random' : '↕ Normal'}
-            </button>
-            {sortOrder === 'random' && (
-              <button
-                type="button"
-                className="lib-order-refresh"
-                aria-label="Refresh random order"
-                title="Generate a new random order"
-                onClick={handleRefreshRandomOrder}
-              >
-                ↻
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            className="lib-order-toggle is-random"
+            aria-label="Reshuffle library order"
+            title="Current random order is saved — click to reshuffle into a new random order"
+            onClick={handleRefreshRandomOrder}
+          >
+            🔀 Shuffle
+          </button>
           <div className="lib-read-filter-group" role="group" aria-label="Filter by read status">
             <button
               type="button"
