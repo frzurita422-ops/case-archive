@@ -42,18 +42,25 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: 100%;
+  min-width: 0;
 }
 
 .saas-field {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  width: 100%;
+  min-width: 0;
 }
 
 .saas-input,
 .saas-select,
 .saas-textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 9px 12px;
   border-radius: 8px;
   border: 1px solid var(--border-strong, #cbd5e1);
@@ -67,8 +74,11 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.5;
-  min-height: 180px;
-  resize: vertical;
+  height: 220px;
+  min-height: 220px;
+  resize: none;
+  overflow-x: auto;
+  overflow-y: auto;
 }
 
 .saas-input:focus,
@@ -244,14 +254,18 @@
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
+  width: 100%;
   min-height: auto;
   padding-top: 20px;
+  box-sizing: border-box;
 }
 
 .saas-layout {
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
   margin-top: 4px;
 }
 
