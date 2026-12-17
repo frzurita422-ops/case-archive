@@ -309,23 +309,29 @@ export function DashboardShell() {
   };
 
   return (
-    <main className="home-shell saas-shell">
-      <header className="home-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+    <div className="saas-page-root">
+      {/* Full-Width Top Header with Far-Left Drawer Trigger */}
+      <header className="saas-topbar">
+        <div className="saas-topbar-left">
           <button
             type="button"
-            className="btn btn-secondary btn-sm saas-menu-trigger"
+            className="saas-hamburger-btn"
             aria-expanded={drawerOpen}
-            aria-label="Toggle dashboard navigation menu"
+            aria-label="Toggle navigation menu"
+            title="Open navigation menu"
             onClick={() => setDrawerOpen((v) => !v)}
           >
-            ☰ Menu
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
           <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
             <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
           </Link>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="saas-topbar-right">
           <span className={`saas-role-pill saas-role-${profile.role}`}>
             {profile.role === 'admin' ? '👑 Admin' : profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
           </span>
@@ -337,45 +343,6 @@ export function DashboardShell() {
           </button>
         </div>
       </header>
-
-      {!emailConfirmed && !confirmBannerDismissed && (
-        <div
-          className="saas-alert saas-alert-warn"
-          role="status"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px',
-            flexWrap: 'wrap',
-            marginTop: '12px',
-            marginBottom: '0',
-          }}
-        >
-          <span>
-            <strong>✉️ Please confirm your email if you haven&apos;t yet.</strong> Check{' '}
-            <code>{profile.email}</code> for your verification link.
-          </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={resendingEmail}
-              onClick={handleResendConfirmation}
-            >
-              {resendingEmail ? 'Sending…' : 'Resend Email'}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              aria-label="Dismiss email confirmation reminder"
-              onClick={() => setConfirmBannerDismissed(true)}
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Collapsible Slide-Out Left Drawer */}
       <div
@@ -402,104 +369,132 @@ export function DashboardShell() {
           </button>
         </div>
         <span className="saas-sidebar-label">Dashboard Hub</span>
-          <button
-            type="button"
-            className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
-            onClick={() => selectTab('home')}
-          >
-            <span>🏠 Home</span>
-          </button>
+        <button
+          type="button"
+          className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
+          onClick={() => selectTab('home')}
+        >
+          <span>🏠 Home</span>
+        </button>
 
-          <button
-            type="button"
-            className={`saas-sidebar-item ${activeTab === 'library' ? 'active' : ''}`}
-            onClick={() => selectTab('library')}
-          >
-            <span>📚 Library</span>
-            <span className="saas-sidebar-count">{publishedCount}</span>
-          </button>
+        <button
+          type="button"
+          className={`saas-sidebar-item ${activeTab === 'library' ? 'active' : ''}`}
+          onClick={() => selectTab('library')}
+        >
+          <span>📚 Library</span>
+          <span className="saas-sidebar-count">{publishedCount}</span>
+        </button>
 
-          {isAdmin && (
-            <>
-              <div className="saas-sidebar-divider" />
-              <span className="saas-sidebar-label">Administration</span>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
-                onClick={() => selectTab('cases')}
-              >
-                <span>🔎 Case Studies</span>
-                <span className="saas-sidebar-count">{cases.length}</span>
-              </button>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
-                onClick={() => selectTab('users')}
-              >
-                <span>👥 Users &amp; Instructors</span>
-                <span className="saas-sidebar-count">{users.length}</span>
-              </button>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-                onClick={() => selectTab('assignments')}
-              >
-                <span>📌 Assignments</span>
-                <span className="saas-sidebar-count">{assignments.length}</span>
-              </button>
-              <div className="saas-sidebar-divider" />
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                style={{ width: '100%', justifyContent: 'center' }}
-                onClick={() => {
-                  setDrawerOpen(false);
-                  setShowCreator(true);
-                }}
-              >
-                + New Case Study
-              </button>
-            </>
-          )}
+        {isAdmin && (
+          <>
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">Administration</span>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
+              onClick={() => selectTab('cases')}
+            >
+              <span>🔎 Case Studies</span>
+              <span className="saas-sidebar-count">{cases.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
+              onClick={() => selectTab('users')}
+            >
+              <span>👥 Users &amp; Instructors</span>
+              <span className="saas-sidebar-count">{users.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+              onClick={() => selectTab('assignments')}
+            >
+              <span>📌 Assignments</span>
+              <span className="saas-sidebar-count">{assignments.length}</span>
+            </button>
+          </>
+        )}
 
-          {isInstructor && (
-            <>
-              <div className="saas-sidebar-divider" />
-              <span className="saas-sidebar-label">Teaching</span>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-                onClick={() => selectTab('assignments')}
-              >
-                <span>📋 Assigned to Me</span>
-                <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
-              </button>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
-                onClick={() => selectTab('students')}
-              >
-                <span>🎓 My Students</span>
-                <span className="saas-sidebar-count">{linkedStudents.length}</span>
-              </button>
-            </>
-          )}
+        {isInstructor && (
+          <>
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">Teaching</span>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+              onClick={() => selectTab('assignments')}
+            >
+              <span>📋 Assigned to Me</span>
+              <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
+              onClick={() => selectTab('students')}
+            >
+              <span>🎓 My Students</span>
+              <span className="saas-sidebar-count">{linkedStudents.length}</span>
+            </button>
+          </>
+        )}
 
-          {profile.role === 'user' && (
-            <>
-              <div className="saas-sidebar-divider" />
-              <span className="saas-sidebar-label">Learning</span>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-                onClick={() => selectTab('assignments')}
-              >
-                <span>📋 My Assignments</span>
-                <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
-              </button>
-            </>
-          )}
+        {profile.role === 'user' && (
+          <>
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">Learning</span>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+              onClick={() => selectTab('assignments')}
+            >
+              <span>📋 My Assignments</span>
+              <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+            </button>
+          </>
+        )}
       </aside>
+
+      <main className="home-shell saas-shell">
+        {!emailConfirmed && !confirmBannerDismissed && (
+          <div
+            className="saas-alert saas-alert-warn"
+            role="status"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
+              marginTop: '0',
+              marginBottom: '12px',
+            }}
+          >
+            <span>
+              <strong>✉️ Please confirm your email if you haven&apos;t yet.</strong> Check{' '}
+              <code>{profile.email}</code> for your verification link.
+            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={resendingEmail}
+                onClick={handleResendConfirmation}
+              >
+                {resendingEmail ? 'Sending…' : 'Resend Email'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-label="Dismiss email confirmation reminder"
+                onClick={() => setConfirmBannerDismissed(true)}
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        )}
 
       <div className="saas-layout">
         {/* Main Content Panel */}
@@ -795,33 +790,66 @@ export function DashboardShell() {
                         <div className="saas-row-actions">
                           <Link
                             href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
-                            className="btn btn-secondary btn-sm"
+                            className="saas-icon-btn"
+                            data-tooltip="Inspect Case Study"
+                            aria-label="Inspect Case Study"
                           >
-                            Inspect
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
                           </Link>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="saas-icon-btn"
+                            data-tooltip={c.status === 'published' ? 'Unpublish (Move to Draft)' : 'Publish to Library'}
+                            aria-label={c.status === 'published' ? 'Unpublish Case Study' : 'Publish Case Study'}
                             disabled={busyId === c.id}
                             onClick={() => handleTogglePublish(c)}
                           >
-                            {c.status === 'published' ? 'Unpublish' : 'Publish'}
+                            {c.status === 'published' ? (
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                <line x1="2" y1="2" x2="22" y2="22" />
+                              </svg>
+                            ) : (
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M12 19V5" />
+                                <polyline points="5 12 12 5 19 12" />
+                              </svg>
+                            )}
                           </button>
                           <button
                             type="button"
-                            className="btn btn-primary btn-sm"
+                            className="saas-icon-btn saas-icon-btn-primary"
+                            data-tooltip="Assign to Instructor / User"
+                            aria-label="Assign Case Study"
                             disabled={c.status !== 'published'}
                             onClick={() => setAssignTarget(c)}
                           >
-                            Assign
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                              <circle cx="9" cy="7" r="4" />
+                              <line x1="19" y1="8" x2="19" y2="14" />
+                              <line x1="22" y1="11" x2="16" y2="11" />
+                            </svg>
                           </button>
                           <button
                             type="button"
-                            className="btn btn-sm saas-btn-danger"
+                            className="saas-icon-btn saas-icon-btn-danger"
+                            data-tooltip="Delete Case Study"
+                            aria-label="Delete Case Study"
                             disabled={busyId === c.id}
                             onClick={() => handleDeleteCase(c)}
                           >
-                            Delete
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <polyline points="3 6 5 6 21 6" />
+                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                              <line x1="10" y1="11" x2="10" y2="17" />
+                              <line x1="14" y1="11" x2="14" y2="17" />
+                            </svg>
                           </button>
                         </div>
                       </td>
@@ -1267,6 +1295,7 @@ export function DashboardShell() {
           SUPABASE AUTH &amp; POSTGRES · ROLE-BASED GUIDED TRAINING
         </span>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

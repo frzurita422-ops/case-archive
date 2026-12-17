@@ -186,18 +186,73 @@
   line-height: 1.1;
 }
 
-/* Dashboard Central Hub + Collapsible Slide-Out Drawer */
-.saas-shell {
+/* Dashboard Full-Bleed Top Header + Centered Content Shell */
+.saas-page-root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+.saas-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 12px 14px;
+  background: var(--surface, #fff);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.saas-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saas-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.saas-hamburger-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.saas-hamburger-btn:hover {
+  background: var(--bg-soft, rgba(0, 0, 0, 0.05));
+  border-color: var(--border-strong, #cbd5e1);
+}
+
+.saas-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: auto;
+  padding-top: 20px;
 }
 
 .saas-layout {
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
-  margin-top: 16px;
+  margin-top: 4px;
 }
 
 .saas-drawer-backdrop {
@@ -390,6 +445,12 @@
   overflow-x: auto;
 }
 
+@media (min-width: 820px) {
+  .saas-table-wrap {
+    overflow: visible;
+  }
+}
+
 .saas-table {
   width: 100%;
   border-collapse: collapse;
@@ -420,9 +481,90 @@
 
 .saas-row-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   align-items: center;
+}
+
+/* Crisp Icon Action Buttons with Instant Hover Tooltips */
+.saas-icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface, #fff);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.12s;
+}
+
+.saas-icon-btn:hover:not(:disabled) {
+  background: var(--bg-soft, rgba(0, 0, 0, 0.05));
+  border-color: var(--border-strong, #94a3b8);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.saas-icon-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.saas-icon-btn-primary {
+  background: #edf6f1;
+  border-color: #a4cfbc;
+  color: #166534;
+}
+
+.saas-icon-btn-primary:hover:not(:disabled) {
+  background: var(--accent, #25644a);
+  border-color: var(--accent, #25644a);
+  color: #fff;
+}
+
+.saas-icon-btn-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.saas-icon-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.saas-icon-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.saas-icon-btn[data-tooltip]:hover::after,
+.saas-icon-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .saas-btn-danger {
