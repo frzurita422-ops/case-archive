@@ -379,6 +379,7 @@ export interface ImageRequest {
   title?: string;
   caption?: string;
   image_prompt?: string;
+  embedded_image?: UploadedImageItem;
 }
 
 export interface PresentationSlide {

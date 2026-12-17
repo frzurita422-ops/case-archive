@@ -53,7 +53,7 @@ export function getImagesForTarget(
       }
       return false;
     })
-    .map((r) => ({ ...r, file: uploadedImages[r.id] || null }));
+    .map((r) => ({ ...r, file: uploadedImages[r.id] || r.embedded_image || null }));
 }
 
 export function getAllCaseImages(
@@ -62,7 +62,7 @@ export function getAllCaseImages(
 ): Array<ImageRequest & { file: UploadedImageItem | null }> {
   return (caseData?.image_requests || []).map((r) => ({
     ...r,
-    file: uploadedImages[r.id] || null,
+    file: uploadedImages[r.id] || r.embedded_image || null,
   }));
 }
 
@@ -76,7 +76,7 @@ export function updateLaunchButtonState(ctx: ImageSlotContext): void {
   const skipImages = ctx.isSkipImages();
 
   const reqs = caseData?.image_requests || [];
-  const uploadedCount = reqs.filter((r) => Boolean(uploadedImages[r.id])).length;
+  const uploadedCount = reqs.filter((r) => Boolean(uploadedImages[r.id] || r.embedded_image)).length;
   const allUploaded = uploadedCount === reqs.length;
   launchBtn.disabled = !(Boolean(caseData) && (allUploaded || skipImages));
 
@@ -145,7 +145,7 @@ export function renderImageUploadPanel(ctx: ImageSlotContext): void {
   noteEl.textContent = `This dictionary requests ${reqs.length} raster image${reqs.length > 1 ? 's' : ''} (PNG, JPG, JPEG, or WebP) for the Evidence Drawer. Copy each engineered prompt to generate your image, then drop it into its matching slot — all uploaded images appear exclusively in the Evidence Drawer.`;
   listEl.innerHTML = reqs
     .map((req, idx) => {
-      const uploaded = uploadedImages[req.id];
+      const uploaded = uploadedImages[req.id] || req.embedded_image;
       const targetLabel = ctx.targetDisplayName(req.target || 'evidence_drawer');
       return `
         <div class="upload-slot ${uploaded ? 'uploaded' : ''}" data-slot-id="${ctx.esc(req.id)}">

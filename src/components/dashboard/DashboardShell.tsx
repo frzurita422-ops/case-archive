@@ -8,7 +8,7 @@ import { BrandWordmark } from '@/components/BrandWordmark';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
-import { AdminCaseCreatorModal } from '@/components/dashboard/AdminCaseCreatorModal';
+import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import type {
   CaseAssignmentRow,
@@ -17,7 +17,14 @@ import type {
   ProfileRow,
 } from '@/types/saas';
 
-type DashboardTab = 'home' | 'cases' | 'library' | 'users' | 'assignments' | 'students';
+type DashboardTab =
+  | 'home'
+  | 'cases'
+  | 'create-case'
+  | 'library'
+  | 'users'
+  | 'assignments'
+  | 'students';
 
 const TABLE_PAGE_SIZE = 10;
 const LIB_PAGE_SIZE = 18;
@@ -47,7 +54,7 @@ export function DashboardShell() {
   const [assignTablePage, setAssignTablePage] = useState(1);
   const [studentsTablePage, setStudentsTablePage] = useState(1);
   const [libPage, setLibPage] = useState(1);
-  const [showCreator, setShowCreator] = useState(false);
+  const [creatorReturnTab, setCreatorReturnTab] = useState<'cases' | 'library'>('cases');
   const [assignTarget, setAssignTarget] = useState<CaseStudyMetaRow | null>(null);
   const [banner, setBanner] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -746,7 +753,10 @@ export function DashboardShell() {
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => setShowCreator(true)}
+              onClick={() => {
+                setCreatorReturnTab('cases');
+                selectTab('create-case');
+              }}
             >
               + Create Case Study (JSON)
             </button>
@@ -933,7 +943,10 @@ export function DashboardShell() {
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={() => setShowCreator(true)}
+                onClick={() => {
+                  setCreatorReturnTab('library');
+                  selectTab('create-case');
+                }}
               >
                 + Add Case Study
               </button>
@@ -1355,12 +1368,15 @@ export function DashboardShell() {
         </article>
       )}
 
-      {/* Modals */}
-      {showCreator && (
-        <AdminCaseCreatorModal
-          onClose={() => setShowCreator(false)}
+      {/* ===================== ADMIN DEDICATED PAGE: CREATE CASE STUDY ===================== */}
+      {isAdmin && activeTab === 'create-case' && (
+        <AdminCaseCreatorPage
+          backLabel={
+            creatorReturnTab === 'library' ? '← Back to Library' : '← Back to Case Studies'
+          }
+          onBack={() => selectTab(creatorReturnTab)}
           onPublished={async (item) => {
-            setShowCreator(false);
+            selectTab(creatorReturnTab);
             setBanner({
               type: 'ok',
               text: `Published "${item.title}" to the Supabase Library! You can now assign it below.`,
@@ -1371,6 +1387,7 @@ export function DashboardShell() {
         />
       )}
 
+      {/* Modals */}
       {assignTarget && (
         <AssignCaseModal
           caseStudy={assignTarget}
