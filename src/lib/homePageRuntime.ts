@@ -472,7 +472,7 @@ export function createHomePageRuntime(
 
       const cleanup = bindAppEvents(eventBindingsCtx);
 
-      // Auto-load & validate if navigated from 📚 Demo Library (?library=<slug>)
+      // Auto-load & validate if navigated from 📚 Library, /dashboard (?caseId=...), or Admin Draft Inspect (?inspectDraft=1)
       void consumeLibraryQueryParam('case-study')
         .then((loaded) => {
           if (!loaded) return;
@@ -480,12 +480,18 @@ export function createHomePageRuntime(
           const textarea = getElementById('json-input') as HTMLTextAreaElement | null;
           if (textarea) textarea.value = loaded.rawJson;
           handleParseDictionary(dictionaryLoaderCtx);
-          showToast(`Loaded "${loaded.item.title}" from Library — ready to launch!`);
-          const fb = getElementById('parse-feedback');
-          fb?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (loaded.autoLaunch && state.caseData) {
+            renderBriefingScreen(workspaceRendererCtx);
+            showScreen('briefing');
+            showToast(`Opened "${loaded.item.title}"`);
+          } else {
+            showToast(`Loaded "${loaded.item.title}" from Library — ready to launch!`);
+            const fb = getElementById('parse-feedback');
+            fb?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         })
         .catch(() => {
-          showToast('Could not load demo file from Library.');
+          showToast('Could not load Case Study from database.');
         });
 
       return () => {

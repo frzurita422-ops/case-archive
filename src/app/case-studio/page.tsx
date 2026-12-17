@@ -8,6 +8,7 @@ import { InvestigationHeader } from '@/components/InvestigationHeader';
 import { BriefingScreen } from '@/components/BriefingScreen';
 import { WorkspaceScreen } from '@/components/WorkspaceScreen';
 import { AnnotationToolkit } from '@/components/AnnotationToolkit';
+import { CaseInspectPublishBar } from '@/components/CaseInspectPublishBar';
 import { createInitialAppState } from '@/lib/stateStore';
 import { createHomePageRuntime } from '@/lib/homePageRuntime';
 
@@ -30,6 +31,7 @@ export default function CaseStudioPage() {
 
   return (
     <div ref={containerRef}>
+      <CaseInspectPublishBar />
       <div id="toast" className="toast hidden" />
       <HomeScreen />
       <InvestigationHeader />

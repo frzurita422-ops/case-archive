@@ -1,4 +1,4 @@
-import { LIBRARY_CATALOG } from '@/lib/libraryCatalog';
+import { LIBRARY_CATALOG, type LibraryDemoItem } from '@/lib/libraryCatalog';
 
 export const PWA_APP_CACHE = 'case-archive-pwa-v7';
 export const LIBRARY_OFFLINE_CACHE = 'case-archive-library-offline-v1';
@@ -30,8 +30,10 @@ export interface OfflineCacheStatus {
  * Inspects browser Cache Storage to count how many of the current LIBRARY_CATALOG
  * JSON files are already stored offline on this device.
  */
-export async function getOfflineCacheStatus(): Promise<OfflineCacheStatus> {
-  const totalDemos = LIBRARY_CATALOG.length;
+export async function getOfflineCacheStatus(
+  items: readonly LibraryDemoItem[] = LIBRARY_CATALOG
+): Promise<OfflineCacheStatus> {
+  const totalDemos = items.length;
   if (typeof window === 'undefined' || !('caches' in window)) {
     return { supported: false, cachedDemos: 0, totalDemos, isComplete: false };
   }
@@ -50,7 +52,7 @@ export async function getOfflineCacheStatus(): Promise<OfflineCacheStatus> {
     );
 
     let cachedDemos = 0;
-    for (const item of LIBRARY_CATALOG) {
+    for (const item of items) {
       if (cachedPaths.has(item.jsonPath)) cachedDemos++;
     }
 
@@ -84,9 +86,10 @@ function extractStaticAssetUrls(html: string): string[] {
  * and every pre-validated demo JSON in `LIBRARY_CATALOG` into browser Cache Storage.
  */
 export async function syncAllOfflineAssets(
-  onProgress?: (progress: OfflineSyncProgress) => void
+  onProgress?: (progress: OfflineSyncProgress) => void,
+  items: readonly LibraryDemoItem[] = LIBRARY_CATALOG
 ): Promise<OfflineCacheStatus> {
-  const totalDemos = LIBRARY_CATALOG.length;
+  const totalDemos = items.length;
   if (typeof window === 'undefined' || !('caches' in window)) {
     return { supported: false, cachedDemos: 0, totalDemos, isComplete: false };
   }
@@ -156,7 +159,7 @@ export async function syncAllOfflineAssets(
 
   let done = 0;
   const toFetch: string[] = [];
-  for (const item of LIBRARY_CATALOG) {
+  for (const item of items) {
     if (existingPaths.has(item.jsonPath)) {
       done++;
     } else {
@@ -185,7 +188,7 @@ export async function syncAllOfflineAssets(
     onProgress?.({ done, total: totalDemos, phase: 'demos' });
   }
 
-  const finalStatus = await getOfflineCacheStatus();
+  const finalStatus = await getOfflineCacheStatus(items);
   onProgress?.({ done: finalStatus.cachedDemos, total: totalDemos, phase: 'done' });
   return finalStatus;
 }

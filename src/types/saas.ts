@@ -1,0 +1,70 @@
+import type { CaseDictionary } from '@/types/case';
+
+export type UserRole = 'admin' | 'instructor' | 'user';
+
+export interface ProfileRow {
+  id: string;
+  email: string;
+  full_name: string;
+  role: UserRole;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface InstructorStudentLink {
+  id: string;
+  instructor_id: string;
+  student_id: string;
+  assigned_by: string | null;
+  created_at: string;
+}
+
+export interface CaseStudyMetaRow {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  level: string;
+  emoji: string;
+  tags: string[];
+  stats: string;
+  estimated_time: string;
+  record_count: number;
+  status: 'draft' | 'published';
+  is_public_demo: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface CaseStudyFullRow extends CaseStudyMetaRow {
+  payload: CaseDictionary;
+}
+
+export interface CaseAssignmentRow {
+  id: string;
+  case_study_id: string;
+  assignee_id: string;
+  assigned_by: string | null;
+  due_date: string | null;
+  notes: string;
+  created_at: string;
+  case_study?: CaseStudyMetaRow;
+  assignee?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
+  assigner?: Pick<ProfileRow, 'id' | 'email' | 'full_name' | 'role'>;
+}
+
+export interface PendingDraftInspection {
+  rawJson: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  level: string;
+  emoji: string;
+  tags: string[];
+  stats: string;
+  estimated_time: string;
+  record_count: number;
+  is_public_demo: boolean;
+}

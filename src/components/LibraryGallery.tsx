@@ -6,11 +6,12 @@ import '@/components/library.css';
 import { BrandWordmark } from '@/components/BrandWordmark';
 import {
   getLibraryStudioMeta,
-  LIBRARY_CATALOG,
   LIBRARY_CATEGORIES,
   LIBRARY_STUDIOS,
+  type LibraryDemoItem,
   type LibraryStudioId,
 } from '@/lib/libraryCatalog';
+import type { CaseStudyMetaRow } from '@/types/saas';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import {
   getOfflineCacheStatus,
@@ -157,10 +158,12 @@ export function LibraryGallery() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [readSlugs, setReadSlugs] = useState<Set<string>>(() => new Set());
+  const [catalogItems, setCatalogItems] = useState<LibraryDemoItem[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState<boolean>(true);
   const [offlineStatus, setOfflineStatus] = useState<OfflineCacheStatus>({
     supported: true,
     cachedDemos: 0,
-    totalDemos: LIBRARY_CATALOG.length,
+    totalDemos: 0,
     isComplete: false,
   });
   const [syncProgress, setSyncProgress] = useState<OfflineSyncProgress | null>(null);
@@ -183,9 +186,35 @@ export function LibraryGallery() {
       setIsOnline(onlineNow);
     }, 0);
 
-    getOfflineCacheStatus()
-      .then((status) => setOfflineStatus(status))
-      .catch(() => undefined);
+    let cancelled = false;
+    fetch('/api/case-studies?status=published', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .then((json: { items?: CaseStudyMetaRow[] }) => {
+        if (cancelled) return;
+        const mapped: LibraryDemoItem[] = (json.items ?? []).map((row) => ({
+          id: row.id,
+          slug: row.slug,
+          studio: 'case-study',
+          title: row.title,
+          subtitle: row.subtitle,
+          category: row.category,
+          level: row.level,
+          emoji: row.emoji || '🔎',
+          tags: row.tags || [],
+          stats: row.stats || `${row.record_count} Records`,
+          estimatedTime: row.estimated_time || '',
+          jsonPath: `/api/case-studies/${encodeURIComponent(row.slug)}`,
+        }));
+        setCatalogItems(mapped);
+        setCatalogLoading(false);
+        return getOfflineCacheStatus(mapped);
+      })
+      .then((status) => {
+        if (!cancelled && status) setOfflineStatus(status);
+      })
+      .catch(() => {
+        if (!cancelled) setCatalogLoading(false);
+      });
 
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -193,6 +222,7 @@ export function LibraryGallery() {
     window.addEventListener('offline', handleOffline);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(t);
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -216,9 +246,9 @@ export function LibraryGallery() {
 
   const handleOfflineSync = async () => {
     if (syncProgress !== null) return;
-    setSyncProgress({ done: offlineStatus.cachedDemos, total: LIBRARY_CATALOG.length, phase: 'routes' });
+    setSyncProgress({ done: offlineStatus.cachedDemos, total: catalogItems.length, phase: 'routes' });
     try {
-      const updated = await syncAllOfflineAssets((prog) => setSyncProgress(prog));
+      const updated = await syncAllOfflineAssets((prog) => setSyncProgress(prog), catalogItems);
       setOfflineStatus(updated);
     } finally {
       setSyncProgress(null);
@@ -226,19 +256,19 @@ export function LibraryGallery() {
   };
 
   const studioCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: LIBRARY_CATALOG.length };
+    const counts: Record<string, number> = { all: catalogItems.length };
     for (const s of LIBRARY_STUDIOS) {
-      counts[s.id] = LIBRARY_CATALOG.filter((item) => item.studio === s.id).length;
+      counts[s.id] = catalogItems.filter((item) => item.studio === s.id).length;
     }
     return counts;
-  }, []);
+  }, [catalogItems]);
 
   const orderedCatalog = useMemo(() => {
     if (sortOrder === 'normal' || shuffleSeed === 0) {
-      return LIBRARY_CATALOG;
+      return catalogItems;
     }
-    return shuffleWithSeed(LIBRARY_CATALOG, shuffleSeed);
-  }, [sortOrder, shuffleSeed]);
+    return shuffleWithSeed(catalogItems, shuffleSeed);
+  }, [catalogItems, sortOrder, shuffleSeed]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -355,14 +385,14 @@ export function LibraryGallery() {
 
       <section className="home-hero">
         <span className="serif-italic home-kicker">
-          📚 Curated gallery · {LIBRARY_CATALOG.length} ready-to-launch JSON demos
+          📚 Curated gallery · {catalogItems.length} ready-to-launch JSON demos
         </span>
         <h1 className="serif-title home-headline">
           Explore the archive
           <em>click to load &amp; validate.</em>
         </h1>
         <p className="home-lead">
-          Browse {LIBRARY_CATALOG.length} pre-built, schema-verified JSON demos—including{' '}
+          Browse {catalogItems.length} pre-built, schema-verified JSON demos—including{' '}
           <strong>{studioCounts['case-study'] || 0} Case Studies</strong> (Brief, Normal, Long &amp;
           Very Long across 15 disciplines),{' '}
           <strong>{studioCounts['slide-studio'] || 0} Slide Studio decks</strong> (Japanese A0,
@@ -431,7 +461,7 @@ export function LibraryGallery() {
             <input
               type="search"
               className="lib-search-input"
-              placeholder={`Search ${LIBRARY_CATALOG.length} demos… (e.g., Test-Time Compute, CRISPR, Geothermal, Japanese A0, EU AI Act, Bank Run)`}
+              placeholder={`Search ${catalogItems.length} demos… (e.g., Test-Time Compute, CRISPR, Geothermal, Japanese A0, EU AI Act, Bank Run)`}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -586,7 +616,7 @@ export function LibraryGallery() {
                 resetPaging();
               }}
             >
-              Unread ({LIBRARY_CATALOG.length - readSlugs.size})
+              Unread ({catalogItems.length - readSlugs.size})
             </button>
             <button
               type="button"
@@ -603,7 +633,17 @@ export function LibraryGallery() {
       </div>
 
       {/* Card Matrix Grid */}
-      {displayedItems.length === 0 ? (
+      {catalogLoading ? (
+        <div className="lib-empty-state">
+          <div style={{ fontSize: '32px', marginBottom: '8px' }}>📚</div>
+          <h3 className="serif-title" style={{ margin: '0 0 6px' }}>
+            Loading Case Study Library…
+          </h3>
+          <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: '14px' }}>
+            Fetching published Case Studies from Supabase.
+          </p>
+        </div>
+      ) : displayedItems.length === 0 ? (
         <div className="lib-empty-state">
           <div style={{ fontSize: '36px', marginBottom: '8px' }}>🔎</div>
           <h3 className="serif-title" style={{ margin: '0 0 6px' }}>
@@ -613,7 +653,7 @@ export function LibraryGallery() {
             Try clearing your search keyword or switching back to All Studios / All Topics.
           </p>
           <button type="button" className="btn btn-primary btn-sm" onClick={handleShowAllDemos}>
-            Show All {LIBRARY_CATALOG.length} Demos
+            Show All {catalogItems.length} Demos
           </button>
         </div>
       ) : (
@@ -752,7 +792,7 @@ export function LibraryGallery() {
 
       <footer className="home-footer">
         <span className="micro-label">
-          CASE ARCHIVE · DEMO LIBRARY · {LIBRARY_CATALOG.length} PRE-VALIDATED JSON DEMOS
+          CASE ARCHIVE · DEMO LIBRARY · {catalogItems.length} PRE-VALIDATED JSON DEMOS
         </span>
         <span className="micro-label">ZERO SERVER PERSISTENCE · INSTANT LOCAL VALIDATION</span>
       </footer>
