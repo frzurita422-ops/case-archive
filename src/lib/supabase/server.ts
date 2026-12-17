@@ -60,6 +60,7 @@ export function createSupabaseAdminClient() {
 
 export async function getAuthenticatedProfile(): Promise<{
   userId: string;
+  emailConfirmed: boolean;
   profile: ProfileRow;
 } | null> {
   const supabase = await createSupabaseServerClient();
@@ -80,6 +81,7 @@ export async function getAuthenticatedProfile(): Promise<{
 
   return {
     userId: user.id,
+    emailConfirmed: Boolean(user.email_confirmed_at),
     profile: profile as ProfileRow,
   };
 }

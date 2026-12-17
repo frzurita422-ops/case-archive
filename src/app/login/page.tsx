@@ -47,10 +47,15 @@ export default function LoginPage() {
         router.push(nextParam);
         router.refresh();
       } else {
+        const emailRedirectTo =
+          typeof window !== 'undefined'
+            ? `${window.location.origin}/auth/callback?next=/dashboard`
+            : undefined;
         const { data, error: signUpErr } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
+            emailRedirectTo,
             data: {
               full_name: fullName.trim(),
             },
@@ -61,14 +66,25 @@ export default function LoginPage() {
           return;
         }
         if (data.session) {
-          router.push('/dashboard');
+          // Immediately take newly created account straight to /dashboard
+          router.replace('/dashboard');
           router.refresh();
-        } else {
-          setNotice(
-            'Account created! Check your inbox to confirm your email address, then sign in.'
-          );
-          setMode('login');
+          return;
         }
+        // If Supabase requires email confirmation before issuing a session, try immediate sign-in
+        // fallback or prompt user to click their confirmation link (which now redirects to /dashboard).
+        const { data: signInData } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (signInData?.session) {
+          router.replace('/dashboard');
+          router.refresh();
+          return;
+        }
+        setNotice(
+          'Account created! Click the confirmation link sent to your inbox—it will take you straight into your Dashboard.'
+        );
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');

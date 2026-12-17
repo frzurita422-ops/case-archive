@@ -24,6 +24,9 @@ const LIB_PAGE_SIZE = 18;
 export function DashboardShell() {
   const router = useRouter();
   const [profile, setProfile] = useState<ProfileRow | null>(null);
+  const [emailConfirmed, setEmailConfirmed] = useState<boolean>(true);
+  const [confirmBannerDismissed, setConfirmBannerDismissed] = useState<boolean>(false);
+  const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<DashboardTab>('cases');
 
@@ -56,6 +59,7 @@ export function DashboardShell() {
       }
       const currentProfile = meJson.profile as ProfileRow;
       setProfile(currentProfile);
+      setEmailConfirmed(Boolean(meJson.emailConfirmed));
       if (isInitial) {
         setActiveTab(currentProfile.role === 'admin' ? 'cases' : 'assignments');
       }
@@ -119,6 +123,34 @@ export function DashboardShell() {
     await supabase.auth.signOut();
     router.push('/login');
     router.refresh();
+  };
+
+  const handleResendConfirmation = async () => {
+    if (!profile) return;
+    setResendingEmail(true);
+    setBanner(null);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const emailRedirectTo =
+        typeof window !== 'undefined'
+          ? `${window.location.origin}/auth/callback?next=/dashboard`
+          : undefined;
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: profile.email,
+        options: { emailRedirectTo },
+      });
+      if (error) {
+        setBanner({ type: 'error', text: error.message });
+      } else {
+        setBanner({
+          type: 'ok',
+          text: `Confirmation email resent to ${profile.email}. Check your inbox!`,
+        });
+      }
+    } finally {
+      setResendingEmail(false);
+    }
   };
 
   const handleDeleteCase = async (item: CaseStudyMetaRow) => {
@@ -278,6 +310,45 @@ export function DashboardShell() {
           </button>
         </div>
       </header>
+
+      {!emailConfirmed && !confirmBannerDismissed && (
+        <div
+          className="saas-alert saas-alert-warn"
+          role="status"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            flexWrap: 'wrap',
+            marginTop: '12px',
+            marginBottom: '8px',
+          }}
+        >
+          <span>
+            <strong>✉️ Please confirm your email if you haven&apos;t yet.</strong> Check{' '}
+            <code>{profile.email}</code> for your verification link.
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={resendingEmail}
+              onClick={handleResendConfirmation}
+            >
+              {resendingEmail ? 'Sending…' : 'Resend Email'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              aria-label="Dismiss email confirmation reminder"
+              onClick={() => setConfirmBannerDismissed(true)}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       <section className="home-hero" style={{ marginBottom: '20px' }}>
         <span className="serif-italic home-kicker">
