@@ -551,9 +551,24 @@ export function DashboardShell() {
     safeMyDirectCourseAssignPage * TABLE_PAGE_SIZE
   );
 
-  const studentsTotalPages = Math.max(1, Math.ceil(linkedStudents.length / TABLE_PAGE_SIZE));
+  // Linked students for Instructor view (also resolves cleanly when Admin toggles Instructor Preview)
+  const effectiveLinkedStudents = useMemo(() => {
+    if (!profile) return [];
+    if (profile.role === 'instructor') return linkedStudents;
+    const studentIdSet = new Set(
+      instructorLinks
+        .filter((l) => l.instructor_id === profile.id)
+        .map((l) => l.student_id)
+    );
+    return users.filter((u) => studentIdSet.has(u.id));
+  }, [profile, linkedStudents, instructorLinks, users]);
+
+  const studentsTotalPages = Math.max(
+    1,
+    Math.ceil(effectiveLinkedStudents.length / TABLE_PAGE_SIZE)
+  );
   const safeStudentsPage = Math.min(studentsTablePage, studentsTotalPages);
-  const pagedLinkedStudents = linkedStudents.slice(
+  const pagedLinkedStudents = effectiveLinkedStudents.slice(
     (safeStudentsPage - 1) * TABLE_PAGE_SIZE,
     safeStudentsPage * TABLE_PAGE_SIZE
   );
@@ -593,7 +608,7 @@ export function DashboardShell() {
   const isAdmin = effectiveRole === 'admin';
   const isInstructor = effectiveRole === 'instructor';
   const isLearner = effectiveRole === 'user';
-  const eligibleAssignRecipients = isAdmin ? users : linkedStudents;
+  const eligibleAssignRecipients = isAdmin ? users : effectiveLinkedStudents;
   const publishedCount = cases.filter((c) => c.status === 'published').length;
   const publishedCoursesCount = courses.filter((c) => c.status === 'published').length;
 
@@ -813,7 +828,7 @@ export function DashboardShell() {
               onClick={() => selectTab('students')}
             >
               <span>🎓 My Students</span>
-              <span className="saas-sidebar-count">{linkedStudents.length}</span>
+              <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
             </button>
             <div className="saas-sidebar-divider" />
             <span className="saas-sidebar-label">Work</span>
@@ -985,7 +1000,7 @@ export function DashboardShell() {
                     </div>
                     <div className="saas-kpi-card">
                       <span className="micro-label">MY LINKED STUDENTS</span>
-                      <div className="saas-kpi-val">{linkedStudents.length}</div>
+                      <div className="saas-kpi-val">{effectiveLinkedStudents.length}</div>
                     </div>
                   </>
                 )}
@@ -2066,75 +2081,112 @@ export function DashboardShell() {
           <div className="card-body">
             {myAssignmentsTab === 'courses' ? (
               <>
-                <div className="saas-card-grid">
-                  {pagedMyDirectCourseAssignments.map((a) => {
-                    const cr = a.course;
-                    if (!cr) return null;
-                    const cStatus = getCourseProgress(cr.id);
-                    return (
-                      <div key={a.id} className="saas-case-card">
-                        <div>
-                          <div className="saas-case-card-top">
-                            <span className="micro-label">
-                              🎓 COURSE · {cr.category}
-                            </span>
-                            <span className="saas-chip">
+                <div className="saas-table-wrap">
+                  <table className="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Course</th>
+                        <th>Category</th>
+                        <th>Modules</th>
+                        <th>Progress</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pagedMyDirectCourseAssignments.map((a) => {
+                        const cr = a.course;
+                        if (!cr) return null;
+                        const cStatus = getCourseProgress(cr.id);
+                        const nextStatus: CourseProgressStatus =
+                          cStatus === 'pending'
+                            ? 'in_progress'
+                            : cStatus === 'in_progress'
+                              ? 'completed'
+                              : 'pending';
+                        const nextLabel =
+                          nextStatus === 'in_progress'
+                            ? 'mark in progress'
+                            : nextStatus === 'completed'
+                              ? 'mark completed'
+                              : 'reset to pending';
+                        return (
+                          <tr key={a.id}>
+                            <td>
+                              <strong>
+                                {cr.emoji} {cr.title}
+                              </strong>
+                              <div className="saas-muted" style={{ fontSize: '12px' }}>
+                                {cr.level} · {cr.length_tier} · {cr.activity_count} Case Stud
+                                {cr.activity_count === 1 ? 'y' : 'ies'}
+                              </div>
+                              {a.notes && (
+                                <div className="saas-muted" style={{ fontSize: '11.5px', marginTop: '3px', color: '#065f46' }}>
+                                  <strong>Note:</strong> {a.notes}
+                                </div>
+                              )}
+                            </td>
+                            <td>{cr.category}</td>
+                            <td>
                               {cr.module_count} {cr.module_count === 1 ? 'Module' : 'Modules'}
-                            </span>
-                          </div>
-                          <h3 className="serif-title saas-case-title">
-                            {cr.emoji} {cr.title}
-                          </h3>
-                          <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
-                            {cr.subtitle}
-                          </p>
-                          <div className="saas-chip-row">
-                            <span className={`saas-status-pill saas-progress-${cStatus}`}>
-                              {cStatus === 'completed'
-                                ? '✓ Completed'
-                                : cStatus === 'in_progress'
-                                  ? '● In Progress'
-                                  : '○ Pending'}
-                            </span>
-                            <span className="saas-chip">{cr.level}</span>
-                            <span className="saas-chip">{cr.length_tier}</span>
-                            {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
-                          </div>
-                          {a.notes && (
-                            <div className="saas-alert saas-alert-ok" style={{ marginTop: '10px', marginBottom: 0, padding: '7px 10px', fontSize: '12px' }}>
-                              <strong>Note:</strong> {a.notes}
-                            </div>
-                          )}
-                        </div>
-                        <div className="saas-row-actions">
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            onClick={() => openCourseViewer(cr, 'assignments')}
-                          >
-                            {isInstructor ? 'Inspect Course →' : 'Open Course →'}
-                          </button>
-                          {isInstructor && (
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm"
-                              onClick={() => setAssignCourseTarget(cr)}
-                            >
-                              Assign to Students
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                            </td>
+                            <td>
+                              <button
+                                type="button"
+                                className={`saas-status-pill saas-progress-${cStatus} saas-progress-btn`}
+                                title={`Click to ${nextLabel}`}
+                                onClick={() => handleUpdateCourseProgress(cr.id, nextStatus)}
+                              >
+                                {cStatus === 'completed'
+                                  ? '✓ Completed'
+                                  : cStatus === 'in_progress'
+                                    ? '● In Progress'
+                                    : '○ Pending'}
+                              </button>
+                            </td>
+                            <td className="saas-muted">{a.due_date || '—'}</td>
+                            <td>
+                              <div className="saas-row-actions">
+                                <button
+                                  type="button"
+                                  className="btn btn-primary btn-sm"
+                                  onClick={() => openCourseViewer(cr, 'assignments')}
+                                >
+                                  {isInstructor ? 'Inspect →' : 'Open →'}
+                                </button>
+                                {isInstructor && (
+                                  <button
+                                    type="button"
+                                    className="saas-icon-btn saas-icon-btn-primary"
+                                    data-tooltip="Assign Course to Students"
+                                    aria-label="Assign Course to Students"
+                                    onClick={() => setAssignCourseTarget(cr)}
+                                  >
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                      <circle cx="9" cy="7" r="4" />
+                                      <line x1="19" y1="8" x2="19" y2="14" />
+                                      <line x1="22" y1="11" x2="16" y2="11" />
+                                    </svg>
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {myDirectCourseAssignments.length === 0 && (
+                        <tr>
+                          <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '26px' }}>
+                            {isInstructor
+                              ? 'No Courses have been assigned to you by an Admin yet.'
+                              : 'You have no assigned Courses yet. Check back soon or explore the Courses tab!'}
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
                 </div>
-                {myDirectCourseAssignments.length === 0 && (
-                  <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                    {isInstructor
-                      ? 'No Courses have been assigned to you by an Admin yet.'
-                      : 'You have no assigned Courses yet. Check back soon or explore the Courses tab!'}
-                  </p>
-                )}
                 {myDirectCourseAssignTotalPages > 1 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
                     <span className="micro-label">
@@ -2163,57 +2215,80 @@ export function DashboardShell() {
               </>
             ) : (
               <>
-                <div className="saas-card-grid">
-                  {pagedMyDirectAssignments.map((a) => {
-                    const c = a.case_study;
-                    if (!c) return null;
-                    return (
-                      <div key={a.id} className="saas-case-card">
-                        <div>
-                          <div className="saas-case-card-top">
-                            <span className="micro-label">
-                              {c.emoji} {c.category}
-                            </span>
-                            {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
-                          </div>
-                          <h3 className="serif-title saas-case-title">{c.title}</h3>
-                          <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
-                            {c.subtitle}
-                          </p>
-                          {a.notes && (
-                            <div className="saas-alert saas-alert-ok" style={{ marginTop: '10px', marginBottom: 0, padding: '7px 10px', fontSize: '12px' }}>
-                              <strong>Note:</strong> {a.notes}
-                            </div>
-                          )}
-                        </div>
-                        <div className="saas-row-actions">
-                          <Link
-                            href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
-                            className="btn btn-primary btn-sm"
-                          >
-                            {isInstructor ? 'Inspect Case →' : 'Launch Case Study →'}
-                          </Link>
-                          {isInstructor && (
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm"
-                              onClick={() => setAssignTarget(c)}
-                            >
-                              Assign to Students
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="saas-table-wrap">
+                  <table className="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Case Study</th>
+                        <th>Category</th>
+                        <th>Records</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pagedMyDirectAssignments.map((a) => {
+                        const c = a.case_study;
+                        if (!c) return null;
+                        return (
+                          <tr key={a.id}>
+                            <td>
+                              <strong>
+                                {c.emoji} {c.title}
+                              </strong>
+                              <div className="saas-muted" style={{ fontSize: '12px' }}>
+                                {c.level} · {c.estimated_time || c.stats}
+                              </div>
+                              {a.notes && (
+                                <div className="saas-muted" style={{ fontSize: '11.5px', marginTop: '3px', color: '#065f46' }}>
+                                  <strong>Note:</strong> {a.notes}
+                                </div>
+                              )}
+                            </td>
+                            <td>{c.category}</td>
+                            <td>{c.record_count}</td>
+                            <td className="saas-muted">{a.due_date || '—'}</td>
+                            <td>
+                              <div className="saas-row-actions">
+                                <Link
+                                  href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
+                                  className="btn btn-primary btn-sm"
+                                >
+                                  {isInstructor ? 'Inspect →' : 'Launch →'}
+                                </Link>
+                                {isInstructor && (
+                                  <button
+                                    type="button"
+                                    className="saas-icon-btn saas-icon-btn-primary"
+                                    data-tooltip="Assign Case Study to Students"
+                                    aria-label="Assign Case Study to Students"
+                                    onClick={() => setAssignTarget(c)}
+                                  >
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                      <circle cx="9" cy="7" r="4" />
+                                      <line x1="19" y1="8" x2="19" y2="14" />
+                                      <line x1="22" y1="11" x2="16" y2="11" />
+                                    </svg>
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {myDirectAssignments.length === 0 && (
+                        <tr>
+                          <td colSpan={5} className="saas-muted" style={{ textAlign: 'center', padding: '26px' }}>
+                            {isInstructor
+                              ? 'No Case Studies have been assigned to you by an Admin yet.'
+                              : 'You have no assigned Case Studies yet. Check back soon or explore the Dashboard Library tab!'}
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
                 </div>
-                {myDirectAssignments.length === 0 && (
-                  <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                    {isInstructor
-                      ? 'No Case Studies have been assigned to you by an Admin yet.'
-                      : 'You have no assigned Case Studies yet. Check back soon or explore the Dashboard Library tab!'}
-                  </p>
-                )}
 
                 {myDirectAssignTotalPages > 1 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
@@ -2253,7 +2328,7 @@ export function DashboardShell() {
             <div>
               <span className="micro-label">MY LINKED LEARNERS</span>
               <strong style={{ display: 'block', fontSize: '15px' }}>
-                Students Assigned to You by Admin ({linkedStudents.length})
+                Students Assigned to You by Admin ({effectiveLinkedStudents.length})
               </strong>
             </div>
           </div>
@@ -2358,7 +2433,7 @@ export function DashboardShell() {
             {studentsTotalPages > 1 && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
                 <span className="micro-label">
-                  PAGE {safeStudentsPage} OF {studentsTotalPages} ({linkedStudents.length} STUDENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                  PAGE {safeStudentsPage} OF {studentsTotalPages} ({effectiveLinkedStudents.length} STUDENTS · {TABLE_PAGE_SIZE} PER PAGE)
                 </span>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
