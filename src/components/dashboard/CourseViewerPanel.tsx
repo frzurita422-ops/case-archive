@@ -129,16 +129,18 @@ export function CourseViewerPanel({
                 No Case Studies have been added to this module yet.
               </p>
             ) : (
-              <div className="saas-card-grid">
+              <div className="saas-course-activity-list">
                 {mod.case_study_ids.map((csId, cIdx) => {
                   const cs = caseMap.get(csId);
                   if (!cs) {
                     return (
-                      <div key={csId} className="saas-case-card">
-                        <span className="micro-label">ACTIVITY {cIdx + 1}</span>
-                        <p className="saas-muted" style={{ margin: '6px 0 0' }}>
-                          Case Study unavailable ({csId})
-                        </p>
+                      <div key={csId} className="saas-course-activity-bar">
+                        <div className="saas-course-activity-main">
+                          <span className="micro-label">ACTIVITY {cIdx + 1}</span>
+                          <p className="saas-muted" style={{ margin: 0 }}>
+                            Case Study unavailable ({csId})
+                          </p>
+                        </div>
                       </div>
                     );
                   }
@@ -146,26 +148,26 @@ export function CourseViewerPanel({
                     ? `/case-studio?caseId=${encodeURIComponent(cs.id)}&from=dashboard`
                     : `/case-studio?caseId=${encodeURIComponent(cs.id)}`;
                   return (
-                    <div key={`${mod.id}-${cs.id}`} className="saas-case-card">
-                      <div>
-                        <div className="saas-case-card-top">
+                    <div key={`${mod.id}-${cs.id}`} className="saas-course-activity-bar">
+                      <div className="saas-course-activity-main">
+                        <div className="saas-course-activity-head">
                           <span className="micro-label">
                             {cs.emoji} {cs.category}
                           </span>
                           <span className="saas-chip">{cs.record_count} Records</span>
-                        </div>
-                        <h3 className="serif-title saas-case-title">
-                          {cIdx + 1}. {cs.title}
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
-                          {cs.subtitle}
-                        </p>
-                        <div className="saas-chip-row">
                           <span className="saas-chip">{cs.level}</span>
                           {cs.estimated_time && <span className="saas-chip">{cs.estimated_time}</span>}
                         </div>
+                        <h3 className="serif-title" style={{ margin: 0, fontSize: '17px', lineHeight: 1.3 }}>
+                          {cIdx + 1}. {cs.title}
+                        </h3>
+                        {cs.subtitle && (
+                          <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                            {cs.subtitle}
+                          </p>
+                        )}
                       </div>
-                      <div className="saas-row-actions">
+                      <div className="saas-course-activity-cta">
                         <Link href={href} className="btn btn-primary btn-sm">
                           Launch Case Study →
                         </Link>

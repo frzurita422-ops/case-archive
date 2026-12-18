@@ -22,6 +22,7 @@ import type {
   CourseRow,
   InstructorStudentLink,
   ProfileRow,
+  UserRole,
 } from '@/types/saas';
 
 type DashboardTab =
@@ -48,6 +49,7 @@ export function DashboardShell() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<DashboardTab>('home');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [viewAsRole, setViewAsRole] = useState<UserRole>('admin');
 
   // Data collections
   const [cases, setCases] = useState<CaseStudyMetaRow[]>([]);
@@ -521,11 +523,27 @@ export function DashboardShell() {
     );
   }
 
-  const isAdmin = profile.role === 'admin';
-  const isInstructor = profile.role === 'instructor';
+  const isRealAdmin = profile.role === 'admin';
+  const effectiveRole: UserRole = isRealAdmin ? viewAsRole : profile.role;
+  const isAdmin = effectiveRole === 'admin';
+  const isInstructor = effectiveRole === 'instructor';
+  const isLearner = effectiveRole === 'user';
   const eligibleAssignRecipients = isAdmin ? users : linkedStudents;
   const publishedCount = cases.filter((c) => c.status === 'published').length;
   const publishedCoursesCount = courses.filter((c) => c.status === 'published').length;
+
+  const handleCycleAdminRole = () => {
+    if (!isRealAdmin) return;
+    const nextRole: UserRole =
+      viewAsRole === 'admin' ? 'instructor' : viewAsRole === 'instructor' ? 'user' : 'admin';
+    setViewAsRole(nextRole);
+    const adminOnlyTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case', 'users'];
+    if (nextRole !== 'admin' && adminOnlyTabs.includes(activeTab)) {
+      setActiveTab('home');
+    } else if (nextRole === 'user' && activeTab === 'students') {
+      setActiveTab('home');
+    }
+  };
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
@@ -579,9 +597,28 @@ export function DashboardShell() {
           </Link>
         </div>
         <div className="saas-topbar-right">
-          <span className={`saas-role-pill saas-role-${profile.role}`}>
-            {profile.role === 'admin' ? '👑 Admin' : profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
-          </span>
+          {isRealAdmin ? (
+            <button
+              type="button"
+              className={`saas-role-pill saas-role-${effectiveRole} saas-role-toggle`}
+              onClick={handleCycleAdminRole}
+              title="Click to switch view mode (Admin → Instructor → User)"
+              aria-label={`Viewing as ${effectiveRole}. Click to switch role view.`}
+            >
+              {effectiveRole === 'admin'
+                ? '👑 Admin'
+                : effectiveRole === 'instructor'
+                  ? '🎓 Instructor · Preview'
+                  : '👤 User · Preview'}
+              <span aria-hidden="true" style={{ opacity: 0.75, fontSize: '10px' }}>
+                ⇄
+              </span>
+            </button>
+          ) : (
+            <span className={`saas-role-pill saas-role-${profile.role}`}>
+              {profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
+            </span>
+          )}
           <span className="saas-muted" style={{ fontSize: '12.5px' }}>
             {profile.full_name || profile.email}
           </span>
@@ -708,7 +745,7 @@ export function DashboardShell() {
           </>
         )}
 
-        {profile.role === 'user' && (
+        {isLearner && (
           <>
             <div className="saas-sidebar-divider" />
             <span className="saas-sidebar-label">Learning</span>
@@ -840,7 +877,7 @@ export function DashboardShell() {
                     </div>
                   </>
                 )}
-                {profile.role === 'user' && (
+                {isLearner && (
                   <div className="saas-kpi-card">
                     <span className="micro-label">MY ASSIGNED CASES</span>
                     <div className="saas-kpi-val">{myDirectAssignments.length}</div>
@@ -1284,7 +1321,7 @@ export function DashboardShell() {
                         href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
                         className="btn btn-secondary btn-sm"
                       >
-                        {profile.role === 'user' ? 'Open Case →' : 'Inspect →'}
+                        {isLearner ? 'Open Case →' : 'Inspect →'}
                       </Link>
                       {canAssign && (
                         <button
@@ -1361,7 +1398,6 @@ export function DashboardShell() {
               <input
                 type="search"
                 className="saas-input"
-                style={{ maxWidth: '300px' }}
                 placeholder="Search courses by title, category, level…"
                 value={courseSearch}
                 onChange={(e) => {
@@ -1369,36 +1405,38 @@ export function DashboardShell() {
                   setCoursesHubPage(1);
                 }}
               />
-              <select
-                className="saas-select"
-                style={{ width: 'auto' }}
-                value={courseCategoryFilter}
-                onChange={(e) => {
-                  setCourseCategoryFilter(e.target.value);
-                  setCoursesHubPage(1);
-                }}
-              >
-                {courseCategories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-              <select
-                className="saas-select"
-                style={{ width: 'auto' }}
-                aria-label="Filter courses by progress status"
-                value={courseStatusFilter}
-                onChange={(e) => {
-                  setCourseStatusFilter(e.target.value as 'all' | CourseProgressStatus);
-                  setCoursesHubPage(1);
-                }}
-              >
-                <option value="all">All Statuses</option>
-                <option value="pending">Pending</option>
-                <option value="in_progress">In Progress</option>
-                <option value="completed">Completed</option>
-              </select>
+              <div className="saas-toolbar-filters">
+                <select
+                  className="saas-select"
+                  style={{ width: 'auto' }}
+                  value={courseCategoryFilter}
+                  onChange={(e) => {
+                    setCourseCategoryFilter(e.target.value);
+                    setCoursesHubPage(1);
+                  }}
+                >
+                  {courseCategories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="saas-select"
+                  style={{ width: 'auto' }}
+                  aria-label="Filter courses by progress status"
+                  value={courseStatusFilter}
+                  onChange={(e) => {
+                    setCourseStatusFilter(e.target.value as 'all' | CourseProgressStatus);
+                    setCoursesHubPage(1);
+                  }}
+                >
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
             </div>
 
             <div className="saas-table-wrap">
@@ -1415,6 +1453,18 @@ export function DashboardShell() {
                 <tbody>
                   {pagedHubCourses.map((course) => {
                     const status = getCourseProgress(course.id);
+                    const nextStatus: CourseProgressStatus =
+                      status === 'pending'
+                        ? 'in_progress'
+                        : status === 'in_progress'
+                          ? 'completed'
+                          : 'pending';
+                    const nextStatusLabel =
+                      nextStatus === 'in_progress'
+                        ? 'Mark In Progress'
+                        : nextStatus === 'completed'
+                          ? 'Mark Completed'
+                          : 'Reset to Pending';
                     const canAssignCourse =
                       isAdmin || (isInstructor && instructorAssignableCourseIds.has(course.id));
                     return (
@@ -1434,13 +1484,18 @@ export function DashboardShell() {
                           {course.module_count} {course.module_count === 1 ? 'Module' : 'Modules'}
                         </td>
                         <td>
-                          <span className={`saas-status-pill saas-progress-${status}`}>
+                          <button
+                            type="button"
+                            className={`saas-status-pill saas-progress-${status} saas-progress-btn`}
+                            title={`Click to ${nextStatusLabel.toLowerCase()}`}
+                            onClick={() => handleUpdateCourseProgress(course.id, nextStatus)}
+                          >
                             {status === 'completed'
                               ? '✓ Completed'
                               : status === 'in_progress'
                                 ? '● In Progress'
                                 : '○ Pending'}
-                          </span>
+                          </button>
                         </td>
                         <td>
                           <div className="saas-row-actions">
@@ -1451,22 +1506,29 @@ export function DashboardShell() {
                             >
                               Open →
                             </button>
-                            <select
-                              className="saas-select"
-                              aria-label={`Change progress status for ${course.title}`}
-                              style={{ width: 'auto', padding: '4px 8px', fontSize: '12px' }}
-                              value={status}
-                              onChange={(e) =>
-                                handleUpdateCourseProgress(
-                                  course.id,
-                                  e.target.value as CourseProgressStatus
-                                )
-                              }
+                            <button
+                              type="button"
+                              className="saas-icon-btn"
+                              data-tooltip={nextStatusLabel}
+                              aria-label={`${nextStatusLabel} for ${course.title}`}
+                              onClick={() => handleUpdateCourseProgress(course.id, nextStatus)}
                             >
-                              <option value="pending">Pending</option>
-                              <option value="in_progress">In Progress</option>
-                              <option value="completed">Completed</option>
-                            </select>
+                              {status === 'completed' ? (
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                  <path d="M3 3v5h5" />
+                                </svg>
+                              ) : status === 'in_progress' ? (
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                              ) : (
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <circle cx="12" cy="12" r="9" />
+                                  <polygon points="10 8 16 12 10 16 10 8" />
+                                </svg>
+                              )}
+                            </button>
                             {canAssignCourse && (
                               <button
                                 type="button"
@@ -2142,7 +2204,7 @@ export function DashboardShell() {
       {assignTarget && (
         <AssignCaseModal
           caseStudy={assignTarget}
-          assignerRole={profile.role}
+          assignerRole={effectiveRole}
           eligibleRecipients={eligibleAssignRecipients}
           onClose={() => setAssignTarget(null)}
           onAssigned={async () => {
@@ -2158,7 +2220,7 @@ export function DashboardShell() {
       {assignCourseTarget && (
         <AssignCourseModal
           course={assignCourseTarget}
-          assignerRole={profile.role}
+          assignerRole={effectiveRole}
           eligibleRecipients={eligibleAssignRecipients}
           onClose={() => setAssignCourseTarget(null)}
           onAssigned={async () => {
