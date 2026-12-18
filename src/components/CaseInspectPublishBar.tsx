@@ -59,7 +59,8 @@ export function CaseInspectPublishBar() {
     return () => window.clearTimeout(t);
   }, []);
 
-  if (!draft && !fromDashboard) return null;
+  // Only show the top bar when Admin is inspecting an unpublished draft before publishing
+  if (!draft) return null;
 
   const handlePublishDraft = async () => {
     if (!draft) return;

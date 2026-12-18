@@ -1480,8 +1480,7 @@ export function DashboardShell() {
 
             <div className="saas-card-grid">
               {pagedLibraryCases.map((c) => {
-                const canAssign =
-                  isAdmin || (isInstructor && instructorAssignableCaseIds.has(c.id));
+                const canAssign = isAdmin || isInstructor;
                 const isFav = favoriteCaseIds.has(c.id);
                 return (
                   <div key={c.id} className="saas-case-card">
@@ -1517,18 +1516,29 @@ export function DashboardShell() {
                     </div>
                     <div className="saas-row-actions">
                       <Link
-                        href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
+                        href={`/case-studio?caseId=${encodeURIComponent(c.id)}`}
                         className="btn btn-secondary btn-sm"
                       >
-                        {isLearner ? 'Open Case →' : 'Inspect →'}
+                        Open Case →
                       </Link>
                       {canAssign && (
                         <button
                           type="button"
-                          className="btn btn-primary btn-sm"
+                          className="saas-icon-btn saas-icon-btn-primary"
+                          data-tooltip={
+                            isAdmin ? 'Assign to Instructor / User' : 'Assign to Linked Students'
+                          }
+                          aria-label={
+                            isAdmin ? 'Assign Case Study' : 'Assign Case Study to Linked Students'
+                          }
                           onClick={() => setAssignTarget(c)}
                         >
-                          Assign
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <line x1="19" y1="8" x2="19" y2="14" />
+                            <line x1="22" y1="11" x2="16" y2="11" />
+                          </svg>
                         </button>
                       )}
                     </div>
