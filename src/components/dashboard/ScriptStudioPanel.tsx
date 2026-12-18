@@ -254,6 +254,7 @@ export function ScriptStudioPanel({
   const [categoryFilter, setCategoryFilter] = useState('All Topics');
   const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [creatingBlank, setCreatingBlank] = useState(false);
 
   // Case Study Export browser state
   const [caseSearch, setCaseSearch] = useState('');
@@ -487,6 +488,37 @@ export function ScriptStudioPanel({
     setRecordingMode(false);
     setReplayNonce((n) => n + 1);
     setView('studio');
+  };
+
+  const handleCreateBlankScript = async () => {
+    setCreatingBlank(true);
+    try {
+      const res = await fetch('/api/scripts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: 'Untitled Script',
+          subtitle: 'Created from scratch in Script Studio',
+          category: 'General',
+          tone: 'Explanatory',
+          language: 'English',
+          estimated_duration: '~1 min',
+          slides: [{ id: 's1', section: 'Intro', text: 'Start writing your **first slide** here…' }],
+          status: 'draft',
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        onBanner({ type: 'error', text: json.error || 'Could not create blank script.' });
+        return;
+      }
+      await onRefresh();
+      const created = json.item as VideoScriptRow;
+      onBanner({ type: 'ok', text: 'Created a new blank script — edit slides and save anytime.' });
+      openStudioForScript(created);
+    } finally {
+      setCreatingBlank(false);
+    }
   };
 
   const handleUploadScript = async (targetStatus: 'draft' | 'published') => {
@@ -766,6 +798,8 @@ export function ScriptStudioPanel({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           id: activeScript.id,
+          title: activeScript.title,
+          category: activeScript.category,
           slides: activeScript.slides,
           studio_settings: activeScript.studio_settings,
         }),
@@ -1038,6 +1072,35 @@ export function ScriptStudioPanel({
 
             <div className="card-body">
               <div className="saas-form">
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 180px', gap: '12px' }}>
+                  <label className="saas-field">
+                    <span className="micro-label">SCRIPT TITLE</span>
+                    <input
+                      type="text"
+                      className="saas-input"
+                      value={activeScript.title}
+                      onChange={(e) =>
+                        setActiveScript((prev) =>
+                          prev ? { ...prev, title: e.target.value } : prev
+                        )
+                      }
+                    />
+                  </label>
+                  <label className="saas-field">
+                    <span className="micro-label">CATEGORY</span>
+                    <input
+                      type="text"
+                      className="saas-input"
+                      value={activeScript.category}
+                      onChange={(e) =>
+                        setActiveScript((prev) =>
+                          prev ? { ...prev, category: e.target.value } : prev
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                   <label className="saas-field">
                     <span className="micro-label">SLIDE TRANSITION</span>
@@ -1546,6 +1609,14 @@ export function ScriptStudioPanel({
               onClick={() => setView('export-cases')}
             >
               📦 Export Case Studies
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={creatingBlank}
+              onClick={() => void handleCreateBlankScript()}
+            >
+              {creatingBlank ? 'Creating…' : '+ Blank Script'}
             </button>
             <button
               type="button"
