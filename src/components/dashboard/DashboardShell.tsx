@@ -70,6 +70,7 @@ export function DashboardShell() {
   const [courseSearch, setCourseSearch] = useState('');
   const [courseCategoryFilter, setCourseCategoryFilter] = useState('All Topics');
   const [courseStatusFilter, setCourseStatusFilter] = useState<'all' | CourseProgressStatus>('all');
+  const [myAssignmentsTab, setMyAssignmentsTab] = useState<'cases' | 'courses'>('cases');
   const [coursesHubPage, setCoursesHubPage] = useState(1);
   const [tablePage, setTablePage] = useState(1);
   const [assignTablePage, setAssignTablePage] = useState(1);
@@ -1906,26 +1907,58 @@ export function DashboardShell() {
       )}
 
       {activeTab === 'assignments' && !isAdmin && (
-        <>
-          {myDirectCourseAssignments.length > 0 && (
-            <article className="paper-card">
-              <div className="card-band">
-                <div>
-                  <span className="micro-label">
-                    {isInstructor ? 'COURSES ASSIGNED BY ADMIN TO YOU' : 'YOUR ASSIGNED COURSES'}
-                  </span>
-                  <strong style={{ display: 'block', fontSize: '15px' }}>
-                    {isInstructor
-                      ? `Courses Ready to Inspect or Assign (${myDirectCourseAssignments.length})`
-                      : `My Assigned Courses (${myDirectCourseAssignments.length})`}
-                  </strong>
-                </div>
-              </div>
-              <div className="card-body">
+        <article className="paper-card">
+          <div className="card-band">
+            <div>
+              <span className="micro-label">
+                {isInstructor ? 'ASSIGNED BY ADMIN TO YOU' : 'YOUR GUIDED TRAINING QUEUE'}
+              </span>
+              <strong style={{ display: 'block', fontSize: '15px' }}>
+                {myAssignmentsTab === 'courses'
+                  ? isInstructor
+                    ? `Assigned Courses (${myDirectCourseAssignments.length})`
+                    : `My Assigned Courses (${myDirectCourseAssignments.length})`
+                  : isInstructor
+                    ? `Assigned Case Studies (${myDirectAssignments.length})`
+                    : `My Assigned Case Studies (${myDirectAssignments.length})`}
+              </strong>
+            </div>
+            <div className="saas-auth-tabs" role="tablist" aria-label="Filter assignments by type">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={myAssignmentsTab === 'cases'}
+                className={`saas-tab-btn ${myAssignmentsTab === 'cases' ? 'active' : ''}`}
+                onClick={() => {
+                  setMyAssignmentsTab('cases');
+                  setAssignTablePage(1);
+                }}
+              >
+                🔎 Case Studies ({myDirectAssignments.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={myAssignmentsTab === 'courses'}
+                className={`saas-tab-btn ${myAssignmentsTab === 'courses' ? 'active' : ''}`}
+                onClick={() => {
+                  setMyAssignmentsTab('courses');
+                  setCourseAssignTablePage(1);
+                }}
+              >
+                🎓 Courses ({myDirectCourseAssignments.length})
+              </button>
+            </div>
+          </div>
+
+          <div className="card-body">
+            {myAssignmentsTab === 'courses' ? (
+              <>
                 <div className="saas-card-grid">
                   {pagedMyDirectCourseAssignments.map((a) => {
                     const cr = a.course;
                     if (!cr) return null;
+                    const cStatus = getCourseProgress(cr.id);
                     return (
                       <div key={a.id} className="saas-case-card">
                         <div>
@@ -1944,6 +1977,13 @@ export function DashboardShell() {
                             {cr.subtitle}
                           </p>
                           <div className="saas-chip-row">
+                            <span className={`saas-status-pill saas-progress-${cStatus}`}>
+                              {cStatus === 'completed'
+                                ? '✓ Completed'
+                                : cStatus === 'in_progress'
+                                  ? '● In Progress'
+                                  : '○ Pending'}
+                            </span>
                             <span className="saas-chip">{cr.level}</span>
                             <span className="saas-chip">{cr.length_tier}</span>
                             {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
@@ -1976,6 +2016,13 @@ export function DashboardShell() {
                     );
                   })}
                 </div>
+                {myDirectCourseAssignments.length === 0 && (
+                  <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
+                    {isInstructor
+                      ? 'No Courses have been assigned to you by an Admin yet.'
+                      : 'You have no assigned Courses yet. Check back soon or explore the Courses tab!'}
+                  </p>
+                )}
                 {myDirectCourseAssignTotalPages > 1 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
                     <span className="micro-label">
@@ -2001,104 +2048,90 @@ export function DashboardShell() {
                     </div>
                   </div>
                 )}
-              </div>
-            </article>
-          )}
-
-          <article className="paper-card">
-          <div className="card-band">
-            <div>
-              <span className="micro-label">
-                {isInstructor ? 'ASSIGNED BY ADMIN TO YOU' : 'YOUR GUIDED TRAINING QUEUE'}
-              </span>
-              <strong style={{ display: 'block', fontSize: '15px' }}>
-                {isInstructor
-                  ? `Case Studies Ready to Inspect or Assign (${myDirectAssignments.length})`
-                  : `My Assigned Case Studies (${myDirectAssignments.length})`}
-              </strong>
-            </div>
-          </div>
-          <div className="card-body">
-            <div className="saas-card-grid">
-              {pagedMyDirectAssignments.map((a) => {
-                const c = a.case_study;
-                if (!c) return null;
-                return (
-                  <div key={a.id} className="saas-case-card">
-                    <div>
-                      <div className="saas-case-card-top">
-                        <span className="micro-label">
-                          {c.emoji} {c.category}
-                        </span>
-                        {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
-                      </div>
-                      <h3 className="serif-title saas-case-title">{c.title}</h3>
-                      <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
-                        {c.subtitle}
-                      </p>
-                      {a.notes && (
-                        <div className="saas-alert saas-alert-ok" style={{ marginTop: '10px', marginBottom: 0, padding: '7px 10px', fontSize: '12px' }}>
-                          <strong>Note:</strong> {a.notes}
+              </>
+            ) : (
+              <>
+                <div className="saas-card-grid">
+                  {pagedMyDirectAssignments.map((a) => {
+                    const c = a.case_study;
+                    if (!c) return null;
+                    return (
+                      <div key={a.id} className="saas-case-card">
+                        <div>
+                          <div className="saas-case-card-top">
+                            <span className="micro-label">
+                              {c.emoji} {c.category}
+                            </span>
+                            {a.due_date && <span className="saas-chip">Due {a.due_date}</span>}
+                          </div>
+                          <h3 className="serif-title saas-case-title">{c.title}</h3>
+                          <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
+                            {c.subtitle}
+                          </p>
+                          {a.notes && (
+                            <div className="saas-alert saas-alert-ok" style={{ marginTop: '10px', marginBottom: 0, padding: '7px 10px', fontSize: '12px' }}>
+                              <strong>Note:</strong> {a.notes}
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </div>
-                    <div className="saas-row-actions">
-                      <Link
-                        href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
-                        className="btn btn-primary btn-sm"
+                        <div className="saas-row-actions">
+                          <Link
+                            href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
+                            className="btn btn-primary btn-sm"
+                          >
+                            {isInstructor ? 'Inspect Case →' : 'Launch Case Study →'}
+                          </Link>
+                          {isInstructor && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => setAssignTarget(c)}
+                            >
+                              Assign to Students
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {myDirectAssignments.length === 0 && (
+                  <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
+                    {isInstructor
+                      ? 'No Case Studies have been assigned to you by an Admin yet.'
+                      : 'You have no assigned Case Studies yet. Check back soon or explore the Dashboard Library tab!'}
+                  </p>
+                )}
+
+                {myDirectAssignTotalPages > 1 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                    <span className="micro-label">
+                      PAGE {safeMyDirectAssignPage} OF {myDirectAssignTotalPages} ({myDirectAssignments.length} ASSIGNED · {TABLE_PAGE_SIZE} PER PAGE)
+                    </span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeMyDirectAssignPage <= 1}
+                        onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
                       >
-                        {isInstructor ? 'Inspect Case →' : 'Launch Case Study →'}
-                      </Link>
-                      {isInstructor && (
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => setAssignTarget(c)}
-                        >
-                          Assign to Students
-                        </button>
-                      )}
+                        ← Prev
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeMyDirectAssignPage >= myDirectAssignTotalPages}
+                        onClick={() => setAssignTablePage((p) => Math.min(myDirectAssignTotalPages, p + 1))}
+                      >
+                        Next →
+                      </button>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-            {myDirectAssignments.length === 0 && (
-              <p className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                {isInstructor
-                  ? 'No Case Studies have been assigned to you by an Admin yet.'
-                  : 'You have no assigned Case Studies yet. Check back soon or explore the Dashboard Library tab!'}
-              </p>
-            )}
-
-            {myDirectAssignTotalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
-                <span className="micro-label">
-                  PAGE {safeMyDirectAssignPage} OF {myDirectAssignTotalPages} ({myDirectAssignments.length} ASSIGNED · {TABLE_PAGE_SIZE} PER PAGE)
-                </span>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={safeMyDirectAssignPage <= 1}
-                    onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
-                  >
-                    ← Prev
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={safeMyDirectAssignPage >= myDirectAssignTotalPages}
-                    onClick={() => setAssignTablePage((p) => Math.min(myDirectAssignTotalPages, p + 1))}
-                  >
-                    Next →
-                  </button>
-                </div>
-              </div>
+                )}
+              </>
             )}
           </div>
         </article>
-        </>
       )}
 
       {/* ===================== INSTRUCTOR TAB: MY LINKED STUDENTS ===================== */}
