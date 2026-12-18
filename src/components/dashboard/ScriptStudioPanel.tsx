@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeAndParseAiJson } from '@/lib/caseParser';
 import { downloadText } from '@/lib/formatters';
 import {
@@ -40,6 +40,14 @@ interface ParsedToken {
   text: string;
   bold: boolean;
   italic: boolean;
+}
+
+interface ScriptUndoSnapshot {
+  title: string;
+  category: string;
+  slides: VideoScriptSlide[];
+  studio_settings: VideoScriptStudioSettings;
+  slideIndex: number;
 }
 
 /** Tokenize a slide's inline **bold** and *italic* text into words for gradual word reveal. */
@@ -276,6 +284,8 @@ export function ScriptStudioPanel({
   const [recordingMode, setRecordingMode] = useState(false);
   const [settingsScope, setSettingsScope] = useState<'slide' | 'global'>('slide');
   const [savingStudio, setSavingStudio] = useState(false);
+  const [undoStack, setUndoStack] = useState<ScriptUndoSnapshot[]>([]);
+  const lastTextUndoRef = useRef<{ slideIdx: number; ts: number }>({ slideIdx: -1, ts: 0 });
 
   const canCreate = !isPremiumLocked;
 
@@ -363,6 +373,7 @@ export function ScriptStudioPanel({
               id: typeof s.id === 'string' && s.id.trim() ? s.id.trim() : `s${idx + 1}`,
               text,
               section: typeof s.section === 'string' ? s.section.trim() : undefined,
+              ...(typeof s.bg === 'string' && s.bg.trim() ? { bg: s.bg.trim() } : {}),
             };
           }
           return null;
@@ -484,9 +495,58 @@ export function ScriptStudioPanel({
   const openStudioForScript = (script: VideoScriptRow) => {
     setActiveScript(script);
     setSlideIndex(0);
+    setUndoStack([]);
+    lastTextUndoRef.current = { slideIdx: -1, ts: 0 };
     setRecordingMode(false);
     setReplayNonce((n) => n + 1);
     setView('studio');
+  };
+
+  const pushUndoSnapshot = (isTextTyping = false) => {
+    if (!activeScript) return;
+    if (isTextTyping) {
+      const now = Date.now();
+      if (
+        lastTextUndoRef.current.slideIdx === slideIndex &&
+        now - lastTextUndoRef.current.ts < 1200
+      ) {
+        lastTextUndoRef.current.ts = now;
+        return;
+      }
+      lastTextUndoRef.current = { slideIdx: slideIndex, ts: now };
+    } else {
+      lastTextUndoRef.current = { slideIdx: -1, ts: 0 };
+    }
+
+    const snapshot: ScriptUndoSnapshot = {
+      title: activeScript.title,
+      category: activeScript.category,
+      slides: activeScript.slides.map((s) => ({ ...s })),
+      studio_settings: { ...(activeScript.studio_settings || {}) },
+      slideIndex,
+    };
+    setUndoStack((prev) => [...prev.slice(-39), snapshot]);
+  };
+
+  const handleUndo = () => {
+    if (!activeScript || undoStack.length === 0) return;
+    const prevSnapshot = undoStack[undoStack.length - 1];
+    setUndoStack((prev) => prev.slice(0, -1));
+    lastTextUndoRef.current = { slideIdx: -1, ts: 0 };
+    setActiveScript((curr) =>
+      curr
+        ? {
+            ...curr,
+            title: prevSnapshot.title,
+            category: prevSnapshot.category,
+            slides: prevSnapshot.slides,
+            slide_count: prevSnapshot.slides.length,
+            studio_settings: prevSnapshot.studio_settings,
+          }
+        : curr
+    );
+    setSlideIndex(Math.max(0, Math.min(prevSnapshot.slideIndex, prevSnapshot.slides.length - 1)));
+    setReplayNonce((n) => n + 1);
   };
 
   const handleCreateBlankScript = async () => {
@@ -649,6 +709,15 @@ export function ScriptStudioPanel({
     slideText?: string;
   }) => {
     if (!activeScript) return;
+    const isTextOnly =
+      patch.slideText !== undefined &&
+      patch.bg === undefined &&
+      patch.overlay === undefined &&
+      patch.transition === undefined &&
+      patch.reveal === undefined &&
+      patch.speedMs === undefined &&
+      patch.fontSize === undefined;
+    pushUndoSnapshot(isTextOnly);
     setActiveScript((prev) => {
       if (!prev) return prev;
       if (settingsScope === 'global') {
@@ -699,6 +768,7 @@ export function ScriptStudioPanel({
 
   const handleInsertSlideAfter = () => {
     if (!activeScript || !currentSlide) return;
+    pushUndoSnapshot(false);
     const newSlide: VideoScriptSlide = {
       id: `s${slideIndex + 2}`,
       section: currentSlide.section,
@@ -723,6 +793,7 @@ export function ScriptStudioPanel({
 
   const handleDeleteCurrentSlide = () => {
     if (!activeScript || activeScript.slides.length <= 1) return;
+    pushUndoSnapshot(false);
     const nextSlides = activeScript.slides
       .filter((_, idx) => idx !== slideIndex)
       .map((s, i) => ({ ...s, id: `s${i + 1}` }));
@@ -1025,11 +1096,12 @@ export function ScriptStudioPanel({
                       type="text"
                       className="saas-input"
                       value={activeScript.title}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        pushUndoSnapshot(true);
                         setActiveScript((prev) =>
                           prev ? { ...prev, title: e.target.value } : prev
-                        )
-                      }
+                        );
+                      }}
                     />
                   </label>
                   <label className="saas-field">
@@ -1038,11 +1110,12 @@ export function ScriptStudioPanel({
                       type="text"
                       className="saas-input"
                       value={activeScript.category}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        pushUndoSnapshot(true);
                         setActiveScript((prev) =>
                           prev ? { ...prev, category: e.target.value } : prev
-                        )
-                      }
+                        );
+                      }}
                     />
                   </label>
                 </div>
@@ -1204,6 +1277,19 @@ export function ScriptStudioPanel({
                           onClick={handleDeleteCurrentSlide}
                         >
                           Delete Slide
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          disabled={undoStack.length === 0}
+                          title={
+                            undoStack.length > 0
+                              ? `Undo last change (${undoStack.length})`
+                              : 'Nothing to undo'
+                          }
+                          onClick={handleUndo}
+                        >
+                          ↶ Undo
                         </button>
                       </div>
                     </div>

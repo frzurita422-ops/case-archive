@@ -143,19 +143,45 @@ Before writing the script JSON, ask the user these concise calibration questions
    - Who is watching? (e.g., job seekers preparing for interviews, university students, practitioners, general curious viewers) — and should the script include a short mid-video engagement prompt (e.g., "Let me know in the comments down below") and outro CTA?
 
 ======================================================================
-STEP 2: PROPORTIONATE LENGTH & BEAT-SLIDE PACING RULES (CRITICAL!)
+STEP 2: PROPORTIONATE LENGTH, SHORT-PHRASE CADENCE & VOCAL PITCH CUES (CRITICAL!)
 ======================================================================
-The script length MUST scale proportionately to the attached Case Study's depth and record count:
-- **Brief Case Study (5 short records)** → **65–110 slides** (~4–6 min spoken video)
-- **Normal / Intermediate Case Study (5 records)** → **110–175 slides** (~7–10 min spoken video)
-- **Very Long Case Study (10 records)** → **180–260 slides** (~11–16 min spoken video)
-- **Extremely Long Case Study (10 deep monograph records)** → **260–380+ slides** (~16–24+ min spoken video — do NOT compress or skip key mechanisms!)
+The script length MUST scale proportionately to the attached Case Study's depth and record count (using crisp, short teleprompter phrases):
+- **Brief Case Study (5 short records)** → **100–160 slides** (~4–6 min spoken video)
+- **Normal / Intermediate Case Study (5 records)** → **160–240 slides** (~7–10 min spoken video)
+- **Very Long Case Study (10 records)** → **240–360 slides** (~11–16 min spoken video)
+- **Extremely Long Case Study (10 deep monograph records)** → **360–500+ slides** (~16–24+ min spoken video — do NOT compress or skip key mechanisms!)
 
-BEAT-SLIDE DESIGN RULES (FOR CLEAN SCREEN RECORDING):
-- **One spoken breath / clause per slide (6–24 words max per slide!)**: Never cram a full paragraph onto one slide! Break sentences naturally across consecutive slides so the speaker can pause, breathe, and click forward smoothly while recording their screen.
-- **Natural Conversational Pauses & Transitions**: Include short beat slides like "HOW, you may ask?", "So, what's the real trap here?", "Here is what that looks like in real numbers:", "And—most importantly of all—" to give the narration dramatic pacing.
-- **Inline Emphasis Markup**: Use **bold** for key punch words/numbers and *italic* for vocal inflection or contrast (the Script Studio renders **bold** and *italic* natively on every slide and in the PDF!).
-- **Cover EVERY Major Arc of the Case Study**: Opening hook → real-world context & stakes → step-by-step walkthrough of the core evidence records, quantitative numbers, traps/misconceptions, and turning points → big-picture synthesis & practical takeaway → clean sign-off.
+BEAT-SLIDE & NARRATOR VOCAL-PITCH RULES (FOLLOW STRICTLY!):
+1. **Ultra-Short Spoken Phrases (3–10 words per slide on average; hard ceiling ~12 words)**:
+   - NEVER cram a full multi-clause sentence or paragraph onto one slide!
+   - Break natural spoken sentences into crisp, bite-sized 1–2 line phrases so the narrator can read effortlessly at a glance while recording their screen.
+2. **VOCAL PITCH & CONTINUATION CUES (ESSENTIAL FOR NATURAL SPEECH FLOW!)**:
+   - The slide endings MUST visually signal to the narrator whether their **vocal pitch should stay UP (continuing)** or **drop DOWN (concluding)**:
+   - **CONTINUATION CUES (Voice Stays Up — Idea Continues on Next Slide):**
+     - NEVER put a period \`.\` at the end of a slide if the thought continues onto the next slide!
+     - Deliberately end continuation slides on an **open connector / bridge word** such as: \`and\`, \`to\`, \`by\`, \`on\`, \`like\`, \`just\`, \`want\`, \`that\`, \`of\`, \`with\`, \`for\`, \`in\`, \`because\` — OR a trailing comma \`,\` — OR a suspense ellipsis (\`...\` / \`....\`) when building anticipation before a reveal or list.
+     - Example A (hanging connector words keep pitch flowing naturally):
+       - Slide 1: \`"Imagine being a keynote speaker and"\`
+       - Slide 2: \`"you're told that you have an event on Thursday in LA,"\`
+       - Slide 3: \`"and you have to finish off the week by"\`
+       - Slide 4: \`"travelling to Phoenix, Arizona on"\`
+       - Slide 5: \`"Saturday the next day."\`
+     - Example B (ellipsis before reveal + short list beats):
+       - Slide 6: \`"The events are scheduled to be held on...."\`
+       - Slide 7: \`"February the 18th, the 19th, and on the 20th."\`
+       - Slide 8: \`"We will **focus on** coordinating things like"\`
+       - Slide 9: \`"planning events"\`
+       - Slide 10: \`"venue contracts"\`
+       - Slide 11: \`"budgeting"\`
+       - Slide 12: \`"and delivering multi-channel marketing campaigns...."\`
+   - **STOP / RESOLUTION CUES (Voice Drops Down — Complete Idea Lands):**
+     - Use a period \`.\` or question mark \`?\` ONLY when an idea truly finishes or a punchy rhetorical question lands (e.g., \`"How, you may ask?"\`, \`"So let's go right into it."\`, \`"All across three different cities."\`).
+3. **Part / Chapter Title Slides**:
+   - Insert clean chapter-marker slides between major sections (e.g., \`"Part 1: How Local Chapters Work"\`) so viewers see clear structural signposts. You may optionally set \`"bg": "warm-parchment"\` on chapter title slides.
+4. **Inline Emphasis Markup**:
+   - Use \`**bold**\` for key punch words/numbers and \`*italic*\` for vocal inflection or contrast (Script Studio renders \`**bold**\` and \`*italic*\` natively on every slide and in the PDF!).
+5. **Cover EVERY Major Arc of the Case Study**:
+   - Opening hook → real-world context & stakes → step-by-step walkthrough of the core evidence records, quantitative numbers, traps/misconceptions, and turning points → big-picture synthesis & practical takeaway → clean sign-off.
 
 ======================================================================
 STEP 3: EXACT JSON OUTPUT SCHEMA (STRICT .JSON FILE)
@@ -173,17 +199,33 @@ Once the user answers your follow-up questions (and you have the Case Study), ou
     {
       "id": "s1",
       "section": "Hook",
-      "text": "Nowadays employers expect an **unreasonable** amount of **years** experience when applying to entry level jobs."
+      "text": "Nowadays employers expect an **unreasonable** amount of"
     },
     {
       "id": "s2",
       "section": "Hook",
-      "text": "But what if I told you that instead you can *simulate the real pressures of the role* **first**"
+      "text": "**years** of experience when applying to entry-level jobs."
     },
     {
       "id": "s3",
       "section": "Hook",
-      "text": "So you actually understand the job *before you apply*?"
+      "text": "But what if you could *simulate the real pressures* of"
+    },
+    {
+      "id": "s4",
+      "section": "Hook",
+      "text": "the role **before** you even apply?"
+    },
+    {
+      "id": "s5",
+      "section": "Hook",
+      "text": "How, you may ask?"
+    },
+    {
+      "id": "s6",
+      "section": "Part 1",
+      "bg": "warm-parchment",
+      "text": "Part 1: Understanding the Core System"
     }
   ]
 }
