@@ -81,7 +81,7 @@ export function ScriptStudioPanel({
   onRefresh,
   onBanner,
 }: ScriptStudioPanelProps) {
-  const [view, setView] = useState<'list' | 'upload' | 'export-cases' | 'studio' | 'settings'>('list');
+  const [view, setView] = useState<'list' | 'upload' | 'export-cases' | 'studio'>('list');
 
   // Directory filters
   const [search, setSearch] = useState('');
@@ -487,6 +487,9 @@ export function ScriptStudioPanel({
           : prev.studio_settings;
       return { ...prev, slides: nextSlides, studio_settings: nextGlobal };
     });
+    if (patch.transition !== undefined || patch.reveal !== undefined || patch.speedMs !== undefined) {
+      setReplayNonce((n) => n + 1);
+    }
   };
 
   const handleSaveStudioToCloud = async () => {
@@ -513,179 +516,6 @@ export function ScriptStudioPanel({
       setSavingStudio(false);
     }
   };
-
-  // ===================== VIEW: DEDICATED STUDIO SETTINGS PAGE =====================
-  if (view === 'settings' && activeScript && currentSlide) {
-    return (
-      <article className="paper-card">
-        <div className="card-band">
-          <div>
-            <span className="micro-label">SCRIPT STUDIO · EFFECTS &amp; SLIDE SETTINGS</span>
-            <strong style={{ display: 'block', fontSize: '16px' }}>
-              Configure Background, Transition &amp; Word Reveal ({currentSlide.id})
-            </strong>
-          </div>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {canManageScript(activeScript) && (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                disabled={savingStudio}
-                onClick={handleSaveStudioToCloud}
-              >
-                {savingStudio ? 'Saving…' : 'Save Settings'}
-              </button>
-            )}
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => {
-                setReplayNonce((n) => n + 1);
-                setView('studio');
-              }}
-            >
-              ← Return to Slide {currentSlide.id}
-            </button>
-          </div>
-        </div>
-
-        <div className="card-body">
-          <div className="saas-form">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-              <span className="micro-label">APPLY CHANGES TO:</span>
-              <div className="saas-auth-tabs" role="tablist">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={settingsScope === 'slide'}
-                  className={`saas-tab-btn ${settingsScope === 'slide' ? 'active' : ''}`}
-                  onClick={() => setSettingsScope('slide')}
-                >
-                  Current Slide ({currentSlide.id})
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={settingsScope === 'global'}
-                  className={`saas-tab-btn ${settingsScope === 'global' ? 'active' : ''}`}
-                  onClick={() => setSettingsScope('global')}
-                >
-                  All Slides ({activeScript.slides.length})
-                </button>
-              </div>
-            </div>
-
-            {settingsScope === 'slide' && (
-              <label className="saas-field">
-                <span className="micro-label">
-                  SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
-                </span>
-                <textarea
-                  className="saas-textarea"
-                  style={{ height: '100px', minHeight: '100px' }}
-                  value={currentSlide.text}
-                  onChange={(e) => updateActiveSettings({ slideText: e.target.value })}
-                />
-              </label>
-            )}
-
-            <div>
-              <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
-                SLIDE BACKGROUND
-              </span>
-              <div className="saas-script-bg-grid">
-                {SCRIPT_BACKGROUNDS.map((bg) => (
-                  <button
-                    key={bg.id}
-                    type="button"
-                    className={`saas-script-bg-swatch ${effectiveBg.id === bg.id ? 'is-active' : ''}`}
-                    style={{ background: bg.background, color: bg.textColor }}
-                    onClick={() => updateActiveSettings({ bg: bg.id })}
-                  >
-                    {bg.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-              <label className="saas-field">
-                <span className="micro-label">SLIDE TRANSITION</span>
-                <select
-                  className="saas-select"
-                  value={effectiveTransition}
-                  onChange={(e) =>
-                    updateActiveSettings({ transition: e.target.value as ScriptTransitionType })
-                  }
-                >
-                  {SCRIPT_TRANSITIONS.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="saas-field">
-                <span className="micro-label">WORD REVEAL EFFECT</span>
-                <select
-                  className="saas-select"
-                  value={effectiveReveal}
-                  onChange={(e) =>
-                    updateActiveSettings({ reveal: e.target.value as ScriptRevealType })
-                  }
-                >
-                  {SCRIPT_REVEALS.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="saas-field">
-                <span className="micro-label">STAGE FONT SIZE</span>
-                <select
-                  className="saas-select"
-                  value={effectiveFontSize}
-                  onChange={(e) =>
-                    updateActiveSettings({ fontSize: e.target.value as 'md' | 'lg' | 'xl' })
-                  }
-                >
-                  <option value="md">Medium</option>
-                  <option value="lg">Large (Default)</option>
-                  <option value="xl">Extra Large</option>
-                </select>
-              </label>
-            </div>
-
-            {effectiveReveal !== 'none' && (
-              <div className="saas-field">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="micro-label">WORD REVEAL VELOCITY</span>
-                  <span className="micro-label">{effectiveSpeedMs} ms / word</span>
-                </div>
-                <input
-                  type="range"
-                  min={35}
-                  max={260}
-                  step={5}
-                  value={effectiveSpeedMs}
-                  className="saas-sheet-slider"
-                  onChange={(e) => updateActiveSettings({ speedMs: Number(e.target.value) })}
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--ink-secondary)' }}>
-                  <span>Fast (35ms)</span>
-                  <span>Natural (95ms)</span>
-                  <span>Slow &amp; Dramatic (260ms)</span>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </article>
-    );
-  }
 
   // ===================== VIEW: PRESENTATION RECORDING STUDIO =====================
   if (view === 'studio' && activeScript && currentSlide) {
@@ -721,13 +551,6 @@ export function ScriptStudioPanel({
                   onClick={() => setReplayNonce((n) => n + 1)}
                 >
                   ↻ Replay
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => setView('settings')}
-                >
-                  ⚙ Settings
                 </button>
                 <button
                   type="button"
@@ -893,6 +716,163 @@ export function ScriptStudioPanel({
               >
                 Next Slide →
               </button>
+            </div>
+          </article>
+        )}
+
+        {/* Inline Live Effects & Settings Panel (Directly Below Slide) */}
+        {!recordingMode && (
+          <article className="paper-card">
+            <div className="card-band">
+              <div>
+                <span className="micro-label">LIVE EFFECTS &amp; SLIDE SETTINGS</span>
+                <strong style={{ display: 'block', fontSize: '15px' }}>
+                  Background, Transition &amp; Word Reveal ({currentSlide.id})
+                </strong>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <div className="saas-auth-tabs" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={settingsScope === 'slide'}
+                    className={`saas-tab-btn ${settingsScope === 'slide' ? 'active' : ''}`}
+                    onClick={() => setSettingsScope('slide')}
+                  >
+                    This Slide ({currentSlide.id})
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={settingsScope === 'global'}
+                    className={`saas-tab-btn ${settingsScope === 'global' ? 'active' : ''}`}
+                    onClick={() => setSettingsScope('global')}
+                  >
+                    All Slides ({activeScript.slides.length})
+                  </button>
+                </div>
+                {canManageScript(activeScript) && (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={savingStudio}
+                    onClick={handleSaveStudioToCloud}
+                  >
+                    {savingStudio ? 'Saving…' : 'Save Settings'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="card-body">
+              <div className="saas-form">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+                  <label className="saas-field">
+                    <span className="micro-label">SLIDE TRANSITION</span>
+                    <select
+                      className="saas-select"
+                      value={effectiveTransition}
+                      onChange={(e) =>
+                        updateActiveSettings({ transition: e.target.value as ScriptTransitionType })
+                      }
+                    >
+                      {SCRIPT_TRANSITIONS.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="saas-field">
+                    <span className="micro-label">WORD REVEAL EFFECT</span>
+                    <select
+                      className="saas-select"
+                      value={effectiveReveal}
+                      onChange={(e) =>
+                        updateActiveSettings({ reveal: e.target.value as ScriptRevealType })
+                      }
+                    >
+                      {SCRIPT_REVEALS.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="saas-field">
+                    <span className="micro-label">STAGE FONT SIZE</span>
+                    <select
+                      className="saas-select"
+                      value={effectiveFontSize}
+                      onChange={(e) =>
+                        updateActiveSettings({ fontSize: e.target.value as 'md' | 'lg' | 'xl' })
+                      }
+                    >
+                      <option value="md">Medium</option>
+                      <option value="lg">Large (Default)</option>
+                      <option value="xl">Extra Large</option>
+                    </select>
+                  </label>
+                </div>
+
+                {effectiveReveal !== 'none' && (
+                  <div className="saas-field">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span className="micro-label">WORD REVEAL VELOCITY</span>
+                      <span className="micro-label">{effectiveSpeedMs} ms / word</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={35}
+                      max={260}
+                      step={5}
+                      value={effectiveSpeedMs}
+                      className="saas-sheet-slider"
+                      onChange={(e) => updateActiveSettings({ speedMs: Number(e.target.value) })}
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--ink-secondary)' }}>
+                      <span>Fast (35ms)</span>
+                      <span>Natural (95ms)</span>
+                      <span>Slow &amp; Dramatic (260ms)</span>
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
+                    SLIDE BACKGROUND
+                  </span>
+                  <div className="saas-script-bg-grid">
+                    {SCRIPT_BACKGROUNDS.map((bg) => (
+                      <button
+                        key={bg.id}
+                        type="button"
+                        className={`saas-script-bg-swatch ${effectiveBg.id === bg.id ? 'is-active' : ''}`}
+                        style={{ background: bg.background, color: bg.textColor }}
+                        onClick={() => updateActiveSettings({ bg: bg.id })}
+                      >
+                        {bg.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {settingsScope === 'slide' && (
+                  <label className="saas-field">
+                    <span className="micro-label">
+                      EDIT SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
+                    </span>
+                    <textarea
+                      className="saas-textarea"
+                      style={{ height: '84px', minHeight: '84px' }}
+                      value={currentSlide.text}
+                      onChange={(e) => updateActiveSettings({ slideText: e.target.value })}
+                    />
+                  </label>
+                )}
+              </div>
             </div>
           </article>
         )}
