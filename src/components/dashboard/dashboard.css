@@ -977,6 +977,169 @@
   white-space: nowrap;
 }
 
+/* Script Presentation Studio Stage & Animations */
+.saas-script-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saas-script-studio-wrap.is-recording {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: #09090b;
+  padding: 0;
+  gap: 0;
+}
+
+.saas-script-stage {
+  position: relative;
+  width: 100%;
+  min-height: 68vh;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 84px);
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+.saas-script-studio-wrap.is-recording .saas-script-stage {
+  min-height: 100vh;
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+.saas-script-stage-inner {
+  max-width: 920px;
+  width: 100%;
+  text-align: center;
+}
+
+.saas-script-slide-text {
+  font-family: var(--font-serif, Georgia, serif);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.saas-script-slide-text.size-md {
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.saas-script-slide-text.size-lg {
+  font-size: clamp(28px, 3.8vw, 48px);
+}
+
+.saas-script-slide-text.size-xl {
+  font-size: clamp(34px, 4.6vw, 58px);
+}
+
+.saas-script-word {
+  display: inline;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.saas-script-word.word-fade-in {
+  animation: saasWordFade 0.28s ease forwards;
+}
+
+.saas-script-word.word-pop-in {
+  display: inline-block;
+  animation: saasWordPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes saasWordFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes saasWordPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.saas-script-trans-fade {
+  animation: saasTransFade 0.32s ease;
+}
+.saas-script-trans-slide-left {
+  animation: saasTransSlideLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saas-script-trans-slide-up {
+  animation: saasTransSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saas-script-trans-zoom {
+  animation: saasTransZoom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saas-script-trans-blur {
+  animation: saasTransBlur 0.38s ease;
+}
+
+@keyframes saasTransFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes saasTransSlideLeft {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes saasTransSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes saasTransZoom {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes saasTransBlur {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+.saas-script-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.saas-script-bg-swatch {
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+
+.saas-script-bg-swatch:hover {
+  transform: translateY(-1px);
+}
+
+.saas-script-bg-swatch.is-active {
+  border-color: var(--accent, #25644a);
+  box-shadow: 0 0 0 2px rgba(37, 100, 74, 0.2);
+}
+
 .saas-sheet-slider-bar {
   display: flex;
   align-items: center;

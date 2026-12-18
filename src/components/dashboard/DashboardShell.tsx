@@ -9,6 +9,7 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
+import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -25,6 +26,7 @@ import type {
   OutreachLeadRow,
   ProfileRow,
   UserRole,
+  VideoScriptRow,
 } from '@/types/saas';
 
 type DashboardTab =
@@ -38,6 +40,7 @@ type DashboardTab =
   | 'users'
   | 'assignments'
   | 'outreach'
+  | 'scripts'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -62,6 +65,7 @@ export function DashboardShell() {
   const [courseProgress, setCourseProgress] = useState<CourseProgressRow[]>([]);
   const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
   const [outreachLeads, setOutreachLeads] = useState<OutreachLeadRow[]>([]);
+  const [scripts, setScripts] = useState<VideoScriptRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -116,6 +120,7 @@ export function DashboardShell() {
         favsRes,
         adminUsersRes,
         outreachRes,
+        scriptsRes,
       ] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -127,6 +132,7 @@ export function DashboardShell() {
           ? fetch('/api/admin/users', { cache: 'no-store' })
           : Promise.resolve(null),
         fetch('/api/admin/outreach', { cache: 'no-store' }),
+        fetch('/api/scripts', { cache: 'no-store' }),
       ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
@@ -168,6 +174,10 @@ export function DashboardShell() {
       if (outreachRes && outreachRes.ok) {
         const oj = await outreachRes.json();
         setOutreachLeads(oj.items ?? []);
+      }
+      if (scriptsRes && scriptsRes.ok) {
+        const sj = await scriptsRes.json();
+        setScripts(sj.items ?? []);
       }
 
       // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
@@ -489,11 +499,7 @@ export function DashboardShell() {
     return courseAssignments.filter((a) => a.assignee_id === profile.id);
   }, [courseAssignments, profile]);
 
-  // Case & Course IDs assigned to this instructor (so they can forward-assign them to their linked students)
-  const instructorAssignableCaseIds = useMemo(() => {
-    return new Set(myDirectAssignments.map((a) => a.case_study_id));
-  }, [myDirectAssignments]);
-
+  // Course IDs assigned to this instructor (so they can forward-assign them to their linked students)
   const instructorAssignableCourseIds = useMemo(() => {
     return new Set(myDirectCourseAssignments.map((a) => a.course_id));
   }, [myDirectCourseAssignments]);
@@ -805,6 +811,14 @@ export function DashboardShell() {
               <span>📣 Outreach</span>
               <span className="saas-sidebar-count">{outreachLeads.length}</span>
             </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
+              onClick={() => selectTab('scripts')}
+            >
+              <span>🎬 Script</span>
+              <span className="saas-sidebar-count">{scripts.length}</span>
+            </button>
           </>
         )}
 
@@ -840,6 +854,14 @@ export function DashboardShell() {
               <span>📣 Outreach</span>
               <span className="saas-sidebar-count">{outreachLeads.length}</span>
             </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
+              onClick={() => selectTab('scripts')}
+            >
+              <span>🎬 Script</span>
+              <span className="saas-sidebar-count">{scripts.length}</span>
+            </button>
           </>
         )}
 
@@ -864,6 +886,14 @@ export function DashboardShell() {
             >
               <span>📣 Outreach</span>
               <span className="saas-sidebar-count">{outreachLeads.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
+              onClick={() => selectTab('scripts')}
+            >
+              <span>🎬 Script</span>
+              <span className="saas-sidebar-count">{scripts.length}</span>
             </button>
           </>
         )}
@@ -1818,6 +1848,19 @@ export function DashboardShell() {
           canImportJson={isAdmin}
           canDownloadPrompt={isAdmin}
           canAddRow={isAdmin || isInstructor}
+          isPremiumLocked={isLearner}
+          onRefresh={loadAll}
+          onBanner={setBanner}
+        />
+      )}
+
+      {/* ===================== SCRIPT STUDIO TAB (ADMIN / INSTRUCTOR / LEARNER PREMIUM) ===================== */}
+      {activeTab === 'scripts' && (
+        <ScriptStudioPanel
+          scripts={isLearner ? scripts.filter((s) => s.status === 'published') : scripts}
+          cases={cases}
+          currentUserId={profile.id}
+          isAdmin={isAdmin}
           isPremiumLocked={isLearner}
           onRefresh={loadAll}
           onBanner={setBanner}

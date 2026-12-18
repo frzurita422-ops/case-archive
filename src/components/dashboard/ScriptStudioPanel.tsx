@@ -1,0 +1,1440 @@
+'use client';
+
+import React, { useEffect, useMemo, useState } from 'react';
+import { sanitizeAndParseAiJson } from '@/lib/caseParser';
+import { downloadText } from '@/lib/formatters';
+import {
+  convertCaseDictionaryToText,
+  getScriptBackground,
+  openScriptPrintPdf,
+  SCRIPT_BACKGROUNDS,
+  SCRIPT_REVEALS,
+  SCRIPT_TRANSITIONS,
+  YOUTUBE_SCRIPT_GENERATOR_PROMPT,
+} from '@/lib/scriptStudioUtils';
+import type { CaseDictionary } from '@/types/case';
+import type {
+  CaseStudyMetaRow,
+  ScriptRevealType,
+  ScriptTransitionType,
+  VideoScriptRow,
+  VideoScriptSlide,
+  VideoScriptStudioSettings,
+} from '@/types/saas';
+
+const TABLE_PAGE_SIZE = 10;
+
+interface ScriptStudioPanelProps {
+  scripts: VideoScriptRow[];
+  cases: CaseStudyMetaRow[];
+  currentUserId: string;
+  isAdmin: boolean;
+  isPremiumLocked: boolean;
+  onRefresh: () => Promise<void>;
+  onBanner: (banner: { type: 'ok' | 'error'; text: string }) => void;
+}
+
+interface ParsedToken {
+  text: string;
+  bold: boolean;
+  italic: boolean;
+}
+
+/** Tokenize a slide's inline **bold** and *italic* text into words for gradual word reveal. */
+function tokenizeSlideWords(input: string): ParsedToken[] {
+  const tokens: ParsedToken[] = [];
+  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|[^*]+)/g;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(input)) !== null) {
+    const chunk = match[0];
+    let bold = false;
+    let italic = false;
+    let clean = chunk;
+    if (chunk.startsWith('**') && chunk.endsWith('**') && chunk.length > 4) {
+      bold = true;
+      clean = chunk.slice(2, -2);
+    } else if (chunk.startsWith('*') && chunk.endsWith('*') && chunk.length > 2) {
+      italic = true;
+      clean = chunk.slice(1, -1);
+    }
+    const parts = clean.split(/(\s+)/);
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        if (tokens.length > 0) {
+          tokens[tokens.length - 1].text += ' ';
+        }
+      } else {
+        tokens.push({ text: part, bold, italic });
+      }
+    }
+  }
+  return tokens;
+}
+
+export function ScriptStudioPanel({
+  scripts,
+  cases,
+  currentUserId,
+  isAdmin,
+  isPremiumLocked,
+  onRefresh,
+  onBanner,
+}: ScriptStudioPanelProps) {
+  const [view, setView] = useState<'list' | 'upload' | 'export-cases' | 'studio' | 'settings'>('list');
+
+  // Directory filters
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('All Topics');
+  const [page, setPage] = useState(1);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  // Case Study Export browser state
+  const [caseSearch, setCaseSearch] = useState('');
+  const [caseCatFilter, setCaseCatFilter] = useState('All Topics');
+  const [casePage, setCasePage] = useState(1);
+  const [exportingSlug, setExportingSlug] = useState<string | null>(null);
+
+  // Script JSON Uploader state
+  const [rawJson, setRawJson] = useState('');
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [promptCopied, setPromptCopied] = useState(false);
+
+  // Active Studio state
+  const [activeScript, setActiveScript] = useState<VideoScriptRow | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [visibleWordCount, setVisibleWordCount] = useState(9999);
+  const [replayNonce, setReplayNonce] = useState(0);
+  const [recordingMode, setRecordingMode] = useState(false);
+  const [settingsScope, setSettingsScope] = useState<'slide' | 'global'>('slide');
+  const [savingStudio, setSavingStudio] = useState(false);
+
+  const canCreate = !isPremiumLocked;
+
+  const scriptCategories = useMemo(() => {
+    const set = new Set<string>(['All Topics']);
+    for (const s of scripts) if (s.category) set.add(s.category);
+    return Array.from(set);
+  }, [scripts]);
+
+  const caseCategories = useMemo(() => {
+    const set = new Set<string>(['All Topics']);
+    for (const c of cases) if (c.category) set.add(c.category);
+    return Array.from(set);
+  }, [cases]);
+
+  const filteredScripts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return scripts.filter((s) => {
+      if (categoryFilter !== 'All Topics' && s.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        s.title.toLowerCase().includes(q) ||
+        s.subtitle.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.tone.toLowerCase().includes(q)
+      );
+    });
+  }, [scripts, search, categoryFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredScripts.length / TABLE_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pagedScripts = filteredScripts.slice(
+    (safePage - 1) * TABLE_PAGE_SIZE,
+    safePage * TABLE_PAGE_SIZE
+  );
+
+  const publishedCases = useMemo(() => {
+    const q = caseSearch.trim().toLowerCase();
+    return cases.filter((c) => {
+      if (c.status !== 'published') return false;
+      if (caseCatFilter !== 'All Topics' && c.category !== caseCatFilter) return false;
+      if (!q) return true;
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.subtitle.toLowerCase().includes(q) ||
+        c.category.toLowerCase().includes(q) ||
+        c.level.toLowerCase().includes(q)
+      );
+    });
+  }, [cases, caseSearch, caseCatFilter]);
+
+  const caseTotalPages = Math.max(1, Math.ceil(publishedCases.length / TABLE_PAGE_SIZE));
+  const safeCasePage = Math.min(casePage, caseTotalPages);
+  const pagedCases = publishedCases.slice(
+    (safeCasePage - 1) * TABLE_PAGE_SIZE,
+    safeCasePage * TABLE_PAGE_SIZE
+  );
+
+  const parsedScriptUpload = useMemo(() => {
+    if (!rawJson.trim()) return null;
+    try {
+      const { parsed, repaired } = sanitizeAndParseAiJson(rawJson);
+      if (!parsed || typeof parsed !== 'object') {
+        return { ok: false as const, error: 'JSON must be an object with a "slides" array.' };
+      }
+      const obj = parsed as unknown as Record<string, unknown>;
+      const rawSlides = Array.isArray(obj.slides)
+        ? obj.slides
+        : Array.isArray(parsed)
+          ? parsed
+          : null;
+      if (!rawSlides || rawSlides.length === 0) {
+        return { ok: false as const, error: 'JSON must include a non-empty "slides" array.' };
+      }
+      const slides: VideoScriptSlide[] = rawSlides
+        .map((item, idx) => {
+          if (typeof item === 'string' && item.trim()) {
+            return { id: `s${idx + 1}`, text: item.trim() };
+          }
+          if (item && typeof item === 'object') {
+            const s = item as Record<string, unknown>;
+            const text = String(s.text ?? s.line ?? s.content ?? '').trim();
+            if (!text) return null;
+            return {
+              id: typeof s.id === 'string' && s.id.trim() ? s.id.trim() : `s${idx + 1}`,
+              text,
+              section: typeof s.section === 'string' ? s.section.trim() : undefined,
+            };
+          }
+          return null;
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+
+      if (slides.length === 0) {
+        return { ok: false as const, error: 'No valid slide text entries found in "slides".' };
+      }
+
+      const title =
+        typeof obj.title === 'string' && obj.title.trim()
+          ? obj.title.trim()
+          : 'Untitled YouTube Script';
+      const subtitle = typeof obj.subtitle === 'string' ? obj.subtitle.trim() : '';
+      const category = typeof obj.category === 'string' && obj.category.trim() ? obj.category.trim() : 'General';
+      const tone = typeof obj.tone === 'string' && obj.tone.trim() ? obj.tone.trim() : 'Explanatory';
+      const language = typeof obj.language === 'string' && obj.language.trim() ? obj.language.trim() : 'English';
+      const estimated_duration =
+        typeof obj.estimated_duration === 'string' && obj.estimated_duration.trim()
+          ? obj.estimated_duration.trim()
+          : `~${Math.max(1, Math.round(slides.length / 18))} min`;
+
+      return {
+        ok: true as const,
+        title,
+        subtitle,
+        category,
+        tone,
+        language,
+        estimated_duration,
+        slides,
+        repaired,
+      };
+    } catch (err) {
+      return {
+        ok: false as const,
+        error: err instanceof Error ? err.message : 'Invalid JSON syntax.',
+      };
+    }
+  }, [rawJson]);
+
+  const currentSlide = activeScript?.slides[slideIndex] || null;
+  const globalSettings: VideoScriptStudioSettings = useMemo(
+    () => ({
+      bg: activeScript?.studio_settings?.bg || 'editorial-ivory',
+      transition: activeScript?.studio_settings?.transition || 'fade',
+      reveal: activeScript?.studio_settings?.reveal || 'word-fade',
+      speedMs: activeScript?.studio_settings?.speedMs ?? 95,
+      fontSize: activeScript?.studio_settings?.fontSize || 'lg',
+    }),
+    [activeScript]
+  );
+
+  const effectiveBg = getScriptBackground(currentSlide?.bg || globalSettings.bg);
+  const effectiveTransition: ScriptTransitionType =
+    currentSlide?.transition || globalSettings.transition || 'fade';
+  const effectiveReveal: ScriptRevealType =
+    currentSlide?.reveal || globalSettings.reveal || 'word-fade';
+  const effectiveSpeedMs = currentSlide?.speedMs ?? globalSettings.speedMs ?? 95;
+  const effectiveFontSize = globalSettings.fontSize || 'lg';
+
+  const currentWords = useMemo(
+    () => (currentSlide ? tokenizeSlideWords(currentSlide.text) : []),
+    [currentSlide]
+  );
+
+  // Gradual word reveal animation timer
+  useEffect(() => {
+    if (view !== 'studio' || !currentSlide) return;
+    if (effectiveReveal === 'none') {
+      const t = window.setTimeout(() => setVisibleWordCount(currentWords.length), 0);
+      return () => window.clearTimeout(t);
+    }
+
+    const initT = window.setTimeout(() => setVisibleWordCount(0), 0);
+    let count = 0;
+    const interval = window.setInterval(() => {
+      count += 1;
+      setVisibleWordCount(count);
+      if (count >= currentWords.length) {
+        window.clearInterval(interval);
+      }
+    }, Math.max(25, effectiveSpeedMs));
+
+    return () => {
+      window.clearTimeout(initT);
+      window.clearInterval(interval);
+    };
+  }, [view, currentSlide, currentWords.length, effectiveReveal, effectiveSpeedMs, replayNonce]);
+
+  // Keyboard navigation in Studio (ArrowLeft / ArrowRight / Space / R / Escape)
+  useEffect(() => {
+    if (view !== 'studio' || !activeScript) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        setSlideIndex((idx) => Math.min(activeScript.slides.length - 1, idx + 1));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setSlideIndex((idx) => Math.max(0, idx - 1));
+      } else if (e.key.toLowerCase() === 'r') {
+        setReplayNonce((n) => n + 1);
+      } else if (e.key === 'Escape' && recordingMode) {
+        setRecordingMode(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [view, activeScript, recordingMode]);
+
+  const canManageScript = (s: VideoScriptRow) => isAdmin || s.created_by === currentUserId;
+
+  const openStudioForScript = (script: VideoScriptRow) => {
+    setActiveScript(script);
+    setSlideIndex(0);
+    setRecordingMode(false);
+    setReplayNonce((n) => n + 1);
+    setView('studio');
+  };
+
+  const handleUploadScript = async (targetStatus: 'draft' | 'published') => {
+    if (!parsedScriptUpload || !parsedScriptUpload.ok) {
+      setUploadError('Paste or upload a valid Script JSON file first.');
+      return;
+    }
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const res = await fetch('/api/scripts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: parsedScriptUpload.title,
+          subtitle: parsedScriptUpload.subtitle,
+          category: parsedScriptUpload.category,
+          tone: parsedScriptUpload.tone,
+          language: parsedScriptUpload.language,
+          estimated_duration: parsedScriptUpload.estimated_duration,
+          slides: parsedScriptUpload.slides,
+          status: targetStatus,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setUploadError(json.error || 'Could not save script.');
+        return;
+      }
+      setRawJson('');
+      await onRefresh();
+      const created = json.item as VideoScriptRow;
+      onBanner({
+        type: 'ok',
+        text:
+          targetStatus === 'published'
+            ? `Published "${created.title}" (${created.slide_count} slides).`
+            : `Saved draft "${created.title}" (${created.slide_count} slides).`,
+      });
+      openStudioForScript(created);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleTogglePublish = async (script: VideoScriptRow) => {
+    setBusyId(script.id);
+    try {
+      const nextStatus = script.status === 'published' ? 'draft' : 'published';
+      const res = await fetch('/api/scripts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: script.id, status: nextStatus }),
+      });
+      if (!res.ok) {
+        const j = await res.json();
+        onBanner({ type: 'error', text: j.error || 'Could not update script status.' });
+        return;
+      }
+      const j = await res.json();
+      if (activeScript?.id === script.id && j.item) {
+        setActiveScript(j.item as VideoScriptRow);
+      }
+      onBanner({
+        type: 'ok',
+        text:
+          nextStatus === 'published'
+            ? `Published "${script.title}" to the Scripts directory.`
+            : `Moved "${script.title}" back to Draft.`,
+      });
+      await onRefresh();
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleDeleteScript = async (script: VideoScriptRow) => {
+    if (!window.confirm(`Delete script "${script.title}"?`)) return;
+    setBusyId(script.id);
+    try {
+      const res = await fetch(`/api/scripts?id=${encodeURIComponent(script.id)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const j = await res.json();
+        onBanner({ type: 'error', text: j.error || 'Could not delete script.' });
+        return;
+      }
+      onBanner({ type: 'ok', text: `Deleted script "${script.title}".` });
+      await onRefresh();
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleExportCaseStudy = async (cs: CaseStudyMetaRow, format: 'json' | 'txt') => {
+    setExportingSlug(`${cs.slug}:${format}`);
+    try {
+      const res = await fetch(`/api/case-studies/${encodeURIComponent(cs.slug)}`, {
+        cache: 'no-store',
+      });
+      const json = await res.json();
+      if (!res.ok || !json.item?.payload) {
+        onBanner({ type: 'error', text: 'Could not download Case Study payload.' });
+        return;
+      }
+      const payload = json.item.payload as CaseDictionary;
+      if (format === 'json') {
+        downloadText(`${cs.slug}.json`, JSON.stringify(payload, null, 2));
+      } else {
+        downloadText(`${cs.slug}.txt`, convertCaseDictionaryToText(payload));
+      }
+      onBanner({
+        type: 'ok',
+        text: `Downloaded "${cs.title}" as .${format} — attach it with the Script Prompt in your AI chat.`,
+      });
+    } finally {
+      setExportingSlug(null);
+    }
+  };
+
+  const updateActiveSettings = (patch: {
+    bg?: string;
+    transition?: ScriptTransitionType;
+    reveal?: ScriptRevealType;
+    speedMs?: number;
+    fontSize?: 'md' | 'lg' | 'xl';
+    slideText?: string;
+  }) => {
+    if (!activeScript) return;
+    setActiveScript((prev) => {
+      if (!prev) return prev;
+      if (settingsScope === 'global') {
+        const nextGlobal: VideoScriptStudioSettings = {
+          ...prev.studio_settings,
+          ...(patch.bg !== undefined ? { bg: patch.bg } : {}),
+          ...(patch.transition !== undefined ? { transition: patch.transition } : {}),
+          ...(patch.reveal !== undefined ? { reveal: patch.reveal } : {}),
+          ...(patch.speedMs !== undefined ? { speedMs: patch.speedMs } : {}),
+          ...(patch.fontSize !== undefined ? { fontSize: patch.fontSize } : {}),
+        };
+        // Clear per-slide override for fields updated globally so all slides reflect it
+        const nextSlides = prev.slides.map((s) => {
+          const copy = { ...s };
+          if (patch.bg !== undefined) delete copy.bg;
+          if (patch.transition !== undefined) delete copy.transition;
+          if (patch.reveal !== undefined) delete copy.reveal;
+          if (patch.speedMs !== undefined) delete copy.speedMs;
+          return copy;
+        });
+        return { ...prev, studio_settings: nextGlobal, slides: nextSlides };
+      }
+
+      const nextSlides = prev.slides.map((s, idx) => {
+        if (idx !== slideIndex) return s;
+        return {
+          ...s,
+          ...(patch.bg !== undefined ? { bg: patch.bg } : {}),
+          ...(patch.transition !== undefined ? { transition: patch.transition } : {}),
+          ...(patch.reveal !== undefined ? { reveal: patch.reveal } : {}),
+          ...(patch.speedMs !== undefined ? { speedMs: patch.speedMs } : {}),
+          ...(patch.slideText !== undefined ? { text: patch.slideText } : {}),
+        };
+      });
+      const nextGlobal =
+        patch.fontSize !== undefined
+          ? { ...prev.studio_settings, fontSize: patch.fontSize }
+          : prev.studio_settings;
+      return { ...prev, slides: nextSlides, studio_settings: nextGlobal };
+    });
+  };
+
+  const handleSaveStudioToCloud = async () => {
+    if (!activeScript || !canManageScript(activeScript)) return;
+    setSavingStudio(true);
+    try {
+      const res = await fetch('/api/scripts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: activeScript.id,
+          slides: activeScript.slides,
+          studio_settings: activeScript.studio_settings,
+        }),
+      });
+      if (!res.ok) {
+        const j = await res.json();
+        onBanner({ type: 'error', text: j.error || 'Could not save studio settings.' });
+        return;
+      }
+      onBanner({ type: 'ok', text: 'Saved slide effects & settings to Supabase.' });
+      await onRefresh();
+    } finally {
+      setSavingStudio(false);
+    }
+  };
+
+  // ===================== VIEW: DEDICATED STUDIO SETTINGS PAGE =====================
+  if (view === 'settings' && activeScript && currentSlide) {
+    return (
+      <article className="paper-card">
+        <div className="card-band">
+          <div>
+            <span className="micro-label">SCRIPT STUDIO · EFFECTS &amp; SLIDE SETTINGS</span>
+            <strong style={{ display: 'block', fontSize: '16px' }}>
+              Configure Background, Transition &amp; Word Reveal ({currentSlide.id})
+            </strong>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {canManageScript(activeScript) && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={savingStudio}
+                onClick={handleSaveStudioToCloud}
+              >
+                {savingStudio ? 'Saving…' : 'Save Settings'}
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setReplayNonce((n) => n + 1);
+                setView('studio');
+              }}
+            >
+              ← Return to Slide {currentSlide.id}
+            </button>
+          </div>
+        </div>
+
+        <div className="card-body">
+          <div className="saas-form">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+              <span className="micro-label">APPLY CHANGES TO:</span>
+              <div className="saas-auth-tabs" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={settingsScope === 'slide'}
+                  className={`saas-tab-btn ${settingsScope === 'slide' ? 'active' : ''}`}
+                  onClick={() => setSettingsScope('slide')}
+                >
+                  Current Slide ({currentSlide.id})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={settingsScope === 'global'}
+                  className={`saas-tab-btn ${settingsScope === 'global' ? 'active' : ''}`}
+                  onClick={() => setSettingsScope('global')}
+                >
+                  All Slides ({activeScript.slides.length})
+                </button>
+              </div>
+            </div>
+
+            {settingsScope === 'slide' && (
+              <label className="saas-field">
+                <span className="micro-label">
+                  SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
+                </span>
+                <textarea
+                  className="saas-textarea"
+                  style={{ height: '100px', minHeight: '100px' }}
+                  value={currentSlide.text}
+                  onChange={(e) => updateActiveSettings({ slideText: e.target.value })}
+                />
+              </label>
+            )}
+
+            <div>
+              <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
+                SLIDE BACKGROUND
+              </span>
+              <div className="saas-script-bg-grid">
+                {SCRIPT_BACKGROUNDS.map((bg) => (
+                  <button
+                    key={bg.id}
+                    type="button"
+                    className={`saas-script-bg-swatch ${effectiveBg.id === bg.id ? 'is-active' : ''}`}
+                    style={{ background: bg.background, color: bg.textColor }}
+                    onClick={() => updateActiveSettings({ bg: bg.id })}
+                  >
+                    {bg.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+              <label className="saas-field">
+                <span className="micro-label">SLIDE TRANSITION</span>
+                <select
+                  className="saas-select"
+                  value={effectiveTransition}
+                  onChange={(e) =>
+                    updateActiveSettings({ transition: e.target.value as ScriptTransitionType })
+                  }
+                >
+                  {SCRIPT_TRANSITIONS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="saas-field">
+                <span className="micro-label">WORD REVEAL EFFECT</span>
+                <select
+                  className="saas-select"
+                  value={effectiveReveal}
+                  onChange={(e) =>
+                    updateActiveSettings({ reveal: e.target.value as ScriptRevealType })
+                  }
+                >
+                  {SCRIPT_REVEALS.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="saas-field">
+                <span className="micro-label">STAGE FONT SIZE</span>
+                <select
+                  className="saas-select"
+                  value={effectiveFontSize}
+                  onChange={(e) =>
+                    updateActiveSettings({ fontSize: e.target.value as 'md' | 'lg' | 'xl' })
+                  }
+                >
+                  <option value="md">Medium</option>
+                  <option value="lg">Large (Default)</option>
+                  <option value="xl">Extra Large</option>
+                </select>
+              </label>
+            </div>
+
+            {effectiveReveal !== 'none' && (
+              <div className="saas-field">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="micro-label">WORD REVEAL VELOCITY</span>
+                  <span className="micro-label">{effectiveSpeedMs} ms / word</span>
+                </div>
+                <input
+                  type="range"
+                  min={35}
+                  max={260}
+                  step={5}
+                  value={effectiveSpeedMs}
+                  className="saas-sheet-slider"
+                  onChange={(e) => updateActiveSettings({ speedMs: Number(e.target.value) })}
+                />
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--ink-secondary)' }}>
+                  <span>Fast (35ms)</span>
+                  <span>Natural (95ms)</span>
+                  <span>Slow &amp; Dramatic (260ms)</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  // ===================== VIEW: PRESENTATION RECORDING STUDIO =====================
+  if (view === 'studio' && activeScript && currentSlide) {
+    const transClass =
+      effectiveTransition === 'none' ? '' : `saas-script-trans-${effectiveTransition}`;
+    return (
+      <div className={`saas-script-studio-wrap ${recordingMode ? 'is-recording' : ''}`}>
+        {!recordingMode && (
+          <article className="paper-card">
+            <div className="card-band" style={{ borderBottom: 'none' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setView('list')}
+                >
+                  ← Back to Scripts
+                </button>
+                <div>
+                  <span className="micro-label">
+                    SCRIPT STUDIO · SLIDE {slideIndex + 1} OF {activeScript.slides.length} ({currentSlide.id})
+                  </span>
+                  <strong style={{ display: 'block', fontSize: '14.5px' }}>
+                    {activeScript.title}
+                  </strong>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  title="Replay word reveal (R)"
+                  onClick={() => setReplayNonce((n) => n + 1)}
+                >
+                  ↻ Replay
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setView('settings')}
+                >
+                  ⚙ Settings
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => openScriptPrintPdf(activeScript)}
+                >
+                  ↓ PDF
+                </button>
+                {canManageScript(activeScript) && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={busyId === activeScript.id}
+                    onClick={() => handleTogglePublish(activeScript)}
+                  >
+                    {activeScript.status === 'published' ? '✓ Published' : 'Publish'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  title="Hide dashboard chrome for clean screen recording (Esc to exit)"
+                  onClick={() => setRecordingMode(true)}
+                >
+                  ⛶ Record Mode
+                </button>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* Main Presentation Stage (Click to advance, Arrow keys / Spacebar supported) */}
+        <div
+          className="saas-script-stage"
+          style={{ background: effectiveBg.background, color: effectiveBg.textColor }}
+          onClick={() =>
+            setSlideIndex((idx) => Math.min(activeScript.slides.length - 1, idx + 1))
+          }
+        >
+          {recordingMode && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '16px',
+                opacity: 0.45,
+                zIndex: 10,
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setRecordingMode(false);
+              }}
+            >
+              Exit Record (Esc)
+            </button>
+          )}
+
+          <div
+            key={`${currentSlide.id}-${slideIndex}-${replayNonce}`}
+            className={`saas-script-stage-inner ${transClass}`}
+          >
+            {!recordingMode && (
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginBottom: '22px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: effectiveBg.accentColor,
+                }}
+              >
+                <span>Slide {currentSlide.id}</span>
+                {currentSlide.section && (
+                  <span style={{ opacity: 0.7 }}>· {currentSlide.section}</span>
+                )}
+              </div>
+            )}
+
+            <p className={`saas-script-slide-text size-${effectiveFontSize}`}>
+              {currentWords.map((w, i) => {
+                const shown = effectiveReveal === 'none' || i < visibleWordCount;
+                if (!shown) {
+                  return (
+                    <span key={i} style={{ opacity: 0 }}>
+                      {w.text}
+                    </span>
+                  );
+                }
+                const cls =
+                  effectiveReveal === 'word-fade'
+                    ? 'saas-script-word word-fade-in'
+                    : effectiveReveal === 'word-pop'
+                      ? 'saas-script-word word-pop-in'
+                      : 'saas-script-word';
+                const inner = w.bold ? (
+                  <strong>{w.text}</strong>
+                ) : w.italic ? (
+                  <em>{w.text}</em>
+                ) : (
+                  w.text
+                );
+                return (
+                  <span key={i} className={cls}>
+                    {inner}
+                  </span>
+                );
+              })}
+            </p>
+          </div>
+        </div>
+
+        {/* Compact Bottom Navigation Controls */}
+        {!recordingMode && (
+          <article className="paper-card">
+            <div
+              className="card-body"
+              style={{
+                padding: '12px 16px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '14px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={slideIndex <= 0}
+                onClick={() => setSlideIndex((idx) => Math.max(0, idx - 1))}
+              >
+                ← Prev Slide
+              </button>
+
+              <div style={{ flex: '1 1 220px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <input
+                  type="range"
+                  min={0}
+                  max={Math.max(0, activeScript.slides.length - 1)}
+                  value={slideIndex}
+                  aria-label="Scrub script slides"
+                  className="saas-sheet-slider"
+                  onChange={(e) => setSlideIndex(Number(e.target.value))}
+                />
+                <span className="micro-label" style={{ minWidth: '72px', textAlign: 'right' }}>
+                  {slideIndex + 1} / {activeScript.slides.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={slideIndex >= activeScript.slides.length - 1}
+                onClick={() =>
+                  setSlideIndex((idx) => Math.min(activeScript.slides.length - 1, idx + 1))
+                }
+              >
+                Next Slide →
+              </button>
+            </div>
+          </article>
+        )}
+      </div>
+    );
+  }
+
+  // ===================== VIEW: EXPORT CASE STUDIES (.JSON / .TXT) =====================
+  if (canCreate && view === 'export-cases') {
+    return (
+      <article className="paper-card">
+        <div className="card-band">
+          <div>
+            <span className="micro-label">SCRIPT STUDIO · LIBRARY CASE STUDY EXPORTER</span>
+            <strong style={{ display: 'block', fontSize: '16px' }}>
+              Download Any Case Study (.json or .txt) to Feed into Your AI Chat
+            </strong>
+          </div>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setView('list')}>
+            ← Back to Scripts
+          </button>
+        </div>
+
+        <div className="card-body">
+          <div className="saas-toolbar">
+            <input
+              type="search"
+              className="saas-input"
+              placeholder="Search Library Case Studies by title, topic, level…"
+              value={caseSearch}
+              onChange={(e) => {
+                setCaseSearch(e.target.value);
+                setCasePage(1);
+              }}
+            />
+            <div className="saas-toolbar-filters">
+              <select
+                className="saas-select"
+                style={{ width: 'auto' }}
+                value={caseCatFilter}
+                onChange={(e) => {
+                  setCaseCatFilter(e.target.value);
+                  setCasePage(1);
+                }}
+              >
+                {caseCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="saas-table-wrap">
+            <table className="saas-table">
+              <thead>
+                <tr>
+                  <th>Case Study</th>
+                  <th>Category</th>
+                  <th>Records</th>
+                  <th>Export for AI</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pagedCases.map((cs) => (
+                  <tr key={cs.id}>
+                    <td>
+                      <strong>
+                        {cs.emoji} {cs.title}
+                      </strong>
+                      <div className="saas-muted" style={{ fontSize: '12px' }}>
+                        {cs.level} · {cs.estimated_time || cs.stats}
+                      </div>
+                    </td>
+                    <td>{cs.category}</td>
+                    <td>{cs.record_count}</td>
+                    <td>
+                      <div className="saas-row-actions">
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          disabled={exportingSlug === `${cs.slug}:txt`}
+                          onClick={() => void handleExportCaseStudy(cs, 'txt')}
+                        >
+                          {exportingSlug === `${cs.slug}:txt` ? '…' : '↓ .txt'}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          disabled={exportingSlug === `${cs.slug}:json`}
+                          onClick={() => void handleExportCaseStudy(cs, 'json')}
+                        >
+                          {exportingSlug === `${cs.slug}:json` ? '…' : '↓ .json'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {caseTotalPages > 1 && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+              <span className="micro-label">
+                PAGE {safeCasePage} OF {caseTotalPages} ({publishedCases.length} CASE STUDIES · {TABLE_PAGE_SIZE} PER PAGE)
+              </span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeCasePage <= 1}
+                  onClick={() => setCasePage((p) => Math.max(1, p - 1))}
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={safeCasePage >= caseTotalPages}
+                  onClick={() => setCasePage((p) => Math.min(caseTotalPages, p + 1))}
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  }
+
+  // ===================== VIEW: DEDICATED SCRIPT JSON UPLOADER =====================
+  if (canCreate && view === 'upload') {
+    return (
+      <article className="paper-card">
+        <div className="card-band">
+          <div>
+            <span className="micro-label">SCRIPT STUDIO · UPLOAD AI-GENERATED SCRIPT JSON</span>
+            <strong style={{ display: 'block', fontSize: '16px' }}>
+              Create &amp; Launch YouTube Script Presentation
+            </strong>
+          </div>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setView('list')}>
+            ← Back to Scripts
+          </button>
+        </div>
+
+        <div className="card-body">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 14px',
+              borderRadius: '10px',
+              background: 'var(--bg-soft, rgba(0,0,0,0.03))',
+              border: '1px solid var(--border-subtle)',
+              marginBottom: '16px',
+            }}
+          >
+            <span className="saas-muted" style={{ fontSize: '13.5px' }}>
+              Attach the <strong>YouTube Script Prompt</strong> + a downloaded Case Study (`.json` or `.txt`) in your AI chat:
+            </span>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(YOUTUBE_SCRIPT_GENERATOR_PROMPT);
+                    setPromptCopied(true);
+                    setTimeout(() => setPromptCopied(false), 2000);
+                  } catch {
+                    setUploadError('Clipboard unavailable — use Download Prompt .txt instead.');
+                  }
+                }}
+              >
+                {promptCopied ? '✓ Prompt Copied' : 'Copy Script Prompt'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() =>
+                  downloadText('youtube-script-generator-prompt.txt', YOUTUBE_SCRIPT_GENERATOR_PROMPT)
+                }
+              >
+                Download Prompt .txt
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setView('export-cases')}
+              >
+                📦 Browse Case Studies
+              </button>
+            </div>
+          </div>
+
+          {uploadError && <div className="saas-alert saas-alert-error">{uploadError}</div>}
+
+          <div className="saas-form">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span className="micro-label">PASTE AI-GENERATED SCRIPT JSON OR UPLOAD .JSON</span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
+                  Upload .json
+                  <input
+                    type="file"
+                    accept=".json,application/json,.txt"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        if (typeof reader.result === 'string') {
+                          setRawJson(reader.result);
+                          setUploadError(null);
+                        }
+                      };
+                      reader.readAsText(file);
+                    }}
+                  />
+                </label>
+                {rawJson && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => {
+                      setRawJson('');
+                      setUploadError(null);
+                    }}
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <textarea
+              className="saas-textarea"
+              placeholder='{ "title": "...", "category": "...", "slides": [ { "id": "s1", "text": "..." } ] }'
+              value={rawJson}
+              onChange={(e) => {
+                setRawJson(e.target.value);
+                setUploadError(null);
+              }}
+            />
+
+            {parsedScriptUpload && !parsedScriptUpload.ok && (
+              <div className="saas-alert saas-alert-error" style={{ marginBottom: 0 }}>
+                {parsedScriptUpload.error}
+              </div>
+            )}
+
+            {parsedScriptUpload && parsedScriptUpload.ok && (
+              <div className="saas-alert saas-alert-ok" style={{ marginBottom: 0 }}>
+                <strong>✓ Validated Script:</strong> {parsedScriptUpload.title} ·{' '}
+                {parsedScriptUpload.slides.length} Slides · {parsedScriptUpload.estimated_duration} ·{' '}
+                {parsedScriptUpload.category}
+              </div>
+            )}
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'flex-end',
+                gap: '8px',
+                flexWrap: 'wrap',
+                paddingTop: '12px',
+                borderTop: '1px solid var(--border-subtle)',
+              }}
+            >
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setView('list')}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={uploading || !parsedScriptUpload?.ok}
+                onClick={() => void handleUploadScript('draft')}
+              >
+                {uploading ? 'Saving…' : 'Save Draft & Open Studio →'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={uploading || !parsedScriptUpload?.ok}
+                onClick={() => void handleUploadScript('published')}
+              >
+                {uploading ? 'Publishing…' : 'Publish & Open Studio →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  // ===================== VIEW: SCRIPTS DIRECTORY TABLE (10 PER PAGE) =====================
+  return (
+    <article className="paper-card">
+      <div className="card-band">
+        <div>
+          <span className="micro-label">
+            {isAdmin
+              ? 'ADMIN SCRIPT STUDIO · YOUTUBE EXPLAINER SCRIPTS'
+              : isPremiumLocked
+                ? 'WORK · YOUTUBE SCRIPT STUDIO (PREMIUM)'
+                : 'WORK · YOUTUBE SCRIPT STUDIO'}
+          </span>
+          <strong style={{ display: 'block', fontSize: '15px' }}>
+            Video Scripts ({filteredScripts.length})
+          </strong>
+        </div>
+        {canCreate && (
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() =>
+                downloadText('youtube-script-generator-prompt.txt', YOUTUBE_SCRIPT_GENERATOR_PROMPT)
+              }
+            >
+              ↓ Script Prompt
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setView('export-cases')}
+            >
+              📦 Export Case Studies
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                setUploadError(null);
+                setView('upload');
+              }}
+            >
+              + Upload Script (JSON)
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="card-body">
+        {isPremiumLocked && (
+          <div className="saas-alert saas-alert-warn" style={{ marginBottom: '14px' }}>
+            <strong>🔒 Premium Plan Feature:</strong> Upgrade to the Premium Plan to open interactive
+            YouTube Script Studios, record with animated word-reveal effects, and download Script PDFs.
+          </div>
+        )}
+
+        <div className="saas-toolbar">
+          <input
+            type="search"
+            className="saas-input"
+            placeholder="Search scripts by title, category, tone…"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+          />
+          <div className="saas-toolbar-filters">
+            <select
+              className="saas-select"
+              style={{ width: 'auto' }}
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setPage(1);
+              }}
+            >
+              {scriptCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="saas-table-wrap">
+          <table className="saas-table">
+            <thead>
+              <tr>
+                <th>Script</th>
+                <th>Category</th>
+                <th>Slides</th>
+                {!isPremiumLocked && <th>Status</th>}
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pagedScripts.map((script) => (
+                <tr key={script.id}>
+                  <td>
+                    <strong>🎬 {script.title}</strong>
+                    <div className="saas-muted" style={{ fontSize: '12px' }}>
+                      {script.tone} · {script.language}
+                      {script.estimated_duration ? ` · ${script.estimated_duration}` : ''}
+                    </div>
+                  </td>
+                  <td>{script.category}</td>
+                  <td>{script.slide_count} Slides</td>
+                  {!isPremiumLocked && (
+                    <td>
+                      <span className={`saas-status-pill saas-status-${script.status}`}>
+                        {script.status}
+                      </span>
+                    </td>
+                  )}
+                  <td>
+                    {isPremiumLocked ? (
+                      <span className="saas-sheet-premium-pill">🔒 Premium Plan</span>
+                    ) : (
+                      <div className="saas-row-actions">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => openStudioForScript(script)}
+                        >
+                          Open Studio →
+                        </button>
+                        <button
+                          type="button"
+                          className="saas-icon-btn"
+                          data-tooltip="Download Script PDF"
+                          aria-label="Download Script PDF"
+                          onClick={() => openScriptPrintPdf(script)}
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                          </svg>
+                        </button>
+                        {canManageScript(script) && (
+                          <>
+                            <button
+                              type="button"
+                              className="saas-icon-btn"
+                              data-tooltip={
+                                script.status === 'published'
+                                  ? 'Unpublish (Move to Draft)'
+                                  : 'Publish Script'
+                              }
+                              aria-label="Toggle Publish"
+                              disabled={busyId === script.id}
+                              onClick={() => handleTogglePublish(script)}
+                            >
+                              {script.status === 'published' ? (
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M12 3v12" />
+                                  <path d="m8 11 4 4 4-4" />
+                                  <path d="M4 21h16" />
+                                </svg>
+                              ) : (
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M12 17V5" />
+                                  <path d="m8 9 4-4 4 4" />
+                                  <path d="M4 21h16" />
+                                </svg>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              className="saas-icon-btn saas-icon-btn-danger"
+                              data-tooltip="Delete Script"
+                              aria-label="Delete Script"
+                              disabled={busyId === script.id}
+                              onClick={() => handleDeleteScript(script)}
+                            >
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 6h18" />
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                              </svg>
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {pagedScripts.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={isPremiumLocked ? 4 : 5}
+                    className="saas-muted"
+                    style={{ textAlign: 'center', padding: '26px' }}
+                  >
+                    {canCreate ? (
+                      <>
+                        No Video Scripts yet. Download the <strong>↓ Script Prompt</strong> and a
+                        Case Study from <strong>📦 Export Case Studies</strong>, generate a script
+                        JSON in AI, and click <strong>+ Upload Script (JSON)</strong>.
+                      </>
+                    ) : (
+                      <>No published Video Scripts available yet.</>
+                    )}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {totalPages > 1 && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+            <span className="micro-label">
+              PAGE {safePage} OF {totalPages} ({filteredScripts.length} SCRIPTS · {TABLE_PAGE_SIZE} PER PAGE)
+            </span>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}

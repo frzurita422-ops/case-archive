@@ -142,3 +142,45 @@ export interface OutreachLeadRow {
   created_at: string;
   updated_at: string;
 }
+
+export type ScriptTransitionType = 'none' | 'fade' | 'slide-left' | 'slide-up' | 'zoom' | 'blur';
+export type ScriptRevealType = 'none' | 'word-fade' | 'word-pop' | 'typewriter';
+
+export interface VideoScriptStudioSettings {
+  bg?: string;
+  transition?: ScriptTransitionType;
+  reveal?: ScriptRevealType;
+  speedMs?: number;
+  fontSize?: 'md' | 'lg' | 'xl';
+}
+
+export interface VideoScriptSlide {
+  id: string;
+  text: string;
+  section?: string;
+  pause?: string;
+  bg?: string;
+  transition?: ScriptTransitionType;
+  reveal?: ScriptRevealType;
+  speedMs?: number;
+}
+
+export interface VideoScriptRow {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  case_study_id: string | null;
+  tone: string;
+  language: string;
+  slide_count: number;
+  estimated_duration: string;
+  slides: VideoScriptSlide[];
+  studio_settings: VideoScriptStudioSettings;
+  status: 'draft' | 'published';
+  created_by: string | null;
+  created_by_email: string;
+  created_at: string;
+  updated_at: string;
+}
