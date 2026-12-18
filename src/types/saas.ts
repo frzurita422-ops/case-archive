@@ -121,3 +121,21 @@ export interface CourseProgressRow {
   completed_at: string | null;
   updated_at: string;
 }
+
+export interface OutreachLeadRow {
+  id: string;
+  status: string;
+  website: string;
+  map: string;
+  email: string;
+  phone: string;
+  notes: string;
+  country: string;
+  city: string;
+  job_summary: string;
+  tags: string;
+  video_link: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}

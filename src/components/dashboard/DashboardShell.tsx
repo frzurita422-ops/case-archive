@@ -8,6 +8,7 @@ import { BrandWordmark } from '@/components/BrandWordmark';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
+import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -21,6 +22,7 @@ import type {
   CourseProgressStatus,
   CourseRow,
   InstructorStudentLink,
+  OutreachLeadRow,
   ProfileRow,
   UserRole,
 } from '@/types/saas';
@@ -35,6 +37,7 @@ type DashboardTab =
   | 'library'
   | 'users'
   | 'assignments'
+  | 'outreach'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -58,6 +61,7 @@ export function DashboardShell() {
   const [courseAssignments, setCourseAssignments] = useState<CourseAssignmentRow[]>([]);
   const [courseProgress, setCourseProgress] = useState<CourseProgressRow[]>([]);
   const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
+  const [outreachLeads, setOutreachLeads] = useState<OutreachLeadRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -111,6 +115,7 @@ export function DashboardShell() {
         courseProgRes,
         favsRes,
         adminUsersRes,
+        outreachRes,
       ] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -120,6 +125,9 @@ export function DashboardShell() {
         fetch('/api/case-favorites', { cache: 'no-store' }),
         currentProfile.role === 'admin'
           ? fetch('/api/admin/users', { cache: 'no-store' })
+          : Promise.resolve(null),
+        currentProfile.role === 'admin'
+          ? fetch('/api/admin/outreach', { cache: 'no-store' })
           : Promise.resolve(null),
       ]);
 
@@ -158,6 +166,10 @@ export function DashboardShell() {
         setUsers(uj.users ?? []);
         setInstructorLinks(uj.instructorLinks ?? []);
         setHasAdminSecretKey(Boolean(uj.hasAdminSecretKey));
+      }
+      if (outreachRes && outreachRes.ok) {
+        const oj = await outreachRes.json();
+        setOutreachLeads(oj.items ?? []);
       }
 
       // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
@@ -586,7 +598,13 @@ export function DashboardShell() {
     const nextRole: UserRole =
       viewAsRole === 'admin' ? 'instructor' : viewAsRole === 'instructor' ? 'user' : 'admin';
     setViewAsRole(nextRole);
-    const adminOnlyTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case', 'users'];
+    const adminOnlyTabs: DashboardTab[] = [
+      'cases',
+      'course-studio',
+      'create-case',
+      'users',
+      'outreach',
+    ];
     if (nextRole !== 'admin' && adminOnlyTabs.includes(activeTab)) {
       setActiveTab('home');
     } else if (nextRole === 'user' && activeTab === 'students') {
@@ -765,6 +783,14 @@ export function DashboardShell() {
               <span className="saas-sidebar-count">
                 {assignments.length + courseAssignments.length}
               </span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
+              onClick={() => selectTab('outreach')}
+            >
+              <span>📣 Outreach</span>
+              <span className="saas-sidebar-count">{outreachLeads.length}</span>
             </button>
           </>
         )}
@@ -1049,6 +1075,25 @@ export function DashboardShell() {
                       </div>
                       <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
                         View Assignments →
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="saas-hub-card"
+                      onClick={() => selectTab('outreach')}
+                    >
+                      <div>
+                        <span className="micro-label">📣 OUTREACH</span>
+                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                          Outreach Pipeline
+                        </h3>
+                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                          Manage fixed-cell outreach leads, edit inline, and batch-import entries via JSON.
+                        </p>
+                      </div>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                        Open Outreach →
                       </span>
                     </button>
                   </>
@@ -1681,6 +1726,15 @@ export function DashboardShell() {
           progressStatus={getCourseProgress(viewingCourse.id)}
           onChangeProgress={handleUpdateCourseProgress}
           fromDashboard={true}
+        />
+      )}
+
+      {/* ===================== ADMIN TAB: OUTREACH ===================== */}
+      {isAdmin && activeTab === 'outreach' && (
+        <AdminOutreachPanel
+          leads={outreachLeads}
+          onRefresh={loadAll}
+          onBanner={setBanner}
         />
       )}
 
