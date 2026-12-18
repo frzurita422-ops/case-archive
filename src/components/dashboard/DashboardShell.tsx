@@ -1818,6 +1818,7 @@ export function DashboardShell() {
           canImportJson={isAdmin}
           canDownloadPrompt={isAdmin}
           canAddRow={isAdmin || isInstructor}
+          isPremiumLocked={isLearner}
           onRefresh={loadAll}
           onBanner={setBanner}
         />

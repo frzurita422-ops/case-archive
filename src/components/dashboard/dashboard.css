@@ -922,6 +922,61 @@
   text-overflow: clip;
 }
 
+.saas-sheet-select {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+  outline: none;
+}
+
+.saas-sheet-select:focus {
+  border-color: var(--accent, #25644a);
+  background: #ffffff;
+}
+
+.saas-sheet-premium-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.06),
+    rgba(148, 163, 184, 0.06) 6px,
+    rgba(148, 163, 184, 0.12) 6px,
+    rgba(148, 163, 184, 0.12) 12px
+  );
+  user-select: none;
+  pointer-events: none;
+}
+
+.saas-sheet-premium-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.92);
+  border: 1px solid #fcd34d;
+  white-space: nowrap;
+}
+
 .saas-sheet-slider-bar {
   display: flex;
   align-items: center;

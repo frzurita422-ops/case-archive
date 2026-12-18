@@ -32,8 +32,20 @@ interface OutreachColumnDef {
   readOnly?: boolean;
 }
 
+const OUTREACH_STATUS_OPTIONS = [
+  'New',
+  'Researching',
+  'Contacted',
+  'Follow-Up',
+  'In Progress',
+  'Qualified',
+  'Interviewing',
+  'Closed',
+] as const;
+
 const OUTREACH_COLUMNS: readonly OutreachColumnDef[] = [
-  { key: 'status', label: 'Status', width: 120, placeholder: 'New / Contacted' },
+  { key: 'status', label: 'Status', width: 135, placeholder: 'Select status' },
+  { key: 'tags', label: 'Tags', width: 195, placeholder: 'B2B, Sales, English' },
   { key: 'website', label: 'Website', width: 185, placeholder: 'https://...' },
   { key: 'map', label: 'Map', width: 175, placeholder: 'https://maps...' },
   { key: 'email', label: 'Email', width: 195, placeholder: 'decision.maker@...' },
@@ -42,7 +54,6 @@ const OUTREACH_COLUMNS: readonly OutreachColumnDef[] = [
   { key: 'country', label: 'Country', width: 120, placeholder: 'USA' },
   { key: 'city', label: 'City', width: 135, placeholder: 'Austin' },
   { key: 'job_summary', label: 'Job Summary', width: 230, placeholder: 'Role / company summary...' },
-  { key: 'tags', label: 'Tags', width: 175, placeholder: 'B2B, Sales, English' },
   { key: 'video_link', label: 'Video Link', width: 185, placeholder: 'https://loom.com/...' },
   { key: 'linkedin_link', label: 'LinkedIn Link', width: 195, placeholder: 'https://linkedin.com/in/...' },
   { key: 'other_links', label: 'Other Links', width: 185, placeholder: 'Portfolio, Crunchbase, X...' },
@@ -129,6 +140,7 @@ interface AdminOutreachPanelProps {
   canImportJson?: boolean;
   canDownloadPrompt?: boolean;
   canAddRow?: boolean;
+  isPremiumLocked?: boolean;
   onRefresh: () => Promise<void>;
   onBanner: (banner: { type: 'ok' | 'error'; text: string }) => void;
 }
@@ -153,6 +165,7 @@ export function AdminOutreachPanel({
   canImportJson = true,
   canDownloadPrompt = true,
   canAddRow = true,
+  isPremiumLocked = false,
   onRefresh,
   onBanner,
 }: AdminOutreachPanelProps) {
@@ -185,9 +198,15 @@ export function AdminOutreachPanel({
     return leads.filter((row) => {
       if (statusFilter !== 'All Statuses' && row.status.trim() !== statusFilter) return false;
       if (!q) return true;
+      if (isPremiumLocked) {
+        return (
+          (row.status || '').toLowerCase().includes(q) ||
+          (row.tags || '').toLowerCase().includes(q)
+        );
+      }
       return OUTREACH_COLUMNS.some((col) => (row[col.key] || '').toLowerCase().includes(q));
     });
-  }, [leads, search, statusFilter]);
+  }, [leads, search, statusFilter, isPremiumLocked]);
 
   const totalPages = Math.max(1, Math.ceil(filteredLeads.length / TABLE_PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -257,6 +276,32 @@ export function AdminOutreachPanel({
       });
     } catch {
       onBanner({ type: 'error', text: 'Network error while saving cell edit.' });
+    }
+  };
+
+  const handleStatusSelectChange = async (row: OutreachLeadRow, nextStatus: string) => {
+    if (isPremiumLocked) return;
+    const draftKey = `${row.id}:status`;
+    setCellDrafts((prev) => ({ ...prev, [draftKey]: nextStatus }));
+    try {
+      const res = await fetch('/api/admin/outreach', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: row.id, status: nextStatus }),
+      });
+      if (!res.ok) {
+        const j = await res.json();
+        onBanner({ type: 'error', text: j.error || 'Could not update status.' });
+        return;
+      }
+      await onRefresh();
+      setCellDrafts((prev) => {
+        const copy = { ...prev };
+        delete copy[draftKey];
+        return copy;
+      });
+    } catch {
+      onBanner({ type: 'error', text: 'Network error while updating status.' });
     }
   };
 
@@ -553,7 +598,11 @@ export function AdminOutreachPanel({
           <input
             type="search"
             className="saas-input"
-            placeholder="Search status, website, email, phone, LinkedIn, country, city, tags, summary…"
+            placeholder={
+              isPremiumLocked
+                ? 'Search by status or tags…'
+                : 'Search status, tags, website, email, phone, LinkedIn, country, city, summary…'
+            }
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -580,7 +629,9 @@ export function AdminOutreachPanel({
         </div>
 
         <p className="saas-muted" style={{ marginTop: 0, marginBottom: '10px', fontSize: '12.5px' }}>
-          Click any cell to select all (Ctrl+A), copy, pan with arrow keys, or edit inline (saves automatically on blur or Enter).
+          {isPremiumLocked
+            ? 'Preview active outreach opportunities by Status and Tags. Upgrade to the Premium Plan to unlock decision-maker contacts, websites, LinkedIn links, and full summaries.'
+            : 'Click Status to choose from the dropdown, or click any cell to select all (Ctrl+A), copy, pan with arrow keys, or edit inline (saves automatically on blur or Enter).'}
         </p>
 
         {/* Fixed-Cell Spreadsheet with Horizontal Scroll */}
@@ -590,14 +641,14 @@ export function AdminOutreachPanel({
               {OUTREACH_COLUMNS.map((col) => (
                 <col key={col.key} style={{ width: `${col.width}px` }} />
               ))}
-              <col style={{ width: '54px' }} />
+              {!isPremiumLocked && <col style={{ width: '54px' }} />}
             </colgroup>
             <thead>
               <tr>
                 {OUTREACH_COLUMNS.map((col) => (
                   <th key={col.key}>{col.label}</th>
                 ))}
-                <th style={{ textAlign: 'center' }}>Del</th>
+                {!isPremiumLocked && <th style={{ textAlign: 'center' }}>Del</th>}
               </tr>
             </thead>
             <tbody>
@@ -605,22 +656,59 @@ export function AdminOutreachPanel({
                 <tr key={row.id}>
                   {OUTREACH_COLUMNS.map((col) => {
                     const val = getCellValue(row, col.key);
+
+                    // User (Learner) Paywall: mask every column except Status & Tags
+                    if (isPremiumLocked && col.key !== 'status' && col.key !== 'tags') {
+                      return (
+                        <td key={col.key}>
+                          <div className="saas-sheet-premium-cell" title="Premium Plan required">
+                            <span className="saas-sheet-premium-pill">🔒 Premium Plan</span>
+                          </div>
+                        </td>
+                      );
+                    }
+
+                    // Categorical Status dropdown for Admin / Instructor (read-only text for locked User)
+                    if (col.key === 'status' && !isPremiumLocked) {
+                      const options =
+                        val && !OUTREACH_STATUS_OPTIONS.includes(val as (typeof OUTREACH_STATUS_OPTIONS)[number])
+                          ? [val, ...OUTREACH_STATUS_OPTIONS]
+                          : OUTREACH_STATUS_OPTIONS;
+                      return (
+                        <td key={col.key}>
+                          <select
+                            className="saas-sheet-select"
+                            aria-label="Outreach row status"
+                            value={val || 'New'}
+                            onChange={(e) => void handleStatusSelectChange(row, e.target.value)}
+                          >
+                            {options.map((opt) => (
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
+                      );
+                    }
+
+                    const isReadOnly = Boolean(col.readOnly) || isPremiumLocked;
                     return (
                       <td key={col.key}>
                         <input
                           type="text"
                           className="saas-sheet-input"
                           aria-label={`${col.label} for row`}
-                          placeholder={col.placeholder}
+                          placeholder={isReadOnly ? '' : col.placeholder}
                           value={val}
-                          readOnly={col.readOnly}
+                          readOnly={isReadOnly}
                           style={
-                            col.readOnly
+                            isReadOnly
                               ? { color: 'var(--ink-secondary)', background: 'rgba(0,0,0,0.015)' }
                               : undefined
                           }
                           onChange={
-                            col.readOnly
+                            isReadOnly
                               ? undefined
                               : (e) =>
                                   handleCellChange(
@@ -630,12 +718,12 @@ export function AdminOutreachPanel({
                                   )
                           }
                           onBlur={
-                            col.readOnly
+                            isReadOnly
                               ? undefined
                               : () => void handleCellSave(row, col.key as EditableOutreachFieldKey)
                           }
                           onKeyDown={(e) => {
-                            if (!col.readOnly && e.key === 'Enter') {
+                            if (!isReadOnly && e.key === 'Enter') {
                               (e.currentTarget as HTMLInputElement).blur();
                             }
                           }}
@@ -643,29 +731,31 @@ export function AdminOutreachPanel({
                       </td>
                     );
                   })}
-                  <td style={{ textAlign: 'center' }}>
-                    <button
-                      type="button"
-                      className="saas-icon-btn saas-icon-btn-danger"
-                      style={{ width: '26px', height: '26px', margin: '0 auto' }}
-                      title="Delete row"
-                      aria-label="Delete outreach row"
-                      disabled={busyId === row.id}
-                      onClick={() => handleDeleteRow(row)}
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3 6h18" />
-                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                      </svg>
-                    </button>
-                  </td>
+                  {!isPremiumLocked && (
+                    <td style={{ textAlign: 'center' }}>
+                      <button
+                        type="button"
+                        className="saas-icon-btn saas-icon-btn-danger"
+                        style={{ width: '26px', height: '26px', margin: '0 auto' }}
+                        title="Delete row"
+                        aria-label="Delete outreach row"
+                        disabled={busyId === row.id}
+                        onClick={() => handleDeleteRow(row)}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
               {pagedLeads.length === 0 && (
                 <tr>
                   <td
-                    colSpan={OUTREACH_COLUMNS.length + 1}
+                    colSpan={OUTREACH_COLUMNS.length + (isPremiumLocked ? 0 : 1)}
                     className="saas-muted"
                     style={{ textAlign: 'center', padding: '26px', height: 'auto' }}
                   >

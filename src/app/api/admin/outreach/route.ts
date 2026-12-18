@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import {
+  createSupabaseAdminClient,
   createSupabaseServerClient,
   getAuthenticatedProfile,
 } from '@/lib/supabase/server';
@@ -49,6 +50,43 @@ export async function GET() {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  // Free Users (Learners) only receive Status + Tags (all contact/link fields redacted server-side)
+  if (auth.profile.role === 'user') {
+    const adminClient = createSupabaseAdminClient();
+    const client = adminClient ?? (await createSupabaseServerClient());
+    const { data, error } = await client
+      .from('outreach_leads')
+      .select('id, status, tags, created_at, updated_at')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    const masked = (data ?? []).map((row) => ({
+      id: row.id,
+      status: row.status || '',
+      tags: row.tags || '',
+      website: '',
+      map: '',
+      email: '',
+      phone: '',
+      notes: '',
+      country: '',
+      city: '',
+      job_summary: '',
+      video_link: '',
+      linkedin_link: '',
+      other_links: '',
+      created_by: null,
+      created_by_email: '',
+      created_at: row.created_at,
+      updated_at: row.updated_at,
+    }));
+
+    return NextResponse.json({ items: masked });
   }
 
   const supabase = await createSupabaseServerClient();
@@ -120,6 +158,12 @@ export async function PATCH(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json(
+      { error: 'Upgrade to Premium or Admin/Instructor access to modify Outreach entries.' },
+      { status: 403 }
+    );
+  }
 
   let body: Record<string, unknown>;
   try {
@@ -177,6 +221,12 @@ export async function DELETE(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json(
+      { error: 'Only Admins and Instructors can delete Outreach rows.' },
+      { status: 403 }
+    );
   }
 
   const { searchParams } = new URL(request.url);
