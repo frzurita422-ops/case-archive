@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { sanitizeAndParseAiJson } from '@/lib/caseParser';
 import { downloadText } from '@/lib/formatters';
 import {
@@ -276,7 +276,6 @@ export function ScriptStudioPanel({
   const [recordingMode, setRecordingMode] = useState(false);
   const [settingsScope, setSettingsScope] = useState<'slide' | 'global'>('slide');
   const [savingStudio, setSavingStudio] = useState(false);
-  const slideTextareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const canCreate = !isPremiumLocked;
 
@@ -722,59 +721,6 @@ export function ScriptStudioPanel({
     setReplayNonce((n) => n + 1);
   };
 
-  const handleSplitSlideInTwo = () => {
-    if (!activeScript || !currentSlide) return;
-    const text = currentSlide.text.trim();
-    if (!text) return;
-
-    // Split at textarea cursor if placed inside the text; otherwise split cleanly at midpoint word boundary
-    const el = slideTextareaRef.current;
-    let splitAt = -1;
-    if (el && el.selectionStart > 0 && el.selectionStart < text.length) {
-      splitAt = el.selectionStart;
-    } else {
-      const words = text.split(/\s+/);
-      if (words.length < 2) {
-        onBanner({ type: 'error', text: 'Slide needs at least 2 words to split in two.' });
-        return;
-      }
-      const midWordCount = Math.ceil(words.length / 2);
-      splitAt = words.slice(0, midWordCount).join(' ').length;
-    }
-
-    const part1 = text.slice(0, splitAt).trim();
-    const part2 = text.slice(splitAt).trim();
-    if (!part1 || !part2) {
-      onBanner({ type: 'error', text: 'Place your cursor between words to split this slide.' });
-      return;
-    }
-
-    const firstSlide: VideoScriptSlide = { ...currentSlide, text: part1 };
-    const secondSlide: VideoScriptSlide = {
-      id: `s${slideIndex + 2}`,
-      section: currentSlide.section,
-      text: part2,
-      bg: currentSlide.bg,
-      overlay: currentSlide.overlay,
-      transition: currentSlide.transition,
-      reveal: currentSlide.reveal,
-      speedMs: currentSlide.speedMs,
-    };
-    const nextSlides = [...activeScript.slides];
-    nextSlides.splice(slideIndex, 1, firstSlide, secondSlide);
-    const renumbered = nextSlides.map((s, i) => ({ ...s, id: `s${i + 1}` }));
-    setActiveScript({
-      ...activeScript,
-      slides: renumbered,
-      slide_count: renumbered.length,
-    });
-    setReplayNonce((n) => n + 1);
-    onBanner({
-      type: 'ok',
-      text: `Split into Slide s${slideIndex + 1} and Slide s${slideIndex + 2}. Click Save Settings to persist.`,
-    });
-  };
-
   const handleDeleteCurrentSlide = () => {
     if (!activeScript || activeScript.slides.length <= 1) return;
     const nextSlides = activeScript.slides
@@ -1175,50 +1121,38 @@ export function ScriptStudioPanel({
                   </div>
                 )}
 
-                <div>
-                  <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
-                    SLIDE BACKGROUND
-                  </span>
-                  <div className="saas-script-bg-grid">
-                    {SCRIPT_BACKGROUNDS.map((bg) => (
-                      <button
-                        key={bg.id}
-                        type="button"
-                        className={`saas-script-bg-swatch ${effectiveBg.id === bg.id ? 'is-active' : ''}`}
-                        style={{ background: bg.background, color: bg.textColor }}
-                        onClick={() => updateActiveSettings({ bg: bg.id })}
-                      >
-                        {bg.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+                  <label className="saas-field">
+                    <span className="micro-label">SLIDE BACKGROUND</span>
+                    <select
+                      className="saas-select"
+                      value={effectiveBg.id}
+                      onChange={(e) => updateActiveSettings({ bg: e.target.value })}
+                    >
+                      {SCRIPT_BACKGROUNDS.map((bg) => (
+                        <option key={bg.id} value={bg.id}>
+                          {bg.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-                <div>
-                  <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
-                    BACKGROUND OVERLAY EFFECT (USES ACTIVE THEME COLORS · CLICK AGAIN TO TURN OFF)
-                  </span>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                    {SCRIPT_OVERLAYS.map((ov) => {
-                      const active = effectiveOverlay === ov.id;
-                      return (
-                        <button
-                          key={ov.id}
-                          type="button"
-                          aria-pressed={active}
-                          className={`btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`}
-                          onClick={() =>
-                            updateActiveSettings({
-                              overlay: active && ov.id !== 'none' ? 'none' : ov.id,
-                            })
-                          }
-                        >
-                          <span aria-hidden="true">{ov.icon}</span>
-                          <span>{ov.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <label className="saas-field">
+                    <span className="micro-label">BACKGROUND OVERLAY EFFECT</span>
+                    <select
+                      className="saas-select"
+                      value={effectiveOverlay}
+                      onChange={(e) =>
+                        updateActiveSettings({ overlay: e.target.value as ScriptOverlayType })
+                      }
+                    >
+                      {SCRIPT_OVERLAYS.map((ov) => (
+                        <option key={ov.id} value={ov.id}>
+                          {ov.icon} {ov.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
 
                 {settingsScope === 'slide' && (
@@ -1233,16 +1167,26 @@ export function ScriptStudioPanel({
                       }}
                     >
                       <span className="micro-label">
-                        EDIT SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
+                        EDIT SLIDE TEXT ({currentSlide.id} · {slideIndex + 1} / {activeScript.slides.length} · **bold** / *italic*)
                       </span>
-                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
-                          title="Split this slide into two slides (at your cursor, or at the midpoint)"
-                          onClick={handleSplitSlideInTwo}
+                          disabled={slideIndex <= 0}
+                          onClick={() => setSlideIndex((idx) => Math.max(0, idx - 1))}
                         >
-                          ✂ Split in Two
+                          ← Back
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          disabled={slideIndex >= activeScript.slides.length - 1}
+                          onClick={() =>
+                            setSlideIndex((idx) => Math.min(activeScript.slides.length - 1, idx + 1))
+                          }
+                        >
+                          Next →
                         </button>
                         <button
                           type="button"
@@ -1264,7 +1208,6 @@ export function ScriptStudioPanel({
                       </div>
                     </div>
                     <textarea
-                      ref={slideTextareaRef}
                       className="saas-textarea"
                       style={{ height: '84px', minHeight: '84px' }}
                       value={currentSlide.text}
