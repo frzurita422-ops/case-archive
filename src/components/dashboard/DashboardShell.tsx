@@ -57,6 +57,7 @@ export function DashboardShell() {
   const [assignments, setAssignments] = useState<CaseAssignmentRow[]>([]);
   const [courseAssignments, setCourseAssignments] = useState<CourseAssignmentRow[]>([]);
   const [courseProgress, setCourseProgress] = useState<CourseProgressRow[]>([]);
+  const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -65,6 +66,7 @@ export function DashboardShell() {
   // UI filters & modals
   const [caseSearch, setCaseSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Topics');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [courseSearch, setCourseSearch] = useState('');
   const [courseCategoryFilter, setCourseCategoryFilter] = useState('All Topics');
   const [courseStatusFilter, setCourseStatusFilter] = useState<'all' | CourseProgressStatus>('all');
@@ -100,17 +102,25 @@ export function DashboardShell() {
         setActiveTab('home');
       }
 
-      const [casesRes, coursesRes, assignRes, courseAssignRes, courseProgRes, adminUsersRes] =
-        await Promise.all([
-          fetch('/api/case-studies', { cache: 'no-store' }),
-          fetch('/api/courses', { cache: 'no-store' }),
-          fetch('/api/assignments', { cache: 'no-store' }),
-          fetch('/api/course-assignments', { cache: 'no-store' }),
-          fetch('/api/course-progress', { cache: 'no-store' }),
-          currentProfile.role === 'admin'
-            ? fetch('/api/admin/users', { cache: 'no-store' })
-            : Promise.resolve(null),
-        ]);
+      const [
+        casesRes,
+        coursesRes,
+        assignRes,
+        courseAssignRes,
+        courseProgRes,
+        favsRes,
+        adminUsersRes,
+      ] = await Promise.all([
+        fetch('/api/case-studies', { cache: 'no-store' }),
+        fetch('/api/courses', { cache: 'no-store' }),
+        fetch('/api/assignments', { cache: 'no-store' }),
+        fetch('/api/course-assignments', { cache: 'no-store' }),
+        fetch('/api/course-progress', { cache: 'no-store' }),
+        fetch('/api/case-favorites', { cache: 'no-store' }),
+        currentProfile.role === 'admin'
+          ? fetch('/api/admin/users', { cache: 'no-store' })
+          : Promise.resolve(null),
+      ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
       if (casesRes.ok) {
@@ -137,6 +147,10 @@ export function DashboardShell() {
       if (courseProgRes.ok) {
         const cpj = await courseProgRes.json();
         setCourseProgress(cpj.progress ?? []);
+      }
+      if (favsRes.ok) {
+        const fj = await favsRes.json();
+        setFavoriteCaseIds(new Set<string>(fj.favoriteIds ?? []));
       }
       if (adminUsersRes && adminUsersRes.ok) {
         const uj = await adminUsersRes.json();
@@ -363,6 +377,32 @@ export function DashboardShell() {
     }
   };
 
+  const handleToggleFavorite = async (caseStudyId: string) => {
+    const currentlyFav = favoriteCaseIds.has(caseStudyId);
+    const nextFav = !currentlyFav;
+    setFavoriteCaseIds((prev) => {
+      const next = new Set(prev);
+      if (nextFav) next.add(caseStudyId);
+      else next.delete(caseStudyId);
+      return next;
+    });
+    try {
+      await fetch('/api/case-favorites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ case_study_id: caseStudyId, favorited: nextFav }),
+      });
+    } catch {
+      // Revert on network error
+      setFavoriteCaseIds((prev) => {
+        const next = new Set(prev);
+        if (currentlyFav) next.add(caseStudyId);
+        else next.delete(caseStudyId);
+        return next;
+      });
+    }
+  };
+
   const categories = useMemo(() => {
     const set = new Set<string>(['All Topics']);
     for (const c of cases) if (c.category) set.add(c.category);
@@ -392,6 +432,14 @@ export function DashboardShell() {
   const publishedCases = useMemo(
     () => filteredCases.filter((c) => c.status === 'published'),
     [filteredCases]
+  );
+
+  const libraryCases = useMemo(
+    () =>
+      favoritesOnly
+        ? publishedCases.filter((c) => favoriteCaseIds.has(c.id))
+        : publishedCases,
+    [publishedCases, favoritesOnly, favoriteCaseIds]
   );
 
   const filteredPublishedCourses = useMemo(() => {
@@ -503,9 +551,9 @@ export function DashboardShell() {
     safeCoursesHubPage * TABLE_PAGE_SIZE
   );
 
-  const libTotalPages = Math.max(1, Math.ceil(publishedCases.length / LIB_PAGE_SIZE));
+  const libTotalPages = Math.max(1, Math.ceil(libraryCases.length / LIB_PAGE_SIZE));
   const safeLibPage = Math.min(libPage, libTotalPages);
-  const pagedLibraryCases = publishedCases.slice(
+  const pagedLibraryCases = libraryCases.slice(
     (safeLibPage - 1) * LIB_PAGE_SIZE,
     safeLibPage * LIB_PAGE_SIZE
   );
@@ -1248,7 +1296,7 @@ export function DashboardShell() {
             <div>
               <span className="micro-label">SUPABASE CASE STUDY LIBRARY</span>
               <strong style={{ display: 'block', fontSize: '15px' }}>
-                Browse &amp; Inspect Available Case Studies ({publishedCases.length})
+                Browse &amp; Inspect Available Case Studies ({libraryCases.length})
               </strong>
             </div>
             {isAdmin && (
@@ -1269,7 +1317,6 @@ export function DashboardShell() {
               <input
                 type="search"
                 className="saas-input"
-                style={{ maxWidth: '340px' }}
                 placeholder="Search case studies…"
                 value={caseSearch}
                 onChange={(e) => {
@@ -1277,27 +1324,47 @@ export function DashboardShell() {
                   setLibPage(1);
                 }}
               />
-              <select
-                className="saas-select"
-                style={{ width: 'auto' }}
-                value={categoryFilter}
-                onChange={(e) => {
-                  setCategoryFilter(e.target.value);
-                  setLibPage(1);
-                }}
-              >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
+              <div className="saas-toolbar-filters">
+                <button
+                  type="button"
+                  className={`saas-fav-filter-btn ${favoritesOnly ? 'is-active' : ''}`}
+                  aria-pressed={favoritesOnly}
+                  title={
+                    favoritesOnly
+                      ? 'Showing favorited Case Studies — click to show all'
+                      : 'Filter to show only your favorited Case Studies'
+                  }
+                  onClick={() => {
+                    setFavoritesOnly((prev) => !prev);
+                    setLibPage(1);
+                  }}
+                >
+                  <span>{favoritesOnly ? '★' : '☆'}</span>
+                  <span>Favorites ({favoriteCaseIds.size})</span>
+                </button>
+                <select
+                  className="saas-select"
+                  style={{ width: 'auto' }}
+                  value={categoryFilter}
+                  onChange={(e) => {
+                    setCategoryFilter(e.target.value);
+                    setLibPage(1);
+                  }}
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div className="saas-card-grid">
               {pagedLibraryCases.map((c) => {
                 const canAssign =
                   isAdmin || (isInstructor && instructorAssignableCaseIds.has(c.id));
+                const isFav = favoriteCaseIds.has(c.id);
                 return (
                   <div key={c.id} className="saas-case-card">
                     <div>
@@ -1305,7 +1372,21 @@ export function DashboardShell() {
                         <span className="micro-label">
                           {c.emoji} {c.category}
                         </span>
-                        <span className="saas-chip">{c.record_count} Records</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <span className="saas-chip">{c.record_count} Records</span>
+                          <button
+                            type="button"
+                            className={`saas-fav-btn ${isFav ? 'is-favorited' : ''}`}
+                            aria-pressed={isFav}
+                            aria-label={
+                              isFav ? `Remove ${c.title} from favorites` : `Favorite ${c.title}`
+                            }
+                            title={isFav ? 'Favorited — click to remove' : 'Add to favorites'}
+                            onClick={() => handleToggleFavorite(c.id)}
+                          >
+                            {isFav ? '★' : '☆'}
+                          </button>
+                        </div>
                       </div>
                       <h3 className="serif-title saas-case-title">{c.title}</h3>
                       <p className="saas-muted" style={{ margin: 0, fontSize: '12.5px' }}>
