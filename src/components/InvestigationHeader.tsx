@@ -27,8 +27,7 @@ export function InvestigationHeader() {
           <strong id="hdr-accuracy">—</strong>
         </div>
         <button className="btn btn-paper btn-sm" id="btn-hdr-guide">Guide &amp; Tutor</button>
-        <button className="btn btn-secondary btn-sm" id="btn-new-case">New Case</button>
-        <Link href="/" className="btn btn-secondary btn-sm">← Home</Link>
+        <Link href="/dashboard" className="btn btn-secondary btn-sm">← Home</Link>
       </div>
     </header>
   );
