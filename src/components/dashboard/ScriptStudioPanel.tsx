@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeAndParseAiJson } from '@/lib/caseParser';
 import { downloadText } from '@/lib/formatters';
 import {
@@ -275,6 +275,7 @@ export function ScriptStudioPanel({
   const [recordingMode, setRecordingMode] = useState(false);
   const [settingsScope, setSettingsScope] = useState<'slide' | 'global'>('slide');
   const [savingStudio, setSavingStudio] = useState(false);
+  const slideTextareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const canCreate = !isPremiumLocked;
 
@@ -663,6 +664,97 @@ export function ScriptStudioPanel({
     if (patch.transition !== undefined || patch.reveal !== undefined || patch.speedMs !== undefined) {
       setReplayNonce((n) => n + 1);
     }
+  };
+
+  const handleInsertSlideAfter = () => {
+    if (!activeScript || !currentSlide) return;
+    const newSlide: VideoScriptSlide = {
+      id: `s${slideIndex + 2}`,
+      section: currentSlide.section,
+      text: 'New slide text…',
+      bg: currentSlide.bg,
+      overlay: currentSlide.overlay,
+      transition: currentSlide.transition,
+      reveal: currentSlide.reveal,
+      speedMs: currentSlide.speedMs,
+    };
+    const nextSlides = [...activeScript.slides];
+    nextSlides.splice(slideIndex + 1, 0, newSlide);
+    const renumbered = nextSlides.map((s, i) => ({ ...s, id: `s${i + 1}` }));
+    setActiveScript({
+      ...activeScript,
+      slides: renumbered,
+      slide_count: renumbered.length,
+    });
+    setSlideIndex(slideIndex + 1);
+    setReplayNonce((n) => n + 1);
+  };
+
+  const handleSplitSlideInTwo = () => {
+    if (!activeScript || !currentSlide) return;
+    const text = currentSlide.text.trim();
+    if (!text) return;
+
+    // Split at textarea cursor if placed inside the text; otherwise split cleanly at midpoint word boundary
+    const el = slideTextareaRef.current;
+    let splitAt = -1;
+    if (el && el.selectionStart > 0 && el.selectionStart < text.length) {
+      splitAt = el.selectionStart;
+    } else {
+      const words = text.split(/\s+/);
+      if (words.length < 2) {
+        onBanner({ type: 'error', text: 'Slide needs at least 2 words to split in two.' });
+        return;
+      }
+      const midWordCount = Math.ceil(words.length / 2);
+      splitAt = words.slice(0, midWordCount).join(' ').length;
+    }
+
+    const part1 = text.slice(0, splitAt).trim();
+    const part2 = text.slice(splitAt).trim();
+    if (!part1 || !part2) {
+      onBanner({ type: 'error', text: 'Place your cursor between words to split this slide.' });
+      return;
+    }
+
+    const firstSlide: VideoScriptSlide = { ...currentSlide, text: part1 };
+    const secondSlide: VideoScriptSlide = {
+      id: `s${slideIndex + 2}`,
+      section: currentSlide.section,
+      text: part2,
+      bg: currentSlide.bg,
+      overlay: currentSlide.overlay,
+      transition: currentSlide.transition,
+      reveal: currentSlide.reveal,
+      speedMs: currentSlide.speedMs,
+    };
+    const nextSlides = [...activeScript.slides];
+    nextSlides.splice(slideIndex, 1, firstSlide, secondSlide);
+    const renumbered = nextSlides.map((s, i) => ({ ...s, id: `s${i + 1}` }));
+    setActiveScript({
+      ...activeScript,
+      slides: renumbered,
+      slide_count: renumbered.length,
+    });
+    setReplayNonce((n) => n + 1);
+    onBanner({
+      type: 'ok',
+      text: `Split into Slide s${slideIndex + 1} and Slide s${slideIndex + 2}. Click Save Settings to persist.`,
+    });
+  };
+
+  const handleDeleteCurrentSlide = () => {
+    if (!activeScript || activeScript.slides.length <= 1) return;
+    const nextSlides = activeScript.slides
+      .filter((_, idx) => idx !== slideIndex)
+      .map((s, i) => ({ ...s, id: `s${i + 1}` }));
+    setActiveScript({
+      ...activeScript,
+      slides: nextSlides,
+      slide_count: nextSlides.length,
+    });
+    setSlideIndex((idx) => Math.max(0, Math.min(idx, nextSlides.length - 1)));
+    setReplayNonce((n) => n + 1);
   };
 
   const handleSaveStudioToCloud = async () => {
@@ -1067,17 +1159,55 @@ export function ScriptStudioPanel({
                 </div>
 
                 {settingsScope === 'slide' && (
-                  <label className="saas-field">
-                    <span className="micro-label">
-                      EDIT SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
-                    </span>
+                  <div className="saas-field">
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '8px',
+                      }}
+                    >
+                      <span className="micro-label">
+                        EDIT SLIDE TEXT ({currentSlide.id} · supports **bold** and *italic*)
+                      </span>
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          title="Split this slide into two slides (at your cursor, or at the midpoint)"
+                          onClick={handleSplitSlideInTwo}
+                        >
+                          ✂ Split in Two
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          title="Insert a new blank slide right after this one"
+                          onClick={handleInsertSlideAfter}
+                        >
+                          + Add Slide After
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm saas-btn-danger"
+                          disabled={activeScript.slides.length <= 1}
+                          title="Delete this slide"
+                          onClick={handleDeleteCurrentSlide}
+                        >
+                          Delete Slide
+                        </button>
+                      </div>
+                    </div>
                     <textarea
+                      ref={slideTextareaRef}
                       className="saas-textarea"
                       style={{ height: '84px', minHeight: '84px' }}
                       value={currentSlide.text}
                       onChange={(e) => updateActiveSettings({ slideText: e.target.value })}
                     />
-                  </label>
+                  </div>
                 )}
               </div>
             </div>
