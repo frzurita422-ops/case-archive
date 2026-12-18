@@ -69,6 +69,12 @@ export async function POST(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json(
+      { error: 'Only Admins and Instructors can add Outreach rows.' },
+      { status: 403 }
+    );
+  }
 
   let body: { items?: Record<string, unknown>[]; isBatchImport?: boolean };
   try {

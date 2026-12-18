@@ -127,6 +127,8 @@ Remember: Do NOT include a "created_by" field—Case Archive automatically popul
 interface AdminOutreachPanelProps {
   leads: OutreachLeadRow[];
   canImportJson?: boolean;
+  canDownloadPrompt?: boolean;
+  canAddRow?: boolean;
   onRefresh: () => Promise<void>;
   onBanner: (banner: { type: 'ok' | 'error'; text: string }) => void;
 }
@@ -149,6 +151,8 @@ function extractOutreachItems(parsed: unknown): Record<string, unknown>[] | null
 export function AdminOutreachPanel({
   leads,
   canImportJson = true,
+  canDownloadPrompt = true,
+  canAddRow = true,
   onRefresh,
   onBanner,
 }: AdminOutreachPanelProps) {
@@ -504,38 +508,44 @@ export function AdminOutreachPanel({
             Outreach Directory ({filteredLeads.length})
           </strong>
         </div>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            title="Download the AI Outreach Research & Application Prompt (.txt)"
-            onClick={() =>
-              downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
-            }
-          >
-            ↓ Outreach Prompt
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${canImportJson ? 'btn-secondary' : 'btn-primary'}`}
-            disabled={addingBlank}
-            onClick={handleAddBlankRow}
-          >
-            {addingBlank ? 'Adding…' : '+ Add Row'}
-          </button>
-          {canImportJson && (
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => {
-                setImportError(null);
-                setView('import');
-              }}
-            >
-              + Import JSON
-            </button>
-          )}
-        </div>
+        {(canDownloadPrompt || canAddRow || canImportJson) && (
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {canDownloadPrompt && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                title="Download the AI Outreach Research & Application Prompt (.txt)"
+                onClick={() =>
+                  downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
+                }
+              >
+                ↓ Outreach Prompt
+              </button>
+            )}
+            {canAddRow && (
+              <button
+                type="button"
+                className={`btn btn-sm ${canImportJson ? 'btn-secondary' : 'btn-primary'}`}
+                disabled={addingBlank}
+                onClick={handleAddBlankRow}
+              >
+                {addingBlank ? 'Adding…' : '+ Add Row'}
+              </button>
+            )}
+            {canImportJson && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  setImportError(null);
+                  setView('import');
+                }}
+              >
+                + Import JSON
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="card-body">
@@ -664,12 +674,13 @@ export function AdminOutreachPanel({
                         No outreach entries yet. Click <strong>+ Import JSON</strong> or{' '}
                         <strong>+ Add Row</strong> to start building your outreach sheet.
                       </>
-                    ) : (
+                    ) : canAddRow ? (
                       <>
                         No outreach entries yet. Click <strong>+ Add Row</strong> to add a target
-                        company, or click <strong>↓ Outreach Prompt</strong> to research companies
-                        with AI.
+                        company.
                       </>
+                    ) : (
+                      <>No outreach entries available yet.</>
                     )}
                   </td>
                 </tr>

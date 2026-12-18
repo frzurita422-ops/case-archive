@@ -1806,6 +1806,8 @@ export function DashboardShell() {
         <AdminOutreachPanel
           leads={outreachLeads}
           canImportJson={isAdmin}
+          canDownloadPrompt={isAdmin}
+          canAddRow={isAdmin || isInstructor}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
