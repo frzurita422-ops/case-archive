@@ -135,7 +135,10 @@ export interface OutreachLeadRow {
   job_summary: string;
   tags: string;
   video_link: string;
+  linkedin_link: string;
+  other_links: string;
   created_by: string | null;
+  created_by_email: string;
   created_at: string;
   updated_at: string;
 }

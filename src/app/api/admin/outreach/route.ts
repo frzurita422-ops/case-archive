@@ -5,7 +5,7 @@ import {
 } from '@/lib/supabase/server';
 
 const LEAD_COLUMNS =
-  'id, status, website, map, email, phone, notes, country, city, job_summary, tags, video_link, created_by, created_at, updated_at';
+  'id, status, website, map, email, phone, notes, country, city, job_summary, tags, video_link, linkedin_link, other_links, created_by, created_by_email, created_at, updated_at';
 
 function toCleanString(val: unknown): string {
   if (val === null || val === undefined) return '';
@@ -13,7 +13,11 @@ function toCleanString(val: unknown): string {
   return String(val).trim();
 }
 
-function normalizeLeadInput(raw: Record<string, unknown>, userId: string) {
+function normalizeLeadInput(
+  raw: Record<string, unknown>,
+  userId: string,
+  userEmail: string
+) {
   return {
     status: toCleanString(raw.status ?? raw.Status ?? raw.study ?? raw.Study),
     website: toCleanString(raw.website ?? raw.Website),
@@ -30,7 +34,14 @@ function normalizeLeadInput(raw: Record<string, unknown>, userId: string) {
     video_link: toCleanString(
       raw.video_link ?? raw['Video Link'] ?? raw['Video liks'] ?? raw.videoLink ?? raw.video
     ),
+    linkedin_link: toCleanString(
+      raw.linkedin_link ?? raw['LinkedIn Link'] ?? raw.linkedin ?? raw.LinkedIn ?? raw.linkedinLink
+    ),
+    other_links: toCleanString(
+      raw.other_links ?? raw['Other Links'] ?? raw.otherLinks ?? raw.links
+    ),
     created_by: userId,
+    created_by_email: userEmail,
   };
 }
 
@@ -38,9 +49,6 @@ export async function GET() {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
   }
 
   const supabase = await createSupabaseServerClient();
@@ -61,11 +69,8 @@ export async function POST(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
-  }
 
-  let body: { items?: Record<string, unknown>[] };
+  let body: { items?: Record<string, unknown>[]; isBatchImport?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -80,7 +85,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const rows = rawItems.map((item) => normalizeLeadInput(item || {}, auth.userId));
+  // Only Admins may batch-import JSON; Instructors & Users may add rows one at a time
+  if ((body.isBatchImport || rawItems.length > 1) && auth.profile.role !== 'admin') {
+    return NextResponse.json(
+      { error: 'Only Admins can batch-import Outreach entries via JSON.' },
+      { status: 403 }
+    );
+  }
+
+  const rows = rawItems.map((item) =>
+    normalizeLeadInput(item || {}, auth.userId, auth.profile.email)
+  );
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('outreach_leads')
@@ -98,9 +113,6 @@ export async function PATCH(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
   }
 
   let body: Record<string, unknown>;
@@ -127,6 +139,8 @@ export async function PATCH(request: Request) {
     'job_summary',
     'tags',
     'video_link',
+    'linkedin_link',
+    'other_links',
   ] as const;
 
   const patch: Record<string, unknown> = {
@@ -157,9 +171,6 @@ export async function DELETE(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
   }
 
   const { searchParams } = new URL(request.url);

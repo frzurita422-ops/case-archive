@@ -2,11 +2,12 @@
 
 import React, { useMemo, useState } from 'react';
 import { sanitizeAndParseAiJson } from '@/lib/caseParser';
+import { downloadText } from '@/lib/formatters';
 import type { OutreachLeadRow } from '@/types/saas';
 
 const TABLE_PAGE_SIZE = 10;
 
-type OutreachFieldKey =
+type EditableOutreachFieldKey =
   | 'status'
   | 'website'
   | 'map'
@@ -17,53 +18,115 @@ type OutreachFieldKey =
   | 'city'
   | 'job_summary'
   | 'tags'
-  | 'video_link';
+  | 'video_link'
+  | 'linkedin_link'
+  | 'other_links';
+
+type OutreachFieldKey = EditableOutreachFieldKey | 'created_by_email';
 
 interface OutreachColumnDef {
   key: OutreachFieldKey;
   label: string;
   width: number;
   placeholder: string;
+  readOnly?: boolean;
 }
 
 const OUTREACH_COLUMNS: readonly OutreachColumnDef[] = [
   { key: 'status', label: 'Status', width: 120, placeholder: 'New / Contacted' },
   { key: 'website', label: 'Website', width: 185, placeholder: 'https://...' },
   { key: 'map', label: 'Map', width: 175, placeholder: 'https://maps...' },
-  { key: 'email', label: 'Email', width: 195, placeholder: 'contact@...' },
+  { key: 'email', label: 'Email', width: 195, placeholder: 'decision.maker@...' },
   { key: 'phone', label: 'Phone', width: 160, placeholder: '+1 555-...' },
-  { key: 'notes', label: 'Notes', width: 210, placeholder: 'Outreach notes...' },
+  { key: 'notes', label: 'Notes', width: 210, placeholder: 'Outreach angle / notes...' },
   { key: 'country', label: 'Country', width: 120, placeholder: 'USA' },
   { key: 'city', label: 'City', width: 135, placeholder: 'Austin' },
   { key: 'job_summary', label: 'Job Summary', width: 230, placeholder: 'Role / company summary...' },
   { key: 'tags', label: 'Tags', width: 175, placeholder: 'B2B, Sales, English' },
-  { key: 'video_link', label: 'Video Link', width: 185, placeholder: 'https://youtu.be/...' },
+  { key: 'video_link', label: 'Video Link', width: 185, placeholder: 'https://loom.com/...' },
+  { key: 'linkedin_link', label: 'LinkedIn Link', width: 195, placeholder: 'https://linkedin.com/in/...' },
+  { key: 'other_links', label: 'Other Links', width: 185, placeholder: 'Portfolio, Crunchbase, X...' },
+  { key: 'created_by_email', label: 'Created By', width: 195, placeholder: 'Auto-filled email', readOnly: true },
 ];
 
-const OUTREACH_JSON_PROMPT = `Return ONLY a valid JSON object (no markdown fences, no commentary) containing an "items" array of Outreach rows with these exact keys:
+export const OUTREACH_AI_GENERATOR_PROMPT = `You are an expert Career Strategist, Executive Recruiter, and B2B Outreach Researcher working for a candidate using the "Case Archive" platform.
+
+======================================================================
+CONTEXT & MISSION
+======================================================================
+The user completes interactive Case Archive case studies to build genuine, applied diagnostic mastery for a specific target role or domain, and now wants to apply to and outreach to real companies that hire for (or need) that exact role.
+
+Your job is to help the user research target companies and assemble a structured Outreach JSON dictionary that imports directly into Case Archive's Outreach spreadsheet.
+
+PRIORITY CONTACT RULE:
+- Preferably find the actual DECISION MAKER or hiring manager (e.g., VP of Sales, Head of Engineering, Director of Operations, Founder, Department Lead, Hiring Manager) whose email, phone, or LinkedIn will reach someone who can evaluate the candidate's case-study portfolio or grant an interview.
+- It does NOT always have to be a C-level executive if a department manager, recruiter, or team lead is the realistic entry point—just clearly note who the contact is in "notes".
+- NEVER fabricate fake emails, fake phone numbers, or fake URLs. If a value is unknown or unverified, LEAVE IT BLANK ("")! Leaving fields blank is explicitly allowed and strongly preferred over guessing.
+
+======================================================================
+STEP 1: QUICK ADAPTIVE INTERVIEW (DO NOT OUTPUT JSON YET)
+======================================================================
+Before generating the JSON, ask the user 4 brief questions (tell them they can answer briefly or say "use defaults"):
+1. Target Role & Case Study Focus: What role are you applying for, and what case study topics/skills do you want to showcase?
+2. Target Geography / Remote Preference: Which countries, cities, or remote regions should we focus on?
+3. Company Profile: Startups, mid-market, agencies, enterprise, or a specific industry?
+4. Batch Size: How many target company entries do you want in this JSON? (Default: 10)
+
+======================================================================
+STEP 2: STRICT JSON OUTPUT SPECIFICATION
+======================================================================
+Once the user replies, output ONLY a single valid JSON object (no markdown fences, no commentary outside the JSON) with an "items" array containing the requested number of company outreach objects.
+
+Every object MUST use ONLY these exact keys (all values must be plain strings; use "" if unknown):
 
 {
   "items": [
     {
       "status": "New",
-      "website": "https://example.com",
-      "map": "https://maps.google.com/?q=Example",
-      "email": "hello@example.com",
-      "phone": "+1 555-010-2000",
-      "notes": "Key decision maker note or outreach angle",
+      "website": "https://company-website.com",
+      "map": "https://maps.google.com/?q=Company+HQ+City",
+      "email": "hiring.manager@company.com",
+      "phone": "+1 (555) 010-2000",
+      "notes": "Target decision maker name/title, why this company fits the user's case study portfolio, and a suggested outreach hook.",
       "country": "USA",
-      "city": "Miami",
-      "job_summary": "Short summary of the team, training needs, or role",
-      "tags": "Sales, English, B2B",
-      "video_link": "https://loom.com/share/example"
+      "city": "Austin",
+      "job_summary": "Concise summary of the target role, team problems, and how the candidate's Case Archive case studies align.",
+      "tags": "Comma-separated tags, e.g., B2B, Sales, SaaS, Remote, Decision-Maker",
+      "video_link": "",
+      "linkedin_link": "https://www.linkedin.com/company/example or decision-maker LinkedIn profile URL",
+      "other_links": "Careers page, Crunchbase, press link, or additional relevant URLs (or \"\")"
     }
   ]
 }
 
-Include as many entries inside "items" as requested. Every value must be a plain string (use empty string "" if unknown).`;
+ALLOWED CATEGORICAL VALUES FOR "status" (use ONLY one of these exact labels):
+- "New"          (fresh target company not yet contacted — default for newly generated leads)
+- "Researching"  (gathering contact details or tailoring a custom case study / Loom pitch)
+- "Contacted"    (initial outreach email, call, or LinkedIn message sent)
+- "Follow-Up"    (awaiting reply or scheduled for follow-up touchpoint)
+- "In Progress"  (active conversation or screening underway)
+- "Qualified"    (strong mutual fit confirmed)
+- "Interviewing" (formal interview loop or case presentation scheduled)
+- "Closed"       (archived, declined, or hired)
+
+FIELD RULES:
+- "website": Official company homepage or careers URL ("" if unknown).
+- "map": Google Maps link to office/HQ ("" if remote-only or unknown).
+- "email": Decision-maker or hiring contact email(s); multiple allowed separated by commas ("" if unknown — never invent).
+- "phone": Direct or office phone number(s) ("" if unknown — never invent).
+- "notes": Name/role of the preferred decision maker, outreach angle referencing the user's Case Archive work, and next step.
+- "country" & "city": HQ or role location (or "Remote").
+- "job_summary": Clear 1–2 sentence summary of the target role and company context.
+- "tags": Short comma-separated keywords for quick searching/filtering.
+- "video_link": Leave "" unless the user already provided a personalized Loom/YouTube pitch link.
+- "linkedin_link": Decision-maker's LinkedIn profile URL or company LinkedIn URL ("" if unknown).
+- "other_links": Careers page, job posting URL, Crunchbase, or relevant links ("" if unknown).
+
+Remember: Do NOT include a "created_by" field—Case Archive automatically populates "Created By" with the user's email upon import.`;
 
 interface AdminOutreachPanelProps {
   leads: OutreachLeadRow[];
+  canImportJson?: boolean;
   onRefresh: () => Promise<void>;
   onBanner: (banner: { type: 'ok' | 'error'; text: string }) => void;
 }
@@ -78,7 +141,6 @@ function extractOutreachItems(parsed: unknown): Record<string, unknown>[] | null
     if (Array.isArray(candidate)) {
       return candidate.filter((x): x is Record<string, unknown> => Boolean(x && typeof x === 'object'));
     }
-    // Single outreach object
     return [obj];
   }
   return null;
@@ -86,6 +148,7 @@ function extractOutreachItems(parsed: unknown): Record<string, unknown>[] | null
 
 export function AdminOutreachPanel({
   leads,
+  canImportJson = true,
   onRefresh,
   onBanner,
 }: AdminOutreachPanelProps) {
@@ -99,7 +162,7 @@ export function AdminOutreachPanel({
   // Local optimistic edits per cell (rowId:fieldKey -> value)
   const [cellDrafts, setCellDrafts] = useState<Record<string, string>>({});
 
-  // Dedicated JSON Import Page state
+  // Dedicated JSON Import Page state (Admin only)
   const [rawJson, setRawJson] = useState('');
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
@@ -118,7 +181,7 @@ export function AdminOutreachPanel({
     return leads.filter((row) => {
       if (statusFilter !== 'All Statuses' && row.status.trim() !== statusFilter) return false;
       if (!q) return true;
-      return OUTREACH_COLUMNS.some((col) => row[col.key].toLowerCase().includes(q));
+      return OUTREACH_COLUMNS.some((col) => (row[col.key] || '').toLowerCase().includes(q));
     });
   }, [leads, search, statusFilter]);
 
@@ -151,18 +214,18 @@ export function AdminOutreachPanel({
 
   const getCellValue = (row: OutreachLeadRow, key: OutreachFieldKey): string => {
     const draftKey = `${row.id}:${key}`;
-    return draftKey in cellDrafts ? cellDrafts[draftKey] : row[key];
+    return draftKey in cellDrafts ? cellDrafts[draftKey] : (row[key] || '');
   };
 
-  const handleCellChange = (rowId: string, key: OutreachFieldKey, val: string) => {
+  const handleCellChange = (rowId: string, key: EditableOutreachFieldKey, val: string) => {
     setCellDrafts((prev) => ({ ...prev, [`${rowId}:${key}`]: val }));
   };
 
-  const handleCellSave = async (row: OutreachLeadRow, key: OutreachFieldKey) => {
+  const handleCellSave = async (row: OutreachLeadRow, key: EditableOutreachFieldKey) => {
     const draftKey = `${row.id}:${key}`;
     if (!(draftKey in cellDrafts)) return;
     const nextVal = cellDrafts[draftKey];
-    if (nextVal === row[key]) {
+    if (nextVal === (row[key] || '')) {
       setCellDrafts((prev) => {
         const copy = { ...prev };
         delete copy[draftKey];
@@ -248,6 +311,7 @@ export function AdminOutreachPanel({
   };
 
   const handleImportJson = async () => {
+    if (!canImportJson) return;
     if (!parsedImport || !parsedImport.ok) {
       setImportError('Paste or upload a valid Outreach JSON file first.');
       return;
@@ -258,7 +322,7 @@ export function AdminOutreachPanel({
       const res = await fetch('/api/admin/outreach', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: parsedImport.items }),
+        body: JSON.stringify({ items: parsedImport.items, isBatchImport: true }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -279,8 +343,8 @@ export function AdminOutreachPanel({
     }
   };
 
-  // ===================== DEDICATED FULL-PAGE JSON IMPORTER =====================
-  if (view === 'import') {
+  // ===================== DEDICATED FULL-PAGE JSON IMPORTER (ADMIN ONLY) =====================
+  if (canImportJson && view === 'import') {
     return (
       <article className="paper-card">
         <div className="card-band">
@@ -311,23 +375,34 @@ export function AdminOutreachPanel({
             }}
           >
             <span className="saas-muted" style={{ fontSize: '13.5px' }}>
-              Copy the <strong>Outreach JSON Prompt &amp; Schema</strong> (11 columns: Status, Website, Map, Email, Phone, Notes, Country, City, Job Summary, Tags, Video Link):
+              Need an AI to research decision-makers &amp; fill out this Outreach JSON for your target role?
             </span>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(OUTREACH_JSON_PROMPT);
-                  setPromptCopied(true);
-                  setTimeout(() => setPromptCopied(false), 2000);
-                } catch {
-                  setImportError('Clipboard unavailable.');
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(OUTREACH_AI_GENERATOR_PROMPT);
+                    setPromptCopied(true);
+                    setTimeout(() => setPromptCopied(false), 2000);
+                  } catch {
+                    setImportError('Clipboard unavailable — use Download Prompt .txt instead.');
+                  }
+                }}
+              >
+                {promptCopied ? '✓ Prompt Copied' : 'Copy AI Prompt'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() =>
+                  downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
                 }
-              }}
-            >
-              {promptCopied ? '✓ Prompt Copied' : 'Copy JSON Prompt'}
-            </button>
+              >
+                Download Prompt .txt
+              </button>
+            </div>
           </div>
 
           {importError && <div className="saas-alert saas-alert-error">{importError}</div>}
@@ -362,7 +437,7 @@ export function AdminOutreachPanel({
 
             <textarea
               className="saas-textarea"
-              placeholder='{ "items": [ { "status": "New", "website": "https://...", "map": "", "email": "", "phone": "", "notes": "", "country": "USA", "city": "", "job_summary": "", "tags": "", "video_link": "" } ] }'
+              placeholder='{ "items": [ { "status": "New", "website": "https://...", "map": "", "email": "", "phone": "", "notes": "", "country": "USA", "city": "", "job_summary": "", "tags": "", "video_link": "", "linkedin_link": "", "other_links": "" } ] }'
               value={rawJson}
               onChange={(e) => {
                 setRawJson(e.target.value);
@@ -422,7 +497,9 @@ export function AdminOutreachPanel({
     <article className="paper-card">
       <div className="card-band">
         <div>
-          <span className="micro-label">ADMIN OUTREACH · SPREADSHEET PIPELINE</span>
+          <span className="micro-label">
+            {canImportJson ? 'ADMIN OUTREACH · SPREADSHEET PIPELINE' : 'WORK · CAREER OUTREACH PIPELINE'}
+          </span>
           <strong style={{ display: 'block', fontSize: '15px' }}>
             Outreach Directory ({filteredLeads.length})
           </strong>
@@ -431,21 +508,33 @@ export function AdminOutreachPanel({
           <button
             type="button"
             className="btn btn-secondary btn-sm"
+            title="Download the AI Outreach Research & Application Prompt (.txt)"
+            onClick={() =>
+              downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
+            }
+          >
+            ↓ Outreach Prompt
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${canImportJson ? 'btn-secondary' : 'btn-primary'}`}
             disabled={addingBlank}
             onClick={handleAddBlankRow}
           >
             {addingBlank ? 'Adding…' : '+ Add Row'}
           </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => {
-              setImportError(null);
-              setView('import');
-            }}
-          >
-            + Import JSON
-          </button>
+          {canImportJson && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                setImportError(null);
+                setView('import');
+              }}
+            >
+              + Import JSON
+            </button>
+          )}
         </div>
       </div>
 
@@ -454,7 +543,7 @@ export function AdminOutreachPanel({
           <input
             type="search"
             className="saas-input"
-            placeholder="Search status, website, email, phone, country, city, tags, summary…"
+            placeholder="Search status, website, email, phone, LinkedIn, country, city, tags, summary…"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -514,10 +603,29 @@ export function AdminOutreachPanel({
                           aria-label={`${col.label} for row`}
                           placeholder={col.placeholder}
                           value={val}
-                          onChange={(e) => handleCellChange(row.id, col.key, e.target.value)}
-                          onBlur={() => void handleCellSave(row, col.key)}
+                          readOnly={col.readOnly}
+                          style={
+                            col.readOnly
+                              ? { color: 'var(--ink-secondary)', background: 'rgba(0,0,0,0.015)' }
+                              : undefined
+                          }
+                          onChange={
+                            col.readOnly
+                              ? undefined
+                              : (e) =>
+                                  handleCellChange(
+                                    row.id,
+                                    col.key as EditableOutreachFieldKey,
+                                    e.target.value
+                                  )
+                          }
+                          onBlur={
+                            col.readOnly
+                              ? undefined
+                              : () => void handleCellSave(row, col.key as EditableOutreachFieldKey)
+                          }
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
+                            if (!col.readOnly && e.key === 'Enter') {
                               (e.currentTarget as HTMLInputElement).blur();
                             }
                           }}
@@ -551,7 +659,18 @@ export function AdminOutreachPanel({
                     className="saas-muted"
                     style={{ textAlign: 'center', padding: '26px', height: 'auto' }}
                   >
-                    No outreach entries yet. Click <strong>+ Import JSON</strong> or <strong>+ Add Row</strong> to start building your outreach sheet.
+                    {canImportJson ? (
+                      <>
+                        No outreach entries yet. Click <strong>+ Import JSON</strong> or{' '}
+                        <strong>+ Add Row</strong> to start building your outreach sheet.
+                      </>
+                    ) : (
+                      <>
+                        No outreach entries yet. Click <strong>+ Add Row</strong> to add a target
+                        company, or click <strong>↓ Outreach Prompt</strong> to research companies
+                        with AI.
+                      </>
+                    )}
                   </td>
                 </tr>
               )}

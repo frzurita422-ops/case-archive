@@ -126,9 +126,7 @@ export function DashboardShell() {
         currentProfile.role === 'admin'
           ? fetch('/api/admin/users', { cache: 'no-store' })
           : Promise.resolve(null),
-        currentProfile.role === 'admin'
-          ? fetch('/api/admin/outreach', { cache: 'no-store' })
-          : Promise.resolve(null),
+        fetch('/api/admin/outreach', { cache: 'no-store' }),
       ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
@@ -604,13 +602,7 @@ export function DashboardShell() {
     const nextRole: UserRole =
       viewAsRole === 'admin' ? 'instructor' : viewAsRole === 'instructor' ? 'user' : 'admin';
     setViewAsRole(nextRole);
-    const adminOnlyTabs: DashboardTab[] = [
-      'cases',
-      'course-studio',
-      'create-case',
-      'users',
-      'outreach',
-    ];
+    const adminOnlyTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case', 'users'];
     if (nextRole !== 'admin' && adminOnlyTabs.includes(activeTab)) {
       setActiveTab('home');
     } else if (nextRole === 'user' && activeTab === 'students') {
@@ -823,6 +815,16 @@ export function DashboardShell() {
               <span>🎓 My Students</span>
               <span className="saas-sidebar-count">{linkedStudents.length}</span>
             </button>
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">Work</span>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
+              onClick={() => selectTab('outreach')}
+            >
+              <span>📣 Outreach</span>
+              <span className="saas-sidebar-count">{outreachLeads.length}</span>
+            </button>
           </>
         )}
 
@@ -837,6 +839,16 @@ export function DashboardShell() {
             >
               <span>📋 My Assignments</span>
               <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
+            </button>
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">Work</span>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
+              onClick={() => selectTab('outreach')}
+            >
+              <span>📣 Outreach</span>
+              <span className="saas-sidebar-count">{outreachLeads.length}</span>
             </button>
           </>
         )}
@@ -1164,6 +1176,26 @@ export function DashboardShell() {
                     </div>
                     <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
                       View Students →
+                    </span>
+                  </button>
+                )}
+                {!isAdmin && (
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('outreach')}
+                  >
+                    <div>
+                      <span className="micro-label">📣 WORK · OUTREACH</span>
+                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
+                        Outreach Directory
+                      </h3>
+                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                        Track target companies, decision-maker contacts, LinkedIn links, and role applications.
+                      </p>
+                    </div>
+                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
+                      Open Outreach →
                     </span>
                   </button>
                 )}
@@ -1754,10 +1786,11 @@ export function DashboardShell() {
         />
       )}
 
-      {/* ===================== ADMIN TAB: OUTREACH ===================== */}
-      {isAdmin && activeTab === 'outreach' && (
+      {/* ===================== OUTREACH TAB (ADMIN FULL / INSTRUCTOR & USER WORK) ===================== */}
+      {activeTab === 'outreach' && (
         <AdminOutreachPanel
           leads={outreachLeads}
+          canImportJson={isAdmin}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
