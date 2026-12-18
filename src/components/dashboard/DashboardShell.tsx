@@ -206,6 +206,12 @@ export function DashboardShell() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen]);
 
+  useEffect(() => {
+    if (!banner) return;
+    const timer = window.setTimeout(() => setBanner(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [banner]);
+
   const handleSignOut = async () => {
     const supabase = createSupabaseBrowserClient();
     await supabase.auth.signOut();
@@ -881,10 +887,29 @@ export function DashboardShell() {
         <section className="saas-main-panel">
           {banner && (
             <div
-              className={`saas-alert ${banner.type === 'ok' ? 'saas-alert-ok' : 'saas-alert-error'}`}
-              style={{ marginBottom: 0 }}
+              role="status"
+              aria-live="polite"
+              className={`saas-alert saas-floating-toast ${banner.type === 'ok' ? 'saas-alert-ok' : 'saas-alert-error'}`}
             >
-              {banner.text}
+              <span>{banner.text}</span>
+              <button
+                type="button"
+                aria-label="Dismiss notification"
+                onClick={() => setBanner(null)}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  fontWeight: 700,
+                  fontSize: '14px',
+                  lineHeight: 1,
+                  padding: '2px 4px',
+                  opacity: 0.75,
+                }}
+              >
+                ✕
+              </button>
             </div>
           )}
 

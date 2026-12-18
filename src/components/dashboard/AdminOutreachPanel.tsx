@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { sanitizeAndParseAiJson } from '@/lib/caseParser';
 import type { OutreachLeadRow } from '@/types/saas';
 
@@ -99,10 +99,6 @@ export function AdminOutreachPanel({
   // Local optimistic edits per cell (rowId:fieldKey -> value)
   const [cellDrafts, setCellDrafts] = useState<Record<string, string>>({});
 
-  // Horizontal scroll slider sync
-  const scrollWrapRef = useRef<HTMLDivElement | null>(null);
-  const [scrollPct, setScrollPct] = useState(0);
-
   // Dedicated JSON Import Page state
   const [rawJson, setRawJson] = useState('');
   const [importing, setImporting] = useState(false);
@@ -152,27 +148,6 @@ export function AdminOutreachPanel({
       };
     }
   }, [rawJson]);
-
-  const handleScrollSync = () => {
-    const el = scrollWrapRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    if (max <= 0) {
-      setScrollPct(0);
-      return;
-    }
-    setScrollPct(Math.round((el.scrollLeft / max) * 100));
-  };
-
-  const handleSliderChange = (pct: number) => {
-    setScrollPct(pct);
-    const el = scrollWrapRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    if (max > 0) {
-      el.scrollLeft = (pct / 100) * max;
-    }
-  };
 
   const getCellValue = (row: OutreachLeadRow, key: OutreachFieldKey): string => {
     const draftKey = `${row.id}:${key}`;
@@ -510,11 +485,7 @@ export function AdminOutreachPanel({
         </p>
 
         {/* Fixed-Cell Spreadsheet with Horizontal Scroll */}
-        <div
-          ref={scrollWrapRef}
-          className="saas-sheet-scroll"
-          onScroll={handleScrollSync}
-        >
+        <div className="saas-sheet-scroll">
           <table className="saas-sheet-table">
             <colgroup>
               {OUTREACH_COLUMNS.map((col) => (
@@ -586,23 +557,6 @@ export function AdminOutreachPanel({
               )}
             </tbody>
           </table>
-        </div>
-
-        {/* Horizontal Column Slider */}
-        <div className="saas-sheet-slider-bar">
-          <span className="micro-label">COLUMNS SLIDER</span>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={scrollPct}
-            aria-label="Scroll outreach table columns horizontally"
-            className="saas-sheet-slider"
-            onChange={(e) => handleSliderChange(Number(e.target.value))}
-          />
-          <span className="micro-label" style={{ minWidth: '34px', textAlign: 'right' }}>
-            {scrollPct}%
-          </span>
         </div>
 
         {/* 10-per-page Pagination */}
