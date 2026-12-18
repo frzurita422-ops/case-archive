@@ -43,6 +43,9 @@ function sanitizeSlides(raw: unknown): VideoScriptSlide[] {
       if (typeof obj.section === 'string' && obj.section.trim()) slide.section = obj.section.trim();
       if (typeof obj.pause === 'string' && obj.pause.trim()) slide.pause = obj.pause.trim();
       if (typeof obj.bg === 'string' && obj.bg.trim()) slide.bg = obj.bg.trim();
+      if (typeof obj.overlay === 'string' && obj.overlay.trim()) {
+        slide.overlay = obj.overlay.trim() as VideoScriptSlide['overlay'];
+      }
       if (typeof obj.transition === 'string' && obj.transition.trim()) {
         slide.transition = obj.transition.trim() as VideoScriptSlide['transition'];
       }

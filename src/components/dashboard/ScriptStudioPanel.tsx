@@ -8,6 +8,7 @@ import {
   getScriptBackground,
   openScriptPrintPdf,
   SCRIPT_BACKGROUNDS,
+  SCRIPT_OVERLAYS,
   SCRIPT_REVEALS,
   SCRIPT_TRANSITIONS,
   YOUTUBE_SCRIPT_GENERATOR_PROMPT,
@@ -15,6 +16,7 @@ import {
 import type { CaseDictionary } from '@/types/case';
 import type {
   CaseStudyMetaRow,
+  ScriptOverlayType,
   ScriptRevealType,
   ScriptTransitionType,
   VideoScriptRow,
@@ -70,6 +72,170 @@ function tokenizeSlideWords(input: string): ParsedToken[] {
     }
   }
   return tokens;
+}
+
+function ScriptStageOverlay({
+  overlay,
+  color,
+  accent,
+}: {
+  overlay: ScriptOverlayType;
+  color: string;
+  accent: string;
+}) {
+  if (!overlay || overlay === 'none') return null;
+
+  const baseStyle: React.CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    pointerEvents: 'none',
+    zIndex: 0,
+  };
+
+  if (overlay === 'grid') {
+    return (
+      <svg style={baseStyle} aria-hidden="true">
+        <defs>
+          <pattern id="script-grid-pat" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path
+              d="M 44 0 L 0 0 0 44"
+              fill="none"
+              stroke={color}
+              strokeOpacity="0.11"
+              strokeWidth="1"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#script-grid-pat)" />
+      </svg>
+    );
+  }
+
+  if (overlay === 'dots') {
+    return (
+      <svg style={baseStyle} aria-hidden="true">
+        <defs>
+          <pattern id="script-dots-pat" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1.7" fill={color} fillOpacity="0.18" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#script-dots-pat)" />
+      </svg>
+    );
+  }
+
+  if (overlay === 'squiggly-grid') {
+    return (
+      <svg style={baseStyle} aria-hidden="true">
+        <defs>
+          <pattern id="script-squiggle-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path
+              d="M 0 16 Q 16 10 32 16 T 64 16 M 0 48 Q 16 42 32 48 T 64 48"
+              fill="none"
+              stroke={color}
+              strokeOpacity="0.12"
+              strokeWidth="1.25"
+            />
+            <path
+              d="M 16 0 Q 10 16 16 32 T 16 64 M 48 0 Q 42 16 48 32 T 48 64"
+              fill="none"
+              stroke={accent}
+              strokeOpacity="0.1"
+              strokeWidth="1.15"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#script-squiggle-pat)" />
+      </svg>
+    );
+  }
+
+  if (overlay === 'waves') {
+    return (
+      <svg style={baseStyle} viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        {[120, 210, 310, 420, 530, 620].map((y, idx) => (
+          <path
+            key={y}
+            d={`M -40 ${y} C 240 ${y - 55}, 460 ${y + 55}, 740 ${y - 25} S 1060 ${y + 45}, 1240 ${y - 15}`}
+            fill="none"
+            stroke={idx % 2 === 0 ? color : accent}
+            strokeOpacity={idx % 2 === 0 ? '0.1' : '0.12'}
+            strokeWidth="1.6"
+          />
+        ))}
+      </svg>
+    );
+  }
+
+  if (overlay === 'diagonal') {
+    return (
+      <svg style={baseStyle} aria-hidden="true">
+        <defs>
+          <pattern
+            id="script-diag-pat"
+            width="28"
+            height="28"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(35)"
+          >
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="28"
+              stroke={color}
+              strokeOpacity="0.1"
+              strokeWidth="1.2"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#script-diag-pat)" />
+      </svg>
+    );
+  }
+
+  if (overlay === 'radial-rings') {
+    return (
+      <svg style={baseStyle} viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {[120, 210, 310, 420, 540].map((r, idx) => (
+          <circle
+            key={r}
+            cx="500"
+            cy="300"
+            r={r}
+            fill="none"
+            stroke={idx % 2 === 0 ? color : accent}
+            strokeOpacity={idx % 2 === 0 ? '0.09' : '0.11'}
+            strokeWidth="1.25"
+            strokeDasharray={idx % 2 === 1 ? '6 8' : undefined}
+          />
+        ))}
+      </svg>
+    );
+  }
+
+  // spotlight: soft radial glow + subtle corner brackets
+  return (
+    <svg style={baseStyle} viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="script-spot-grad" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stopColor={accent} stopOpacity="0.11" />
+          <stop offset="100%" stopColor={accent} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#script-spot-grad)" />
+      <path
+        d="M 48 92 L 48 48 L 92 48 M 1152 92 L 1152 48 L 1108 48 M 48 608 L 48 652 L 92 652 M 1152 608 L 1152 652 L 1108 652"
+        fill="none"
+        stroke={accent}
+        strokeOpacity="0.32"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
 }
 
 export function ScriptStudioPanel({
@@ -242,6 +408,7 @@ export function ScriptStudioPanel({
   const globalSettings: VideoScriptStudioSettings = useMemo(
     () => ({
       bg: activeScript?.studio_settings?.bg || 'editorial-ivory',
+      overlay: activeScript?.studio_settings?.overlay || 'none',
       transition: activeScript?.studio_settings?.transition || 'fade',
       reveal: activeScript?.studio_settings?.reveal || 'word-fade',
       speedMs: activeScript?.studio_settings?.speedMs ?? 95,
@@ -251,6 +418,8 @@ export function ScriptStudioPanel({
   );
 
   const effectiveBg = getScriptBackground(currentSlide?.bg || globalSettings.bg);
+  const effectiveOverlay: ScriptOverlayType =
+    currentSlide?.overlay || globalSettings.overlay || 'none';
   const effectiveTransition: ScriptTransitionType =
     currentSlide?.transition || globalSettings.transition || 'fade';
   const effectiveReveal: ScriptRevealType =
@@ -440,6 +609,7 @@ export function ScriptStudioPanel({
 
   const updateActiveSettings = (patch: {
     bg?: string;
+    overlay?: ScriptOverlayType;
     transition?: ScriptTransitionType;
     reveal?: ScriptRevealType;
     speedMs?: number;
@@ -453,6 +623,7 @@ export function ScriptStudioPanel({
         const nextGlobal: VideoScriptStudioSettings = {
           ...prev.studio_settings,
           ...(patch.bg !== undefined ? { bg: patch.bg } : {}),
+          ...(patch.overlay !== undefined ? { overlay: patch.overlay } : {}),
           ...(patch.transition !== undefined ? { transition: patch.transition } : {}),
           ...(patch.reveal !== undefined ? { reveal: patch.reveal } : {}),
           ...(patch.speedMs !== undefined ? { speedMs: patch.speedMs } : {}),
@@ -462,6 +633,7 @@ export function ScriptStudioPanel({
         const nextSlides = prev.slides.map((s) => {
           const copy = { ...s };
           if (patch.bg !== undefined) delete copy.bg;
+          if (patch.overlay !== undefined) delete copy.overlay;
           if (patch.transition !== undefined) delete copy.transition;
           if (patch.reveal !== undefined) delete copy.reveal;
           if (patch.speedMs !== undefined) delete copy.speedMs;
@@ -475,6 +647,7 @@ export function ScriptStudioPanel({
         return {
           ...s,
           ...(patch.bg !== undefined ? { bg: patch.bg } : {}),
+          ...(patch.overlay !== undefined ? { overlay: patch.overlay } : {}),
           ...(patch.transition !== undefined ? { transition: patch.transition } : {}),
           ...(patch.reveal !== undefined ? { reveal: patch.reveal } : {}),
           ...(patch.speedMs !== undefined ? { speedMs: patch.speedMs } : {}),
@@ -590,6 +763,12 @@ export function ScriptStudioPanel({
             setSlideIndex((idx) => Math.min(activeScript.slides.length - 1, idx + 1))
           }
         >
+          <ScriptStageOverlay
+            overlay={effectiveOverlay}
+            color={effectiveBg.textColor}
+            accent={effectiveBg.accentColor}
+          />
+
           {recordingMode && (
             <button
               type="button"
@@ -613,6 +792,7 @@ export function ScriptStudioPanel({
           <div
             key={`${currentSlide.id}-${slideIndex}-${replayNonce}`}
             className={`saas-script-stage-inner ${transClass}`}
+            style={{ position: 'relative', zIndex: 1 }}
           >
             {!recordingMode && (
               <div
@@ -856,6 +1036,33 @@ export function ScriptStudioPanel({
                         {bg.label}
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
+                    BACKGROUND OVERLAY EFFECT (USES ACTIVE THEME COLORS · CLICK AGAIN TO TURN OFF)
+                  </span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {SCRIPT_OVERLAYS.map((ov) => {
+                      const active = effectiveOverlay === ov.id;
+                      return (
+                        <button
+                          key={ov.id}
+                          type="button"
+                          aria-pressed={active}
+                          className={`btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`}
+                          onClick={() =>
+                            updateActiveSettings({
+                              overlay: active && ov.id !== 'none' ? 'none' : ov.id,
+                            })
+                          }
+                        >
+                          <span aria-hidden="true">{ov.icon}</span>
+                          <span>{ov.label}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 

@@ -1,5 +1,6 @@
 import type { CaseDictionary } from '@/types/case';
 import type {
+  ScriptOverlayType,
   ScriptRevealType,
   ScriptTransitionType,
   VideoScriptRow,
@@ -95,6 +96,17 @@ export const SCRIPT_REVEALS: readonly { id: ScriptRevealType; label: string }[] 
   { id: 'word-fade', label: 'Gradual Word Fade' },
   { id: 'word-pop', label: 'Gradual Word Pop' },
   { id: 'typewriter', label: 'Typewriter Stream' },
+];
+
+export const SCRIPT_OVERLAYS: readonly { id: ScriptOverlayType; label: string; icon: string }[] = [
+  { id: 'none', label: 'Off', icon: '∅' },
+  { id: 'grid', label: 'Blueprint Grid', icon: '⊞' },
+  { id: 'dots', label: 'Dot Matrix', icon: '∷' },
+  { id: 'squiggly-grid', label: 'Squiggly Grid', icon: '〰' },
+  { id: 'waves', label: 'Topo Waves', icon: '≈' },
+  { id: 'diagonal', label: 'Diagonal Lines', icon: '╱' },
+  { id: 'radial-rings', label: 'Focus Rings', icon: '◎' },
+  { id: 'spotlight', label: 'Studio Frame', icon: '⌜⌟' },
 ];
 
 export function getScriptBackground(id?: string): ScriptBackgroundOption {

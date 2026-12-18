@@ -145,9 +145,19 @@ export interface OutreachLeadRow {
 
 export type ScriptTransitionType = 'none' | 'fade' | 'slide-left' | 'slide-up' | 'zoom' | 'blur';
 export type ScriptRevealType = 'none' | 'word-fade' | 'word-pop' | 'typewriter';
+export type ScriptOverlayType =
+  | 'none'
+  | 'grid'
+  | 'dots'
+  | 'squiggly-grid'
+  | 'waves'
+  | 'diagonal'
+  | 'radial-rings'
+  | 'spotlight';
 
 export interface VideoScriptStudioSettings {
   bg?: string;
+  overlay?: ScriptOverlayType;
   transition?: ScriptTransitionType;
   reveal?: ScriptRevealType;
   speedMs?: number;
@@ -160,6 +170,7 @@ export interface VideoScriptSlide {
   section?: string;
   pause?: string;
   bg?: string;
+  overlay?: ScriptOverlayType;
   transition?: ScriptTransitionType;
   reveal?: ScriptRevealType;
   speedMs?: number;
