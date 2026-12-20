@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import {
-  createSupabaseAdminClient,
   createSupabaseServerClient,
   getAuthenticatedProfile,
 } from '@/lib/supabase/server';
@@ -66,36 +65,11 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // Free Users (Learners) see published script metadata only (slides redacted server-side)
-  if (auth.profile.role === 'user') {
-    const adminClient = createSupabaseAdminClient();
-    const client = adminClient ?? (await createSupabaseServerClient());
-    const { data, error } = await client
-      .from('video_scripts')
-      .select(
-        'id, slug, title, subtitle, category, case_study_id, tone, language, slide_count, estimated_duration, status, created_at, updated_at'
-      )
-      .eq('status', 'published')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
-    }
-
-    const redacted = (data ?? []).map((row) => ({
-      ...row,
-      slides: [],
-      studio_settings: {},
-      created_by: null,
-      created_by_email: '',
-    }));
-    return NextResponse.json({ items: redacted });
-  }
-
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('video_scripts')
     .select(SCRIPT_COLUMNS)
+    .eq('created_by', auth.userId)
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -109,12 +83,6 @@ export async function POST(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can create Video Scripts.' },
-      { status: 403 }
-    );
   }
 
   let body: {
@@ -186,9 +154,6 @@ export async function PATCH(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-  }
 
   let body: {
     id?: string;
@@ -229,6 +194,7 @@ export async function PATCH(request: Request) {
     .from('video_scripts')
     .update(patch)
     .eq('id', id)
+    .eq('created_by', auth.userId)
     .select(SCRIPT_COLUMNS)
     .single();
 
@@ -244,9 +210,6 @@ export async function DELETE(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-  }
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
@@ -255,7 +218,11 @@ export async function DELETE(request: Request) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.from('video_scripts').delete().eq('id', id);
+  const { error } = await supabase
+    .from('video_scripts')
+    .delete()
+    .eq('id', id)
+    .eq('created_by', auth.userId);
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

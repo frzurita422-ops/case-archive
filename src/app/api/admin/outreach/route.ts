@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import {
-  createSupabaseAdminClient,
   createSupabaseServerClient,
   getAuthenticatedProfile,
 } from '@/lib/supabase/server';
@@ -52,47 +51,11 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // Free Users (Learners) only receive Status + Tags (all contact/link fields redacted server-side)
-  if (auth.profile.role === 'user') {
-    const adminClient = createSupabaseAdminClient();
-    const client = adminClient ?? (await createSupabaseServerClient());
-    const { data, error } = await client
-      .from('outreach_leads')
-      .select('id, status, tags, created_at, updated_at')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
-    }
-
-    const masked = (data ?? []).map((row) => ({
-      id: row.id,
-      status: row.status || '',
-      tags: row.tags || '',
-      website: '',
-      map: '',
-      email: '',
-      phone: '',
-      notes: '',
-      country: '',
-      city: '',
-      job_summary: '',
-      video_link: '',
-      linkedin_link: '',
-      other_links: '',
-      created_by: null,
-      created_by_email: '',
-      created_at: row.created_at,
-      updated_at: row.updated_at,
-    }));
-
-    return NextResponse.json({ items: masked });
-  }
-
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('outreach_leads')
     .select(LEAD_COLUMNS)
+    .eq('created_by', auth.userId)
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -107,12 +70,6 @@ export async function POST(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can add Outreach rows.' },
-      { status: 403 }
-    );
-  }
 
   let body: { items?: Record<string, unknown>[]; isBatchImport?: boolean };
   try {
@@ -126,14 +83,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: 'Provide at least one outreach entry to insert.' },
       { status: 400 }
-    );
-  }
-
-  // Only Admins may batch-import JSON; Instructors & Users may add rows one at a time
-  if ((body.isBatchImport || rawItems.length > 1) && auth.profile.role !== 'admin') {
-    return NextResponse.json(
-      { error: 'Only Admins can batch-import Outreach entries via JSON.' },
-      { status: 403 }
     );
   }
 
@@ -157,12 +106,6 @@ export async function PATCH(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Upgrade to Premium or Admin/Instructor access to modify Outreach entries.' },
-      { status: 403 }
-    );
   }
 
   let body: Record<string, unknown>;
@@ -207,6 +150,7 @@ export async function PATCH(request: Request) {
     .from('outreach_leads')
     .update(patch)
     .eq('id', id)
+    .eq('created_by', auth.userId)
     .select(LEAD_COLUMNS)
     .single();
 
@@ -222,12 +166,6 @@ export async function DELETE(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can delete Outreach rows.' },
-      { status: 403 }
-    );
-  }
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
@@ -236,7 +174,11 @@ export async function DELETE(request: Request) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.from('outreach_leads').delete().eq('id', id);
+  const { error } = await supabase
+    .from('outreach_leads')
+    .delete()
+    .eq('id', id)
+    .eq('created_by', auth.userId);
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

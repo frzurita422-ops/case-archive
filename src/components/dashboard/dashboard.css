@@ -1764,6 +1764,361 @@
   color: #52525b;
 }
 
+/* ==================== GLOBAL UI POLISH, SIDEBAR FOOTER & HOME HUB ==================== */
+.saas-page-root .btn {
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.saas-page-root .btn:hover:not(:disabled) {
+  transform: translateY(-0.5px);
+}
+
+.saas-page-root .btn-sm {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+}
+
+.saas-page-root .saas-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.saas-page-root .paper-card {
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.saas-page-root .saas-input,
+.saas-page-root .saas-select,
+.saas-page-root .saas-textarea {
+  border-radius: 9px;
+}
+
+.saas-template-create-select {
+  width: auto !important;
+  min-width: 168px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--ink-primary, #18181b) !important;
+  color: #ffffff !important;
+  border-color: var(--ink-primary, #18181b) !important;
+  cursor: pointer;
+}
+
+.saas-template-create-select option {
+  background: #ffffff;
+  color: #18181b;
+}
+
+/* Refined Sidebar with Left Toggle + Brand Header & Sticky Account Footer */
+.saas-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+}
+
+.saas-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 10px;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.saas-sidebar-nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.saas-sidebar-item {
+  border-radius: 9px !important;
+  padding: 9px 11px !important;
+  font-size: 13.5px !important;
+}
+
+.saas-sidebar-footer {
+  flex-shrink: 0;
+  padding: 14px 14px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-soft, rgba(0, 0, 0, 0.02));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saas-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.saas-user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--accent, #166534);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.saas-sidebar-user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.saas-sidebar-user-name {
+  font-size: 13px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saas-sidebar-user-email {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saas-sidebar-signout {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Redesigned Dashboard Homepage */
+.saas-home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.saas-home-hero {
+  background: linear-gradient(
+    135deg,
+    var(--surface, #ffffff) 0%,
+    var(--bg-soft, #f7f5ef) 100%
+  );
+  border-top: 3px solid var(--accent, #166534);
+}
+
+.saas-home-hero-inner {
+  padding: 26px 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.saas-home-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent, #166534);
+  margin-bottom: 6px;
+}
+
+.saas-home-title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.saas-home-sub {
+  margin: 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.saas-home-hero-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.saas-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.saas-kpi-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.saas-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saas-kpi-icon {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.saas-kpi-val {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.saas-kpi-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.saas-home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saas-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.saas-section-title {
+  margin: 0 0 2px;
+  font-size: 19px;
+  color: var(--ink-primary);
+}
+
+.saas-pill-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft, rgba(0, 0, 0, 0.05));
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.saas-pill-badge.is-private {
+  background: rgba(22, 101, 52, 0.08);
+  color: var(--accent, #166534);
+  border-color: rgba(22, 101, 52, 0.22);
+}
+
+.saas-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.saas-hub-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.saas-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface, #ffffff);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.saas-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #166534);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+.saas-hub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.saas-hub-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-soft, rgba(0, 0, 0, 0.045));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.saas-hub-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-soft, rgba(0, 0, 0, 0.045));
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.saas-hub-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+.saas-hub-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.saas-hub-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent, #166534);
+}
+
 @media (max-width: 1020px) {
   .saas-pdf-workspace.has-inspector {
     grid-template-columns: minmax(0, 1fr);

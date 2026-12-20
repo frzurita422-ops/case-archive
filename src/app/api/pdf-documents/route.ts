@@ -125,6 +125,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from('pdf_documents')
     .select(PDF_COLUMNS)
+    .eq('created_by', auth.userId)
     .order('updated_at', { ascending: false });
 
   if (error) {
@@ -138,12 +139,6 @@ export async function POST(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can create PDF documents.' },
-      { status: 403 }
-    );
   }
 
   let body: {
@@ -208,12 +203,6 @@ export async function PATCH(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can edit PDF documents.' },
-      { status: 403 }
-    );
-  }
 
   let body: {
     id?: string;
@@ -274,12 +263,6 @@ export async function DELETE(request: Request) {
   const auth = await getAuthenticatedProfile();
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
-    return NextResponse.json(
-      { error: 'Only Admins and Instructors can delete PDF documents.' },
-      { status: 403 }
-    );
   }
 
   const { searchParams } = new URL(request.url);

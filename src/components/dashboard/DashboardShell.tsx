@@ -715,12 +715,6 @@ export function DashboardShell() {
               {profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
             </span>
           )}
-          <span className="saas-muted" style={{ fontSize: '12.5px' }}>
-            {profile.full_name || profile.email}
-          </span>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={handleSignOut}>
-            Sign Out
-          </button>
         </div>
       </header>
 
@@ -736,203 +730,191 @@ export function DashboardShell() {
         aria-hidden={!drawerOpen}
       >
         <div className="saas-drawer-header">
-          <span className="micro-label" style={{ fontWeight: 700 }}>
-            NAVIGATION
-          </span>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
-            aria-label="Close navigation menu"
+            className="saas-hamburger-btn"
+            aria-label="Collapse navigation menu"
+            title="Collapse navigation menu"
             onClick={() => setDrawerOpen(false)}
           >
-            ✕
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <Link
+            href="/dashboard"
+            className="wordmark-link"
+            onClick={(e) => {
+              e.preventDefault();
+              selectTab('home');
+            }}
+          >
+            <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
+          </Link>
+        </div>
+
+        <div className="saas-sidebar-nav">
+          <span className="saas-sidebar-label">Dashboard Hub</span>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
+            onClick={() => selectTab('home')}
+          >
+            <span>🏠 Home</span>
+          </button>
+
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'library' ? 'active' : ''}`}
+            onClick={() => selectTab('library')}
+          >
+            <span>📚 Library</span>
+            <span className="saas-sidebar-count">{publishedCount}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'courses' ? 'active' : ''}`}
+            onClick={() => selectTab('courses')}
+          >
+            <span>🎓 Courses</span>
+            <span className="saas-sidebar-count">{publishedCoursesCount}</span>
+          </button>
+
+          {isAdmin && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Administration</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
+                onClick={() => selectTab('cases')}
+              >
+                <span>🔎 Case Studies</span>
+                <span className="saas-sidebar-count">{cases.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'course-studio' ? 'active' : ''}`}
+                onClick={() => selectTab('course-studio')}
+              >
+                <span>🎓 Course Studio</span>
+                <span className="saas-sidebar-count">{courses.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
+                onClick={() => selectTab('users')}
+              >
+                <span>👥 Users &amp; Instructors</span>
+                <span className="saas-sidebar-count">{users.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📌 Assignments</span>
+                <span className="saas-sidebar-count">
+                  {assignments.length + courseAssignments.length}
+                </span>
+              </button>
+            </>
+          )}
+
+          {isInstructor && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Teaching</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📋 My Activities</span>
+                <span className="saas-sidebar-count">
+                  {myDirectAssignments.length + myDirectCourseAssignments.length}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
+                onClick={() => selectTab('students')}
+              >
+                <span>🎓 My Students</span>
+                <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
+              </button>
+            </>
+          )}
+
+          {isLearner && (
+            <>
+              <div className="saas-sidebar-divider" />
+              <span className="saas-sidebar-label">Learning</span>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📋 My Assignments</span>
+                <span className="saas-sidebar-count">
+                  {myDirectAssignments.length + myDirectCourseAssignments.length}
+                </span>
+              </button>
+            </>
+          )}
+
+          <div className="saas-sidebar-divider" />
+          <span className="saas-sidebar-label">My Work Tools</span>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
+            onClick={() => selectTab('outreach')}
+          >
+            <span>📣 Outreach</span>
+            <span className="saas-sidebar-count">{outreachLeads.length}</span>
+          </button>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
+            onClick={() => selectTab('scripts')}
+          >
+            <span>🎬 Script Studio</span>
+            <span className="saas-sidebar-count">{scripts.length}</span>
+          </button>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
+            onClick={() => selectTab('pdf-creator')}
+          >
+            <span>📄 PDF Creator</span>
+            <span className="saas-sidebar-count">{pdfDocuments.length}</span>
           </button>
         </div>
-        <span className="saas-sidebar-label">Dashboard Hub</span>
-        <button
-          type="button"
-          className={`saas-sidebar-item ${activeTab === 'home' ? 'active' : ''}`}
-          onClick={() => selectTab('home')}
-        >
-          <span>🏠 Home</span>
-        </button>
 
-        <button
-          type="button"
-          className={`saas-sidebar-item ${activeTab === 'library' ? 'active' : ''}`}
-          onClick={() => selectTab('library')}
-        >
-          <span>📚 Library</span>
-          <span className="saas-sidebar-count">{publishedCount}</span>
-        </button>
-
-        <button
-          type="button"
-          className={`saas-sidebar-item ${activeTab === 'courses' ? 'active' : ''}`}
-          onClick={() => selectTab('courses')}
-        >
-          <span>🎓 Courses</span>
-          <span className="saas-sidebar-count">{publishedCoursesCount}</span>
-        </button>
-
-        {isAdmin && (
-          <>
-            <div className="saas-sidebar-divider" />
-            <span className="saas-sidebar-label">Administration</span>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
-              onClick={() => selectTab('cases')}
-            >
-              <span>🔎 Case Studies</span>
-              <span className="saas-sidebar-count">{cases.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'course-studio' ? 'active' : ''}`}
-              onClick={() => selectTab('course-studio')}
-            >
-              <span>🎓 Course Studio</span>
-              <span className="saas-sidebar-count">{courses.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'users' ? 'active' : ''}`}
-              onClick={() => selectTab('users')}
-            >
-              <span>👥 Users &amp; Instructors</span>
-              <span className="saas-sidebar-count">{users.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-              onClick={() => selectTab('assignments')}
-            >
-              <span>📌 Assignments</span>
-              <span className="saas-sidebar-count">
-                {assignments.length + courseAssignments.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
-              onClick={() => selectTab('outreach')}
-            >
-              <span>📣 Outreach</span>
-              <span className="saas-sidebar-count">{outreachLeads.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
-              onClick={() => selectTab('scripts')}
-            >
-              <span>🎬 Script</span>
-              <span className="saas-sidebar-count">{scripts.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
-              onClick={() => selectTab('pdf-creator')}
-            >
-              <span>📄 PDF Creator</span>
-              <span className="saas-sidebar-count">{pdfDocuments.length}</span>
-            </button>
-          </>
-        )}
-
-        {isInstructor && (
-          <>
-            <div className="saas-sidebar-divider" />
-            <span className="saas-sidebar-label">Teaching</span>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-              onClick={() => selectTab('assignments')}
-            >
-              <span>📋 My Activities</span>
-              <span className="saas-sidebar-count">
-                {myDirectAssignments.length + myDirectCourseAssignments.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
-              onClick={() => selectTab('students')}
-            >
-              <span>🎓 My Students</span>
-              <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
-            </button>
-            <div className="saas-sidebar-divider" />
-            <span className="saas-sidebar-label">Work</span>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
-              onClick={() => selectTab('outreach')}
-            >
-              <span>📣 Outreach</span>
-              <span className="saas-sidebar-count">{outreachLeads.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
-              onClick={() => selectTab('scripts')}
-            >
-              <span>🎬 Script</span>
-              <span className="saas-sidebar-count">{scripts.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
-              onClick={() => selectTab('pdf-creator')}
-            >
-              <span>📄 PDF Creator</span>
-              <span className="saas-sidebar-count">{pdfDocuments.length}</span>
-            </button>
-          </>
-        )}
-
-        {isLearner && (
-          <>
-            <div className="saas-sidebar-divider" />
-            <span className="saas-sidebar-label">Learning</span>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-              onClick={() => selectTab('assignments')}
-            >
-              <span>📋 My Assignments</span>
-              <span className="saas-sidebar-count">{myDirectAssignments.length}</span>
-            </button>
-            <div className="saas-sidebar-divider" />
-            <span className="saas-sidebar-label">Work</span>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'outreach' ? 'active' : ''}`}
-              onClick={() => selectTab('outreach')}
-            >
-              <span>📣 Outreach</span>
-              <span className="saas-sidebar-count">{outreachLeads.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'scripts' ? 'active' : ''}`}
-              onClick={() => selectTab('scripts')}
-            >
-              <span>🎬 Script</span>
-              <span className="saas-sidebar-count">{scripts.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
-              onClick={() => selectTab('pdf-creator')}
-            >
-              <span>📄 PDF Creator</span>
-              <span className="saas-sidebar-count">
-                {pdfDocuments.filter((d) => d.status === 'published').length}
-              </span>
-            </button>
-          </>
-        )}
+        {/* Sticky Sidebar Account Footer */}
+        <div className="saas-sidebar-footer">
+          <div className="saas-sidebar-user">
+            <div className="saas-user-avatar" aria-hidden="true">
+              {(profile.full_name || profile.email).slice(0, 2).toUpperCase()}
+            </div>
+            <div className="saas-sidebar-user-meta">
+              <strong className="saas-sidebar-user-name">
+                {profile.full_name || profile.email.split('@')[0]}
+              </strong>
+              <span className="saas-sidebar-user-email">{profile.email}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm saas-sidebar-signout"
+            onClick={handleSignOut}
+          >
+            Sign Out
+          </button>
+        </div>
       </aside>
 
       <main className="home-shell saas-shell">
@@ -1008,280 +990,389 @@ export function DashboardShell() {
 
           {/* ===================== CENTRAL HUB: HOME ===================== */}
           {activeTab === 'home' && (
-            <>
-              <article className="paper-card">
-                <div className="card-body">
-                  <span className="serif-italic home-kicker">
-                    {isAdmin
-                      ? '👑 Admin Central Hub · Guided Training Operations'
-                      : isInstructor
-                        ? '🎓 Instructor Hub · Guided Training & Coaching'
-                        : '👤 Learner Hub · Your Guided Case Study Workspace'}
-                  </span>
-                  <h1
-                    className="serif-title home-headline"
-                    style={{ fontSize: 'clamp(26px, 3.6vw, 38px)', marginBottom: '8px' }}
-                  >
-                    Welcome back, {profile.full_name || profile.email.split('@')[0]}.
-                  </h1>
-                  <p className="saas-muted" style={{ margin: 0, maxWidth: '640px' }}>
-                    {isAdmin
-                      ? 'Use the sidebar menu or quick-launch cards below to manage Case Studies, browse the Library, onboard Users & Instructors, and assign training.'
-                      : isInstructor
-                        ? 'Review Case Studies assigned to you by the Admin, inspect them, and assign targeted training to your linked students.'
-                        : 'Launch Case Studies assigned to you by your instructor or explore available investigations in the Library.'}
-                  </p>
+            <div className="saas-home-stack">
+              {/* Executive Welcome Hero */}
+              <article className="paper-card saas-home-hero">
+                <div className="saas-home-hero-inner">
+                  <div>
+                    <span className="saas-home-eyebrow">
+                      {isAdmin
+                        ? '👑 Admin Central Hub · Guided Training Operations'
+                        : isInstructor
+                          ? '🎓 Instructor Hub · Coaching & Student Enablement'
+                          : '👤 Learner Hub · Guided Case Studies & Personal Tools'}
+                    </span>
+                    <h1 className="serif-title saas-home-title">
+                      Welcome back, {profile.full_name || profile.email.split('@')[0]}.
+                    </h1>
+                    <p className="saas-muted saas-home-sub">
+                      {isAdmin
+                        ? 'Manage shared Case Studies, Courses, and Assignments across your organization—or jump straight into your private Outreach, Script, and PDF studios.'
+                        : isInstructor
+                          ? 'Coach your linked students with shared Case Studies and Courses, and build your own private outreach lists, scripts, and PDFs.'
+                          : 'Study assigned Case Studies and Courses, and organize your career with your private Outreach, Script Studio, and PDF Creator tools.'}
+                    </p>
+                  </div>
+                  <div className="saas-home-hero-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => selectTab('library')}
+                    >
+                      📚 Browse Library
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => selectTab('courses')}
+                    >
+                      🎓 Open Courses
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => selectTab('pdf-creator')}
+                    >
+                      📄 PDF Creator
+                    </button>
+                  </div>
                 </div>
               </article>
 
-              {/* Role KPI Strip */}
-              <section className="saas-kpi-grid" style={{ marginBottom: 0 }}>
+              {/* Elevated KPI Strip */}
+              <section className="saas-kpi-grid" aria-label="Workspace metrics">
                 <div className="saas-kpi-card">
-                  <span className="micro-label">PUBLISHED LIBRARY CASES</span>
-                  <div className="saas-kpi-val">{publishedCount}</div>
-                </div>
-                {isAdmin && (
-                  <>
-                    <div className="saas-kpi-card">
-                      <span className="micro-label">TOTAL USERS</span>
-                      <div className="saas-kpi-val">{users.length}</div>
-                    </div>
-                    <div className="saas-kpi-card">
-                      <span className="micro-label">INSTRUCTORS</span>
-                      <div className="saas-kpi-val">
-                        {users.filter((u) => u.role === 'instructor').length}
-                      </div>
-                    </div>
-                    <div className="saas-kpi-card">
-                      <span className="micro-label">ACTIVE ASSIGNMENTS</span>
-                      <div className="saas-kpi-val">{assignments.length}</div>
-                    </div>
-                  </>
-                )}
-                {isInstructor && (
-                  <>
-                    <div className="saas-kpi-card">
-                      <span className="micro-label">ASSIGNED TO ME (BY ADMIN)</span>
-                      <div className="saas-kpi-val">{myDirectAssignments.length}</div>
-                    </div>
-                    <div className="saas-kpi-card">
-                      <span className="micro-label">MY LINKED STUDENTS</span>
-                      <div className="saas-kpi-val">{effectiveLinkedStudents.length}</div>
-                    </div>
-                  </>
-                )}
-                {isLearner && (
-                  <div className="saas-kpi-card">
-                    <span className="micro-label">MY ASSIGNED CASES</span>
-                    <div className="saas-kpi-val">{myDirectAssignments.length}</div>
+                  <div className="saas-kpi-top">
+                    <span className="micro-label">PUBLISHED CASES</span>
+                    <span className="saas-kpi-icon" aria-hidden="true">📚</span>
                   </div>
+                  <div className="saas-kpi-val">{publishedCount}</div>
+                  <span className="saas-kpi-sub">Shared Case Library</span>
+                </div>
+
+                <div className="saas-kpi-card">
+                  <div className="saas-kpi-top">
+                    <span className="micro-label">ACTIVE COURSES</span>
+                    <span className="saas-kpi-icon" aria-hidden="true">🎓</span>
+                  </div>
+                  <div className="saas-kpi-val">{publishedCoursesCount}</div>
+                  <span className="saas-kpi-sub">Modular Training Tracks</span>
+                </div>
+
+                {isAdmin ? (
+                  <>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">PLATFORM USERS</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">👥</span>
+                      </div>
+                      <div className="saas-kpi-val">{users.length}</div>
+                      <span className="saas-kpi-sub">
+                        {users.filter((u) => u.role === 'instructor').length} Instructors
+                      </span>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">ASSIGNMENTS</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">📌</span>
+                      </div>
+                      <div className="saas-kpi-val">
+                        {assignments.length + courseAssignments.length}
+                      </div>
+                      <span className="saas-kpi-sub">Cases &amp; Courses</span>
+                    </div>
+                  </>
+                ) : isInstructor ? (
+                  <>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">MY ACTIVITIES</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">📋</span>
+                      </div>
+                      <div className="saas-kpi-val">
+                        {myDirectAssignments.length + myDirectCourseAssignments.length}
+                      </div>
+                      <span className="saas-kpi-sub">Assigned by Admin</span>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">LINKED STUDENTS</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">🎓</span>
+                      </div>
+                      <div className="saas-kpi-val">{effectiveLinkedStudents.length}</div>
+                      <span className="saas-kpi-sub">Active Roster</span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">MY ASSIGNMENTS</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">📋</span>
+                      </div>
+                      <div className="saas-kpi-val">
+                        {myDirectAssignments.length + myDirectCourseAssignments.length}
+                      </div>
+                      <span className="saas-kpi-sub">Assigned to You</span>
+                    </div>
+                    <div className="saas-kpi-card">
+                      <div className="saas-kpi-top">
+                        <span className="micro-label">MY WORK ITEMS</span>
+                        <span className="saas-kpi-icon" aria-hidden="true">🧰</span>
+                      </div>
+                      <div className="saas-kpi-val">
+                        {outreachLeads.length + scripts.length + pdfDocuments.length}
+                      </div>
+                      <span className="saas-kpi-sub">Private Workspace</span>
+                    </div>
+                  </>
                 )}
               </section>
 
-              {/* Quick Hub Cards */}
-              <section className="saas-hub-grid" aria-label="Dashboard services">
-                <button
-                  type="button"
-                  className="saas-hub-card"
-                  onClick={() => selectTab('library')}
-                >
+              {/* Section 1: Universal Learning & Training Hub */}
+              <section className="saas-home-section" aria-label="Learning and training hub">
+                <div className="saas-section-heading">
                   <div>
-                    <span className="micro-label">📚 LIBRARY</span>
-                    <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                      Case Study Library
-                    </h3>
+                    <h2 className="serif-title saas-section-title">Learning &amp; Training Hub</h2>
                     <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                      Browse {publishedCount} published Case Studies stored in Supabase to inspect or assign.
+                      Universal case studies, structured courses, and guided assignments.
                     </p>
                   </div>
-                  <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                    Open Library →
-                  </span>
-                </button>
+                  <span className="saas-pill-badge">Shared Platform</span>
+                </div>
 
-                <button
-                  type="button"
-                  className="saas-hub-card"
-                  onClick={() => selectTab('courses')}
-                >
-                  <div>
-                    <span className="micro-label">🎓 COURSES</span>
-                    <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                      Structured Courses
-                    </h3>
-                    <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                      Access {publishedCoursesCount} modular Courses, open modules, and track Pending, In Progress, or Completed status.
-                    </p>
-                  </div>
-                  <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                    Open Courses →
-                  </span>
-                </button>
+                <div className="saas-hub-grid">
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('library')}
+                  >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">📚</span>
+                      <span className="saas-hub-count">{publishedCount}</span>
+                    </div>
+                    <div>
+                      <h3 className="serif-title saas-hub-title">Case Study Library</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Browse {publishedCount} published investigations across domains, favorite key cases, or assign to learners.
+                      </p>
+                    </div>
+                    <span className="saas-hub-cta">Open Library →</span>
+                  </button>
 
-                {isAdmin && (
-                  <>
-                    <button
-                      type="button"
-                      className="saas-hub-card"
-                      onClick={() => selectTab('cases')}
-                    >
-                      <div>
-                        <span className="micro-label">🔎 CONTENT ENGINE</span>
-                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                          Case Studies Manager
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                          Create new Case Studies from JSON, inspect live, publish to Library, or delete.
-                        </p>
-                      </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                        Manage Case Studies →
-                      </span>
-                    </button>
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('courses')}
+                  >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">🎓</span>
+                      <span className="saas-hub-count">{publishedCoursesCount}</span>
+                    </div>
+                    <div>
+                      <h3 className="serif-title saas-hub-title">Structured Courses</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Follow modular Case Study tracks and update progress from Pending to Completed.
+                      </p>
+                    </div>
+                    <span className="saas-hub-cta">Open Courses →</span>
+                  </button>
 
-                    <button
-                      type="button"
-                      className="saas-hub-card"
-                      onClick={() => selectTab('course-studio')}
-                    >
-                      <div>
-                        <span className="micro-label">🎓 COURSE STUDIO</span>
-                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                          Course Builder
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                          Organize Library Case Studies into multi-module Courses, publish, and assign.
-                        </p>
-                      </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                        Open Course Studio →
-                      </span>
-                    </button>
+                  {isAdmin && (
+                    <>
+                      <button
+                        type="button"
+                        className="saas-hub-card"
+                        onClick={() => selectTab('cases')}
+                      >
+                        <div className="saas-hub-card-head">
+                          <span className="saas-hub-icon">🔎</span>
+                          <span className="saas-hub-count">{cases.length}</span>
+                        </div>
+                        <div>
+                          <h3 className="serif-title saas-hub-title">Case Studies Manager</h3>
+                          <p className="saas-muted saas-hub-desc">
+                            Import Case Study JSON, attach evidence images, publish to Library, or assign.
+                          </p>
+                        </div>
+                        <span className="saas-hub-cta">Manage Cases →</span>
+                      </button>
 
-                    <button
-                      type="button"
-                      className="saas-hub-card"
-                      onClick={() => selectTab('users')}
-                    >
-                      <div>
-                        <span className="micro-label">👥 DIRECTORY</span>
-                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                          Users &amp; Instructors
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                          Create or delete accounts, set roles, and link specific learners to Instructors.
-                        </p>
-                      </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                        Manage Users →
-                      </span>
-                    </button>
+                      <button
+                        type="button"
+                        className="saas-hub-card"
+                        onClick={() => selectTab('course-studio')}
+                      >
+                        <div className="saas-hub-card-head">
+                          <span className="saas-hub-icon">🧩</span>
+                          <span className="saas-hub-count">{courses.length}</span>
+                        </div>
+                        <div>
+                          <h3 className="serif-title saas-hub-title">Course Studio</h3>
+                          <p className="saas-muted saas-hub-desc">
+                            Curate Library Case Studies into multi-module Courses, publish, and dispatch.
+                          </p>
+                        </div>
+                        <span className="saas-hub-cta">Open Course Studio →</span>
+                      </button>
 
+                      <button
+                        type="button"
+                        className="saas-hub-card"
+                        onClick={() => selectTab('users')}
+                      >
+                        <div className="saas-hub-card-head">
+                          <span className="saas-hub-icon">👥</span>
+                          <span className="saas-hub-count">{users.length}</span>
+                        </div>
+                        <div>
+                          <h3 className="serif-title saas-hub-title">Users &amp; Instructors</h3>
+                          <p className="saas-muted saas-hub-desc">
+                            Manage accounts, assign roles, and link specific learners to Instructors.
+                          </p>
+                        </div>
+                        <span className="saas-hub-cta">Manage Directory →</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="saas-hub-card"
+                        onClick={() => selectTab('assignments')}
+                      >
+                        <div className="saas-hub-card-head">
+                          <span className="saas-hub-icon">📌</span>
+                          <span className="saas-hub-count">
+                            {assignments.length + courseAssignments.length}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="serif-title saas-hub-title">Assignments Overview</h3>
+                          <p className="saas-muted saas-hub-desc">
+                            Track all Case Studies and Courses assigned to Instructors and Learners.
+                          </p>
+                        </div>
+                        <span className="saas-hub-cta">View Assignments →</span>
+                      </button>
+                    </>
+                  )}
+
+                  {!isAdmin && (
                     <button
                       type="button"
                       className="saas-hub-card"
                       onClick={() => selectTab('assignments')}
                     >
+                      <div className="saas-hub-card-head">
+                        <span className="saas-hub-icon">📋</span>
+                        <span className="saas-hub-count">
+                          {myDirectAssignments.length + myDirectCourseAssignments.length}
+                        </span>
+                      </div>
                       <div>
-                        <span className="micro-label">📌 DISPATCH</span>
-                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                          Assignments Overview
+                        <h3 className="serif-title saas-hub-title">
+                          {isInstructor ? 'My Activities' : 'My Assignments'}
                         </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                          Track every Case Study assigned to Instructors and Learners across the platform.
+                        <p className="saas-muted saas-hub-desc">
+                          {isInstructor
+                            ? 'Review Case Studies and Courses assigned to you and dispatch them to your students.'
+                            : 'Open Case Studies and Courses assigned specifically to your account.'}
                         </p>
                       </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                        View Assignments →
-                      </span>
+                      <span className="saas-hub-cta">Open Queue →</span>
                     </button>
+                  )}
 
+                  {isInstructor && (
                     <button
                       type="button"
                       className="saas-hub-card"
-                      onClick={() => selectTab('outreach')}
+                      onClick={() => selectTab('students')}
                     >
+                      <div className="saas-hub-card-head">
+                        <span className="saas-hub-icon">🎓</span>
+                        <span className="saas-hub-count">{effectiveLinkedStudents.length}</span>
+                      </div>
                       <div>
-                        <span className="micro-label">📣 OUTREACH</span>
-                        <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                          Outreach Pipeline
-                        </h3>
-                        <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                          Manage fixed-cell outreach leads, edit inline, and batch-import entries via JSON.
+                        <h3 className="serif-title saas-hub-title">My Linked Students</h3>
+                        <p className="saas-muted saas-hub-desc">
+                          View learners linked to your account and monitor their assigned training.
                         </p>
                       </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                        Open Outreach →
-                      </span>
+                      <span className="saas-hub-cta">View Roster →</span>
                     </button>
-                  </>
-                )}
+                  )}
+                </div>
+              </section>
 
-                {!isAdmin && (
-                  <button
-                    type="button"
-                    className="saas-hub-card"
-                    onClick={() => selectTab('assignments')}
-                  >
-                    <div>
-                      <span className="micro-label">📋 TRAINING QUEUE</span>
-                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                        {isInstructor ? 'Assigned to Me' : 'My Assigned Case Studies'}
-                      </h3>
-                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                        {isInstructor
-                          ? 'Inspect Case Studies sent by Admin and assign them to your linked students.'
-                          : 'Open and work through Case Studies assigned specifically to you.'}
-                      </p>
-                    </div>
-                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                      Open Queue →
-                    </span>
-                  </button>
-                )}
+              {/* Section 2: Personal Private Work Tools */}
+              <section className="saas-home-section" aria-label="Personal work tools">
+                <div className="saas-section-heading">
+                  <div>
+                    <h2 className="serif-title saas-section-title">My Personal Work Tools</h2>
+                    <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
+                      Private productivity studios saved strictly to your own account.
+                    </p>
+                  </div>
+                  <span className="saas-pill-badge is-private">🔒 Private to You</span>
+                </div>
 
-                {isInstructor && (
-                  <button
-                    type="button"
-                    className="saas-hub-card"
-                    onClick={() => selectTab('students')}
-                  >
-                    <div>
-                      <span className="micro-label">🎓 ROSTER</span>
-                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                        My Linked Students
-                      </h3>
-                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                        View learners linked to your account and manage their assigned Case Studies.
-                      </p>
-                    </div>
-                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                      View Students →
-                    </span>
-                  </button>
-                )}
-                {!isAdmin && (
+                <div className="saas-hub-grid saas-hub-grid-3">
                   <button
                     type="button"
                     className="saas-hub-card"
                     onClick={() => selectTab('outreach')}
                   >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">📣</span>
+                      <span className="saas-hub-count">{outreachLeads.length}</span>
+                    </div>
                     <div>
-                      <span className="micro-label">📣 WORK · OUTREACH</span>
-                      <h3 className="serif-title" style={{ margin: '6px 0 4px', fontSize: '18px' }}>
-                        Outreach Directory
-                      </h3>
-                      <p className="saas-muted" style={{ margin: 0, fontSize: '13px' }}>
-                        Track target companies, decision-maker contacts, LinkedIn links, and role applications.
+                      <h3 className="serif-title saas-hub-title">Outreach Pipeline</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Organize target companies, contacts, LinkedIn links, statuses, and AI JSON imports.
                       </p>
                     </div>
-                    <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--accent)' }}>
-                      Open Outreach →
-                    </span>
+                    <span className="saas-hub-cta">Open Outreach →</span>
                   </button>
-                )}
+
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('scripts')}
+                  >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">🎬</span>
+                      <span className="saas-hub-count">{scripts.length}</span>
+                    </div>
+                    <div>
+                      <h3 className="serif-title saas-hub-title">Script Studio</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Build teleprompter YouTube scripts with word-reveal effects, overlays, and PDF exports.
+                      </p>
+                    </div>
+                    <span className="saas-hub-cta">Open Script Studio →</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('pdf-creator')}
+                  >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">📄</span>
+                      <span className="saas-hub-count">{pdfDocuments.length}</span>
+                    </div>
+                    <div>
+                      <h3 className="serif-title saas-hub-title">PDF Creator</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Write multi-page magazines, LaTeX math papers, CVs, and full-bleed photo booklets.
+                      </p>
+                    </div>
+                    <span className="saas-hub-cta">Open PDF Creator →</span>
+                  </button>
+                </div>
               </section>
-            </>
+            </div>
           )}
 
       {/* ===================== ADMIN TAB: CASE STUDIES TABLE ===================== */}
@@ -1877,40 +1968,38 @@ export function DashboardShell() {
         />
       )}
 
-      {/* ===================== OUTREACH TAB (ADMIN FULL / INSTRUCTOR & USER WORK) ===================== */}
+      {/* ===================== PERSONAL WORK TOOL: OUTREACH ===================== */}
       {activeTab === 'outreach' && (
         <AdminOutreachPanel
           leads={outreachLeads}
-          canImportJson={isAdmin}
-          canDownloadPrompt={isAdmin}
-          canAddRow={isAdmin || isInstructor}
-          isPremiumLocked={isLearner}
+          canImportJson={true}
+          canDownloadPrompt={true}
+          canAddRow={true}
+          isPremiumLocked={false}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
       )}
 
-      {/* ===================== SCRIPT STUDIO TAB (ADMIN / INSTRUCTOR / LEARNER PREMIUM) ===================== */}
+      {/* ===================== PERSONAL WORK TOOL: SCRIPT STUDIO ===================== */}
       {activeTab === 'scripts' && (
         <ScriptStudioPanel
-          scripts={isLearner ? scripts.filter((s) => s.status === 'published') : scripts}
+          scripts={scripts}
           cases={cases}
           currentUserId={profile.id}
           isAdmin={isAdmin}
-          isPremiumLocked={isLearner}
+          isPremiumLocked={false}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
       )}
 
-      {/* ===================== PDF CREATOR TAB (ADMIN & INSTRUCTOR CREATE / USER VIEW POSTS) ===================== */}
+      {/* ===================== PERSONAL WORK TOOL: PDF CREATOR ===================== */}
       {activeTab === 'pdf-creator' && (
         <PdfCreatorPanel
-          documents={
-            isLearner ? pdfDocuments.filter((d) => d.status === 'published') : pdfDocuments
-          }
+          documents={pdfDocuments}
           currentUserId={profile.id}
-          canCreate={isAdmin || isInstructor}
+          canCreate={true}
           onRefresh={loadAll}
           onBanner={setBanner}
         />

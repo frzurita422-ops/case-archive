@@ -3541,7 +3541,7 @@ export function PdfCreatorPanel({
           </div>
 
           {canCreate && (
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
@@ -3556,47 +3556,28 @@ export function PdfCreatorPanel({
               >
                 + Import JSON
               </button>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
+              <select
+                className="saas-select saas-template-create-select"
+                aria-label="Create new document from template"
                 disabled={creatingTemplate !== null}
-                onClick={() => handleCreateFromTemplate('magazine')}
+                value=""
+                onChange={(e) => {
+                  const val = e.target.value as PdfTemplateId | '';
+                  if (val) void handleCreateFromTemplate(val);
+                }}
               >
-                {creatingTemplate ? 'Creating…' : '+ New Document'}
-              </button>
+                <option value="">
+                  {creatingTemplate ? 'Creating…' : '+ New Document ▾'}
+                </option>
+                {PDF_TEMPLATES.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.icon} {t.label}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
         </div>
-
-        {/* Template Quick-Start Strip (Admin & Instructor only) */}
-        {canCreate && (
-          <div
-            className="card-body"
-            style={{
-              padding: '12px 16px',
-              borderBottom: '1px solid var(--border-subtle)',
-              background: 'var(--bg-soft, #fafaf8)',
-            }}
-          >
-            <span className="micro-label" style={{ display: 'block', marginBottom: '8px' }}>
-              START FROM A TEMPLATED STYLE
-            </span>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {PDF_TEMPLATES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  disabled={creatingTemplate !== null}
-                  title={t.description}
-                  onClick={() => handleCreateFromTemplate(t.id)}
-                >
-                  {t.icon} {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="card-body">
           {/* Side-by-Side Search + Compact Template Dropdown (matching Scripts!) */}
