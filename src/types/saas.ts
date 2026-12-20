@@ -195,3 +195,60 @@ export interface VideoScriptRow {
   created_at: string;
   updated_at: string;
 }
+
+export type MagazineTypeface =
+  | 'georgia'
+  | 'times'
+  | 'avenir'
+  | 'courier'
+  | 'handwritten';
+
+export type MagazinePaperStock =
+  | 'white'
+  | 'original'
+  | 'squared'
+  | 'tinted'
+  | 'custom';
+
+export interface MagazineImageSlot {
+  id: number;
+  filename: string;
+  dataUrl: string;
+  caption?: string;
+  prompt?: string;
+  placement?: 'inline' | 'full-page' | 'cover';
+}
+
+export interface MagazineSettings {
+  columns: 1 | 2;
+  typeface: MagazineTypeface;
+  fontSizePt: number;
+  paperStock: MagazinePaperStock;
+  backgroundColor?: string;
+  customPaperImage?: string;
+  accentColor?: string;
+  editionMark?: string;
+  coverKicker?: string;
+}
+
+export interface MagazineContent {
+  manuscript: string;
+  images: MagazineImageSlot[];
+}
+
+export interface MagazineRow {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  category: string;
+  template: string;
+  doc_settings: MagazineSettings;
+  blocks: MagazineContent;
+  status: 'draft' | 'published';
+  created_by: string | null;
+  created_by_email: string;
+  created_at: string;
+  updated_at: string;
+}

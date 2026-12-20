@@ -10,6 +10,7 @@ import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
+import { MagazineStudioPanel } from '@/components/dashboard/MagazineStudioPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -23,6 +24,7 @@ import type {
   CourseProgressStatus,
   CourseRow,
   InstructorStudentLink,
+  MagazineRow,
   OutreachLeadRow,
   ProfileRow,
   UserRole,
@@ -41,6 +43,7 @@ type DashboardTab =
   | 'assignments'
   | 'outreach'
   | 'scripts'
+  | 'magazines'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -67,6 +70,7 @@ export function DashboardShell() {
   const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
   const [outreachLeads, setOutreachLeads] = useState<OutreachLeadRow[]>([]);
   const [scripts, setScripts] = useState<VideoScriptRow[]>([]);
+  const [magazines, setMagazines] = useState<MagazineRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -122,6 +126,7 @@ export function DashboardShell() {
         adminUsersRes,
         outreachRes,
         scriptsRes,
+        magazinesRes,
       ] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -134,6 +139,7 @@ export function DashboardShell() {
           : Promise.resolve(null),
         fetch('/api/admin/outreach', { cache: 'no-store' }),
         fetch('/api/scripts', { cache: 'no-store' }),
+        fetch('/api/magazines', { cache: 'no-store' }),
       ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
@@ -179,6 +185,10 @@ export function DashboardShell() {
       if (scriptsRes && scriptsRes.ok) {
         const sj = await scriptsRes.json();
         setScripts(sj.items ?? []);
+      }
+      if (magazinesRes && magazinesRes.ok) {
+        const mj = await magazinesRes.json();
+        setMagazines(mj.items ?? []);
       }
 
       // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
@@ -654,6 +664,12 @@ export function DashboardShell() {
         desc: 'Teleprompter-ready presentation slides with live word reveal, overlays, and PDF export.',
         tag: 'Personal Tool',
       },
+      {
+        icon: '📰',
+        title: 'PDF Creator',
+        desc: 'Continuous A4 magazine studio with 1- or 2-column flow, LaTeX math, full-bleed covers, and HTML/PDF export.',
+        tag: 'Personal Tool',
+      },
     ];
 
     return (
@@ -764,6 +780,15 @@ export function DashboardShell() {
               <span>🎬 Script Studio</span>
               <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
             </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access PDF Creator"
+            >
+              <span>📰 PDF Creator</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
 
             <div className="saas-sidebar-guest-hint">
               <span aria-hidden="true">ℹ️</span>
@@ -802,7 +827,7 @@ export function DashboardShell() {
             </h1>
             <p className="saas-muted saas-guest-sub">
               Sign in to access guided Case Studies, structured Courses, and your private Outreach
-              Pipeline and Script Studio workspace.
+              Pipeline, Script Studio, and PDF Creator workspace.
             </p>
             <div className="saas-guest-cta-row">
               <Link href="/login?next=/dashboard" className="btn btn-primary">
@@ -1109,6 +1134,14 @@ export function DashboardShell() {
             <span>🎬 Script Studio</span>
             <span className="saas-sidebar-count">{scripts.length}</span>
           </button>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'magazines' ? 'active' : ''}`}
+            onClick={() => selectTab('magazines')}
+          >
+            <span>📰 PDF Creator</span>
+            <span className="saas-sidebar-count">{magazines.length}</span>
+          </button>
         </div>
 
         {/* Sticky Sidebar Account Footer */}
@@ -1338,7 +1371,7 @@ export function DashboardShell() {
                         <span className="saas-kpi-icon" aria-hidden="true">🧰</span>
                       </div>
                       <div className="saas-kpi-val">
-                        {outreachLeads.length + scripts.length}
+                        {outreachLeads.length + scripts.length + magazines.length}
                       </div>
                       <span className="saas-kpi-sub">Private Workspace</span>
                     </div>
@@ -1568,6 +1601,24 @@ export function DashboardShell() {
                       </p>
                     </div>
                     <span className="saas-hub-cta">Open Script Studio →</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="saas-hub-card"
+                    onClick={() => selectTab('magazines')}
+                  >
+                    <div className="saas-hub-card-head">
+                      <span className="saas-hub-icon">📰</span>
+                      <span className="saas-hub-count">{magazines.length}</span>
+                    </div>
+                    <div>
+                      <h3 className="serif-title saas-hub-title">PDF Creator</h3>
+                      <p className="saas-muted saas-hub-desc">
+                        Compose continuous A4 magazines with 1- or 2-column layouts, LaTeX math, full-bleed covers, and HTML/PDF export.
+                      </p>
+                    </div>
+                    <span className="saas-hub-cta">Open PDF Creator →</span>
                   </button>
                 </div>
               </section>
@@ -2188,6 +2239,15 @@ export function DashboardShell() {
           currentUserId={profile.id}
           isAdmin={isAdmin}
           isPremiumLocked={false}
+          onRefresh={loadAll}
+          onBanner={setBanner}
+        />
+      )}
+
+      {/* ===================== PERSONAL WORK TOOL: MAGAZINE PDF CREATOR ===================== */}
+      {activeTab === 'magazines' && (
+        <MagazineStudioPanel
+          magazines={magazines}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
