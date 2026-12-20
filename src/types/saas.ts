@@ -199,6 +199,7 @@ export interface VideoScriptRow {
 export type PdfTemplateId =
   | 'magazine'
   | 'research'
+  | 'math-guide'
   | 'booklet'
   | 'cv'
   | 'whitepaper'
@@ -228,6 +229,7 @@ export type PdfBlockType =
   | 'numbered'
   | 'quote'
   | 'callout'
+  | 'formula'
   | 'image'
   | 'divider'
   | 'cv-entry'
@@ -246,6 +248,7 @@ export interface PdfBlock {
   align?: 'left' | 'center' | 'right' | 'justify';
   fontSizePt?: number;
   dropCap?: boolean;
+  boxed?: boolean;
   spanFull?: boolean;
   dividerStyle?: 'solid' | 'double' | 'dotted' | 'accent-short';
   imageUrl?: string;

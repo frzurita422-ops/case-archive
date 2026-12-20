@@ -17,6 +17,7 @@ const PDF_COLUMNS =
 const VALID_TEMPLATES = new Set<PdfTemplateId>([
   'magazine',
   'research',
+  'math-guide',
   'booklet',
   'cv',
   'whitepaper',
@@ -30,6 +31,7 @@ const VALID_BLOCK_TYPES = new Set<PdfBlockType>([
   'numbered',
   'quote',
   'callout',
+  'formula',
   'image',
   'divider',
   'cv-entry',
@@ -84,6 +86,7 @@ function sanitizeBlocks(raw: unknown): PdfBlock[] {
         block.fontSizePt = Math.max(8, Math.min(48, Math.round(obj.fontSizePt)));
       }
       if (typeof obj.dropCap === 'boolean') block.dropCap = obj.dropCap;
+      if (typeof obj.boxed === 'boolean') block.boxed = obj.boxed;
       if (typeof obj.spanFull === 'boolean') block.spanFull = obj.spanFull;
       if (
         obj.dividerStyle === 'solid' ||
