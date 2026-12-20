@@ -2330,6 +2330,44 @@
   margin-bottom: 16px;
 }
 
+.mag-dir-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mag-dir-search {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0;
+}
+
+.mag-dir-select {
+  flex: 0 0 auto !important;
+  width: 190px !important;
+}
+
+.mag-dir-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 640px) {
+  .mag-dir-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mag-dir-select {
+    width: 100% !important;
+  }
+}
+
 @media (max-width: 1120px) {
   .mag-split-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -149,12 +149,12 @@ export function MagazineStudioPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'magazine-studio-ai-prompt.txt';
+    a.download = 'document-studio-ai-prompt.txt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    onBanner({ type: 'ok', text: 'Downloaded magazine-studio-ai-prompt.txt.' });
+    onBanner({ type: 'ok', text: 'Downloaded document-studio-ai-prompt.txt.' });
   };
 
   const handleCreateNew = async () => {
@@ -165,7 +165,7 @@ export function MagazineStudioPanel({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title: 'Untitled Magazine',
+          title: 'Untitled Document',
           subtitle: 'Continuous A4 Edition',
           category: 'Editorial',
           doc_settings: DEFAULT_MAGAZINE_SETTINGS,
@@ -177,12 +177,12 @@ export function MagazineStudioPanel({
       });
       const json = await res.json();
       if (!res.ok || !json.item) {
-        onBanner({ type: 'error', text: json.error || 'Could not create magazine.' });
+        onBanner({ type: 'error', text: json.error || 'Could not create document.' });
         return;
       }
       await onRefresh();
       openMagazine(json.item as MagazineRow);
-      onBanner({ type: 'ok', text: 'Created new magazine draft.' });
+      onBanner({ type: 'ok', text: 'Created new document draft.' });
     } finally {
       setBusy(false);
     }
@@ -190,7 +190,7 @@ export function MagazineStudioPanel({
 
   const handleImportJson = async () => {
     if (!jsonInput.trim()) {
-      onBanner({ type: 'error', text: 'Paste a magazine JSON object first.' });
+      onBanner({ type: 'error', text: 'Paste a document JSON object first.' });
       return;
     }
     setBusy(true);
@@ -210,7 +210,7 @@ export function MagazineStudioPanel({
       });
       const json = await res.json();
       if (!res.ok || !json.item) {
-        onBanner({ type: 'error', text: json.error || 'Could not save imported magazine.' });
+        onBanner({ type: 'error', text: json.error || 'Could not save imported document.' });
         return;
       }
       setJsonInput('');
@@ -270,13 +270,13 @@ export function MagazineStudioPanel({
       });
       const json = await res.json();
       if (!res.ok || !json.item) {
-        onBanner({ type: 'error', text: json.error || 'Could not save magazine.' });
+        onBanner({ type: 'error', text: json.error || 'Could not save document.' });
         return;
       }
       setActiveMag(json.item as MagazineRow);
       setDirty(false);
       await onRefresh();
-      onBanner({ type: 'ok', text: 'Magazine saved to your private workspace.' });
+      onBanner({ type: 'ok', text: 'Document saved to your private workspace.' });
     } finally {
       setSaving(false);
     }
@@ -453,8 +453,8 @@ export function MagazineStudioPanel({
             <input
               type="text"
               className="saas-input mag-title-input"
-              aria-label="Magazine title"
-              placeholder="Untitled magazine..."
+              aria-label="Document title"
+              placeholder="Untitled document..."
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
@@ -653,7 +653,7 @@ export function MagazineStudioPanel({
                       void handleUploadImages(e.dataTransfer.files);
                     }}
                   >
-                    <strong>+ Add magazine images</strong>
+                    <strong>+ Add document images</strong>
                     <span>Click to browse or drag &amp; drop photos here</span>
                   </button>
 
@@ -1152,9 +1152,9 @@ export function MagazineStudioPanel({
     <article className="paper-card">
       <div className="card-band">
         <div>
-          <span className="micro-label">WORK · MAGAZINE PDF CREATOR</span>
+          <span className="micro-label">WORK · PDF DOCUMENT CREATOR</span>
           <strong style={{ display: 'block', fontSize: '15px' }}>
-            My Magazines ({magazines.length})
+            My Documents ({magazines.length})
           </strong>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -1163,7 +1163,7 @@ export function MagazineStudioPanel({
             className="btn btn-secondary btn-sm"
             onClick={handleDownloadPrompt}
           >
-            ↓ Magazine Prompt
+            ↓ Document Prompt
           </button>
           <button
             type="button"
@@ -1178,7 +1178,7 @@ export function MagazineStudioPanel({
             disabled={busy}
             onClick={() => void handleCreateNew()}
           >
-            + New Magazine
+            + New Document
           </button>
         </div>
       </div>
@@ -1187,15 +1187,15 @@ export function MagazineStudioPanel({
         {showImportJson && (
           <div className="mag-import-box">
             <div style={{ marginBottom: '8px' }}>
-              <span className="micro-label">IMPORT AI-GENERATED MAGAZINE JSON</span>
+              <span className="micro-label">IMPORT AI-GENERATED DOCUMENT JSON</span>
               <p className="saas-muted" style={{ margin: '2px 0 0', fontSize: '12.5px' }}>
-                Download the Magazine Prompt above, run it in any AI, and paste the returned JSON below.
+                Download the Document Prompt above, run it in any AI, and paste the returned JSON below.
               </p>
             </div>
             <textarea
               className="saas-textarea"
               style={{ height: '160px', minHeight: '160px' }}
-              placeholder='{"title": "My Magazine", "settings": {"columns": 2}, "manuscript": "# Heading\n\n...", "images": []}'
+              placeholder='{"title": "My Document", "settings": {"columns": 2}, "manuscript": "# Heading\n\n...", "images": []}'
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
             />
@@ -1223,12 +1223,11 @@ export function MagazineStudioPanel({
         )}
 
         {/* Side-by-side Search + Category Filter */}
-        <div className="saas-filter-row" style={{ marginBottom: '14px' }}>
+        <div className="mag-dir-filter-row">
           <input
             type="search"
-            className="saas-input"
-            style={{ flex: '1 1 260px' }}
-            placeholder="Search magazines by title, subtitle, or category…"
+            className="saas-input mag-dir-search"
+            placeholder="Search documents by title, subtitle, or category…"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -1236,8 +1235,7 @@ export function MagazineStudioPanel({
             }}
           />
           <select
-            className="saas-select"
-            style={{ width: 'auto', minWidth: '175px' }}
+            className="saas-select mag-dir-select"
             aria-label="Filter by category"
             value={categoryFilter}
             onChange={(e) => {
@@ -1255,14 +1253,14 @@ export function MagazineStudioPanel({
 
         {pagedMagazines.length === 0 ? (
           <p className="saas-muted">
-            No magazines yet. Click <strong>+ New Magazine</strong> or <strong>+ Import JSON</strong> to start composing.
+            No documents yet. Click <strong>+ New Document</strong> or <strong>+ Import JSON</strong> to start composing.
           </p>
         ) : (
           <div className="saas-table-wrap">
             <table className="saas-table">
               <thead>
                 <tr>
-                  <th>Magazine</th>
+                  <th>Document</th>
                   <th>Category</th>
                   <th>Layout &amp; Paper</th>
                   <th>Words</th>
@@ -1300,7 +1298,7 @@ export function MagazineStudioPanel({
                           <button
                             type="button"
                             className="saas-icon-btn"
-                            title="Open Magazine Studio"
+                            title="Open Document Studio"
                             aria-label={`Open ${mag.title}`}
                             onClick={() => openMagazine(mag)}
                           >
@@ -1312,7 +1310,7 @@ export function MagazineStudioPanel({
                           <button
                             type="button"
                             className="saas-icon-btn is-danger"
-                            title="Delete Magazine"
+                            title="Delete Document"
                             aria-label={`Delete ${mag.title}`}
                             disabled={busyId === mag.id}
                             onClick={() => void handleDeleteMagazine(mag)}
@@ -1335,26 +1333,28 @@ export function MagazineStudioPanel({
         )}
 
         {totalDirPages > 1 && (
-          <div className="saas-pagination-bar">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={safeDirPage <= 1}
-              onClick={() => setDirPage((p) => Math.max(1, p - 1))}
-            >
-              ← Prev
-            </button>
-            <span className="saas-muted" style={{ fontSize: '12.5px' }}>
-              Page {safeDirPage} of {totalDirPages}
+          <div className="mag-dir-pagination">
+            <span className="micro-label">
+              PAGE {safeDirPage} OF {totalDirPages}
             </span>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={safeDirPage >= totalDirPages}
-              onClick={() => setDirPage((p) => Math.min(totalDirPages, p + 1))}
-            >
-              Next →
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={safeDirPage <= 1}
+                onClick={() => setDirPage((p) => Math.max(1, p - 1))}
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={safeDirPage >= totalDirPages}
+                onClick={() => setDirPage((p) => Math.min(totalDirPages, p + 1))}
+              >
+                Next →
+              </button>
+            </div>
           </div>
         )}
       </div>

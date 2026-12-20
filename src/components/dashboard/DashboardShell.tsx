@@ -667,7 +667,7 @@ export function DashboardShell() {
       {
         icon: '📰',
         title: 'PDF Creator',
-        desc: 'Continuous A4 magazine studio with 1- or 2-column flow, LaTeX math, full-bleed covers, and HTML/PDF export.',
+        desc: 'Continuous A4 document studio with 1- or 2-column flow, LaTeX math, full-bleed covers, and HTML/PDF export.',
         tag: 'Personal Tool',
       },
     ];
@@ -1615,7 +1615,7 @@ export function DashboardShell() {
                     <div>
                       <h3 className="serif-title saas-hub-title">PDF Creator</h3>
                       <p className="saas-muted saas-hub-desc">
-                        Compose continuous A4 magazines with 1- or 2-column layouts, LaTeX math, full-bleed covers, and HTML/PDF export.
+                        Compose continuous A4 documents with 1- or 2-column layouts, LaTeX math, full-bleed covers, and HTML/PDF export.
                       </p>
                     </div>
                     <span className="saas-hub-cta">Open PDF Creator →</span>

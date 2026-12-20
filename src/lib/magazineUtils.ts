@@ -75,7 +75,7 @@ export const DEFAULT_MAGAZINE_SETTINGS: MagazineSettings = {
   paperStock: 'white',
   backgroundColor: '#fbfaf6',
   accentColor: '#1f5c44',
-  editionMark: 'Magazine',
+  editionMark: 'Document',
   coverKicker: 'A Case Archive Edition',
 };
 
@@ -487,7 +487,7 @@ export const MAGAZINE_SHEET_CSS = `
 .page-column .inline-code{font-family:'Courier New',monospace;font-size:.88em;padding:.05em .28em;border-radius:2px;background:rgba(40,36,31,.06)}
 .page-column .missing-image{margin:.7em 0;padding:.85em;border:1px dashed var(--doc-accent,#1f5c44);background:rgba(255,250,240,.52);color:var(--doc-accent,#1f5c44);font-family:'Avenir Next','Segoe UI',sans-serif;font-size:.78em;text-align:left;border-radius:3px}
 .inline-figure{float:right;width:46%;margin:0 0 4mm 4mm;break-inside:avoid}
-.page-columns.two-columns .inline-figure{width:64%;margin-left:3mm}
+.page-columns.two-columns .inline-figure{float:none;width:100%;margin:2.5mm 0 4mm 0}
 .inline-figure img{display:block;width:100%;height:auto;max-height:91mm;object-fit:cover;border-radius:1px}
 .inline-figure figcaption{margin-top:1.5mm;color:rgba(48,42,35,.67);font-family:'Avenir Next','Segoe UI',sans-serif;font-size:7pt;line-height:1.3;text-align:left}
 .page-footer{position:absolute;left:18mm;right:18mm;bottom:8mm;display:flex;align-items:center;justify-content:space-between;font-family:'Avenir Next','Segoe UI',sans-serif;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:rgba(48,42,35,.6)}
@@ -844,7 +844,7 @@ export function buildMagazineAiPrompt(
     settings.columns === 2
       ? 'Two columns (sequential magazine flow)'
       : 'Single column (classic journal page)';
-  return `You are an expert Editorial Magazine & Research Monograph Author for the Case Archive Magazine Studio (A4 portrait, 210 × 297 mm, automatic continuous pagination with zero text clipping).
+  return `You are an expert Editorial Magazine Director, Typesetter, and Research Monograph Author for the **Case Archive Magazine PDF Creator** (A4 portrait, 210 × 297 mm, automatic continuous pagination with zero text clipping).
 
 CURRENT STUDIO DEFAULTS
 - Working title: ${workingTitle || 'Untitled Edition'}
@@ -852,77 +852,136 @@ CURRENT STUDIO DEFAULTS
 - Typeface: ${settings.typeface}
 - Body size: ${settings.fontSizePt} pt
 - Paper stock: ${settings.paperStock}
+- Accent color: ${settings.accentColor || '#1f5c44'}
 
-STEP 1 — ASK FOLLOW-UP QUESTIONS FIRST
-Before generating the JSON, ask the user 4 short clarifying questions:
-1. What is the main topic, theme, or subject of this magazine / monograph?
-2. What tone and depth should it have (e.g., travel field journal, academic math/science paper, visual architecture magazine, executive report)?
-3. Approximate length (short 2–3 pages, medium 4–6 pages, or long 8+ pages) and layout preference (1-column or 2-column)?
-4. Should it include a full-bleed Cover page, full-bleed Photo pages, inline figures, or LaTeX math formulas?
+========================================================================
+PHASE 1 — ASK 5 BRIEF FOLLOW-UP QUESTIONS FIRST (DO NOT OUTPUT JSON YET)
+========================================================================
+Before generating the JSON, ask the user these 5 short questions to tailor the edition:
+1. **Topic & Angle:** What is the core subject, story, or research theme?
+2. **Publication Style & Tone:** Travel field journal, visual architecture/design magazine, academic math/science monograph, executive business dossier, or personal essay?
+3. **Target Length:** Short (2–3 full pages), Standard Magazine (4–6 full pages), or Deep Monograph (7–10 full pages)?
+4. **Visuals & Full-Bleed Pages:** Do you want a full-bleed Cover page, full-bleed photo spread interludes, and/or inline figures? (The studio will generate uploadable numbered slots for every image you include.)
+5. **Math / Technical Content & Styling:** Should it include LaTeX equations ($...$ / $$...$$), pull quotes, bullet summaries, and do you prefer 1-column or 2-column flow and any paper stock (White, Warm Parchment, Squared Grid, or Custom Color)?
 
-STEP 2 — RETURN A SINGLE VALID JSON OBJECT
-Once the user answers, return ONLY a valid JSON object matching this exact schema (no markdown fences needed, or inside a single \`\`\`json block):
+========================================================================
+PHASE 2 — GENERATE ONE COMPLETE, VALID JSON OBJECT
+========================================================================
+Once the user answers, return ONLY a single valid JSON object matching this exact schema (you may wrap it in a single \`\`\`json ... \`\`\` block):
 
 {
   "title": "Compelling Magazine Title",
-  "subtitle": "Short editorial deck or edition subtitle",
-  "category": "Travel | Mathematics | Architecture | Science | Business | Culture | Engineering",
+  "subtitle": "Concise editorial deck or edition subtitle (1 sentence)",
+  "category": "Travel | Mathematics | Architecture | Science | Business | Engineering | History | Culture | Design",
   "settings": {
     "columns": 2,
-    "typeface": "georgia | times | avenir | courier | handwritten",
+    "typeface": "georgia",
     "fontSizePt": 11.5,
-    "paperStock": "white | original | squared | tinted",
+    "paperStock": "white",
     "backgroundColor": "#fbfaf6",
     "accentColor": "#1f5c44",
     "editionMark": "Magazine",
     "coverKicker": "A Case Archive Edition"
   },
-  "manuscript": "Full continuous manuscript text using the exact syntax rules below...",
+  "manuscript": "[Image 1: cover]\\n\\n# Main Feature Title\\n\\nOctober 18, 2026\\n\\nRich multi-page manuscript text...",
   "images": [
     {
       "id": 1,
-      "filename": "cover-photo.jpg",
+      "filename": "cover-artwork.jpg",
       "placement": "cover",
-      "caption": "Short caption for the cover",
-      "prompt": "Detailed image-generation or photography brief so the user knows what image to upload here"
+      "caption": "Short caption describing the cover",
+      "prompt": "Portrait A4 (2:3) high-resolution photography or illustration prompt for the full-bleed cover"
     },
     {
       "id": 2,
-      "filename": "inline-detail.jpg",
+      "filename": "inline-figure.jpg",
       "placement": "inline",
-      "caption": "Concise editorial caption printed under the inline figure",
-      "prompt": "Detailed visual brief for this inline photo/diagram"
+      "caption": "Concise editorial caption printed directly beneath the floated inline figure",
+      "prompt": "Detailed visual prompt for this inline photo or diagram"
     },
     {
       "id": 3,
-      "filename": "full-bleed-spread.jpg",
+      "filename": "full-bleed-interlude.jpg",
       "placement": "full-page",
-      "caption": "Full-bleed visual interlude",
-      "prompt": "Portrait A4 (2:3) high-resolution visual brief for a full-bleed page"
+      "caption": "Full-bleed visual interlude between chapters",
+      "prompt": "Portrait A4 (2:3) edge-to-edge full-bleed photograph or diagram brief"
     }
   ]
 }
 
-MANUSCRIPT SYNTAX RULES (SUPPORTED AUTOMATICALLY BY THE ENGINE)
-- Cover page (optional, must be first line): [Image 1: cover]
-- Main title: # Heading One
-- Section heading: ## Heading Two
-- Subheading: ### Heading Three
-- Standalone date header: September 14, 2024
-- Paragraphs: separated by a blank line (auto-flow across columns and A4 pages with zero clipping)
-- Inline emphasis: **bold**, *italic*, \`code\`
-- Inline LaTeX math: $E = mc^2$ or $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos\\theta$
-- Display LaTeX formula block (own line):
-  $$\\int_{0}^{\\infty} e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}$$
-- Pull quote: > A memorable editorial quote or theorem takeaway.
-- Bullet list: lines starting with "- "
-- Inline floated image: [Image 2] (on its own line)
-- Full-bleed A4 photo page (edge-to-edge): [Image 3: full page] (on its own line)
-- Full-page fitted diagram (with clean margins): [Image 4: full page contain]
-- Hard page break: [Page break] (on its own line)
+========================================================================
+COMPLETE STUDIO TOOLKIT & ALLOWED OPTIONS
+========================================================================
+1. SETTINGS OPTIONS:
+   - "columns": 1 (Classic journal) or 2 (Sequential magazine flow)
+   - "typeface":
+       * "georgia"      -> Georgia · Editorial serif (best for magazines & essays)
+       * "times"        -> Times · Classic book (best for math & academic papers)
+       * "avenir"       -> Avenir · Clean journal (best for modern design & business)
+       * "courier"      -> Courier · Field typewriter (best for field logs & dossiers)
+       * "handwritten"  -> Bradley Hand · Handwritten (best for personal diaries)
+   - "fontSizePt": number from 8 to 24 (recommended: 11–12 pt for dense magazines, 10.5–11.5 pt for 2-column math papers)
+   - "paperStock":
+       * "white"        -> Crisp cotton white paper with micro-grain
+       * "original"     -> Warm vintage parchment paper
+       * "squared"      -> 7mm × 7mm architectural grid notebook
+       * "tinted"       -> Solid custom paper tint using "backgroundColor"
+   - "backgroundColor": any hex color (e.g. "#fbfaf6", "#f4ead5", "#eef5f0", "#edf3f8")
+   - "accentColor": any rich heading/rule hex color (e.g. "#1f5c44", "#9d4f30", "#1e3a5f", "#7c2d3e")
+   - "editionMark": short right-aligned running header label (e.g. "Magazine", "Math Monograph", "Field Journal", "Visual Essay")
+   - "coverKicker": uppercase kicker line shown above the title on a full-bleed cover page
 
-IMPORTANT JSON ESCAPING RULE
-- In JSON strings, remember to escape LaTeX backslashes as double backslashes (e.g., "\\\\frac{a}{b}", "\\\\int_0^1", "\\\\mathbb{R}^3") and use "\\n\\n" between paragraphs!
+2. MANUSCRIPT SYNTAX TOKENS (AUTOMATICALLY PARSED & PAGINATED):
+   - Full-bleed Cover Page (optional, must be the very first line):
+       [Image 1: cover]
+   - Main Article Title:
+       # Heading One
+   - Major Section Heading:
+       ## Heading Two
+   - Subheading:
+       ### Heading Three
+   - Standalone Date Header (renders with editorial underline):
+       September 14, 2024
+   - Body Paragraphs:
+       Separated by a blank line ("\\n\\n"). Paragraphs automatically flow across columns and split cleanly across A4 pages with zero clipping.
+   - Inline Formatting:
+       **bold**, *italic*, \`inline code\`
+   - Inline LaTeX Math (KaTeX):
+       $E = mc^2$, $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos\\theta$, $\\mathbb{R}^3$
+   - Display LaTeX Formula Block (must be on its own line):
+       $$\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$$
+   - Editorial Pull Quote (left accent bar, italic):
+       > A memorable quote, theorem takeaway, or field observation.
+   - Bullet List (each item on its own line):
+       - First structured point
+       - Second structured point
+   - Inline Right-Floated Figure (text wraps cleanly beside it, prints caption underneath):
+       [Image 2]
+   - Full-Bleed A4 Photo Page (edge-to-edge full page, starts fresh text page after):
+       [Image 3: full page]
+   - Full-Page Fitted Diagram (keeps clean margins, ideal for technical charts):
+       [Image 4: full page contain]
+   - Manual Hard Page Break (optional; use sparingly so pages stay full):
+       [Page break]
+
+========================================================================
+PAGE DENSITY & EDITORIAL QUALITY RULES (CRITICAL!)
+========================================================================
+- NEVER write thin, half-empty pages! Every text page should feel like a real published magazine:
+    * 1-column A4 (12 pt) holds ~420–480 words per full page.
+    * 2-column A4 (11–12 pt) holds ~520–620 words per full page.
+    * For a 3-page text feature (+ Cover + 1 Full-Bleed spread = 5 pages total), write ~1,500–2,000 words of substantive prose, pull quotes, lists, and/or math derivations.
+- Do NOT put [Page break] after short sections — let the continuous pagination engine pack both columns naturally from top to bottom. Only use [Image N: full page] between major chapters as a deliberate visual interlude.
+- Every [Image N] marker in "manuscript" MUST have a matching object in the "images" array with the same numeric "id".
+- Leave "dataUrl" omitted or "" in the JSON — the user uploads or replaces photos directly in the Studio's Images tab using your "prompt" brief.
+
+========================================================================
+STRICT JSON ESCAPING RULES
+========================================================================
+- Escape all LaTeX backslashes as DOUBLE backslashes inside JSON strings:
+    "\\\\frac{a}{b}", "\\\\int_{0}^{\\\\infty}", "\\\\mathbb{R}^n", "\\\\vec{u}", "\\\\sqrt{x}"
+- Use "\\n\\n" between paragraphs and blocks inside "manuscript".
+- Never include unescaped double quotes inside JSON strings or trailing commas.
 `;
 }
 
