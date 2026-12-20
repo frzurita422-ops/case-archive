@@ -10,7 +10,6 @@ import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
-import { PdfCreatorPanel } from '@/components/dashboard/PdfCreatorPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -25,7 +24,6 @@ import type {
   CourseRow,
   InstructorStudentLink,
   OutreachLeadRow,
-  PdfDocumentRow,
   ProfileRow,
   UserRole,
   VideoScriptRow,
@@ -43,7 +41,6 @@ type DashboardTab =
   | 'assignments'
   | 'outreach'
   | 'scripts'
-  | 'pdf-creator'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -70,7 +67,6 @@ export function DashboardShell() {
   const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
   const [outreachLeads, setOutreachLeads] = useState<OutreachLeadRow[]>([]);
   const [scripts, setScripts] = useState<VideoScriptRow[]>([]);
-  const [pdfDocuments, setPdfDocuments] = useState<PdfDocumentRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -126,7 +122,6 @@ export function DashboardShell() {
         adminUsersRes,
         outreachRes,
         scriptsRes,
-        pdfDocsRes,
       ] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -139,7 +134,6 @@ export function DashboardShell() {
           : Promise.resolve(null),
         fetch('/api/admin/outreach', { cache: 'no-store' }),
         fetch('/api/scripts', { cache: 'no-store' }),
-        fetch('/api/pdf-documents', { cache: 'no-store' }),
       ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
@@ -185,10 +179,6 @@ export function DashboardShell() {
       if (scriptsRes && scriptsRes.ok) {
         const sj = await scriptsRes.json();
         setScripts(sj.items ?? []);
-      }
-      if (pdfDocsRes && pdfDocsRes.ok) {
-        const pj = await pdfDocsRes.json();
-        setPdfDocuments(pj.items ?? []);
       }
 
       // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
@@ -664,12 +654,6 @@ export function DashboardShell() {
         desc: 'Teleprompter-ready presentation slides with live word reveal, overlays, and PDF export.',
         tag: 'Personal Tool',
       },
-      {
-        icon: '📄',
-        title: 'PDF Creator',
-        desc: 'Write directly on multi-page magazines, research papers with LaTeX formulas, and CVs.',
-        tag: 'Personal Tool',
-      },
     ];
 
     return (
@@ -780,15 +764,6 @@ export function DashboardShell() {
               <span>🎬 Script Studio</span>
               <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
             </button>
-            <button
-              type="button"
-              className="saas-sidebar-item is-locked"
-              onClick={goToLogin}
-              title="Sign in to access PDF Creator"
-            >
-              <span>📄 PDF Creator</span>
-              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
-            </button>
 
             <div className="saas-sidebar-guest-hint">
               <span aria-hidden="true">ℹ️</span>
@@ -827,7 +802,7 @@ export function DashboardShell() {
             </h1>
             <p className="saas-muted saas-guest-sub">
               Sign in to access guided Case Studies, structured Courses, and your private Outreach
-              Pipeline, Script Studio, and PDF Creator workspace.
+              Pipeline and Script Studio workspace.
             </p>
             <div className="saas-guest-cta-row">
               <Link href="/login?next=/dashboard" className="btn btn-primary">
@@ -1134,14 +1109,6 @@ export function DashboardShell() {
             <span>🎬 Script Studio</span>
             <span className="saas-sidebar-count">{scripts.length}</span>
           </button>
-          <button
-            type="button"
-            className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
-            onClick={() => selectTab('pdf-creator')}
-          >
-            <span>📄 PDF Creator</span>
-            <span className="saas-sidebar-count">{pdfDocuments.length}</span>
-          </button>
         </div>
 
         {/* Sticky Sidebar Account Footer */}
@@ -1257,10 +1224,10 @@ export function DashboardShell() {
                     </h1>
                     <p className="saas-muted saas-home-sub">
                       {isAdmin
-                        ? 'Manage shared Case Studies, Courses, and Assignments across your organization—or jump straight into your private Outreach, Script, and PDF studios.'
+                        ? 'Manage shared Case Studies, Courses, and Assignments across your organization—or jump straight into your private Outreach and Script Studio.'
                         : isInstructor
-                          ? 'Coach your linked students with shared Case Studies and Courses, and build your own private outreach lists, scripts, and PDFs.'
-                          : 'Study assigned Case Studies and Courses, and organize your career with your private Outreach, Script Studio, and PDF Creator tools.'}
+                          ? 'Coach your linked students with shared Case Studies and Courses, and build your own private outreach lists and scripts.'
+                          : 'Study assigned Case Studies and Courses, and organize your career with your private Outreach and Script Studio tools.'}
                     </p>
                   </div>
                   <div className="saas-home-hero-actions">
@@ -1281,9 +1248,9 @@ export function DashboardShell() {
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
-                      onClick={() => selectTab('pdf-creator')}
+                      onClick={() => selectTab('scripts')}
                     >
-                      📄 PDF Creator
+                      🎬 Script Studio
                     </button>
                   </div>
                 </div>
@@ -1371,7 +1338,7 @@ export function DashboardShell() {
                         <span className="saas-kpi-icon" aria-hidden="true">🧰</span>
                       </div>
                       <div className="saas-kpi-val">
-                        {outreachLeads.length + scripts.length + pdfDocuments.length}
+                        {outreachLeads.length + scripts.length}
                       </div>
                       <span className="saas-kpi-sub">Private Workspace</span>
                     </div>
@@ -1601,24 +1568,6 @@ export function DashboardShell() {
                       </p>
                     </div>
                     <span className="saas-hub-cta">Open Script Studio →</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="saas-hub-card"
-                    onClick={() => selectTab('pdf-creator')}
-                  >
-                    <div className="saas-hub-card-head">
-                      <span className="saas-hub-icon">📄</span>
-                      <span className="saas-hub-count">{pdfDocuments.length}</span>
-                    </div>
-                    <div>
-                      <h3 className="serif-title saas-hub-title">PDF Creator</h3>
-                      <p className="saas-muted saas-hub-desc">
-                        Write multi-page magazines, LaTeX math papers, CVs, and full-bleed photo booklets.
-                      </p>
-                    </div>
-                    <span className="saas-hub-cta">Open PDF Creator →</span>
                   </button>
                 </div>
               </section>
@@ -2239,17 +2188,6 @@ export function DashboardShell() {
           currentUserId={profile.id}
           isAdmin={isAdmin}
           isPremiumLocked={false}
-          onRefresh={loadAll}
-          onBanner={setBanner}
-        />
-      )}
-
-      {/* ===================== PERSONAL WORK TOOL: PDF CREATOR ===================== */}
-      {activeTab === 'pdf-creator' && (
-        <PdfCreatorPanel
-          documents={pdfDocuments}
-          currentUserId={profile.id}
-          canCreate={true}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
