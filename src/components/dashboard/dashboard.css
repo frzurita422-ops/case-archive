@@ -1282,3 +1282,315 @@
   color: var(--ink-secondary);
   border: 1px solid var(--border-subtle);
 }
+
+/* ==================== PDF CREATOR STUDIO ==================== */
+.saas-pdf-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.saas-pdf-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.saas-pdf-workspace.has-inspector {
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 340px);
+}
+
+.saas-pdf-paper-shell {
+  background: var(--bg-soft, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px 14px 28px;
+  overflow-x: auto;
+}
+
+.saas-pdf-paper {
+  width: 100%;
+  max-width: 790px;
+  min-height: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #18181b;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.11);
+  padding-bottom: 36px;
+  overflow: hidden;
+}
+
+.saas-pdf-paper.is-landscape {
+  max-width: 980px;
+  min-height: 680px;
+}
+
+.saas-pdf-band {
+  padding: 14px 44px;
+}
+
+.saas-pdf-band:first-child {
+  padding-top: 38px;
+}
+
+.saas-pdf-band.is-two-col {
+  column-count: 2;
+  column-gap: 28px;
+}
+
+.saas-pdf-full-bleed-band {
+  width: 100%;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.saas-pdf-hdr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.saas-pdf-doc-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.saas-pdf-doc-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+.saas-pdf-hdr.is-editorial {
+  border-bottom: 2px solid #18181b;
+  padding-bottom: 14px;
+}
+
+.saas-pdf-hdr.is-centered {
+  text-align: center;
+  border-top: 3px solid #166534;
+  border-bottom: 1px solid #d4d4d8;
+  padding: 14px 0 16px;
+}
+
+.saas-pdf-hdr.is-accent-bar {
+  border-left: 5px solid #9a3412;
+  padding-left: 14px;
+}
+
+.saas-pdf-hdr.is-dark-banner {
+  padding: 38px 44px 32px;
+  margin-bottom: 8px;
+}
+
+.saas-pdf-hdr.is-academic {
+  text-align: center;
+  border-bottom: 1.5px solid #18181b;
+  padding-bottom: 12px;
+}
+
+.saas-pdf-hdr.is-academic .saas-pdf-doc-title {
+  font-size: 23px;
+}
+
+.saas-pdf-hdr.is-cv-clean {
+  border-bottom: 2.5px solid #0f766e;
+  padding-bottom: 12px;
+}
+
+.saas-pdf-block {
+  position: relative;
+  border-radius: 5px;
+  transition: outline 0.12s ease, background 0.12s ease;
+  break-inside: avoid;
+}
+
+.saas-pdf-block.is-editable {
+  cursor: pointer;
+}
+
+.saas-pdf-block.is-editable:hover {
+  outline: 1.5px dashed rgba(22, 101, 52, 0.45);
+  outline-offset: 3px;
+}
+
+.saas-pdf-block.is-selected {
+  outline: 2px solid var(--accent, #166534);
+  outline-offset: 4px;
+  background: rgba(22, 101, 52, 0.03);
+}
+
+.saas-pdf-dropcap::first-letter {
+  float: left;
+  font-size: 3.3em;
+  line-height: 0.82;
+  padding-right: 7px;
+  padding-top: 3px;
+  font-weight: 700;
+  color: var(--pdf-accent, #166534);
+}
+
+.saas-pdf-fig {
+  margin: 10px 0;
+}
+
+.saas-pdf-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.saas-pdf-fig.is-small {
+  width: 44%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.saas-pdf-fig.is-medium {
+  width: 72%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.saas-pdf-fig.is-large {
+  width: 100%;
+}
+
+.saas-pdf-fig.is-full-bleed {
+  width: 100%;
+  margin: 0;
+}
+
+.saas-pdf-fig.is-full-bleed img {
+  border-radius: 0;
+  max-height: 410px;
+  object-fit: cover;
+}
+
+.saas-pdf-fig.is-full-bleed .saas-pdf-figcap {
+  padding: 8px 44px 4px;
+}
+
+.saas-pdf-figcap {
+  margin-top: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #52525b;
+  line-height: 1.4;
+}
+
+.saas-pdf-img-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 18px;
+  border: 1.5px dashed #a1a1aa;
+  background: #f4f4f5;
+  border-radius: 6px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  color: #52525b;
+}
+
+.saas-pdf-fig.is-full-bleed .saas-pdf-img-ph {
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  padding: 44px 24px;
+}
+
+.saas-pdf-size-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  color: #27272a;
+}
+
+.saas-pdf-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.saas-pdf-preview-table th,
+.saas-pdf-preview-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e4e4e7;
+  text-align: left;
+}
+
+.saas-pdf-preview-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.saas-pdf-pagebreak-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  margin: 8px 0;
+  border-top: 1.5px dashed #a1a1aa;
+  border-bottom: 1.5px dashed #a1a1aa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #71717a;
+}
+
+.saas-pdf-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 76px;
+}
+
+.pdf-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: #f4f4f5;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.pdf-inline-mark {
+  background: #fef08a;
+  color: #18181b;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 1020px) {
+  .saas-pdf-workspace.has-inspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .saas-pdf-inspector {
+    position: static;
+  }
+  .saas-pdf-band {
+    padding: 12px 20px;
+  }
+  .saas-pdf-band.is-two-col {
+    column-count: 1;
+  }
+}

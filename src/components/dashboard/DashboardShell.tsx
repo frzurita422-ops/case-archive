@@ -10,6 +10,7 @@ import { loadGlobalTheme } from '@/lib/globalTheme';
 import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
+import { PdfCreatorPanel } from '@/components/dashboard/PdfCreatorPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -24,6 +25,7 @@ import type {
   CourseRow,
   InstructorStudentLink,
   OutreachLeadRow,
+  PdfDocumentRow,
   ProfileRow,
   UserRole,
   VideoScriptRow,
@@ -41,6 +43,7 @@ type DashboardTab =
   | 'assignments'
   | 'outreach'
   | 'scripts'
+  | 'pdf-creator'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -66,6 +69,7 @@ export function DashboardShell() {
   const [favoriteCaseIds, setFavoriteCaseIds] = useState<Set<string>>(() => new Set());
   const [outreachLeads, setOutreachLeads] = useState<OutreachLeadRow[]>([]);
   const [scripts, setScripts] = useState<VideoScriptRow[]>([]);
+  const [pdfDocuments, setPdfDocuments] = useState<PdfDocumentRow[]>([]);
   const [users, setUsers] = useState<ProfileRow[]>([]);
   const [instructorLinks, setInstructorLinks] = useState<InstructorStudentLink[]>([]);
   const [linkedStudents, setLinkedStudents] = useState<ProfileRow[]>([]);
@@ -121,6 +125,7 @@ export function DashboardShell() {
         adminUsersRes,
         outreachRes,
         scriptsRes,
+        pdfDocsRes,
       ] = await Promise.all([
         fetch('/api/case-studies', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -133,6 +138,7 @@ export function DashboardShell() {
           : Promise.resolve(null),
         fetch('/api/admin/outreach', { cache: 'no-store' }),
         fetch('/api/scripts', { cache: 'no-store' }),
+        fetch('/api/pdf-documents', { cache: 'no-store' }),
       ]);
 
       let loadedCases: CaseStudyMetaRow[] = [];
@@ -178,6 +184,10 @@ export function DashboardShell() {
       if (scriptsRes && scriptsRes.ok) {
         const sj = await scriptsRes.json();
         setScripts(sj.items ?? []);
+      }
+      if (pdfDocsRes && pdfDocsRes.ok) {
+        const pj = await pdfDocsRes.json();
+        setPdfDocuments(pj.items ?? []);
       }
 
       // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
@@ -819,6 +829,14 @@ export function DashboardShell() {
               <span>🎬 Script</span>
               <span className="saas-sidebar-count">{scripts.length}</span>
             </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
+              onClick={() => selectTab('pdf-creator')}
+            >
+              <span>📄 PDF Creator</span>
+              <span className="saas-sidebar-count">{pdfDocuments.length}</span>
+            </button>
           </>
         )}
 
@@ -862,6 +880,14 @@ export function DashboardShell() {
               <span>🎬 Script</span>
               <span className="saas-sidebar-count">{scripts.length}</span>
             </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
+              onClick={() => selectTab('pdf-creator')}
+            >
+              <span>📄 PDF Creator</span>
+              <span className="saas-sidebar-count">{pdfDocuments.length}</span>
+            </button>
           </>
         )}
 
@@ -894,6 +920,16 @@ export function DashboardShell() {
             >
               <span>🎬 Script</span>
               <span className="saas-sidebar-count">{scripts.length}</span>
+            </button>
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'pdf-creator' ? 'active' : ''}`}
+              onClick={() => selectTab('pdf-creator')}
+            >
+              <span>📄 PDF Creator</span>
+              <span className="saas-sidebar-count">
+                {pdfDocuments.filter((d) => d.status === 'published').length}
+              </span>
             </button>
           </>
         )}
@@ -1862,6 +1898,19 @@ export function DashboardShell() {
           currentUserId={profile.id}
           isAdmin={isAdmin}
           isPremiumLocked={isLearner}
+          onRefresh={loadAll}
+          onBanner={setBanner}
+        />
+      )}
+
+      {/* ===================== PDF CREATOR TAB (ADMIN & INSTRUCTOR CREATE / USER VIEW POSTS) ===================== */}
+      {activeTab === 'pdf-creator' && (
+        <PdfCreatorPanel
+          documents={
+            isLearner ? pdfDocuments.filter((d) => d.status === 'published') : pdfDocuments
+          }
+          currentUserId={profile.id}
+          canCreate={isAdmin || isInstructor}
           onRefresh={loadAll}
           onBanner={setBanner}
         />
