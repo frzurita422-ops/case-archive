@@ -70,6 +70,64 @@ function cloneBlocks(blocks: PdfBlock[]): PdfBlock[] {
   }));
 }
 
+function AutoGrowTextarea({
+  value,
+  onChange,
+  onFocus,
+  onKeyDown,
+  placeholder,
+  className,
+  style,
+  autoFocus,
+  isActiveFormatTarget,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  onFocus?: () => void;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
+  placeholder?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  autoFocus?: boolean;
+  isActiveFormatTarget?: boolean;
+}) {
+  const innerRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(24, el.scrollHeight)}px`;
+  }, [value]);
+
+  useEffect(() => {
+    if (autoFocus && innerRef.current) {
+      innerRef.current.focus();
+      const len = innerRef.current.value.length;
+      innerRef.current.setSelectionRange(len, len);
+    }
+  }, [autoFocus]);
+
+  return (
+    <textarea
+      ref={innerRef}
+      rows={1}
+      data-pdf-active-textarea={isActiveFormatTarget ? 'true' : undefined}
+      className={`saas-pdf-inline-textarea ${className || ''}`}
+      style={style}
+      value={value}
+      placeholder={placeholder}
+      onFocus={onFocus}
+      onKeyDown={onKeyDown}
+      onChange={(e) => {
+        onChange(e.target.value);
+        e.target.style.height = 'auto';
+        e.target.style.height = `${Math.max(24, e.target.scrollHeight)}px`;
+      }}
+    />
+  );
+}
+
 function makeDefaultBlock(type: PdfBlockType): PdfBlock {
   const id = createBlockId();
   switch (type) {
@@ -174,12 +232,16 @@ export function PdfCreatorPanel({
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
   const [previewOnly, setPreviewOnly] = useState(false);
   const [stylePanelOpen, setStylePanelOpen] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   const [activeDocPage, setActiveDocPage] = useState(1);
   const [showAllPages, setShowAllPages] = useState(false);
   const [saving, setSaving] = useState(false);
   const [undoStack, setUndoStack] = useState<PdfUndoSnapshot[]>([]);
   const [redoStack, setRedoStack] = useState<PdfUndoSnapshot[]>([]);
-  const lastTypingUndoRef = useRef<{ key: string; ts: number }>({ key: '', ts: 0 });
+  const [lastTypingUndo, setLastTypingUndo] = useState<{ key: string; ts: number }>({
+    key: '',
+    ts: 0,
+  });
   const activeTextareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const isOwnerOfActive = Boolean(activeDoc && canCreate && activeDoc.created_by === currentUserId);
@@ -315,7 +377,7 @@ export function PdfCreatorPanel({
     setStylePanelOpen(false);
     setUndoStack([]);
     setRedoStack([]);
-    lastTypingUndoRef.current = { key: '', ts: 0 };
+    setLastTypingUndo({ key: '', ts: 0 });
     setPreviewOnly(forcePreview || !canCreate || doc.created_by !== currentUserId);
     setView('editor');
   };
@@ -324,16 +386,13 @@ export function PdfCreatorPanel({
     if (!activeDoc) return;
     if (typingKey) {
       const now = nowMs();
-      if (
-        lastTypingUndoRef.current.key === typingKey &&
-        now - lastTypingUndoRef.current.ts < 1200
-      ) {
-        lastTypingUndoRef.current.ts = now;
+      if (lastTypingUndo.key === typingKey && now - lastTypingUndo.ts < 1200) {
+        setLastTypingUndo({ key: typingKey, ts: now });
         return;
       }
-      lastTypingUndoRef.current = { key: typingKey, ts: now };
+      setLastTypingUndo({ key: typingKey, ts: now });
     } else {
-      lastTypingUndoRef.current = { key: '', ts: 0 };
+      setLastTypingUndo({ key: '', ts: 0 });
     }
 
     const snap: PdfUndoSnapshot = {
@@ -365,7 +424,7 @@ export function PdfCreatorPanel({
     };
     setUndoStack((prev) => prev.slice(0, -1));
     setRedoStack((prev) => [...prev.slice(-49), currSnap]);
-    lastTypingUndoRef.current = { key: '', ts: 0 };
+    setLastTypingUndo({ key: '', ts: 0 });
     setActiveDoc((d) =>
       d
         ? {
@@ -398,7 +457,7 @@ export function PdfCreatorPanel({
     };
     setRedoStack((prev) => prev.slice(0, -1));
     setUndoStack((prev) => [...prev.slice(-49), currSnap]);
-    lastTypingUndoRef.current = { key: '', ts: 0 };
+    setLastTypingUndo({ key: '', ts: 0 });
     setActiveDoc((d) =>
       d
         ? {
@@ -797,6 +856,31 @@ export function PdfCreatorPanel({
     setSelectedBlockId(newBlock.id);
   };
 
+  const handleAddParagraphOnPage = (pageNumber: number) => {
+    if (!activeDoc) return;
+    pushUndo();
+    const newPara: PdfBlock = {
+      id: createBlockId(),
+      type: 'paragraph',
+      text: '',
+    };
+    const pages = splitBlocksIntoPages(activeDoc.blocks);
+    const slice = pages[pageNumber - 1];
+    const nextBlocks = [...activeDoc.blocks];
+    if (slice?.breakBlockId) {
+      const brIdx = nextBlocks.findIndex((b) => b.id === slice.breakBlockId);
+      if (brIdx >= 0) {
+        nextBlocks.splice(brIdx, 0, newPara);
+      } else {
+        nextBlocks.push(newPara);
+      }
+    } else {
+      nextBlocks.push(newPara);
+    }
+    setActiveDoc({ ...activeDoc, blocks: nextBlocks });
+    setSelectedBlockId(newPara.id);
+  };
+
   const handleAddNewPageAtEnd = () => {
     if (!activeDoc) return;
     pushUndo();
@@ -866,7 +950,10 @@ export function PdfCreatorPanel({
     if (!activeDoc || !selectedBlockId) return;
     const block = activeDoc.blocks.find((b) => b.id === selectedBlockId);
     if (!block || typeof block.text !== 'string') return;
-    const el = activeTextareaRef.current;
+    const el =
+      (typeof document !== 'undefined'
+        ? document.querySelector<HTMLTextAreaElement>('textarea[data-pdf-active-textarea="true"]')
+        : null) || activeTextareaRef.current;
     if (!el) {
       updateBlock(block.id, { text: `${block.text} ${before}text${after}` });
       return;
@@ -1014,6 +1101,15 @@ export function PdfCreatorPanel({
                   onClick={() => setStylePanelOpen((v) => !v)}
                 >
                   ⚙ Style &amp; Layout {stylePanelOpen ? '▴' : '▾'}
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${inspectorOpen ? 'btn-primary' : 'btn-secondary'}`}
+                  title="Toggle side block options panel"
+                  onClick={() => setInspectorOpen((v) => !v)}
+                >
+                  ☰ Options
                 </button>
 
                 <select
@@ -1334,8 +1430,8 @@ export function PdfCreatorPanel({
           </div>
         </article>
 
-        {/* Workspace Split: Paginated Printable Paper Sheet(s) + Inspector */}
-        <div className={`saas-pdf-workspace ${isEditable ? 'has-inspector' : ''}`}>
+        {/* Workspace Split: Paginated Printable Paper Sheet(s) + Optional Side Inspector */}
+        <div className={`saas-pdf-workspace ${isEditable && inspectorOpen ? 'has-inspector' : ''}`}>
           <div className="saas-pdf-paper-shell">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               {visiblePages.map((pageSlice) => {
@@ -1350,32 +1446,88 @@ export function PdfCreatorPanel({
                       fontFamily: fontCss,
                       fontSize: `${resolved.fontSizePt}pt`,
                     }}
+                    onClick={() => {
+                      if (isEditable) setSelectedBlockId(null);
+                    }}
                   >
-                    {/* Page 1 Header or Pages 2+ Running Academic Header */}
+                    {/* Page 1 Header (Directly Editable on the Page!) or Pages 2+ Running Academic Header */}
                     {isFirstPage ? (
                       resolved.headerStyle === 'dark-banner' ? (
                         <header
                           className="saas-pdf-hdr is-dark-banner"
                           style={{ background: resolved.accentColor }}
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          <div className="saas-pdf-hdr-meta" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                            {[activeDoc.category, activeDoc.author].filter(Boolean).join(' · ')}
-                          </div>
-                          <h1
-                            className="saas-pdf-doc-title"
-                            style={{ color: '#fff' }}
-                            dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.title) }}
-                          />
-                          {activeDoc.subtitle && (
-                            <p
-                              className="saas-pdf-doc-sub"
-                              style={{ color: 'rgba(255,255,255,0.88)' }}
-                              dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.subtitle) }}
-                            />
+                          {isEditable ? (
+                            <>
+                              <div className="saas-pdf-hdr-meta" style={{ color: 'rgba(255,255,255,0.85)' }}>
+                                <input
+                                  type="text"
+                                  className="saas-pdf-inline-meta"
+                                  style={{ color: 'rgba(255,255,255,0.9)' }}
+                                  placeholder="Category"
+                                  value={activeDoc.category}
+                                  onChange={(e) => {
+                                    pushUndo('doc-cat');
+                                    setActiveDoc((p) => (p ? { ...p, category: e.target.value } : p));
+                                  }}
+                                />
+                                <span>·</span>
+                                <input
+                                  type="text"
+                                  className="saas-pdf-inline-meta"
+                                  style={{ color: 'rgba(255,255,255,0.9)', flex: 1 }}
+                                  placeholder="Author or publication"
+                                  value={activeDoc.author}
+                                  onChange={(e) => {
+                                    pushUndo('doc-author');
+                                    setActiveDoc((p) => (p ? { ...p, author: e.target.value } : p));
+                                  }}
+                                />
+                              </div>
+                              <AutoGrowTextarea
+                                className="saas-pdf-doc-title"
+                                style={{ color: '#fff', fontWeight: 700 }}
+                                placeholder="Document Title…"
+                                value={activeDoc.title}
+                                onChange={(val) => {
+                                  pushUndo('doc-title');
+                                  setActiveDoc((p) => (p ? { ...p, title: val } : p));
+                                }}
+                              />
+                              <AutoGrowTextarea
+                                className="saas-pdf-doc-sub"
+                                style={{ color: 'rgba(255,255,255,0.88)' }}
+                                placeholder="Add a subtitle or deck…"
+                                value={activeDoc.subtitle}
+                                onChange={(val) => {
+                                  pushUndo('doc-subtitle');
+                                  setActiveDoc((p) => (p ? { ...p, subtitle: val } : p));
+                                }}
+                              />
+                            </>
+                          ) : (
+                            <>
+                              <div className="saas-pdf-hdr-meta" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                                {[activeDoc.category, activeDoc.author].filter(Boolean).join(' · ')}
+                              </div>
+                              <h1
+                                className="saas-pdf-doc-title"
+                                style={{ color: '#fff' }}
+                                dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.title) }}
+                              />
+                              {activeDoc.subtitle && (
+                                <p
+                                  className="saas-pdf-doc-sub"
+                                  style={{ color: 'rgba(255,255,255,0.88)' }}
+                                  dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.subtitle) }}
+                                />
+                              )}
+                            </>
                           )}
                         </header>
                       ) : (
-                        <div className="saas-pdf-band">
+                        <div className="saas-pdf-band" onClick={(e) => e.stopPropagation()}>
                           <header
                             className={`saas-pdf-hdr is-${resolved.headerStyle}`}
                             style={
@@ -1388,27 +1540,105 @@ export function PdfCreatorPanel({
                                     : undefined
                             }
                           >
-                            <div
-                              className="saas-pdf-hdr-meta"
-                              style={{
-                                color: resolved.accentColor,
-                                justifyContent:
-                                  resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
-                                    ? 'center'
-                                    : 'flex-start',
-                              }}
-                            >
-                              {[activeDoc.category, activeDoc.author].filter(Boolean).join(' · ')}
-                            </div>
-                            <h1
-                              className="saas-pdf-doc-title"
-                              dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.title) }}
-                            />
-                            {activeDoc.subtitle && (
-                              <p
-                                className="saas-pdf-doc-sub"
-                                dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.subtitle) }}
-                              />
+                            {isEditable ? (
+                              <>
+                                <div
+                                  className="saas-pdf-hdr-meta"
+                                  style={{
+                                    color: resolved.accentColor,
+                                    justifyContent:
+                                      resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
+                                        ? 'center'
+                                        : 'flex-start',
+                                  }}
+                                >
+                                  <input
+                                    type="text"
+                                    className="saas-pdf-inline-meta"
+                                    style={{
+                                      color: resolved.accentColor,
+                                      textAlign:
+                                        resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
+                                          ? 'right'
+                                          : 'left',
+                                    }}
+                                    placeholder="Category"
+                                    value={activeDoc.category}
+                                    onChange={(e) => {
+                                      pushUndo('doc-cat');
+                                      setActiveDoc((p) => (p ? { ...p, category: e.target.value } : p));
+                                    }}
+                                  />
+                                  <span>·</span>
+                                  <input
+                                    type="text"
+                                    className="saas-pdf-inline-meta"
+                                    style={{ color: resolved.accentColor }}
+                                    placeholder="Author"
+                                    value={activeDoc.author}
+                                    onChange={(e) => {
+                                      pushUndo('doc-author');
+                                      setActiveDoc((p) => (p ? { ...p, author: e.target.value } : p));
+                                    }}
+                                  />
+                                </div>
+                                <AutoGrowTextarea
+                                  className="saas-pdf-doc-title"
+                                  style={{
+                                    fontWeight: 700,
+                                    textAlign:
+                                      resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
+                                        ? 'center'
+                                        : 'left',
+                                  }}
+                                  placeholder="Document Title…"
+                                  value={activeDoc.title}
+                                  onChange={(val) => {
+                                    pushUndo('doc-title');
+                                    setActiveDoc((p) => (p ? { ...p, title: val } : p));
+                                  }}
+                                />
+                                <AutoGrowTextarea
+                                  className="saas-pdf-doc-sub"
+                                  style={{
+                                    textAlign:
+                                      resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
+                                        ? 'center'
+                                        : 'left',
+                                  }}
+                                  placeholder="Add a subtitle or deck…"
+                                  value={activeDoc.subtitle}
+                                  onChange={(val) => {
+                                    pushUndo('doc-subtitle');
+                                    setActiveDoc((p) => (p ? { ...p, subtitle: val } : p));
+                                  }}
+                                />
+                              </>
+                            ) : (
+                              <>
+                                <div
+                                  className="saas-pdf-hdr-meta"
+                                  style={{
+                                    color: resolved.accentColor,
+                                    justifyContent:
+                                      resolved.headerStyle === 'centered' || resolved.headerStyle === 'academic'
+                                        ? 'center'
+                                        : 'flex-start',
+                                  }}
+                                >
+                                  {[activeDoc.category, activeDoc.author].filter(Boolean).join(' · ')}
+                                </div>
+                                <h1
+                                  className="saas-pdf-doc-title"
+                                  dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.title) }}
+                                />
+                                {activeDoc.subtitle && (
+                                  <p
+                                    className="saas-pdf-doc-sub"
+                                    dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(activeDoc.subtitle) }}
+                                  />
+                                )}
+                              </>
                             )}
                           </header>
                         </div>
@@ -1424,7 +1654,10 @@ export function PdfCreatorPanel({
                               className="btn btn-secondary btn-sm"
                               style={{ padding: '1px 6px', fontSize: '10px', height: '20px' }}
                               title="Merge this page with previous page"
-                              onClick={() => handleRemovePageBreak(prevPageSlice.breakBlockId!)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemovePageBreak(prevPageSlice.breakBlockId!);
+                              }}
                             >
                               Merge Up
                             </button>
@@ -1437,9 +1670,26 @@ export function PdfCreatorPanel({
                     {/* Page Body Segments */}
                     <div className="saas-pdf-page-body">
                       {pageSlice.blocks.length === 0 ? (
-                        <div className="saas-pdf-band">
-                          <p className="saas-muted" style={{ fontStyle: 'italic', textAlign: 'center', padding: '40px 0' }}>
-                            Empty page — use &ldquo;+ Add Block…&rdquo; above to add headings, paragraphs, formulas, or images.
+                        <div
+                          className="saas-pdf-band"
+                          onClick={(e) => {
+                            if (!isEditable) return;
+                            e.stopPropagation();
+                            handleAddParagraphOnPage(pageSlice.pageNumber);
+                          }}
+                        >
+                          <p
+                            className="saas-muted"
+                            style={{
+                              fontStyle: 'italic',
+                              textAlign: 'center',
+                              padding: '48px 0',
+                              cursor: isEditable ? 'text' : 'default',
+                            }}
+                          >
+                            {isEditable
+                              ? 'Click here to start typing on this page, or choose "+ Add Block…" above.'
+                              : 'Blank page.'}
                           </p>
                         </div>
                       ) : (
@@ -1490,83 +1740,391 @@ export function PdfCreatorPanel({
                                       setSelectedBlockId(block.id);
                                     }}
                                   >
-                                    {block.type === 'heading' && (
+                                    {/* Inline Floating Mini-Toolbar directly on the selected block */}
+                                    {isSel && (
                                       <div
-                                        style={{
-                                          ...alignStyle,
-                                          fontWeight: 700,
-                                          lineHeight: 1.22,
-                                          margin: '10px 0 5px',
-                                          fontSize: block.fontSizePt
-                                            ? `${block.fontSizePt}pt`
-                                            : block.level === 1
-                                              ? '17pt'
-                                              : block.level === 3
-                                                ? '11pt'
-                                                : '13pt',
-                                          color: block.level === 2 ? resolved.accentColor : '#111827',
-                                        }}
-                                        dangerouslySetInnerHTML={{
-                                          __html: formatPdfInlineHtml(block.text || 'Heading'),
-                                        }}
-                                      />
-                                    )}
-
-                                    {block.type === 'paragraph' && (
-                                      <p
-                                        className={block.dropCap ? 'saas-pdf-dropcap' : undefined}
-                                        style={{
-                                          ...alignStyle,
-                                          margin: '0 0 9px',
-                                          lineHeight: 1.56,
-                                          ['--pdf-accent' as string]: resolved.accentColor,
-                                        }}
-                                        dangerouslySetInnerHTML={{
-                                          __html: formatPdfInlineHtml(block.text || ''),
-                                        }}
-                                      />
-                                    )}
-
-                                    {block.type === 'formula' && (
-                                      <div
-                                        className={`saas-pdf-formula-box ${block.boxed ? 'is-boxed' : ''}`}
-                                        style={alignStyle}
+                                        className="saas-pdf-inline-bar"
+                                        onClick={(e) => e.stopPropagation()}
                                       >
+                                        <span className="saas-pdf-inline-type">{block.type}</span>
+                                        {block.type === 'heading' && (
+                                          <select
+                                            className="saas-pdf-mini-select"
+                                            value={block.level || 2}
+                                            onChange={(e) =>
+                                              updateBlock(block.id, {
+                                                level: Number(e.target.value) as 1 | 2 | 3,
+                                              })
+                                            }
+                                          >
+                                            <option value={1}>H1</option>
+                                            <option value={2}>H2</option>
+                                            <option value={3}>H3</option>
+                                          </select>
+                                        )}
+                                        {block.type === 'paragraph' && (
+                                          <button
+                                            type="button"
+                                            className={`saas-pdf-mini-btn ${block.dropCap ? 'is-on' : ''}`}
+                                            title="Toggle editorial Drop Cap"
+                                            onClick={() =>
+                                              updateBlock(block.id, { dropCap: !block.dropCap })
+                                            }
+                                          >
+                                            Drop Cap
+                                          </button>
+                                        )}
+                                        {block.type === 'formula' && (
+                                          <button
+                                            type="button"
+                                            className={`saas-pdf-mini-btn ${block.boxed ? 'is-on' : ''}`}
+                                            title="Toggle Boxed Answer Frame"
+                                            onClick={() =>
+                                              updateBlock(block.id, { boxed: !block.boxed })
+                                            }
+                                          >
+                                            Boxed
+                                          </button>
+                                        )}
+                                        {block.type === 'image' && (
+                                          <>
+                                            <label className="saas-pdf-mini-btn" style={{ cursor: 'pointer' }}>
+                                              {block.imageUrl ? 'Replace' : 'Upload'}
+                                              <input
+                                                type="file"
+                                                accept="image/*"
+                                                style={{ display: 'none' }}
+                                                onChange={(e) => {
+                                                  const f = e.target.files?.[0];
+                                                  if (f) void handleUploadBlockImage(block.id, f);
+                                                  e.target.value = '';
+                                                }}
+                                              />
+                                            </label>
+                                            <select
+                                              className="saas-pdf-mini-select"
+                                              value={block.imageSize || 'large'}
+                                              onChange={(e) =>
+                                                updateBlock(block.id, {
+                                                  imageSize: e.target.value as PdfImageSize,
+                                                })
+                                              }
+                                            >
+                                              <option value="small">Small</option>
+                                              <option value="medium">Medium</option>
+                                              <option value="large">Large</option>
+                                              <option value="full-bleed">Full Bleed</option>
+                                            </select>
+                                          </>
+                                        )}
+                                        {resolved.columns === 2 &&
+                                          !(block.type === 'image' && block.imageSize === 'full-bleed') && (
+                                            <button
+                                              type="button"
+                                              className={`saas-pdf-mini-btn ${block.spanFull ? 'is-on' : ''}`}
+                                              title="Span across both columns"
+                                              onClick={() =>
+                                                updateBlock(block.id, { spanFull: !block.spanFull })
+                                              }
+                                            >
+                                              2-Col Span
+                                            </button>
+                                          )}
+                                        <button
+                                          type="button"
+                                          className="saas-pdf-mini-btn"
+                                          title="Move up"
+                                          onClick={() => moveBlock(block.id, -1)}
+                                        >
+                                          ↑
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="saas-pdf-mini-btn"
+                                          title="Move down"
+                                          onClick={() => moveBlock(block.id, 1)}
+                                        >
+                                          ↓
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="saas-pdf-mini-btn"
+                                          title="Duplicate"
+                                          onClick={() => duplicateBlock(block.id)}
+                                        >
+                                          ⧉
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="saas-pdf-mini-btn is-danger"
+                                          title="Delete block"
+                                          disabled={activeDoc.blocks.length <= 1}
+                                          onClick={() => deleteBlock(block.id)}
+                                        >
+                                          ✕
+                                        </button>
+                                      </div>
+                                    )}
+
+                                    {/* HEADING — Direct on-page typing when selected */}
+                                    {block.type === 'heading' &&
+                                      (isSel ? (
+                                        <AutoGrowTextarea
+                                          autoFocus
+                                          isActiveFormatTarget
+                                          placeholder="Type heading…"
+                                          style={{
+                                            ...alignStyle,
+                                            fontWeight: 700,
+                                            lineHeight: 1.22,
+                                            margin: '10px 0 5px',
+                                            fontSize: block.fontSizePt
+                                              ? `${block.fontSizePt}pt`
+                                              : block.level === 1
+                                                ? '17pt'
+                                                : block.level === 3
+                                                  ? '11pt'
+                                                  : '13pt',
+                                            color: block.level === 2 ? resolved.accentColor : '#111827',
+                                          }}
+                                          value={block.text || ''}
+                                          onChange={(val) =>
+                                            updateBlock(block.id, { text: val }, `txt:${block.id}`)
+                                          }
+                                        />
+                                      ) : (
                                         <div
+                                          style={{
+                                            ...alignStyle,
+                                            fontWeight: 700,
+                                            lineHeight: 1.22,
+                                            margin: '10px 0 5px',
+                                            fontSize: block.fontSizePt
+                                              ? `${block.fontSizePt}pt`
+                                              : block.level === 1
+                                                ? '17pt'
+                                                : block.level === 3
+                                                  ? '11pt'
+                                                  : '13pt',
+                                            color: block.level === 2 ? resolved.accentColor : '#111827',
+                                          }}
                                           dangerouslySetInnerHTML={{
-                                            __html: renderLatexSafe(block.text || '', true),
+                                            __html: formatPdfInlineHtml(block.text || 'Heading'),
                                           }}
                                         />
-                                        {block.title && (
-                                          <span className="saas-pdf-formula-tag">{block.title}</span>
+                                      ))}
+
+                                    {/* PARAGRAPH — Direct on-page typing when selected */}
+                                    {block.type === 'paragraph' &&
+                                      (isSel ? (
+                                        <AutoGrowTextarea
+                                          autoFocus
+                                          isActiveFormatTarget
+                                          placeholder="Start typing directly on the page… (supports **bold**, *italic*, $LaTeX$)"
+                                          style={{
+                                            ...alignStyle,
+                                            margin: '0 0 9px',
+                                            lineHeight: 1.56,
+                                          }}
+                                          value={block.text || ''}
+                                          onChange={(val) =>
+                                            updateBlock(block.id, { text: val }, `txt:${block.id}`)
+                                          }
+                                        />
+                                      ) : (
+                                        <p
+                                          className={block.dropCap ? 'saas-pdf-dropcap' : undefined}
+                                          style={{
+                                            ...alignStyle,
+                                            margin: '0 0 9px',
+                                            lineHeight: 1.56,
+                                            ['--pdf-accent' as string]: resolved.accentColor,
+                                          }}
+                                          dangerouslySetInnerHTML={{
+                                            __html: formatPdfInlineHtml(
+                                              block.text || (isEditable ? '*Click to type…*' : '')
+                                            ),
+                                          }}
+                                        />
+                                      ))}
+
+                                    {/* FORMULA — Live KaTeX preview + direct inline LaTeX input */}
+                                    {block.type === 'formula' && (
+                                      <div>
+                                        <div
+                                          className={`saas-pdf-formula-box ${block.boxed ? 'is-boxed' : ''}`}
+                                          style={alignStyle}
+                                        >
+                                          <div
+                                            dangerouslySetInnerHTML={{
+                                              __html: renderLatexSafe(block.text || '\\text{Enter LaTeX}', true),
+                                            }}
+                                          />
+                                          {block.title && (
+                                            <span className="saas-pdf-formula-tag">{block.title}</span>
+                                          )}
+                                        </div>
+                                        {isSel && (
+                                          <div className="saas-pdf-inline-math-editor">
+                                            <AutoGrowTextarea
+                                              autoFocus
+                                              isActiveFormatTarget
+                                              placeholder="Enter LaTeX formula (e.g. \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2})"
+                                              style={{
+                                                fontFamily: 'ui-monospace, monospace',
+                                                fontSize: '12px',
+                                                color: '#18181b',
+                                              }}
+                                              value={block.text || ''}
+                                              onChange={(val) =>
+                                                updateBlock(block.id, { text: val }, `math:${block.id}`)
+                                              }
+                                            />
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
+                                              {LATEX_SNIPPETS.map((sn) => (
+                                                <button
+                                                  key={sn.label}
+                                                  type="button"
+                                                  className="saas-pdf-mini-btn"
+                                                  onClick={() =>
+                                                    updateBlock(block.id, {
+                                                      text: block.text
+                                                        ? `${block.text} ${sn.latex}`
+                                                        : sn.latex,
+                                                    })
+                                                  }
+                                                >
+                                                  + {sn.label}
+                                                </button>
+                                              ))}
+                                              <input
+                                                type="text"
+                                                className="saas-pdf-mini-input"
+                                                placeholder="Label e.g. (1)"
+                                                value={block.title || ''}
+                                                onChange={(e) =>
+                                                  updateBlock(
+                                                    block.id,
+                                                    { title: e.target.value },
+                                                    `eqtag:${block.id}`
+                                                  )
+                                                }
+                                              />
+                                            </div>
+                                          </div>
                                         )}
                                       </div>
                                     )}
 
-                                    {block.type === 'bullets' && (
-                                      <ul style={{ ...alignStyle, margin: '0 0 9px', paddingLeft: '20px' }}>
-                                        {(block.items || []).map((it, i) => (
-                                          <li
-                                            key={i}
-                                            style={{ marginBottom: '3px' }}
-                                            dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(it) }}
-                                          />
-                                        ))}
-                                      </ul>
-                                    )}
+                                    {/* BULLETS & NUMBERED — Direct inline list editing */}
+                                    {(block.type === 'bullets' || block.type === 'numbered') &&
+                                      (isSel ? (
+                                        <div style={{ margin: '0 0 9px' }}>
+                                          {block.type === 'bullets' ? (
+                                            <ul style={{ ...alignStyle, margin: 0, paddingLeft: '20px' }}>
+                                              {(block.items || ['']).map((it, i) => (
+                                                <li key={i} style={{ marginBottom: '3px' }}>
+                                                  <input
+                                                    type="text"
+                                                    className="saas-pdf-inline-input"
+                                                    value={it}
+                                                    placeholder="List item…"
+                                                    onChange={(e) => {
+                                                      const next = [...(block.items || [''])];
+                                                      next[i] = e.target.value;
+                                                      updateBlock(
+                                                        block.id,
+                                                        { items: next },
+                                                        `items:${block.id}`
+                                                      );
+                                                    }}
+                                                    onKeyDown={(e) => {
+                                                      if (e.key === 'Enter') {
+                                                        e.preventDefault();
+                                                        const next = [...(block.items || [''])];
+                                                        next.splice(i + 1, 0, '');
+                                                        updateBlock(block.id, { items: next });
+                                                      } else if (
+                                                        e.key === 'Backspace' &&
+                                                        it === '' &&
+                                                        (block.items || []).length > 1
+                                                      ) {
+                                                        e.preventDefault();
+                                                        const next = (block.items || []).filter(
+                                                          (_, idx) => idx !== i
+                                                        );
+                                                        updateBlock(block.id, { items: next });
+                                                      }
+                                                    }}
+                                                  />
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          ) : (
+                                            <ol style={{ ...alignStyle, margin: 0, paddingLeft: '20px' }}>
+                                              {(block.items || ['']).map((it, i) => (
+                                                <li key={i} style={{ marginBottom: '3px' }}>
+                                                  <input
+                                                    type="text"
+                                                    className="saas-pdf-inline-input"
+                                                    value={it}
+                                                    placeholder="Numbered item…"
+                                                    onChange={(e) => {
+                                                      const next = [...(block.items || [''])];
+                                                      next[i] = e.target.value;
+                                                      updateBlock(
+                                                        block.id,
+                                                        { items: next },
+                                                        `items:${block.id}`
+                                                      );
+                                                    }}
+                                                    onKeyDown={(e) => {
+                                                      if (e.key === 'Enter') {
+                                                        e.preventDefault();
+                                                        const next = [...(block.items || [''])];
+                                                        next.splice(i + 1, 0, '');
+                                                        updateBlock(block.id, { items: next });
+                                                      } else if (
+                                                        e.key === 'Backspace' &&
+                                                        it === '' &&
+                                                        (block.items || []).length > 1
+                                                      ) {
+                                                        e.preventDefault();
+                                                        const next = (block.items || []).filter(
+                                                          (_, idx) => idx !== i
+                                                        );
+                                                        updateBlock(block.id, { items: next });
+                                                      }
+                                                    }}
+                                                  />
+                                                </li>
+                                              ))}
+                                            </ol>
+                                          )}
+                                        </div>
+                                      ) : block.type === 'bullets' ? (
+                                        <ul style={{ ...alignStyle, margin: '0 0 9px', paddingLeft: '20px' }}>
+                                          {(block.items || []).map((it, i) => (
+                                            <li
+                                              key={i}
+                                              style={{ marginBottom: '3px' }}
+                                              dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(it) }}
+                                            />
+                                          ))}
+                                        </ul>
+                                      ) : (
+                                        <ol style={{ ...alignStyle, margin: '0 0 9px', paddingLeft: '20px' }}>
+                                          {(block.items || []).map((it, i) => (
+                                            <li
+                                              key={i}
+                                              style={{ marginBottom: '3px' }}
+                                              dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(it) }}
+                                            />
+                                          ))}
+                                        </ol>
+                                      ))}
 
-                                    {block.type === 'numbered' && (
-                                      <ol style={{ ...alignStyle, margin: '0 0 9px', paddingLeft: '20px' }}>
-                                        {(block.items || []).map((it, i) => (
-                                          <li
-                                            key={i}
-                                            style={{ marginBottom: '3px' }}
-                                            dangerouslySetInnerHTML={{ __html: formatPdfInlineHtml(it) }}
-                                          />
-                                        ))}
-                                      </ol>
-                                    )}
-
+                                    {/* QUOTE — Direct on-page editing */}
                                     {block.type === 'quote' && (
                                       <blockquote
                                         style={{
@@ -1578,28 +2136,66 @@ export function PdfCreatorPanel({
                                           fontStyle: 'italic',
                                         }}
                                       >
-                                        <div
-                                          dangerouslySetInnerHTML={{
-                                            __html: formatPdfInlineHtml(block.text || ''),
-                                          }}
-                                        />
-                                        {block.subtitle && (
-                                          <cite
-                                            style={{
-                                              display: 'block',
-                                              marginTop: '4px',
-                                              fontStyle: 'normal',
-                                              fontSize: '0.82em',
-                                              fontWeight: 700,
-                                              color: resolved.accentColor,
-                                            }}
-                                          >
-                                            — {block.subtitle}
-                                          </cite>
+                                        {isSel ? (
+                                          <>
+                                            <AutoGrowTextarea
+                                              autoFocus
+                                              isActiveFormatTarget
+                                              placeholder="Type pull quote…"
+                                              style={{ fontStyle: 'italic' }}
+                                              value={block.text || ''}
+                                              onChange={(val) =>
+                                                updateBlock(block.id, { text: val }, `txt:${block.id}`)
+                                              }
+                                            />
+                                            <input
+                                              type="text"
+                                              className="saas-pdf-inline-input"
+                                              placeholder="— Attribution"
+                                              style={{
+                                                marginTop: '4px',
+                                                fontStyle: 'normal',
+                                                fontSize: '0.82em',
+                                                fontWeight: 700,
+                                                color: resolved.accentColor,
+                                              }}
+                                              value={block.subtitle || ''}
+                                              onChange={(e) =>
+                                                updateBlock(
+                                                  block.id,
+                                                  { subtitle: e.target.value },
+                                                  `sub:${block.id}`
+                                                )
+                                              }
+                                            />
+                                          </>
+                                        ) : (
+                                          <>
+                                            <div
+                                              dangerouslySetInnerHTML={{
+                                                __html: formatPdfInlineHtml(block.text || ''),
+                                              }}
+                                            />
+                                            {block.subtitle && (
+                                              <cite
+                                                style={{
+                                                  display: 'block',
+                                                  marginTop: '4px',
+                                                  fontStyle: 'normal',
+                                                  fontSize: '0.82em',
+                                                  fontWeight: 700,
+                                                  color: resolved.accentColor,
+                                                }}
+                                              >
+                                                — {block.subtitle}
+                                              </cite>
+                                            )}
+                                          </>
                                         )}
                                       </blockquote>
                                     )}
 
+                                    {/* CALLOUT — Direct on-page editing */}
                                     {block.type === 'callout' && (
                                       <aside
                                         style={{
@@ -1611,26 +2207,64 @@ export function PdfCreatorPanel({
                                           borderRadius: '0 6px 6px 0',
                                         }}
                                       >
-                                        {block.title && (
-                                          <div
-                                            style={{
-                                              fontFamily: 'system-ui, sans-serif',
-                                              fontSize: '8.5pt',
-                                              fontWeight: 800,
-                                              letterSpacing: '0.06em',
-                                              textTransform: 'uppercase',
-                                              color: resolved.accentColor,
-                                              marginBottom: '4px',
-                                            }}
-                                          >
-                                            {block.title}
-                                          </div>
+                                        {isSel ? (
+                                          <>
+                                            <input
+                                              type="text"
+                                              className="saas-pdf-inline-input"
+                                              placeholder="CALLOUT LABEL"
+                                              style={{
+                                                fontFamily: 'system-ui, sans-serif',
+                                                fontSize: '8.5pt',
+                                                fontWeight: 800,
+                                                letterSpacing: '0.06em',
+                                                textTransform: 'uppercase',
+                                                color: resolved.accentColor,
+                                                marginBottom: '4px',
+                                              }}
+                                              value={block.title || ''}
+                                              onChange={(e) =>
+                                                updateBlock(
+                                                  block.id,
+                                                  { title: e.target.value },
+                                                  `title:${block.id}`
+                                                )
+                                              }
+                                            />
+                                            <AutoGrowTextarea
+                                              autoFocus
+                                              isActiveFormatTarget
+                                              placeholder="Callout body…"
+                                              value={block.text || ''}
+                                              onChange={(val) =>
+                                                updateBlock(block.id, { text: val }, `txt:${block.id}`)
+                                              }
+                                            />
+                                          </>
+                                        ) : (
+                                          <>
+                                            {block.title && (
+                                              <div
+                                                style={{
+                                                  fontFamily: 'system-ui, sans-serif',
+                                                  fontSize: '8.5pt',
+                                                  fontWeight: 800,
+                                                  letterSpacing: '0.06em',
+                                                  textTransform: 'uppercase',
+                                                  color: resolved.accentColor,
+                                                  marginBottom: '4px',
+                                                }}
+                                              >
+                                                {block.title}
+                                              </div>
+                                            )}
+                                            <div
+                                              dangerouslySetInnerHTML={{
+                                                __html: formatPdfInlineHtml(block.text || ''),
+                                              }}
+                                            />
+                                          </>
                                         )}
-                                        <div
-                                          dangerouslySetInnerHTML={{
-                                            __html: formatPdfInlineHtml(block.text || ''),
-                                          }}
-                                        />
                                       </aside>
                                     )}
 
@@ -1652,67 +2286,164 @@ export function PdfCreatorPanel({
                                       />
                                     )}
 
+                                    {/* CV ENTRY — Direct on-page editing */}
                                     {block.type === 'cv-entry' && (
                                       <div style={{ marginBottom: '10px' }}>
-                                        <div
-                                          style={{
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'baseline',
-                                            gap: '8px',
-                                          }}
-                                        >
-                                          <div>
-                                            <strong
-                                              style={{ color: '#111827' }}
-                                              dangerouslySetInnerHTML={{
-                                                __html: formatPdfInlineHtml(block.title || ''),
+                                        {isSel ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'flex',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'baseline',
+                                                gap: '8px',
                                               }}
-                                            />
-                                            {block.subtitle && (
-                                              <div
+                                            >
+                                              <div style={{ flex: 1 }}>
+                                                <input
+                                                  type="text"
+                                                  className="saas-pdf-inline-input"
+                                                  style={{ fontWeight: 700, color: '#111827' }}
+                                                  placeholder="Role / Degree"
+                                                  value={block.title || ''}
+                                                  onChange={(e) =>
+                                                    updateBlock(
+                                                      block.id,
+                                                      { title: e.target.value },
+                                                      `title:${block.id}`
+                                                    )
+                                                  }
+                                                />
+                                                <input
+                                                  type="text"
+                                                  className="saas-pdf-inline-input"
+                                                  style={{
+                                                    color: resolved.accentColor,
+                                                    fontWeight: 600,
+                                                    fontSize: '0.92em',
+                                                  }}
+                                                  placeholder="Organization"
+                                                  value={block.subtitle || ''}
+                                                  onChange={(e) =>
+                                                    updateBlock(
+                                                      block.id,
+                                                      { subtitle: e.target.value },
+                                                      `sub:${block.id}`
+                                                    )
+                                                  }
+                                                />
+                                              </div>
+                                              <input
+                                                type="text"
+                                                className="saas-pdf-inline-input"
                                                 style={{
-                                                  color: resolved.accentColor,
-                                                  fontWeight: 600,
-                                                  fontSize: '0.92em',
+                                                  width: '170px',
+                                                  textAlign: 'right',
+                                                  fontSize: '0.85em',
+                                                  color: '#52525b',
                                                 }}
+                                                placeholder="Dates · Location"
+                                                value={block.meta || ''}
+                                                onChange={(e) =>
+                                                  updateBlock(
+                                                    block.id,
+                                                    { meta: e.target.value },
+                                                    `meta:${block.id}`
+                                                  )
+                                                }
+                                              />
+                                            </div>
+                                            <AutoGrowTextarea
+                                              isActiveFormatTarget
+                                              placeholder="Role summary…"
+                                              style={{ marginTop: '4px' }}
+                                              value={block.text || ''}
+                                              onChange={(val) =>
+                                                updateBlock(block.id, { text: val }, `txt:${block.id}`)
+                                              }
+                                            />
+                                          </>
+                                        ) : (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'flex',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'baseline',
+                                                gap: '8px',
+                                              }}
+                                            >
+                                              <div>
+                                                <strong
+                                                  style={{ color: '#111827' }}
+                                                  dangerouslySetInnerHTML={{
+                                                    __html: formatPdfInlineHtml(block.title || ''),
+                                                  }}
+                                                />
+                                                {block.subtitle && (
+                                                  <div
+                                                    style={{
+                                                      color: resolved.accentColor,
+                                                      fontWeight: 600,
+                                                      fontSize: '0.92em',
+                                                    }}
+                                                    dangerouslySetInnerHTML={{
+                                                      __html: formatPdfInlineHtml(block.subtitle),
+                                                    }}
+                                                  />
+                                                )}
+                                              </div>
+                                              {block.meta && (
+                                                <span style={{ fontSize: '0.85em', color: '#52525b' }}>
+                                                  {block.meta}
+                                                </span>
+                                              )}
+                                            </div>
+                                            {block.text && (
+                                              <p
+                                                style={{ margin: '4px 0 0' }}
                                                 dangerouslySetInnerHTML={{
-                                                  __html: formatPdfInlineHtml(block.subtitle),
+                                                  __html: formatPdfInlineHtml(block.text),
                                                 }}
                                               />
                                             )}
-                                          </div>
-                                          {block.meta && (
-                                            <span style={{ fontSize: '0.85em', color: '#52525b' }}>
-                                              {block.meta}
-                                            </span>
-                                          )}
-                                        </div>
-                                        {block.text && (
-                                          <p
-                                            style={{ margin: '4px 0 0' }}
-                                            dangerouslySetInnerHTML={{
-                                              __html: formatPdfInlineHtml(block.text),
-                                            }}
-                                          />
+                                          </>
                                         )}
                                       </div>
                                     )}
 
+                                    {/* TABLE — Direct inline cell editing */}
                                     {block.type === 'table' && (
                                       <div style={{ margin: '10px 0' }}>
-                                        {block.title && (
-                                          <div
-                                            style={{
-                                              fontSize: '9pt',
-                                              fontWeight: 700,
-                                              marginBottom: '4px',
-                                              color: '#374151',
-                                            }}
-                                            dangerouslySetInnerHTML={{
-                                              __html: formatPdfInlineHtml(block.title),
-                                            }}
+                                        {isSel ? (
+                                          <input
+                                            type="text"
+                                            className="saas-pdf-inline-input"
+                                            style={{ fontSize: '9pt', fontWeight: 700, marginBottom: '4px', color: '#374151' }}
+                                            placeholder="Table title (optional)"
+                                            value={block.title || ''}
+                                            onChange={(e) =>
+                                              updateBlock(
+                                                block.id,
+                                                { title: e.target.value },
+                                                `title:${block.id}`
+                                              )
+                                            }
                                           />
+                                        ) : (
+                                          block.title && (
+                                            <div
+                                              style={{
+                                                fontSize: '9pt',
+                                                fontWeight: 700,
+                                                marginBottom: '4px',
+                                                color: '#374151',
+                                              }}
+                                              dangerouslySetInnerHTML={{
+                                                __html: formatPdfInlineHtml(block.title),
+                                              }}
+                                            />
+                                          )
                                         )}
                                         <table className="saas-pdf-preview-table">
                                           {block.columns && block.columns.length > 0 && (
@@ -1722,10 +2453,31 @@ export function PdfCreatorPanel({
                                                   <th
                                                     key={i}
                                                     style={{ background: resolved.accentColor, color: '#fff' }}
-                                                    dangerouslySetInnerHTML={{
-                                                      __html: formatPdfInlineHtml(c),
-                                                    }}
-                                                  />
+                                                  >
+                                                    {isSel ? (
+                                                      <input
+                                                        type="text"
+                                                        className="saas-pdf-inline-input"
+                                                        style={{ color: '#fff', fontWeight: 700 }}
+                                                        value={c}
+                                                        onChange={(e) => {
+                                                          const cols = [...(block.columns || [])];
+                                                          cols[i] = e.target.value;
+                                                          updateBlock(
+                                                            block.id,
+                                                            { columns: cols },
+                                                            `cols:${block.id}`
+                                                          );
+                                                        }}
+                                                      />
+                                                    ) : (
+                                                      <span
+                                                        dangerouslySetInnerHTML={{
+                                                          __html: formatPdfInlineHtml(c),
+                                                        }}
+                                                      />
+                                                    )}
+                                                  </th>
                                                 ))}
                                               </tr>
                                             </thead>
@@ -1734,20 +2486,84 @@ export function PdfCreatorPanel({
                                             {(block.rows || []).map((r, rIdx) => (
                                               <tr key={rIdx}>
                                                 {r.map((cell, cIdx) => (
-                                                  <td
-                                                    key={cIdx}
-                                                    dangerouslySetInnerHTML={{
-                                                      __html: formatPdfInlineHtml(cell),
-                                                    }}
-                                                  />
+                                                  <td key={cIdx}>
+                                                    {isSel ? (
+                                                      <input
+                                                        type="text"
+                                                        className="saas-pdf-inline-input"
+                                                        value={cell}
+                                                        onChange={(e) => {
+                                                          const nextRows = (block.rows || []).map(
+                                                            (row, idx) =>
+                                                              idx === rIdx
+                                                                ? row.map((v, j) =>
+                                                                    j === cIdx ? e.target.value : v
+                                                                  )
+                                                                : row
+                                                          );
+                                                          updateBlock(
+                                                            block.id,
+                                                            { rows: nextRows },
+                                                            `rows:${block.id}`
+                                                          );
+                                                        }}
+                                                      />
+                                                    ) : (
+                                                      <span
+                                                        dangerouslySetInnerHTML={{
+                                                          __html: formatPdfInlineHtml(cell),
+                                                        }}
+                                                      />
+                                                    )}
+                                                  </td>
                                                 ))}
                                               </tr>
                                             ))}
                                           </tbody>
                                         </table>
+                                        {isSel && (
+                                          <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
+                                            <button
+                                              type="button"
+                                              className="saas-pdf-mini-btn"
+                                              onClick={() => {
+                                                const colCount = Math.max(
+                                                  1,
+                                                  (block.columns || []).length
+                                                );
+                                                updateBlock(block.id, {
+                                                  rows: [
+                                                    ...(block.rows || []),
+                                                    Array(colCount).fill(''),
+                                                  ],
+                                                });
+                                              }}
+                                            >
+                                              + Add Row
+                                            </button>
+                                            <button
+                                              type="button"
+                                              className="saas-pdf-mini-btn"
+                                              onClick={() => {
+                                                const cols = [
+                                                  ...(block.columns || []),
+                                                  `Col ${(block.columns || []).length + 1}`,
+                                                ];
+                                                const rows = (block.rows || []).map((r) => [
+                                                  ...r,
+                                                  '',
+                                                ]);
+                                                updateBlock(block.id, { columns: cols, rows });
+                                              }}
+                                            >
+                                              + Add Column
+                                            </button>
+                                          </div>
+                                        )}
                                       </div>
                                     )}
 
+                                    {/* IMAGE — Direct inline caption editing */}
                                     {block.type === 'image' && (
                                       <figure
                                         className={`saas-pdf-fig is-${block.imageSize || 'large'}`}
@@ -1764,20 +2580,39 @@ export function PdfCreatorPanel({
                                             <strong>{block.title || 'Photo Slot'}</strong>
                                             <span>
                                               {block.imageDescription ||
-                                                'Select this block to upload a photo from your computer.'}
+                                                'Click Upload above to attach a photo from your computer.'}
                                             </span>
                                             <span className="saas-pdf-size-pill">
                                               {(block.imageSize || 'large').toUpperCase()}
                                             </span>
                                           </div>
                                         )}
-                                        {block.caption && (
-                                          <figcaption
-                                            className="saas-pdf-figcap"
-                                            dangerouslySetInnerHTML={{
-                                              __html: formatPdfInlineHtml(block.caption),
-                                            }}
-                                          />
+                                        {isSel ? (
+                                          <figcaption className="saas-pdf-figcap">
+                                            <input
+                                              type="text"
+                                              className="saas-pdf-inline-input"
+                                              style={{ fontSize: '11px', color: '#52525b' }}
+                                              placeholder="Add an image caption…"
+                                              value={block.caption || ''}
+                                              onChange={(e) =>
+                                                updateBlock(
+                                                  block.id,
+                                                  { caption: e.target.value },
+                                                  `cap:${block.id}`
+                                                )
+                                              }
+                                            />
+                                          </figcaption>
+                                        ) : (
+                                          block.caption && (
+                                            <figcaption
+                                              className="saas-pdf-figcap"
+                                              dangerouslySetInnerHTML={{
+                                                __html: formatPdfInlineHtml(block.caption),
+                                              }}
+                                            />
+                                          )
                                         )}
                                       </figure>
                                     )}
@@ -1787,6 +2622,22 @@ export function PdfCreatorPanel({
                             </div>
                           ));
                         })()
+                      )}
+
+                      {/* Direct Click-to-Type Ghost Area at the bottom of every page */}
+                      {isEditable && pageSlice.blocks.length > 0 && (
+                        <div
+                          className="saas-pdf-band"
+                          style={{ paddingTop: '4px', paddingBottom: '12px' }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAddParagraphOnPage(pageSlice.pageNumber);
+                          }}
+                        >
+                          <div className="saas-pdf-click-to-type">
+                            + Click here to continue typing on Page {pageSlice.pageNumber}…
+                          </div>
+                        </div>
                       )}
                     </div>
 
@@ -1803,8 +2654,8 @@ export function PdfCreatorPanel({
             </div>
           </div>
 
-          {/* Right-Side Document & Selected Block Inspector */}
-          {isEditable && (
+          {/* Optional Right-Side Document & Selected Block Inspector */}
+          {isEditable && inspectorOpen && (
             <aside className="saas-pdf-inspector">
               <article className="paper-card">
                 <div className="card-band">

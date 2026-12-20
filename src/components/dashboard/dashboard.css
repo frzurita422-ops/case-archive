@@ -1639,6 +1639,131 @@
   border-radius: 2px;
 }
 
+/* Direct On-Page Google-Docs-Style Editing */
+.saas-pdf-inline-textarea,
+.saas-pdf-inline-input,
+.saas-pdf-inline-meta {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  resize: none;
+  overflow: hidden;
+}
+
+.saas-pdf-inline-meta {
+  display: inline-block;
+  width: auto;
+  min-width: 72px;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.saas-pdf-inline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: #18181b;
+  color: #fafafa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.saas-pdf-inline-type {
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+  margin-right: 4px;
+}
+
+.saas-pdf-mini-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saas-pdf-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.saas-pdf-mini-btn.is-on {
+  background: #166534;
+  border-color: #22c55e;
+}
+
+.saas-pdf-mini-btn.is-danger {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.saas-pdf-mini-select,
+.saas-pdf-mini-input {
+  background: #27272a;
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.saas-pdf-inline-math-editor {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  border: 1px solid #d4d4d8;
+}
+
+.saas-pdf-inline-math-editor .saas-pdf-mini-btn {
+  background: #ffffff;
+  color: #18181b;
+  border-color: #d4d4d8;
+}
+
+.saas-pdf-inline-math-editor .saas-pdf-mini-input {
+  background: #ffffff;
+  color: #18181b;
+  border-color: #d4d4d8;
+  width: 96px;
+}
+
+.saas-pdf-click-to-type {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px dashed transparent;
+  color: #a1a1aa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  cursor: text;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.saas-pdf-click-to-type:hover {
+  border-color: #d4d4d8;
+  background: #fafafa;
+  color: #52525b;
+}
+
 @media (max-width: 1020px) {
   .saas-pdf-workspace.has-inspector {
     grid-template-columns: minmax(0, 1fr);
