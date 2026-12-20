@@ -2133,3 +2133,137 @@
     column-count: 1;
   }
 }
+
+/* ============================================================================
+   Persistent Desktop Sidebar (>= 1024px) & Gemini-Style Logged-Out Stage
+   ============================================================================ */
+.saas-page-root {
+  transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saas-topbar-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .saas-page-root.has-sidebar-open {
+    padding-left: 280px;
+  }
+
+  .saas-page-root.has-sidebar-open .saas-sidebar {
+    box-shadow: none;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .saas-page-root.has-sidebar-open .saas-drawer-backdrop {
+    display: none;
+  }
+
+  .saas-page-root.has-sidebar-open .saas-topbar-brand-group {
+    display: none;
+  }
+}
+
+.saas-sidebar-item.is-locked {
+  opacity: 0.72;
+}
+
+.saas-sidebar-item.is-locked:hover {
+  opacity: 1;
+}
+
+.saas-sidebar-lock {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.saas-sidebar-guest-hint {
+  margin-top: 12px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--bg-soft, rgba(15, 23, 42, 0.04));
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.saas-inline-link {
+  color: var(--accent, #166534);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.saas-guest-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.saas-guest-stage {
+  max-width: 960px;
+  width: 100%;
+  margin: clamp(24px, 6vh, 64px) auto 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.saas-guest-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #166534);
+  background: rgba(22, 101, 52, 0.08);
+  border: 1px solid rgba(22, 101, 52, 0.2);
+  margin-bottom: 16px;
+}
+
+.saas-guest-title {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  max-width: 720px;
+  color: var(--ink-primary);
+}
+
+.saas-guest-sub {
+  margin: 0 0 24px;
+  max-width: 580px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.saas-guest-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.saas-guest-preview-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.saas-guest-card {
+  min-height: 160px;
+}

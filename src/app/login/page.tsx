@@ -23,15 +23,20 @@ export default function LoginPage() {
     loadGlobalTheme('clinical-sage');
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
+    const isSignupMode = params.get('mode') === 'signup';
     const errParam = params.get('error');
     const errDesc = params.get('error_description');
-    if (!errParam) return;
-    const message =
-      errDesc ||
-      (errParam === 'confirmation_failed'
-        ? 'Sign-in could not be completed. Please try again.'
-        : errParam);
-    const t = window.setTimeout(() => setError(message), 0);
+    if (!isSignupMode && !errParam) return;
+    const message = errParam
+      ? errDesc ||
+        (errParam === 'confirmation_failed'
+          ? 'Sign-in could not be completed. Please try again.'
+          : errParam)
+      : null;
+    const t = window.setTimeout(() => {
+      if (isSignupMode) setMode('signup');
+      if (message) setError(message);
+    }, 0);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -142,12 +147,12 @@ export default function LoginPage() {
   return (
     <main className="home-shell saas-shell">
       <header className="home-topbar">
-        <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
+        <Link href="/dashboard" className="wordmark-link" title="Return to Case Archive Dashboard">
           <BrandWordmark title="CASE ARCHIVE" subtitle="TRAINING PORTAL" />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Link href="/" className="btn btn-secondary btn-sm">
-            ← Landing Page
+          <Link href="/dashboard" className="btn btn-secondary btn-sm">
+            ← Back to Dashboard
           </Link>
         </div>
       </header>

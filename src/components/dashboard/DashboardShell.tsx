@@ -57,6 +57,7 @@ export function DashboardShell() {
   const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<DashboardTab>('home');
+  const [isDesktop, setIsDesktop] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [viewAsRole, setViewAsRole] = useState<UserRole>('admin');
 
@@ -105,7 +106,7 @@ export function DashboardShell() {
       const meRes = await fetch('/api/auth/me', { cache: 'no-store' });
       const meJson = await meRes.json();
       if (!meJson.profile) {
-        router.replace('/login?next=/dashboard');
+        setProfile(null);
         return;
       }
       const currentProfile = meJson.profile as ProfileRow;
@@ -205,7 +206,7 @@ export function DashboardShell() {
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     loadGlobalTheme('clinical-sage');
@@ -216,13 +217,26 @@ export function DashboardShell() {
   }, [loadAll]);
 
   useEffect(() => {
-    if (!drawerOpen) return;
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const syncViewport = (matches: boolean) => {
+      setIsDesktop(matches);
+      setDrawerOpen(matches);
+    };
+    syncViewport(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => syncViewport(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen || isDesktop) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawerOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, isDesktop]);
 
   useEffect(() => {
     if (!banner) return;
@@ -233,7 +247,9 @@ export function DashboardShell() {
   const handleSignOut = async () => {
     const supabase = createSupabaseBrowserClient();
     await supabase.auth.signOut();
-    router.push('/login');
+    setProfile(null);
+    setActiveTab('home');
+    router.replace('/dashboard');
     router.refresh();
   };
 
@@ -606,7 +622,7 @@ export function DashboardShell() {
     safeLibPage * LIB_PAGE_SIZE
   );
 
-  if (loading || !profile) {
+  if (loading) {
     return (
       <main className="home-shell">
         <div className="paper-card" style={{ marginTop: '36px' }}>
@@ -616,6 +632,240 @@ export function DashboardShell() {
           </div>
         </div>
       </main>
+    );
+  }
+
+  if (!profile) {
+    const goToLogin = () => {
+      router.push('/login?next=/dashboard');
+    };
+    const guestModules = [
+      {
+        icon: '📚',
+        title: 'Case Study Library',
+        desc: 'Interactive real-world investigations across sales, leadership, engineering, and languages.',
+        tag: 'Shared Platform',
+      },
+      {
+        icon: '🎓',
+        title: 'Modular Courses',
+        desc: 'Structured multi-module training tracks assigned by instructors with progress tracking.',
+        tag: 'Shared Platform',
+      },
+      {
+        icon: '📣',
+        title: 'Outreach Pipeline',
+        desc: 'Organize decision-maker leads, status pipelines, and notes in a private spreadsheet view.',
+        tag: 'Personal Tool',
+      },
+      {
+        icon: '🎬',
+        title: 'Script Studio',
+        desc: 'Teleprompter-ready presentation slides with live word reveal, overlays, and PDF export.',
+        tag: 'Personal Tool',
+      },
+      {
+        icon: '📄',
+        title: 'PDF Creator',
+        desc: 'Write directly on multi-page magazines, research papers with LaTeX formulas, and CVs.',
+        tag: 'Personal Tool',
+      },
+    ];
+
+    return (
+      <div className={`saas-page-root ${drawerOpen ? 'has-sidebar-open' : ''}`}>
+        <header className="saas-topbar">
+          <div className="saas-topbar-left">
+            <div className="saas-topbar-brand-group">
+              <button
+                type="button"
+                className="saas-hamburger-btn"
+                aria-expanded={drawerOpen}
+                aria-label="Toggle navigation menu"
+                title={drawerOpen ? 'Collapse navigation menu' : 'Open navigation menu'}
+                onClick={() => setDrawerOpen((v) => !v)}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              </button>
+              <Link href="/dashboard" className="wordmark-link" title="Case Archive Dashboard">
+                <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
+              </Link>
+            </div>
+          </div>
+          <div className="saas-topbar-right">
+            <Link href="/login?mode=signup&next=/dashboard" className="btn btn-secondary btn-sm">
+              Create Account
+            </Link>
+            <Link href="/login?next=/dashboard" className="btn btn-primary btn-sm">
+              Sign In
+            </Link>
+          </div>
+        </header>
+
+        <div
+          className={`saas-drawer-backdrop ${drawerOpen && !isDesktop ? 'is-open' : ''}`}
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden={!(drawerOpen && !isDesktop)}
+        />
+
+        <aside
+          className={`saas-sidebar ${drawerOpen ? 'is-open' : ''}`}
+          aria-label="Dashboard navigation"
+          aria-hidden={!drawerOpen}
+        >
+          <div className="saas-drawer-header">
+            <button
+              type="button"
+              className="saas-hamburger-btn"
+              aria-label="Collapse navigation menu"
+              title="Collapse navigation menu"
+              onClick={() => setDrawerOpen(false)}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <Link href="/dashboard" className="wordmark-link" title="Case Archive Dashboard">
+              <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
+            </Link>
+          </div>
+
+          <div className="saas-sidebar-nav">
+            <span className="saas-sidebar-label">Dashboard Hub</span>
+            <button type="button" className="saas-sidebar-item active">
+              <span>🏠 Home</span>
+            </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access Library"
+            >
+              <span>📚 Library</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access Courses"
+            >
+              <span>🎓 Courses</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+
+            <div className="saas-sidebar-divider" />
+            <span className="saas-sidebar-label">My Work Tools</span>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access Outreach"
+            >
+              <span>📣 Outreach</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access Script Studio"
+            >
+              <span>🎬 Script Studio</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access PDF Creator"
+            >
+              <span>📄 PDF Creator</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+
+            <div className="saas-sidebar-guest-hint">
+              <span aria-hidden="true">ℹ️</span>
+              <span>
+                <Link href="/login?next=/dashboard" className="saas-inline-link">
+                  Sign in
+                </Link>{' '}
+                to unlock tools and save your progress.
+              </span>
+            </div>
+          </div>
+
+          <div className="saas-sidebar-footer">
+            <Link
+              href="/login?next=/dashboard"
+              className="btn btn-primary btn-sm saas-sidebar-signout"
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/login?mode=signup&next=/dashboard"
+              className="btn btn-secondary btn-sm saas-sidebar-signout"
+            >
+              Create Account
+            </Link>
+          </div>
+        </aside>
+
+        <main className="home-shell saas-shell saas-guest-shell">
+          <section className="saas-guest-stage">
+            <span className="saas-guest-eyebrow">
+              CASE ARCHIVE · GUIDED TRAINING &amp; WORK STUDIO
+            </span>
+            <h1 className="serif-title saas-guest-title">
+              Your Case Studies, Courses &amp; Work Studio.
+            </h1>
+            <p className="saas-muted saas-guest-sub">
+              Sign in to access guided Case Studies, structured Courses, and your private Outreach
+              Pipeline, Script Studio, and PDF Creator workspace.
+            </p>
+            <div className="saas-guest-cta-row">
+              <Link href="/login?next=/dashboard" className="btn btn-primary">
+                Sign In to Workspace →
+              </Link>
+              <Link href="/login?mode=signup&next=/dashboard" className="btn btn-secondary">
+                Create Free Account
+              </Link>
+            </div>
+
+            <div className="saas-guest-preview-grid">
+              {guestModules.map((mod) => (
+                <button
+                  key={mod.title}
+                  type="button"
+                  className="saas-hub-card saas-guest-card"
+                  onClick={goToLogin}
+                >
+                  <div className="saas-hub-card-head">
+                    <span className="saas-hub-icon" aria-hidden="true">{mod.icon}</span>
+                    <span className="saas-hub-count">🔒 Sign In</span>
+                  </div>
+                  <div>
+                    <h2 className="serif-title saas-hub-title">{mod.title}</h2>
+                    <p className="saas-muted saas-hub-desc">{mod.desc}</p>
+                  </div>
+                  <span className="saas-hub-cta">{mod.tag} →</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <footer className="home-footer saas-footer">
+            <span>CASE ARCHIVE · SAAS DASHBOARD</span>
+            <span>SIGN IN TO ACCESS GUIDED TRAINING &amp; WORK TOOLS</span>
+          </footer>
+        </main>
+      </div>
     );
   }
 
@@ -643,7 +893,7 @@ export function DashboardShell() {
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
-    setDrawerOpen(false);
+    if (!isDesktop) setDrawerOpen(false);
   };
 
   const openCourseViewer = (
@@ -656,41 +906,41 @@ export function DashboardShell() {
     setViewingCourse(course);
     setCourseViewerReturnTab(returnTab);
     setActiveTab('course-view');
-    setDrawerOpen(false);
+    if (!isDesktop) setDrawerOpen(false);
   };
 
   return (
-    <div className="saas-page-root">
+    <div className={`saas-page-root ${drawerOpen ? 'has-sidebar-open' : ''}`}>
       {/* Full-Width Top Header with Far-Left Drawer Trigger */}
       <header className="saas-topbar">
         <div className="saas-topbar-left">
-          <button
-            type="button"
-            className="saas-hamburger-btn"
-            aria-expanded={drawerOpen}
-            aria-label="Toggle navigation menu"
-            title="Open navigation menu"
-            onClick={() => setDrawerOpen((v) => !v)}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
-          <Link
-            href={profile ? '/dashboard' : '/'}
-            className="wordmark-link"
-            title={profile ? 'Return to Dashboard Home' : 'Return to Case Archive Landing Page'}
-            onClick={(e) => {
-              if (profile) {
+          <div className="saas-topbar-brand-group">
+            <button
+              type="button"
+              className="saas-hamburger-btn"
+              aria-expanded={drawerOpen}
+              aria-label="Toggle navigation menu"
+              title={drawerOpen ? 'Collapse navigation menu' : 'Open navigation menu'}
+              onClick={() => setDrawerOpen((v) => !v)}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <Link
+              href="/dashboard"
+              className="wordmark-link"
+              title="Return to Dashboard Home"
+              onClick={(e) => {
                 e.preventDefault();
                 selectTab('home');
-              }
-            }}
-          >
-            <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
-          </Link>
+              }}
+            >
+              <BrandWordmark title="CASE ARCHIVE" subtitle="SAAS DASHBOARD" />
+            </Link>
+          </div>
         </div>
         <div className="saas-topbar-right">
           {isRealAdmin ? (
@@ -718,11 +968,11 @@ export function DashboardShell() {
         </div>
       </header>
 
-      {/* Collapsible Slide-Out Left Drawer */}
+      {/* Collapsible Slide-Out Left Drawer (Docked Persistent on Desktop) */}
       <div
-        className={`saas-drawer-backdrop ${drawerOpen ? 'is-open' : ''}`}
+        className={`saas-drawer-backdrop ${drawerOpen && !isDesktop ? 'is-open' : ''}`}
         onClick={() => setDrawerOpen(false)}
-        aria-hidden={!drawerOpen}
+        aria-hidden={!(drawerOpen && !isDesktop)}
       />
       <aside
         className={`saas-sidebar ${drawerOpen ? 'is-open' : ''}`}

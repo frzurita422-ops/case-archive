@@ -36,11 +36,27 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // Protect /dashboard behind Supabase Auth (leave / landing & existing public routes untouched)
-  if (!user && pathname.startsWith('/dashboard')) {
+  // Legacy standalone landing tools are no longer accessible; route straight to /dashboard
+  const legacyPublicPaths = [
+    '/library',
+    '/career-path',
+    '/social-media',
+    '/cuedeck',
+    '/slides',
+    '/courses',
+  ];
+  if (legacyPublicPaths.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    const dashUrl = request.nextUrl.clone();
+    dashUrl.pathname = '/dashboard';
+    dashUrl.search = '';
+    return NextResponse.redirect(dashUrl);
+  }
+
+  // Protect /case-studio behind Supabase Auth (signed-in dashboard users can open cases seamlessly)
+  if (!user && pathname.startsWith('/case-studio')) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
-    loginUrl.searchParams.set('next', pathname);
+    loginUrl.searchParams.set('next', `${pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(loginUrl);
   }
 
@@ -56,5 +72,17 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/login', '/api/admin/:path*', '/api/assignments/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/login',
+    '/case-studio/:path*',
+    '/library/:path*',
+    '/career-path/:path*',
+    '/social-media/:path*',
+    '/cuedeck/:path*',
+    '/slides/:path*',
+    '/courses/:path*',
+    '/api/admin/:path*',
+    '/api/assignments/:path*',
+  ],
 };

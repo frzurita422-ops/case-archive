@@ -1,5 +1,5 @@
-import { LandingHub } from '@/components/LandingHub';
+import { redirect } from 'next/navigation';
 
-export default function LandingPage() {
-  return <LandingHub />;
+export default function RootPage() {
+  redirect('/dashboard');
 }
