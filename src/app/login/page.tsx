@@ -98,6 +98,42 @@ export default function LoginPage() {
         router.push(nextParam);
         router.refresh();
       } else {
+        // Instant server-side signup so the new account signs in and lands straight on /dashboard
+        const signupRes = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email.trim(),
+            password,
+            fullName: fullName.trim(),
+          }),
+        });
+        const signupJson = (await signupRes.json()) as {
+          ok?: boolean;
+          error?: string;
+          fallbackClientSignup?: boolean;
+        };
+
+        if (signupRes.ok && signupJson.ok) {
+          const { error: loginErr } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          });
+          if (loginErr) {
+            setError(loginErr.message);
+            return;
+          }
+          router.replace('/dashboard');
+          router.refresh();
+          return;
+        }
+
+        if (!signupJson.fallbackClientSignup) {
+          setError(signupJson.error || 'Could not create account.');
+          return;
+        }
+
+        // Fallback if server admin key is not configured in this environment
         const emailRedirectTo =
           typeof window !== 'undefined'
             ? `${window.location.origin}/auth/callback?next=/dashboard`
@@ -117,24 +153,12 @@ export default function LoginPage() {
           return;
         }
         if (data.session) {
-          // Immediately take newly created account straight to /dashboard
-          router.replace('/dashboard');
-          router.refresh();
-          return;
-        }
-        // If Supabase requires email confirmation before issuing a session, try immediate sign-in
-        // fallback or prompt user to click their confirmation link (which now redirects to /dashboard).
-        const { data: signInData } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
-        if (signInData?.session) {
           router.replace('/dashboard');
           router.refresh();
           return;
         }
         setNotice(
-          'Account created! Click the confirmation link sent to your inbox—it will take you straight into your Dashboard.'
+          'Account created! Click the confirmation link sent to your inbox to enter your Dashboard.'
         );
       }
     } catch (err) {

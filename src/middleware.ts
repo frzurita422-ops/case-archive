@@ -36,6 +36,16 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
+  // If a Supabase auth email/OAuth link lands on /?code=..., forward cleanly to /auth/callback
+  if (pathname === '/' && request.nextUrl.searchParams.has('code')) {
+    const cbUrl = request.nextUrl.clone();
+    cbUrl.pathname = '/auth/callback';
+    if (!cbUrl.searchParams.has('next')) {
+      cbUrl.searchParams.set('next', '/dashboard');
+    }
+    return NextResponse.redirect(cbUrl);
+  }
+
   // Legacy standalone landing tools are no longer accessible; route straight to /dashboard
   const legacyPublicPaths = [
     '/library',
@@ -73,6 +83,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
     '/dashboard/:path*',
     '/login',
     '/case-studio/:path*',
