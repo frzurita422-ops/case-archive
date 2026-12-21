@@ -145,6 +145,11 @@ CRITICAL CREATIVE RULES — READ BEFORE WRITING A SINGLE WORD!
    - Focus 85%+ of the script on **clear conceptual explanations, vivid real-world scenarios, cause-and-effect stories, and practical mental models**.
    - Only include **1–2 simple, memorable anchor numbers** in an entire section if a number genuinely sharpens the story—and round them into natural spoken language (e.g., "nearly half" or "only a handful" instead of robotic decimals).
 
+4. **BEGINNER-FRIENDLY CLARITY, SMOOTH ACRONYM ON-RAMPS & COHERENT FLOW:**
+   - Write as if you are explaining the topic to a **curious, complete beginner** who has zero background in this industry.
+   - **Smoothly ease into every acronym and technical term:** NEVER drop unexplained acronyms cold (such as MSP, SDR, SQL, ICP, CRM, HIPAA, or domain jargon). Introduce the plain-English idea first, spell out what the acronym stands for, and ground it in a simple everyday analogy before ever using the shorthand again—and skip any acronym that isn't essential to the story.
+   - Keep the entire script **explicit, well-rounded, tightly summarized, and seamlessly coherent from opening hook to final takeaway**: every chapter must build naturally on the previous one as a single unified narrative (never disconnected facts), closing with a crisp, memorable recap of how all the pieces fit together.
+
 ======================================================================
 STEP 1: MANDATORY ADAPTIVE INTERVIEW (DO NOT OUTPUT JSON YET!)
 ======================================================================
