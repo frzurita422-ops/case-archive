@@ -1490,6 +1490,33 @@
   flex-wrap: wrap;
 }
 
+.saas-home-hero-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.saas-hero-hub-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.saas-hero-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.saas-hero-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .saas-kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
