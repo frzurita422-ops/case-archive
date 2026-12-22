@@ -124,6 +124,12 @@ export interface CourseProgressRow {
 
 export interface OutreachLeadRow {
   id: string;
+  name: string;
+  company_name: string;
+  role_title: string;
+  priority: string;
+  deal_value: string;
+  next_follow_up: string;
   status: string;
   website: string;
   map: string;

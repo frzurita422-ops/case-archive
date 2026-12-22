@@ -7,32 +7,7 @@ import type { OutreachLeadRow } from '@/types/saas';
 
 const TABLE_PAGE_SIZE = 10;
 
-type EditableOutreachFieldKey =
-  | 'status'
-  | 'website'
-  | 'map'
-  | 'email'
-  | 'phone'
-  | 'notes'
-  | 'country'
-  | 'city'
-  | 'job_summary'
-  | 'tags'
-  | 'video_link'
-  | 'linkedin_link'
-  | 'other_links';
-
-type OutreachFieldKey = EditableOutreachFieldKey | 'created_by_email';
-
-interface OutreachColumnDef {
-  key: OutreachFieldKey;
-  label: string;
-  width: number;
-  placeholder: string;
-  readOnly?: boolean;
-}
-
-const OUTREACH_STATUS_OPTIONS = [
+export const OUTREACH_STATUS_OPTIONS = [
   'New',
   'Researching',
   'Contacted',
@@ -43,97 +18,73 @@ const OUTREACH_STATUS_OPTIONS = [
   'Closed',
 ] as const;
 
-const OUTREACH_COLUMNS: readonly OutreachColumnDef[] = [
-  { key: 'status', label: 'Status', width: 135, placeholder: 'Select status' },
-  { key: 'tags', label: 'Tags', width: 195, placeholder: 'B2B, Sales, English' },
-  { key: 'website', label: 'Website', width: 185, placeholder: 'https://...' },
-  { key: 'map', label: 'Map', width: 175, placeholder: 'https://maps...' },
-  { key: 'email', label: 'Email', width: 195, placeholder: 'decision.maker@...' },
-  { key: 'phone', label: 'Phone', width: 160, placeholder: '+1 555-...' },
-  { key: 'notes', label: 'Notes', width: 210, placeholder: 'Outreach angle / notes...' },
-  { key: 'country', label: 'Country', width: 120, placeholder: 'USA' },
-  { key: 'city', label: 'City', width: 135, placeholder: 'Austin' },
-  { key: 'job_summary', label: 'Job Summary', width: 230, placeholder: 'Role / company summary...' },
-  { key: 'video_link', label: 'Video Link', width: 185, placeholder: 'https://loom.com/...' },
-  { key: 'linkedin_link', label: 'LinkedIn Link', width: 195, placeholder: 'https://linkedin.com/in/...' },
-  { key: 'other_links', label: 'Other Links', width: 185, placeholder: 'Portfolio, Crunchbase, X...' },
-  { key: 'created_by_email', label: 'Created By', width: 195, placeholder: 'Auto-filled email', readOnly: true },
-];
+const STAGE_ACCENTS: Record<string, string> = {
+  New: '#64748b',
+  Researching: '#4f46e5',
+  Contacted: '#0284c7',
+  'Follow-Up': '#d97706',
+  'In Progress': '#0d9488',
+  Qualified: '#16a34a',
+  Interviewing: '#7c3aed',
+  Closed: '#475569',
+};
 
-export const OUTREACH_AI_GENERATOR_PROMPT = `You are an expert Career Strategist, Executive Recruiter, and B2B Outreach Researcher working for a candidate using the "Case Archive" platform.
+const PRIORITY_OPTIONS = ['High', 'Medium', 'Low'] as const;
+
+export const OUTREACH_AI_GENERATOR_PROMPT = `You are an expert Career Strategist, Executive Recruiter, and B2B Outreach Researcher working for a user of the "Case Archive" platform.
 
 ======================================================================
 CONTEXT & MISSION
 ======================================================================
-The user completes interactive Case Archive case studies to build genuine, applied diagnostic mastery for a specific target role or domain, and now wants to apply to and outreach to real companies that hire for (or need) that exact role.
-
-Your job is to help the user research target companies and assemble a structured Outreach JSON dictionary that imports directly into Case Archive's Outreach spreadsheet.
+The user uses Case Archive to master real-world skills and outreach to decision-makers, hiring managers, and prospective B2B clients. Your job is to generate a structured Outreach JSON dictionary that imports directly into Case Archive's Kanban Outreach Pipeline.
 
 PRIORITY CONTACT RULE:
-- Preferably find the actual DECISION MAKER or hiring manager (e.g., VP of Sales, Head of Engineering, Director of Operations, Founder, Department Lead, Hiring Manager) whose email, phone, or LinkedIn will reach someone who can evaluate the candidate's case-study portfolio or grant an interview.
-- It does NOT always have to be a C-level executive if a department manager, recruiter, or team lead is the realistic entry point—just clearly note who the contact is in "notes".
-- NEVER fabricate fake emails, fake phone numbers, or fake URLs. If a value is unknown or unverified, LEAVE IT BLANK ("")! Leaving fields blank is explicitly allowed and strongly preferred over guessing.
+- Preferably identify the actual DECISION MAKER or hiring lead (e.g., VP of Sales, Founder, Head of Operations, Director of L&D, Hiring Manager).
+- NEVER fabricate fake emails, fake phone numbers, or fake URLs. If unknown, leave as "".
 
 ======================================================================
 STEP 1: QUICK ADAPTIVE INTERVIEW (DO NOT OUTPUT JSON YET)
 ======================================================================
-Before generating the JSON, ask the user 4 brief questions (tell them they can answer briefly or say "use defaults"):
-1. Target Role & Case Study Focus: What role are you applying for, and what case study topics/skills do you want to showcase?
-2. Target Geography / Remote Preference: Which countries, cities, or remote regions should we focus on?
-3. Company Profile: Startups, mid-market, agencies, enterprise, or a specific industry?
-4. Batch Size: How many target company entries do you want in this JSON? (Default: 10)
+Ask the user 4 brief questions (or tell them they can say "use defaults"):
+1. Target Role / Offer: What role are you applying for or what service are you pitching?
+2. Target Geography / Remote Preference: Which countries, cities, or remote regions?
+3. Company Profile: Startups, SMBs, agencies, enterprise, or specific industry?
+4. Batch Size: How many leads should be in this JSON? (Default: 10)
 
 ======================================================================
 STEP 2: STRICT JSON OUTPUT SPECIFICATION
 ======================================================================
-Once the user replies, output ONLY a single valid JSON object (no markdown fences, no commentary outside the JSON) with an "items" array containing the requested number of company outreach objects.
-
-Every object MUST use ONLY these exact keys (all values must be plain strings; use "" if unknown):
+Output ONLY one valid JSON object with an "items" array:
 
 {
   "items": [
     {
+      "name": "Decision-Maker or Lead Full Name (or Company Team Name)",
+      "company_name": "Target Company Name",
+      "role_title": "Decision-Maker Job Title (e.g., VP of Revenue Operations)",
       "status": "New",
+      "priority": "High | Medium | Low",
+      "deal_value": "$3,500/mo or target compensation (or \"\")",
+      "next_follow_up": "YYYY-MM-DD (or \"\")",
       "website": "https://company-website.com",
       "map": "https://maps.google.com/?q=Company+HQ+City",
-      "email": "hiring.manager@company.com",
+      "email": "decision.maker@company.com",
       "phone": "+1 (555) 010-2000",
-      "notes": "Target decision maker name/title, why this company fits the user's case study portfolio, and a suggested outreach hook.",
+      "notes": "Why this company fits, personalized outreach hook, and next step.",
       "country": "USA",
       "city": "Austin",
-      "job_summary": "Concise summary of the target role, team problems, and how the candidate's Case Archive case studies align.",
-      "tags": "Comma-separated tags, e.g., B2B, Sales, SaaS, Remote, Decision-Maker",
+      "job_summary": "1–2 sentence summary of the target role or business pain point.",
+      "tags": "B2B, SaaS, Sales, Remote",
       "video_link": "",
-      "linkedin_link": "https://www.linkedin.com/company/example or decision-maker LinkedIn profile URL",
-      "other_links": "Careers page, Crunchbase, press link, or additional relevant URLs (or \"\")"
+      "linkedin_link": "https://www.linkedin.com/in/example",
+      "other_links": "Careers page, Crunchbase, or relevant links"
     }
   ]
 }
 
-ALLOWED CATEGORICAL VALUES FOR "status" (use ONLY one of these exact labels):
-- "New"          (fresh target company not yet contacted — default for newly generated leads)
-- "Researching"  (gathering contact details or tailoring a custom case study / Loom pitch)
-- "Contacted"    (initial outreach email, call, or LinkedIn message sent)
-- "Follow-Up"    (awaiting reply or scheduled for follow-up touchpoint)
-- "In Progress"  (active conversation or screening underway)
-- "Qualified"    (strong mutual fit confirmed)
-- "Interviewing" (formal interview loop or case presentation scheduled)
-- "Closed"       (archived, declined, or hired)
-
-FIELD RULES:
-- "website": Official company homepage or careers URL ("" if unknown).
-- "map": Google Maps link to office/HQ ("" if remote-only or unknown).
-- "email": Decision-maker or hiring contact email(s); multiple allowed separated by commas ("" if unknown — never invent).
-- "phone": Direct or office phone number(s) ("" if unknown — never invent).
-- "notes": Name/role of the preferred decision maker, outreach angle referencing the user's Case Archive work, and next step.
-- "country" & "city": HQ or role location (or "Remote").
-- "job_summary": Clear 1–2 sentence summary of the target role and company context.
-- "tags": Short comma-separated keywords for quick searching/filtering.
-- "video_link": Leave "" unless the user already provided a personalized Loom/YouTube pitch link.
-- "linkedin_link": Decision-maker's LinkedIn profile URL or company LinkedIn URL ("" if unknown).
-- "other_links": Careers page, job posting URL, Crunchbase, or relevant links ("" if unknown).
-
-Remember: Do NOT include a "created_by" field—Case Archive automatically populates "Created By" with the user's email upon import.`;
+ALLOWED "status" VALUES:
+"New", "Researching", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Closed"
+`;
 
 interface AdminOutreachPanelProps {
   leads: OutreachLeadRow[];
@@ -153,11 +104,44 @@ function extractOutreachItems(parsed: unknown): Record<string, unknown>[] | null
     const obj = parsed as Record<string, unknown>;
     const candidate = obj.items ?? obj.outreach ?? obj.leads ?? obj.rows ?? obj.data;
     if (Array.isArray(candidate)) {
-      return candidate.filter((x): x is Record<string, unknown> => Boolean(x && typeof x === 'object'));
+      return candidate.filter((x): x is Record<string, unknown> =>
+        Boolean(x && typeof x === 'object')
+      );
     }
     return [obj];
   }
   return null;
+}
+
+function getLeadDisplayName(lead: OutreachLeadRow): string {
+  if (lead.name?.trim()) return lead.name.trim();
+  if (lead.company_name?.trim()) return lead.company_name.trim();
+  if (lead.website?.trim()) {
+    return lead.website
+      .replace(/^https?:\/\/(www\.)?/i, '')
+      .replace(/\/.*$/, '');
+  }
+  if (lead.email?.trim()) return lead.email.split('@')[0];
+  return 'Unnamed Lead';
+}
+
+function getInitials(text: string): string {
+  const parts = text.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return text.slice(0, 2).toUpperCase() || 'LD';
+}
+
+function normalizeStatus(raw: string): string {
+  const match = OUTREACH_STATUS_OPTIONS.find(
+    (s) => s.toLowerCase() === (raw || '').trim().toLowerCase()
+  );
+  return match || 'New';
+}
+
+function ensureHttp(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
 export function AdminOutreachPanel({
@@ -165,645 +149,1111 @@ export function AdminOutreachPanel({
   canImportJson = true,
   canDownloadPrompt = true,
   canAddRow = true,
-  isPremiumLocked = false,
   onRefresh,
   onBanner,
 }: AdminOutreachPanelProps) {
-  const [view, setView] = useState<'table' | 'import'>('table');
+  const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
   const [search, setSearch] = useState('');
+  const [priorityFilter, setPriorityFilter] = useState('All Priorities');
   const [statusFilter, setStatusFilter] = useState('All Statuses');
-  const [page, setPage] = useState(1);
-  const [busyId, setBusyId] = useState<string | null>(null);
-  const [addingBlank, setAddingBlank] = useState(false);
+  const [tablePage, setTablePage] = useState(1);
 
-  // Local optimistic edits per cell (rowId:fieldKey -> value)
-  const [cellDrafts, setCellDrafts] = useState<Record<string, string>>({});
-
-  // Dedicated JSON Import Page state (Admin only)
-  const [rawJson, setRawJson] = useState('');
+  // Import JSON state
+  const [showImport, setShowImport] = useState(false);
+  const [jsonText, setJsonText] = useState('');
   const [importing, setImporting] = useState(false);
-  const [importError, setImportError] = useState<string | null>(null);
-  const [promptCopied, setPromptCopied] = useState(false);
 
-  const statuses = useMemo(() => {
-    const set = new Set<string>(['All Statuses']);
-    for (const row of leads) {
-      if (row.status.trim()) set.add(row.status.trim());
-    }
-    return Array.from(set);
-  }, [leads]);
+  // Drag-and-drop state
+  const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
+  const [dropStage, setDropStage] = useState<string | null>(null);
+  const [optimisticStages, setOptimisticStages] = useState<Record<string, string>>({});
+
+  // Dedicated Lead Profile Page state
+  const [selectedLead, setSelectedLead] = useState<OutreachLeadRow | null>(null);
+  const [profileDraft, setProfileDraft] = useState<OutreachLeadRow | null>(null);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  const effectiveLeads = useMemo(
+    () =>
+      leads.map((l) => ({
+        ...l,
+        status: normalizeStatus(optimisticStages[l.id] ?? l.status),
+      })),
+    [leads, optimisticStages]
+  );
 
   const filteredLeads = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return leads.filter((row) => {
-      if (statusFilter !== 'All Statuses' && row.status.trim() !== statusFilter) return false;
-      if (!q) return true;
-      if (isPremiumLocked) {
-        return (
-          (row.status || '').toLowerCase().includes(q) ||
-          (row.tags || '').toLowerCase().includes(q)
-        );
+    return effectiveLeads.filter((l) => {
+      if (priorityFilter !== 'All Priorities' && (l.priority || 'Medium') !== priorityFilter) {
+        return false;
       }
-      return OUTREACH_COLUMNS.some((col) => (row[col.key] || '').toLowerCase().includes(q));
+      if (statusFilter !== 'All Statuses' && l.status !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return [
+        l.name,
+        l.company_name,
+        l.role_title,
+        l.status,
+        l.tags,
+        l.email,
+        l.phone,
+        l.website,
+        l.country,
+        l.city,
+        l.job_summary,
+        l.notes,
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
     });
-  }, [leads, search, statusFilter, isPremiumLocked]);
+  }, [effectiveLeads, search, priorityFilter, statusFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredLeads.length / TABLE_PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const pagedLeads = filteredLeads.slice(
-    (safePage - 1) * TABLE_PAGE_SIZE,
-    safePage * TABLE_PAGE_SIZE
+  const leadsByStage = useMemo(() => {
+    const map: Record<string, OutreachLeadRow[]> = {};
+    for (const st of OUTREACH_STATUS_OPTIONS) map[st] = [];
+    for (const lead of filteredLeads) {
+      const st = normalizeStatus(lead.status);
+      if (!map[st]) map[st] = [];
+      map[st].push(lead);
+    }
+    return map;
+  }, [filteredLeads]);
+
+  const totalTablePages = Math.max(1, Math.ceil(filteredLeads.length / TABLE_PAGE_SIZE));
+  const safeTablePage = Math.min(tablePage, totalTablePages);
+  const pagedTableLeads = filteredLeads.slice(
+    (safeTablePage - 1) * TABLE_PAGE_SIZE,
+    safeTablePage * TABLE_PAGE_SIZE
   );
 
-  const parsedImport = useMemo(() => {
-    if (!rawJson.trim()) return null;
-    try {
-      const { parsed, repaired } = sanitizeAndParseAiJson(rawJson);
-      const items = extractOutreachItems(parsed);
-      if (!items || items.length === 0) {
-        return {
-          ok: false as const,
-          error: 'JSON must contain an array of outreach objects or an object with an "items" array.',
-        };
-      }
-      return { ok: true as const, items, repaired };
-    } catch (err) {
-      return {
-        ok: false as const,
-        error: err instanceof Error ? err.message : 'Invalid JSON syntax.',
-      };
-    }
-  }, [rawJson]);
-
-  const getCellValue = (row: OutreachLeadRow, key: OutreachFieldKey): string => {
-    const draftKey = `${row.id}:${key}`;
-    return draftKey in cellDrafts ? cellDrafts[draftKey] : (row[key] || '');
+  const openLeadProfile = (lead: OutreachLeadRow) => {
+    setSelectedLead(lead);
+    setProfileDraft({ ...lead, status: normalizeStatus(lead.status) });
   };
 
-  const handleCellChange = (rowId: string, key: EditableOutreachFieldKey, val: string) => {
-    setCellDrafts((prev) => ({ ...prev, [`${rowId}:${key}`]: val }));
-  };
+  const handleMoveStage = async (leadId: string, nextStage: string) => {
+    const target = effectiveLeads.find((l) => l.id === leadId);
+    if (!target || target.status === nextStage) return;
 
-  const handleCellSave = async (row: OutreachLeadRow, key: EditableOutreachFieldKey) => {
-    const draftKey = `${row.id}:${key}`;
-    if (!(draftKey in cellDrafts)) return;
-    const nextVal = cellDrafts[draftKey];
-    if (nextVal === (row[key] || '')) {
-      setCellDrafts((prev) => {
-        const copy = { ...prev };
-        delete copy[draftKey];
-        return copy;
-      });
-      return;
-    }
-
+    setOptimisticStages((prev) => ({ ...prev, [leadId]: nextStage }));
     try {
       const res = await fetch('/api/admin/outreach', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: row.id, [key]: nextVal }),
+        body: JSON.stringify({ id: leadId, status: nextStage }),
       });
       if (!res.ok) {
-        const j = await res.json();
-        onBanner({ type: 'error', text: j.error || 'Could not save cell edit.' });
+        const j = await res.json().catch(() => ({}));
+        setOptimisticStages((prev) => {
+          const copy = { ...prev };
+          delete copy[leadId];
+          return copy;
+        });
+        onBanner({ type: 'error', text: j.error || 'Could not move lead stage.' });
         return;
       }
       await onRefresh();
-      setCellDrafts((prev) => {
+      setOptimisticStages((prev) => {
         const copy = { ...prev };
-        delete copy[draftKey];
+        delete copy[leadId];
         return copy;
       });
+      onBanner({
+        type: 'ok',
+        text: `Moved "${getLeadDisplayName(target)}" to ${nextStage}.`,
+      });
     } catch {
-      onBanner({ type: 'error', text: 'Network error while saving cell edit.' });
+      setOptimisticStages((prev) => {
+        const copy = { ...prev };
+        delete copy[leadId];
+        return copy;
+      });
+      onBanner({ type: 'error', text: 'Network error moving lead.' });
     }
   };
 
-  const handleStatusSelectChange = async (row: OutreachLeadRow, nextStatus: string) => {
-    if (isPremiumLocked) return;
-    const draftKey = `${row.id}:status`;
-    setCellDrafts((prev) => ({ ...prev, [draftKey]: nextStatus }));
-    try {
-      const res = await fetch('/api/admin/outreach', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: row.id, status: nextStatus }),
-      });
-      if (!res.ok) {
-        const j = await res.json();
-        onBanner({ type: 'error', text: j.error || 'Could not update status.' });
-        return;
-      }
-      await onRefresh();
-      setCellDrafts((prev) => {
-        const copy = { ...prev };
-        delete copy[draftKey];
-        return copy;
-      });
-    } catch {
-      onBanner({ type: 'error', text: 'Network error while updating status.' });
-    }
-  };
-
-  const handleAddBlankRow = async () => {
-    setAddingBlank(true);
+  const handleCreateLead = async (initialStage = 'New') => {
+    setBusyId('new');
     try {
       const res = await fetch('/api/admin/outreach', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: [{ status: 'New' }] }),
+        body: JSON.stringify({
+          items: [
+            {
+              name: 'New Lead',
+              company_name: '',
+              role_title: '',
+              priority: 'Medium',
+              status: initialStage,
+            },
+          ],
+        }),
       });
-      if (!res.ok) {
-        const j = await res.json();
-        onBanner({ type: 'error', text: j.error || 'Could not add row.' });
+      const json = await res.json();
+      if (!res.ok || !json.items?.[0]) {
+        onBanner({ type: 'error', text: json.error || 'Could not create lead.' });
         return;
       }
-      setPage(1);
       await onRefresh();
-    } finally {
-      setAddingBlank(false);
-    }
-  };
-
-  const handleDeleteRow = async (row: OutreachLeadRow) => {
-    if (!window.confirm(`Delete this outreach row (${row.website || row.email || row.city || 'row'})?`)) {
-      return;
-    }
-    setBusyId(row.id);
-    try {
-      const res = await fetch(`/api/admin/outreach?id=${encodeURIComponent(row.id)}`, {
-        method: 'DELETE',
-      });
-      if (!res.ok) {
-        const j = await res.json();
-        onBanner({ type: 'error', text: j.error || 'Could not delete outreach row.' });
-        return;
-      }
-      onBanner({ type: 'ok', text: 'Outreach row deleted.' });
-      await onRefresh();
+      openLeadProfile(json.items[0] as OutreachLeadRow);
+      onBanner({ type: 'ok', text: 'Created new lead — fill in the profile details.' });
     } finally {
       setBusyId(null);
     }
   };
 
-  const handleJsonFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setRawJson(reader.result);
-        setImportError(null);
-      }
-    };
-    reader.readAsText(file);
-  };
-
-  const handleImportJson = async () => {
-    if (!canImportJson) return;
-    if (!parsedImport || !parsedImport.ok) {
-      setImportError('Paste or upload a valid Outreach JSON file first.');
-      return;
-    }
-    setImporting(true);
-    setImportError(null);
+  const handleSaveProfile = async () => {
+    if (!profileDraft) return;
+    setSavingProfile(true);
     try {
       const res = await fetch('/api/admin/outreach', {
-        method: 'POST',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: parsedImport.items, isBatchImport: true }),
+        body: JSON.stringify({
+          id: profileDraft.id,
+          name: profileDraft.name,
+          company_name: profileDraft.company_name,
+          role_title: profileDraft.role_title,
+          priority: profileDraft.priority,
+          deal_value: profileDraft.deal_value,
+          next_follow_up: profileDraft.next_follow_up,
+          status: profileDraft.status,
+          website: profileDraft.website,
+          map: profileDraft.map,
+          email: profileDraft.email,
+          phone: profileDraft.phone,
+          notes: profileDraft.notes,
+          country: profileDraft.country,
+          city: profileDraft.city,
+          job_summary: profileDraft.job_summary,
+          tags: profileDraft.tags,
+          video_link: profileDraft.video_link,
+          linkedin_link: profileDraft.linkedin_link,
+          other_links: profileDraft.other_links,
+        }),
       });
       const json = await res.json();
       if (!res.ok) {
-        setImportError(json.error || 'Could not import outreach entries.');
+        onBanner({ type: 'error', text: json.error || 'Could not save lead profile.' });
         return;
       }
-      const insertedCount = Array.isArray(json.items) ? json.items.length : parsedImport.items.length;
-      setRawJson('');
-      setView('table');
-      setPage(1);
+      if (json.item) {
+        setSelectedLead(json.item as OutreachLeadRow);
+        setProfileDraft(json.item as OutreachLeadRow);
+      }
+      await onRefresh();
+      onBanner({ type: 'ok', text: `Saved "${getLeadDisplayName(profileDraft)}".` });
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
+  const handleDeleteLead = async (lead: OutreachLeadRow) => {
+    if (!window.confirm(`Delete "${getLeadDisplayName(lead)}" permanently?`)) return;
+    setBusyId(lead.id);
+    try {
+      const res = await fetch(`/api/admin/outreach?id=${encodeURIComponent(lead.id)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        onBanner({ type: 'error', text: j.error || 'Could not delete lead.' });
+        return;
+      }
+      if (selectedLead?.id === lead.id) {
+        setSelectedLead(null);
+        setProfileDraft(null);
+      }
+      await onRefresh();
+      onBanner({ type: 'ok', text: `Deleted "${getLeadDisplayName(lead)}".` });
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleImportJson = async () => {
+    if (!jsonText.trim()) {
+      onBanner({ type: 'error', text: 'Paste an Outreach JSON payload first.' });
+      return;
+    }
+    setImporting(true);
+    try {
+      const parsed = sanitizeAndParseAiJson(jsonText);
+      const items = extractOutreachItems(parsed);
+      if (!items || items.length === 0) {
+        onBanner({ type: 'error', text: 'JSON must contain an "items" array of leads.' });
+        return;
+      }
+      const res = await fetch('/api/admin/outreach', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, isBatchImport: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        onBanner({ type: 'error', text: json.error || 'Import failed.' });
+        return;
+      }
+      setJsonText('');
+      setShowImport(false);
+      await onRefresh();
       onBanner({
         type: 'ok',
-        text: `Imported ${insertedCount} outreach ${insertedCount === 1 ? 'entry' : 'entries'} into your Outreach table.`,
+        text: `Imported ${json.items?.length ?? items.length} leads into your pipeline.`,
       });
-      await onRefresh();
+    } catch (err) {
+      onBanner({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Invalid Outreach JSON.',
+      });
     } finally {
       setImporting(false);
     }
   };
 
-  // ===================== DEDICATED FULL-PAGE JSON IMPORTER (ADMIN ONLY) =====================
-  if (canImportJson && view === 'import') {
-    return (
-      <article className="paper-card">
-        <div className="card-band">
-          <div>
-            <span className="micro-label">ADMIN OUTREACH · JSON BATCH IMPORTER</span>
-            <strong style={{ display: 'block', fontSize: '16px' }}>
-              Import Outreach Entries from JSON
-            </strong>
-          </div>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setView('table')}>
-            ← Back to Outreach
-          </button>
-        </div>
+  // ===================== SPECIALIZED LEAD PROFILE PAGE =====================
+  if (selectedLead && profileDraft) {
+    const displayName = getLeadDisplayName(profileDraft);
+    const tagList = (profileDraft.tags || '')
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
 
-        <div className="card-body">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '10px',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 14px',
-              borderRadius: '10px',
-              background: 'var(--bg-soft, rgba(0,0,0,0.03))',
-              border: '1px solid var(--border-subtle)',
-              marginBottom: '16px',
-            }}
-          >
-            <span className="saas-muted" style={{ fontSize: '13.5px' }}>
-              Need an AI to research decision-makers &amp; fill out this Outreach JSON for your target role?
-            </span>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+    const updateField = <K extends keyof OutreachLeadRow>(key: K, value: OutreachLeadRow[K]) => {
+      setProfileDraft((prev) => (prev ? { ...prev, [key]: value } : prev));
+    };
+
+    return (
+      <div className="kb-profile-root">
+        {/* Profile Header Card */}
+        <article className="paper-card kb-profile-header-card">
+          <div className="kb-profile-top-row">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setSelectedLead(null);
+                setProfileDraft(null);
+              }}
+            >
+              ← Back to Pipeline
+            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <select
+                className="saas-select kb-stage-pill-select"
+                aria-label="Pipeline stage"
+                value={profileDraft.status}
+                onChange={(e) => updateField('status', e.target.value)}
+              >
+                {OUTREACH_STATUS_OPTIONS.map((st) => (
+                  <option key={st} value={st}>
+                    Stage: {st}
+                  </option>
+                ))}
+              </select>
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(OUTREACH_AI_GENERATOR_PROMPT);
-                    setPromptCopied(true);
-                    setTimeout(() => setPromptCopied(false), 2000);
-                  } catch {
-                    setImportError('Clipboard unavailable — use Download Prompt .txt instead.');
-                  }
-                }}
+                className="btn btn-primary btn-sm"
+                disabled={savingProfile}
+                onClick={() => void handleSaveProfile()}
               >
-                {promptCopied ? '✓ Prompt Copied' : 'Copy AI Prompt'}
+                {savingProfile ? 'Saving…' : 'Save Profile'}
               </button>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                onClick={() =>
-                  downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
-                }
+                style={{ color: '#991b1b', borderColor: '#fecaca' }}
+                disabled={busyId === profileDraft.id}
+                onClick={() => void handleDeleteLead(profileDraft)}
               >
-                Download Prompt .txt
+                Delete
               </button>
             </div>
           </div>
 
-          {importError && <div className="saas-alert saas-alert-error">{importError}</div>}
+          <div className="kb-profile-hero">
+            <div className="kb-profile-avatar" aria-hidden="true">
+              {getInitials(displayName)}
+            </div>
+            <div className="kb-profile-hero-text">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h1 className="serif-title" style={{ margin: 0, fontSize: '24px' }}>
+                  {displayName}
+                </h1>
+                <span
+                  className={`kb-priority-badge is-${(profileDraft.priority || 'Medium').toLowerCase()}`}
+                >
+                  {profileDraft.priority || 'Medium'} Priority
+                </span>
+                {profileDraft.deal_value && (
+                  <span className="kb-value-badge">{profileDraft.deal_value}</span>
+                )}
+              </div>
+              <p className="saas-muted" style={{ margin: '4px 0 0', fontSize: '13.5px' }}>
+                {[
+                  profileDraft.role_title,
+                  profileDraft.company_name,
+                  [profileDraft.city, profileDraft.country].filter(Boolean).join(', '),
+                ]
+                  .filter(Boolean)
+                  .join(' · ') || 'Complete the fields below to build this lead profile.'}
+              </p>
 
-          <div className="saas-form">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span className="micro-label">PASTE OUTREACH JSON DICTIONARY OR UPLOAD .JSON</span>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
-                  Upload .json
-                  <input
-                    type="file"
-                    accept=".json,application/json,.txt"
-                    style={{ display: 'none' }}
-                    onChange={handleJsonFileUpload}
-                  />
-                </label>
-                {rawJson && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => {
-                      setRawJson('');
-                      setImportError(null);
-                    }}
+              {/* Quick Launch Action Pills */}
+              <div className="kb-quick-actions">
+                {profileDraft.email && (
+                  <a href={`mailto:${profileDraft.email}`} className="kb-quick-pill">
+                    ✉️ {profileDraft.email}
+                  </a>
+                )}
+                {profileDraft.phone && (
+                  <a href={`tel:${profileDraft.phone}`} className="kb-quick-pill">
+                    📞 {profileDraft.phone}
+                  </a>
+                )}
+                {profileDraft.website && (
+                  <a
+                    href={ensureHttp(profileDraft.website)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="kb-quick-pill"
                   >
-                    Clear
-                  </button>
+                    🌐 Website ↗
+                  </a>
+                )}
+                {profileDraft.linkedin_link && (
+                  <a
+                    href={ensureHttp(profileDraft.linkedin_link)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="kb-quick-pill"
+                  >
+                    💼 LinkedIn ↗
+                  </a>
+                )}
+                {profileDraft.map && (
+                  <a
+                    href={ensureHttp(profileDraft.map)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="kb-quick-pill"
+                  >
+                    📍 Map ↗
+                  </a>
+                )}
+                {profileDraft.video_link && (
+                  <a
+                    href={ensureHttp(profileDraft.video_link)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="kb-quick-pill"
+                  >
+                    🎬 Video Pitch ↗
+                  </a>
                 )}
               </div>
             </div>
+          </div>
+        </article>
 
-            <textarea
-              className="saas-textarea"
-              placeholder='{ "items": [ { "status": "New", "website": "https://...", "map": "", "email": "", "phone": "", "notes": "", "country": "USA", "city": "", "job_summary": "", "tags": "", "video_link": "", "linkedin_link": "", "other_links": "" } ] }'
-              value={rawJson}
-              onChange={(e) => {
-                setRawJson(e.target.value);
-                setImportError(null);
-              }}
-            />
-
-            {parsedImport && !parsedImport.ok && (
-              <div className="saas-alert saas-alert-error" style={{ marginBottom: 0 }}>
-                {parsedImport.error}
+        {/* Two-Column CRM Profile Body */}
+        <div className="kb-profile-grid">
+          {/* Left Column: Contact Identity, Summary & Notes */}
+          <div className="kb-profile-col">
+            <article className="paper-card">
+              <div className="card-band">
+                <span className="micro-label">CONTACT &amp; COMPANY IDENTITY</span>
               </div>
-            )}
-
-            {parsedImport && parsedImport.ok && (
-              <div className="saas-alert saas-alert-ok" style={{ marginBottom: 0 }}>
-                <strong>
-                  ✓ Ready to import {parsedImport.items.length}{' '}
-                  {parsedImport.items.length === 1 ? 'outreach entry' : 'outreach entries'}
-                </strong>
-                {parsedImport.repaired ? ' (AI JSON auto-repaired)' : ''}
+              <div className="card-body kb-form-grid-2">
+                <label className="saas-field">
+                  <span className="micro-label">NAME</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="Full name or decision-maker"
+                    value={profileDraft.name || ''}
+                    onChange={(e) => updateField('name', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">COMPANY</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="Company or organization"
+                    value={profileDraft.company_name || ''}
+                    onChange={(e) => updateField('company_name', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">ROLE / TITLE</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="e.g., VP of Sales, Founder"
+                    value={profileDraft.role_title || ''}
+                    onChange={(e) => updateField('role_title', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">EMAIL</span>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    placeholder="name@company.com"
+                    value={profileDraft.email || ''}
+                    onChange={(e) => updateField('email', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">PHONE</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="+1 (555) 000-0000"
+                    value={profileDraft.phone || ''}
+                    onChange={(e) => updateField('phone', e.target.value)}
+                  />
+                </label>
+                <div className="kb-form-grid-2" style={{ gap: '8px' }}>
+                  <label className="saas-field">
+                    <span className="micro-label">CITY</span>
+                    <input
+                      type="text"
+                      className="saas-input"
+                      placeholder="Austin"
+                      value={profileDraft.city || ''}
+                      onChange={(e) => updateField('city', e.target.value)}
+                    />
+                  </label>
+                  <label className="saas-field">
+                    <span className="micro-label">COUNTRY</span>
+                    <input
+                      type="text"
+                      className="saas-input"
+                      placeholder="USA"
+                      value={profileDraft.country || ''}
+                      onChange={(e) => updateField('country', e.target.value)}
+                    />
+                  </label>
+                </div>
               </div>
-            )}
+            </article>
 
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'flex-end',
-                gap: '8px',
-                paddingTop: '12px',
-                borderTop: '1px solid var(--border-subtle)',
+            <article className="paper-card">
+              <div className="card-band">
+                <span className="micro-label">OPPORTUNITY SUMMARY &amp; OUTREACH NOTES</span>
+              </div>
+              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <label className="saas-field">
+                  <span className="micro-label">JOB / OPPORTUNITY SUMMARY</span>
+                  <textarea
+                    className="saas-textarea"
+                    style={{ height: '96px', minHeight: '96px', fontFamily: 'inherit', fontSize: '13.5px' }}
+                    placeholder="Target role, company pain points, and value alignment..."
+                    value={profileDraft.job_summary || ''}
+                    onChange={(e) => updateField('job_summary', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">OUTREACH NOTES, CALL LOG &amp; NEXT STEPS</span>
+                  <textarea
+                    className="saas-textarea"
+                    style={{ height: '140px', minHeight: '140px', fontFamily: 'inherit', fontSize: '13.5px' }}
+                    placeholder="Call takeaways, objections, decision-maker preferences, and next steps..."
+                    value={profileDraft.notes || ''}
+                    onChange={(e) => updateField('notes', e.target.value)}
+                  />
+                </label>
+              </div>
+            </article>
+          </div>
+
+          {/* Right Column: Pipeline Qualification & Links */}
+          <div className="kb-profile-col">
+            <article className="paper-card">
+              <div className="card-band">
+                <span className="micro-label">PIPELINE &amp; QUALIFICATION</span>
+              </div>
+              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <label className="saas-field">
+                  <span className="micro-label">PIPELINE STAGE</span>
+                  <select
+                    className="saas-select"
+                    value={profileDraft.status}
+                    onChange={(e) => updateField('status', e.target.value)}
+                  >
+                    {OUTREACH_STATUS_OPTIONS.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className="kb-form-grid-2">
+                  <label className="saas-field">
+                    <span className="micro-label">PRIORITY</span>
+                    <select
+                      className="saas-select"
+                      value={profileDraft.priority || 'Medium'}
+                      onChange={(e) => updateField('priority', e.target.value)}
+                    >
+                      {PRIORITY_OPTIONS.map((p) => (
+                        <option key={p} value={p}>
+                          {p}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="saas-field">
+                    <span className="micro-label">ESTIMATED VALUE</span>
+                    <input
+                      type="text"
+                      className="saas-input"
+                      placeholder="$4,500/mo"
+                      value={profileDraft.deal_value || ''}
+                      onChange={(e) => updateField('deal_value', e.target.value)}
+                    />
+                  </label>
+                </div>
+
+                <label className="saas-field">
+                  <span className="micro-label">NEXT FOLLOW-UP DATE</span>
+                  <input
+                    type="date"
+                    className="saas-input"
+                    value={profileDraft.next_follow_up || ''}
+                    onChange={(e) => updateField('next_follow_up', e.target.value)}
+                  />
+                </label>
+
+                <label className="saas-field">
+                  <span className="micro-label">TAGS (COMMA-SEPARATED)</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="B2B, SaaS, Decision-Maker"
+                    value={profileDraft.tags || ''}
+                    onChange={(e) => updateField('tags', e.target.value)}
+                  />
+                </label>
+
+                {tagList.length > 0 && (
+                  <div className="kb-card-tags">
+                    {tagList.map((tag) => (
+                      <span key={tag} className="saas-chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+
+            <article className="paper-card">
+              <div className="card-band">
+                <span className="micro-label">LINKS &amp; RESOURCES</span>
+              </div>
+              <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <label className="saas-field">
+                  <span className="micro-label">WEBSITE</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="https://..."
+                    value={profileDraft.website || ''}
+                    onChange={(e) => updateField('website', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">LINKEDIN</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="https://linkedin.com/in/..."
+                    value={profileDraft.linkedin_link || ''}
+                    onChange={(e) => updateField('linkedin_link', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">MAP URL</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="https://maps.google.com/..."
+                    value={profileDraft.map || ''}
+                    onChange={(e) => updateField('map', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">VIDEO PITCH LINK</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="https://loom.com/..."
+                    value={profileDraft.video_link || ''}
+                    onChange={(e) => updateField('video_link', e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">OTHER LINKS</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="Careers, Crunchbase, X..."
+                    value={profileDraft.other_links || ''}
+                    onChange={(e) => updateField('other_links', e.target.value)}
+                  />
+                </label>
+                <div className="saas-muted" style={{ fontSize: '11.5px', paddingTop: '4px' }}>
+                  Created by: <strong>{profileDraft.created_by_email || 'You'}</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ===================== MAIN KANBAN + TABLE PIPELINE VIEW =====================
+  return (
+    <article className="paper-card">
+      <div className="card-band">
+        <div>
+          <span className="micro-label">WORK · OUTREACH CRM PIPELINE</span>
+          <strong style={{ display: 'block', fontSize: '15px' }}>
+            Outreach Pipeline ({filteredLeads.length})
+          </strong>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {/* Kanban / Table View Toggle */}
+          <div className="saas-auth-tabs" role="tablist" aria-label="Pipeline view mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'kanban'}
+              className={`saas-tab-btn ${viewMode === 'kanban' ? 'active' : ''}`}
+              onClick={() => setViewMode('kanban')}
+            >
+              Kanban
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'table'}
+              className={`saas-tab-btn ${viewMode === 'table' ? 'active' : ''}`}
+              onClick={() => setViewMode('table')}
+            >
+              Table
+            </button>
+          </div>
+
+          {canDownloadPrompt && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                downloadText('outreach-pipeline-ai-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT);
+                onBanner({ type: 'ok', text: 'Downloaded outreach-pipeline-ai-prompt.txt.' });
               }}
             >
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setView('table')}>
+              ↓ Outreach Prompt
+            </button>
+          )}
+          {canImportJson && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowImport((v) => !v)}
+            >
+              {showImport ? '✕ Close Import' : '+ Import JSON'}
+            </button>
+          )}
+          {canAddRow && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={busyId === 'new'}
+              onClick={() => void handleCreateLead('New')}
+            >
+              + New Lead
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="card-body">
+        {showImport && (
+          <div className="mag-import-box">
+            <div style={{ marginBottom: '8px' }}>
+              <span className="micro-label">IMPORT OUTREACH LEADS JSON</span>
+              <p className="saas-muted" style={{ margin: '2px 0 0', fontSize: '12.5px' }}>
+                Paste the JSON generated from the Outreach Prompt to populate your Kanban pipeline.
+              </p>
+            </div>
+            <textarea
+              className="saas-textarea"
+              style={{ height: '150px', minHeight: '150px' }}
+              placeholder='{"items":[{"name":"Elena Torres","company_name":"BluePeak Cyber","role_title":"VP Revenue Ops","status":"New","priority":"High","email":"..."}]}'
+              value={jsonText}
+              onChange={(e) => setJsonText(e.target.value)}
+            />
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '10px' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setShowImport(false);
+                  setJsonText('');
+                }}
+              >
                 Cancel
               </button>
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                disabled={importing || !parsedImport?.ok}
-                onClick={handleImportJson}
+                disabled={importing}
+                onClick={() => void handleImportJson()}
               >
-                {importing
-                  ? 'Importing…'
-                  : parsedImport?.ok
-                    ? `Import ${parsedImport.items.length} ${parsedImport.items.length === 1 ? 'Entry' : 'Entries'} →`
-                    : 'Import Entries →'}
+                {importing ? 'Importing…' : 'Import Leads'}
               </button>
             </div>
           </div>
-        </div>
-      </article>
-    );
-  }
-
-  // ===================== OUTREACH SPREADSHEET TABLE VIEW =====================
-  return (
-    <article className="paper-card">
-      <div className="card-band">
-        <div>
-          <span className="micro-label">
-            {canImportJson ? 'ADMIN OUTREACH · SPREADSHEET PIPELINE' : 'WORK · CAREER OUTREACH PIPELINE'}
-          </span>
-          <strong style={{ display: 'block', fontSize: '15px' }}>
-            Outreach Directory ({filteredLeads.length})
-          </strong>
-        </div>
-        {(canDownloadPrompt || canAddRow || canImportJson) && (
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {canDownloadPrompt && (
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                title="Download the AI Outreach Research & Application Prompt (.txt)"
-                onClick={() =>
-                  downloadText('case-archive-outreach-prompt.txt', OUTREACH_AI_GENERATOR_PROMPT)
-                }
-              >
-                ↓ Outreach Prompt
-              </button>
-            )}
-            {canAddRow && (
-              <button
-                type="button"
-                className={`btn btn-sm ${canImportJson ? 'btn-secondary' : 'btn-primary'}`}
-                disabled={addingBlank}
-                onClick={handleAddBlankRow}
-              >
-                {addingBlank ? 'Adding…' : '+ Add Row'}
-              </button>
-            )}
-            {canImportJson && (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => {
-                  setImportError(null);
-                  setView('import');
-                }}
-              >
-                + Import JSON
-              </button>
-            )}
-          </div>
         )}
-      </div>
 
-      <div className="card-body">
-        <div className="saas-toolbar">
+        {/* Single-Row Search & Filters */}
+        <div className="mag-dir-filter-row">
           <input
             type="search"
-            className="saas-input"
-            placeholder={
-              isPremiumLocked
-                ? 'Search by status or tags…'
-                : 'Search status, tags, website, email, phone, LinkedIn, country, city, summary…'
-            }
+            className="saas-input mag-dir-search"
+            placeholder="Search by name, company, role, tags, email, city…"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
-              setPage(1);
+              setTablePage(1);
             }}
           />
-          <div className="saas-toolbar-filters">
+          <select
+            className="saas-select mag-dir-select"
+            style={{ width: '160px' }}
+            aria-label="Filter by priority"
+            value={priorityFilter}
+            onChange={(e) => {
+              setPriorityFilter(e.target.value);
+              setTablePage(1);
+            }}
+          >
+            <option value="All Priorities">All Priorities</option>
+            {PRIORITY_OPTIONS.map((p) => (
+              <option key={p} value={p}>
+                {p} Priority
+              </option>
+            ))}
+          </select>
+          {viewMode === 'table' && (
             <select
-              className="saas-select"
-              style={{ width: 'auto' }}
+              className="saas-select mag-dir-select"
+              style={{ width: '165px' }}
+              aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
-                setPage(1);
+                setTablePage(1);
               }}
             >
-              {statuses.map((st) => (
+              <option value="All Statuses">All Statuses</option>
+              {OUTREACH_STATUS_OPTIONS.map((st) => (
                 <option key={st} value={st}>
                   {st}
                 </option>
               ))}
             </select>
-          </div>
+          )}
         </div>
 
-        <p className="saas-muted" style={{ marginTop: 0, marginBottom: '10px', fontSize: '12.5px' }}>
-          {isPremiumLocked
-            ? 'Preview active outreach opportunities by Status and Tags. Upgrade to the Premium Plan to unlock decision-maker contacts, websites, LinkedIn links, and full summaries.'
-            : 'Click Status to choose from the dropdown, or click any cell to select all (Ctrl+A), copy, pan with arrow keys, or edit inline (saves automatically on blur or Enter).'}
-        </p>
+        {/* ===================== KANBAN BOARD VIEW ===================== */}
+        {viewMode === 'kanban' ? (
+          <>
+            <p className="saas-muted" style={{ margin: '0 0 12px', fontSize: '12px' }}>
+              Drag and drop any card across pipeline stages, or click a lead&apos;s name to open its full CRM profile.
+            </p>
+            <div className="kb-board" role="region" aria-label="Outreach Kanban pipeline">
+              {OUTREACH_STATUS_OPTIONS.map((stage) => {
+                const stageLeads = leadsByStage[stage] ?? [];
+                const accent = STAGE_ACCENTS[stage] || '#64748b';
+                const isOver = dropStage === stage;
+                return (
+                  <div
+                    key={stage}
+                    className={`kb-col ${isOver ? 'is-drop-target' : ''}`}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      if (dropStage !== stage) setDropStage(stage);
+                    }}
+                    onDragLeave={() => {
+                      if (dropStage === stage) setDropStage(null);
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const droppedId = e.dataTransfer.getData('text/plain') || draggedLeadId;
+                      setDropStage(null);
+                      setDraggedLeadId(null);
+                      if (droppedId) {
+                        void handleMoveStage(droppedId, stage);
+                      }
+                    }}
+                  >
+                    <div className="kb-col-header" style={{ borderTopColor: accent }}>
+                      <div className="kb-col-title-wrap">
+                        <span className="kb-col-dot" style={{ background: accent }} />
+                        <strong className="kb-col-title">{stage}</strong>
+                      </div>
+                      <span className="kb-col-count">{stageLeads.length}</span>
+                    </div>
 
-        {/* Fixed-Cell Spreadsheet with Horizontal Scroll */}
-        <div className="saas-sheet-scroll">
-          <table className="saas-sheet-table">
-            <colgroup>
-              {OUTREACH_COLUMNS.map((col) => (
-                <col key={col.key} style={{ width: `${col.width}px` }} />
-              ))}
-              {!isPremiumLocked && <col style={{ width: '54px' }} />}
-            </colgroup>
-            <thead>
-              <tr>
-                {OUTREACH_COLUMNS.map((col) => (
-                  <th key={col.key}>{col.label}</th>
-                ))}
-                {!isPremiumLocked && <th style={{ textAlign: 'center' }}>Del</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {pagedLeads.map((row) => (
-                <tr key={row.id}>
-                  {OUTREACH_COLUMNS.map((col) => {
-                    const val = getCellValue(row, col.key);
+                    <div className="kb-col-cards">
+                      {stageLeads.length === 0 ? (
+                        <div className="kb-col-empty">Drop a lead here</div>
+                      ) : (
+                        stageLeads.map((lead) => {
+                          const displayName = getLeadDisplayName(lead);
+                          const tags = (lead.tags || '')
+                            .split(',')
+                            .map((t) => t.trim())
+                            .filter(Boolean)
+                            .slice(0, 3);
+                          const priority = (lead.priority || 'Medium').toLowerCase();
+                          return (
+                            <article
+                              key={lead.id}
+                              draggable
+                              className={`kb-card ${draggedLeadId === lead.id ? 'is-dragging' : ''}`}
+                              onDragStart={(e) => {
+                                setDraggedLeadId(lead.id);
+                                e.dataTransfer.setData('text/plain', lead.id);
+                                e.dataTransfer.effectAllowed = 'move';
+                              }}
+                              onDragEnd={() => {
+                                setDraggedLeadId(null);
+                                setDropStage(null);
+                              }}
+                              onClick={() => openLeadProfile(lead)}
+                            >
+                              <div className="kb-card-top">
+                                <span className={`kb-priority-badge is-${priority}`}>
+                                  {lead.priority || 'Medium'}
+                                </span>
+                                {lead.deal_value && (
+                                  <span className="kb-card-val">{lead.deal_value}</span>
+                                )}
+                              </div>
 
-                    // User (Learner) Paywall: mask every column except Status & Tags
-                    if (isPremiumLocked && col.key !== 'status' && col.key !== 'tags') {
-                      return (
-                        <td key={col.key}>
-                          <div className="saas-sheet-premium-cell" title="Premium Plan required">
-                            <span className="saas-sheet-premium-pill">🔒 Premium Plan</span>
-                          </div>
-                        </td>
-                      );
-                    }
+                              <button
+                                type="button"
+                                className="kb-card-name"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openLeadProfile(lead);
+                                }}
+                              >
+                                {displayName}
+                              </button>
 
-                    // Categorical Status dropdown for Admin / Instructor (read-only text for locked User)
-                    if (col.key === 'status' && !isPremiumLocked) {
-                      const options =
-                        val && !OUTREACH_STATUS_OPTIONS.includes(val as (typeof OUTREACH_STATUS_OPTIONS)[number])
-                          ? [val, ...OUTREACH_STATUS_OPTIONS]
-                          : OUTREACH_STATUS_OPTIONS;
-                      return (
-                        <td key={col.key}>
-                          <select
-                            className="saas-sheet-select"
-                            aria-label="Outreach row status"
-                            value={val || 'New'}
-                            onChange={(e) => void handleStatusSelectChange(row, e.target.value)}
-                          >
-                            {options.map((opt) => (
-                              <option key={opt} value={opt}>
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
-                        </td>
-                      );
-                    }
+                              {(lead.company_name || lead.role_title) && (
+                                <p className="kb-card-sub">
+                                  {[lead.role_title, lead.company_name].filter(Boolean).join(' · ')}
+                                </p>
+                              )}
 
-                    const isReadOnly = Boolean(col.readOnly) || isPremiumLocked;
-                    return (
-                      <td key={col.key}>
-                        <input
-                          type="text"
-                          className="saas-sheet-input"
-                          aria-label={`${col.label} for row`}
-                          placeholder={isReadOnly ? '' : col.placeholder}
-                          value={val}
-                          readOnly={isReadOnly}
-                          style={
-                            isReadOnly
-                              ? { color: 'var(--ink-secondary)', background: 'rgba(0,0,0,0.015)' }
-                              : undefined
-                          }
-                          onChange={
-                            isReadOnly
-                              ? undefined
-                              : (e) =>
-                                  handleCellChange(
-                                    row.id,
-                                    col.key as EditableOutreachFieldKey,
-                                    e.target.value
-                                  )
-                          }
-                          onBlur={
-                            isReadOnly
-                              ? undefined
-                              : () => void handleCellSave(row, col.key as EditableOutreachFieldKey)
-                          }
-                          onKeyDown={(e) => {
-                            if (!isReadOnly && e.key === 'Enter') {
-                              (e.currentTarget as HTMLInputElement).blur();
-                            }
-                          }}
-                        />
-                      </td>
-                    );
-                  })}
-                  {!isPremiumLocked && (
-                    <td style={{ textAlign: 'center' }}>
+                              {(lead.city || lead.country || lead.next_follow_up) && (
+                                <div className="kb-card-meta">
+                                  {(lead.city || lead.country) && (
+                                    <span>
+                                      📍 {[lead.city, lead.country].filter(Boolean).join(', ')}
+                                    </span>
+                                  )}
+                                  {lead.next_follow_up && <span>📅 {lead.next_follow_up}</span>}
+                                </div>
+                              )}
+
+                              {tags.length > 0 && (
+                                <div className="kb-card-tags">
+                                  {tags.map((t) => (
+                                    <span key={t} className="kb-tag-pill">
+                                      {t}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+
+                              <div className="kb-card-footer">
+                                <div className="kb-card-icons">
+                                  {lead.email && <span title={lead.email}>✉️</span>}
+                                  {lead.phone && <span title={lead.phone}>📞</span>}
+                                  {lead.linkedin_link && <span title="LinkedIn">💼</span>}
+                                  {lead.website && <span title={lead.website}>🌐</span>}
+                                </div>
+                                <span className="kb-card-open">Profile →</span>
+                              </div>
+                            </article>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {canAddRow && (
                       <button
                         type="button"
-                        className="saas-icon-btn saas-icon-btn-danger"
-                        style={{ width: '26px', height: '26px', margin: '0 auto' }}
-                        title="Delete row"
-                        aria-label="Delete outreach row"
-                        disabled={busyId === row.id}
-                        onClick={() => handleDeleteRow(row)}
+                        className="kb-col-add-btn"
+                        onClick={() => void handleCreateLead(stage)}
                       >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M3 6h18" />
-                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                        </svg>
+                        + Add to {stage}
                       </button>
-                    </td>
-                  )}
-                </tr>
-              ))}
-              {pagedLeads.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={OUTREACH_COLUMNS.length + (isPremiumLocked ? 0 : 1)}
-                    className="saas-muted"
-                    style={{ textAlign: 'center', padding: '26px', height: 'auto' }}
-                  >
-                    {canImportJson ? (
-                      <>
-                        No outreach entries yet. Click <strong>+ Import JSON</strong> or{' '}
-                        <strong>+ Add Row</strong> to start building your outreach sheet.
-                      </>
-                    ) : canAddRow ? (
-                      <>
-                        No outreach entries yet. Click <strong>+ Add Row</strong> to add a target
-                        company.
-                      </>
-                    ) : (
-                      <>No outreach entries available yet.</>
                     )}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* 10-per-page Pagination */}
-        {totalPages > 1 && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
-            <span className="micro-label">
-              PAGE {safePage} OF {totalPages} ({filteredLeads.length} ENTRIES · {TABLE_PAGE_SIZE} PER PAGE)
-            </span>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={safePage <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-              >
-                ← Prev
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={safePage >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              >
-                Next →
-              </button>
+                  </div>
+                );
+              })}
             </div>
-          </div>
+          </>
+        ) : (
+          /* ===================== TABLE VIEW ===================== */
+          <>
+            {pagedTableLeads.length === 0 ? (
+              <p className="saas-muted">No leads match your current filter.</p>
+            ) : (
+              <div className="saas-table-wrap">
+                <table className="saas-table">
+                  <thead>
+                    <tr>
+                      <th>Name &amp; Company</th>
+                      <th>Stage</th>
+                      <th>Priority</th>
+                      <th>Location</th>
+                      <th>Contact</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pagedTableLeads.map((lead) => {
+                      const displayName = getLeadDisplayName(lead);
+                      return (
+                        <tr key={lead.id}>
+                          <td>
+                            <button
+                              type="button"
+                              className="kb-table-name-btn"
+                              onClick={() => openLeadProfile(lead)}
+                            >
+                              {displayName}
+                            </button>
+                            {(lead.role_title || lead.company_name) && (
+                              <span className="saas-muted" style={{ display: 'block', fontSize: '12px' }}>
+                                {[lead.role_title, lead.company_name].filter(Boolean).join(' · ')}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            <select
+                              className="saas-select"
+                              style={{ padding: '4px 8px', fontSize: '12px', minWidth: '125px' }}
+                              value={lead.status}
+                              onChange={(e) => void handleMoveStage(lead.id, e.target.value)}
+                            >
+                              {OUTREACH_STATUS_OPTIONS.map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td>
+                            <span
+                              className={`kb-priority-badge is-${(lead.priority || 'Medium').toLowerCase()}`}
+                            >
+                              {lead.priority || 'Medium'}
+                            </span>
+                          </td>
+                          <td style={{ fontSize: '12.5px', color: 'var(--ink-secondary)' }}>
+                            {[lead.city, lead.country].filter(Boolean).join(', ') || '—'}
+                          </td>
+                          <td style={{ fontSize: '12.5px', color: 'var(--ink-secondary)' }}>
+                            {lead.email || lead.phone || '—'}
+                          </td>
+                          <td>
+                            <div className="saas-actions-cell">
+                              <button
+                                type="button"
+                                className="saas-icon-btn"
+                                title="Open Lead Profile"
+                                aria-label={`Open ${displayName}`}
+                                onClick={() => openLeadProfile(lead)}
+                              >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M12 20h9" />
+                                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                                </svg>
+                              </button>
+                              <button
+                                type="button"
+                                className="saas-icon-btn is-danger"
+                                title="Delete Lead"
+                                aria-label={`Delete ${displayName}`}
+                                disabled={busyId === lead.id}
+                                onClick={() => void handleDeleteLead(lead)}
+                              >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <polyline points="3 6 5 6 21 6" />
+                                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                  <path d="M10 11v6" />
+                                  <path d="M14 11v6" />
+                                </svg>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {totalTablePages > 1 && (
+              <div className="mag-dir-pagination">
+                <span className="micro-label">
+                  PAGE {safeTablePage} OF {totalTablePages}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeTablePage <= 1}
+                    onClick={() => setTablePage((p) => Math.max(1, p - 1))}
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={safeTablePage >= totalTablePages}
+                    onClick={() => setTablePage((p) => Math.min(totalTablePages, p + 1))}
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </article>

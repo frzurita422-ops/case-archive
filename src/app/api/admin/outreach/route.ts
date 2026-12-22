@@ -5,7 +5,7 @@ import {
 } from '@/lib/supabase/server';
 
 const LEAD_COLUMNS =
-  'id, status, website, map, email, phone, notes, country, city, job_summary, tags, video_link, linkedin_link, other_links, created_by, created_by_email, created_at, updated_at';
+  'id, name, company_name, role_title, priority, deal_value, next_follow_up, status, website, map, email, phone, notes, country, city, job_summary, tags, video_link, linkedin_link, other_links, created_by, created_by_email, created_at, updated_at';
 
 function toCleanString(val: unknown): string {
   if (val === null || val === undefined) return '';
@@ -19,7 +19,13 @@ function normalizeLeadInput(
   userEmail: string
 ) {
   return {
-    status: toCleanString(raw.status ?? raw.Status ?? raw.study ?? raw.Study),
+    name: toCleanString(raw.name ?? raw.Name ?? raw.contact_name ?? raw.contactName),
+    company_name: toCleanString(raw.company_name ?? raw.company ?? raw.Company),
+    role_title: toCleanString(raw.role_title ?? raw.title ?? raw.role ?? raw.Role),
+    priority: toCleanString(raw.priority ?? raw.Priority) || 'Medium',
+    deal_value: toCleanString(raw.deal_value ?? raw.dealValue ?? raw.value ?? raw.Value),
+    next_follow_up: toCleanString(raw.next_follow_up ?? raw.nextFollowUp ?? raw.follow_up),
+    status: toCleanString(raw.status ?? raw.Status ?? raw.study ?? raw.Study) || 'New',
     website: toCleanString(raw.website ?? raw.Website),
     map: toCleanString(raw.map ?? raw.Map ?? raw.maps ?? raw.map_link),
     email: toCleanString(raw.email ?? raw.Email ?? raw.emails),
@@ -121,6 +127,12 @@ export async function PATCH(request: Request) {
   }
 
   const allowedKeys = [
+    'name',
+    'company_name',
+    'role_title',
+    'priority',
+    'deal_value',
+    'next_follow_up',
     'status',
     'website',
     'map',
