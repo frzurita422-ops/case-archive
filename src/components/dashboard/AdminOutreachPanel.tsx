@@ -15,7 +15,8 @@ export const OUTREACH_STATUS_OPTIONS = [
   'In Progress',
   'Qualified',
   'Interviewing',
-  'Closed',
+  'Won',
+  'Lost / Dropped',
 ] as const;
 
 const PRIORITY_OPTIONS = ['High', 'Medium', 'Low'] as const;
@@ -72,7 +73,7 @@ Output ONLY one valid JSON object with an "items" array:
 }
 
 ALLOWED "status" VALUES:
-"New", "Researching", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Closed"
+"New", "Researching", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Won", "Lost / Dropped"
 `;
 
 interface AdminOutreachPanelProps {
@@ -121,9 +122,11 @@ function getInitials(text: string): string {
 }
 
 function normalizeStatus(raw: string): string {
-  const match = OUTREACH_STATUS_OPTIONS.find(
-    (s) => s.toLowerCase() === (raw || '').trim().toLowerCase()
-  );
+  const cleaned = (raw || '').trim().toLowerCase();
+  if (cleaned === 'closed' || cleaned === 'lost' || cleaned === 'dropped' || cleaned === 'unsuccessful') {
+    return 'Lost / Dropped';
+  }
+  const match = OUTREACH_STATUS_OPTIONS.find((s) => s.toLowerCase() === cleaned);
   return match || 'New';
 }
 
@@ -1032,7 +1035,9 @@ export function AdminOutreachPanel({
                 return (
                   <div
                     key={stage}
-                    className={`kb-col ${isOver ? 'is-drop-target' : ''}`}
+                    className={`kb-col ${isOver ? 'is-drop-target' : ''} ${
+                      stage === 'Lost / Dropped' ? 'is-dropped-col' : ''
+                    } ${stage === 'Won' ? 'is-won-col' : ''}`}
                     onDragOver={(e) => {
                       e.preventDefault();
                       if (dropStage !== stage) setDropStage(stage);
