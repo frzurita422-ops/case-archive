@@ -270,78 +270,107 @@ export function AdminOutreachPanel({
     }
   };
 
-  const handleCreateLead = async (initialStage = 'New') => {
-    setBusyId('new');
-    try {
-      const res = await fetch('/api/admin/outreach', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: [
-            {
-              name: 'New Lead',
-              company_name: '',
-              role_title: '',
-              priority: 'Medium',
-              status: initialStage,
-            },
-          ],
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.items?.[0]) {
-        onBanner({ type: 'error', text: json.error || 'Could not create lead.' });
-        return;
-      }
-      await onRefresh();
-      openLeadProfile(json.items[0] as OutreachLeadRow);
-      onBanner({ type: 'ok', text: 'Created new lead — fill in the profile details.' });
-    } finally {
-      setBusyId(null);
-    }
+  const handleCreateLead = (initialStage = 'New') => {
+    const emptyDraft: OutreachLeadRow = {
+      id: '__new__',
+      name: '',
+      company_name: '',
+      role_title: '',
+      priority: 'Medium',
+      deal_value: '',
+      next_follow_up: '',
+      status: normalizeStatus(initialStage),
+      website: '',
+      map: '',
+      email: '',
+      phone: '',
+      notes: '',
+      country: '',
+      city: '',
+      job_summary: '',
+      tags: '',
+      video_link: '',
+      linkedin_link: '',
+      other_links: '',
+      created_by: null,
+      created_by_email: '',
+      created_at: '',
+      updated_at: '',
+    };
+    setSelectedLead(emptyDraft);
+    setProfileDraft(emptyDraft);
   };
 
   const handleSaveProfile = async () => {
     if (!profileDraft) return;
+    const isNew = profileDraft.id === '__new__';
+    if (
+      isNew &&
+      !profileDraft.name.trim() &&
+      !profileDraft.company_name.trim() &&
+      !profileDraft.email.trim() &&
+      !profileDraft.website.trim()
+    ) {
+      onBanner({
+        type: 'error',
+        text: 'Please enter at least a Name, Company, Email, or Website before saving.',
+      });
+      return;
+    }
+
     setSavingProfile(true);
     try {
-      const res = await fetch('/api/admin/outreach', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: profileDraft.id,
-          name: profileDraft.name,
-          company_name: profileDraft.company_name,
-          role_title: profileDraft.role_title,
-          priority: profileDraft.priority,
-          deal_value: profileDraft.deal_value,
-          next_follow_up: profileDraft.next_follow_up,
-          status: profileDraft.status,
-          website: profileDraft.website,
-          map: profileDraft.map,
-          email: profileDraft.email,
-          phone: profileDraft.phone,
-          notes: profileDraft.notes,
-          country: profileDraft.country,
-          city: profileDraft.city,
-          job_summary: profileDraft.job_summary,
-          tags: profileDraft.tags,
-          video_link: profileDraft.video_link,
-          linkedin_link: profileDraft.linkedin_link,
-          other_links: profileDraft.other_links,
-        }),
-      });
+      const payload = {
+        name: profileDraft.name,
+        company_name: profileDraft.company_name,
+        role_title: profileDraft.role_title,
+        priority: profileDraft.priority,
+        deal_value: profileDraft.deal_value,
+        next_follow_up: profileDraft.next_follow_up,
+        status: profileDraft.status,
+        website: profileDraft.website,
+        map: profileDraft.map,
+        email: profileDraft.email,
+        phone: profileDraft.phone,
+        notes: profileDraft.notes,
+        country: profileDraft.country,
+        city: profileDraft.city,
+        job_summary: profileDraft.job_summary,
+        tags: profileDraft.tags,
+        video_link: profileDraft.video_link,
+        linkedin_link: profileDraft.linkedin_link,
+        other_links: profileDraft.other_links,
+      };
+
+      const res = isNew
+        ? await fetch('/api/admin/outreach', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: [payload] }),
+          })
+        : await fetch('/api/admin/outreach', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: profileDraft.id, ...payload }),
+          });
+
       const json = await res.json();
       if (!res.ok) {
         onBanner({ type: 'error', text: json.error || 'Could not save lead profile.' });
         return;
       }
-      if (json.item) {
-        setSelectedLead(json.item as OutreachLeadRow);
-        setProfileDraft(json.item as OutreachLeadRow);
+      const savedLead = (isNew ? json.items?.[0] : json.item) as OutreachLeadRow | undefined;
+      if (savedLead) {
+        setSelectedLead(savedLead);
+        setProfileDraft(savedLead);
       }
       await onRefresh();
-      onBanner({ type: 'ok', text: `Saved "${getLeadDisplayName(profileDraft)}".` });
+      onBanner({
+        type: 'ok',
+        text: isNew
+          ? `Created "${getLeadDisplayName(savedLead || profileDraft)}" in ${profileDraft.status}.`
+          : `Saved "${getLeadDisplayName(savedLead || profileDraft)}".`,
+      });
     } finally {
       setSavingProfile(false);
     }
@@ -412,7 +441,10 @@ export function AdminOutreachPanel({
 
   // ===================== SPECIALIZED LEAD PROFILE PAGE =====================
   if (selectedLead && profileDraft) {
-    const displayName = getLeadDisplayName(profileDraft);
+    const isNewLead = profileDraft.id === '__new__';
+    const displayName = isNewLead
+      ? profileDraft.name.trim() || profileDraft.company_name.trim() || 'New Opportunity'
+      : getLeadDisplayName(profileDraft);
     const tagList = (profileDraft.tags || '')
       .split(',')
       .map((t) => t.trim())
@@ -456,17 +488,19 @@ export function AdminOutreachPanel({
                 disabled={savingProfile}
                 onClick={() => void handleSaveProfile()}
               >
-                {savingProfile ? 'Saving…' : 'Save Profile'}
+                {savingProfile ? 'Saving…' : isNewLead ? 'Save New Lead' : 'Save Profile'}
               </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                style={{ color: '#991b1b', borderColor: '#fecaca' }}
-                disabled={busyId === profileDraft.id}
-                onClick={() => void handleDeleteLead(profileDraft)}
-              >
-                Delete
-              </button>
+              {!isNewLead && (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  style={{ color: '#991b1b', borderColor: '#fecaca' }}
+                  disabled={busyId === profileDraft.id}
+                  onClick={() => void handleDeleteLead(profileDraft)}
+                >
+                  Delete
+                </button>
+              )}
             </div>
           </div>
 
@@ -881,8 +915,7 @@ export function AdminOutreachPanel({
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              disabled={busyId === 'new'}
-              onClick={() => void handleCreateLead('New')}
+              onClick={() => handleCreateLead('New')}
             >
               + New Lead
             </button>
@@ -1026,7 +1059,7 @@ export function AdminOutreachPanel({
                             className="kb-col-plus-btn"
                             title={`Add opportunity to ${stage}`}
                             aria-label={`Add to ${stage}`}
-                            onClick={() => void handleCreateLead(stage)}
+                            onClick={() => handleCreateLead(stage)}
                           >
                             +
                           </button>
