@@ -2881,3 +2881,56 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Compact Responsive Cells Across ALL Dashboard Tables */
+.saas-table td:first-child {
+  min-width: 200px;
+  max-width: 380px;
+}
+
+.saas-table td:first-child strong,
+.saas-table td:first-child .kb-table-name-btn,
+.saas-script-title-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.saas-table td:first-child .saas-muted,
+.saas-script-subtitle-text {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .saas-table td:first-child,
+  .saas-script-title-cell {
+    min-width: 155px;
+    max-width: 195px;
+  }
+
+  .saas-table td:first-child strong,
+  .saas-table td:first-child .kb-table-name-btn,
+  .saas-script-title-text {
+    -webkit-line-clamp: 2;
+    font-size: 13px;
+  }
+
+  .saas-table td:first-child .saas-muted,
+  .saas-script-subtitle-text {
+    display: none !important;
+  }
+}
+
+/* Generous Breathing Room Above & Below Dashboard Footer */
+.home-footer.saas-footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}

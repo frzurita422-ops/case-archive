@@ -1713,15 +1713,20 @@ export function ScriptStudioPanel({
             <tbody>
               {pagedScripts.map((script) => (
                 <tr key={script.id}>
-                  <td>
-                    <strong>🎬 {script.title}</strong>
-                    <div className="saas-muted" style={{ fontSize: '12px' }}>
+                  <td className="saas-script-title-cell">
+                    <strong className="saas-script-title-text" title={script.title}>
+                      🎬 {script.title}
+                    </strong>
+                    <div
+                      className="saas-muted saas-script-subtitle-text"
+                      title={`${script.tone} · ${script.language}${script.estimated_duration ? ` · ${script.estimated_duration}` : ''}`}
+                    >
                       {script.tone} · {script.language}
                       {script.estimated_duration ? ` · ${script.estimated_duration}` : ''}
                     </div>
                   </td>
-                  <td>{script.category}</td>
-                  <td>{script.slide_count} Slides</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{script.category}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{script.slide_count} Slides</td>
                   {!isPremiumLocked && (
                     <td>
                       <span className={`saas-status-pill saas-status-${script.status}`}>
