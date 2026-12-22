@@ -101,7 +101,9 @@ export function DashboardShell() {
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const loadAll = useCallback(async (isInitial = false) => {
-    setLoading(true);
+    if (isInitial) {
+      setLoading(true);
+    }
     try {
       const meRes = await fetch('/api/auth/me', { cache: 'no-store' });
       const meJson = await meRes.json();

@@ -18,17 +18,6 @@ export const OUTREACH_STATUS_OPTIONS = [
   'Closed',
 ] as const;
 
-const STAGE_ACCENTS: Record<string, string> = {
-  New: '#64748b',
-  Researching: '#4f46e5',
-  Contacted: '#0284c7',
-  'Follow-Up': '#d97706',
-  'In Progress': '#0d9488',
-  Qualified: '#16a34a',
-  Interviewing: '#7c3aed',
-  Closed: '#475569',
-};
-
 const PRIORITY_OPTIONS = ['High', 'Medium', 'Low'] as const;
 
 export const OUTREACH_AI_GENERATOR_PROMPT = `You are an expert Career Strategist, Executive Recruiter, and B2B Outreach Researcher working for a user of the "Case Archive" platform.
@@ -167,6 +156,7 @@ export function AdminOutreachPanel({
   const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
   const [dropStage, setDropStage] = useState<string | null>(null);
   const [optimisticStages, setOptimisticStages] = useState<Record<string, string>>({});
+  const [isSyncing, setIsSyncing] = useState(false);
 
   // Dedicated Lead Profile Page state
   const [selectedLead, setSelectedLead] = useState<OutreachLeadRow | null>(null);
@@ -241,6 +231,7 @@ export function AdminOutreachPanel({
     if (!target || target.status === nextStage) return;
 
     setOptimisticStages((prev) => ({ ...prev, [leadId]: nextStage }));
+    setIsSyncing(true);
     try {
       const res = await fetch('/api/admin/outreach', {
         method: 'PATCH',
@@ -274,6 +265,8 @@ export function AdminOutreachPanel({
         return copy;
       });
       onBanner({ type: 'error', text: 'Network error moving lead.' });
+    } finally {
+      setIsSyncing(false);
     }
   };
 
@@ -826,7 +819,12 @@ export function AdminOutreachPanel({
 
   // ===================== MAIN KANBAN + TABLE PIPELINE VIEW =====================
   return (
-    <article className="paper-card">
+    <article className="paper-card kb-shell-card" style={{ position: 'relative' }}>
+      {isSyncing && (
+        <div className="kb-sync-overlay" role="status" aria-live="polite" aria-label="Updating pipeline">
+          <div className="kb-spinner" />
+        </div>
+      )}
       <div className="card-band">
         <div>
           <span className="micro-label">WORK · OUTREACH CRM PIPELINE</span>
@@ -984,14 +982,20 @@ export function AdminOutreachPanel({
         {/* ===================== KANBAN BOARD VIEW ===================== */}
         {viewMode === 'kanban' ? (
           <>
-            <p className="saas-muted" style={{ margin: '0 0 12px', fontSize: '12px' }}>
-              Drag and drop any card across pipeline stages, or click a lead&apos;s name to open its full CRM profile.
-            </p>
             <div className="kb-board" role="region" aria-label="Outreach Kanban pipeline">
               {OUTREACH_STATUS_OPTIONS.map((stage) => {
                 const stageLeads = leadsByStage[stage] ?? [];
-                const accent = STAGE_ACCENTS[stage] || '#64748b';
                 const isOver = dropStage === stage;
+                const stageTotal = stageLeads.reduce((sum, l) => {
+                  const num = Number((l.deal_value || '').replace(/[^0-9.]/g, ''));
+                  return sum + (Number.isFinite(num) ? num : 0);
+                }, 0);
+                const formattedTotal = stageTotal.toLocaleString('en-US', {
+                  style: 'currency',
+                  currency: 'USD',
+                  maximumFractionDigits: 0,
+                });
+
                 return (
                   <div
                     key={stage}
@@ -1013,26 +1017,46 @@ export function AdminOutreachPanel({
                       }
                     }}
                   >
-                    <div className="kb-col-header" style={{ borderTopColor: accent }}>
-                      <div className="kb-col-title-wrap">
-                        <span className="kb-col-dot" style={{ background: accent }} />
+                    <div className="kb-col-header">
+                      <div className="kb-col-head-top">
                         <strong className="kb-col-title">{stage}</strong>
+                        {canAddRow && (
+                          <button
+                            type="button"
+                            className="kb-col-plus-btn"
+                            title={`Add opportunity to ${stage}`}
+                            aria-label={`Add to ${stage}`}
+                            onClick={() => void handleCreateLead(stage)}
+                          >
+                            +
+                          </button>
+                        )}
                       </div>
-                      <span className="kb-col-count">{stageLeads.length}</span>
+                      <div className="kb-col-head-meta">
+                        <span>
+                          {stageLeads.length}{' '}
+                          {stageLeads.length === 1 ? 'opportunity' : 'opportunities'}
+                        </span>
+                        <strong className="kb-col-total">{formattedTotal}</strong>
+                      </div>
                     </div>
 
                     <div className="kb-col-cards">
                       {stageLeads.length === 0 ? (
-                        <div className="kb-col-empty">Drop a lead here</div>
+                        <div className="kb-col-empty">No opportunities</div>
                       ) : (
                         stageLeads.map((lead) => {
                           const displayName = getLeadDisplayName(lead);
-                          const tags = (lead.tags || '')
+                          const tagCount = (lead.tags || '')
                             .split(',')
                             .map((t) => t.trim())
-                            .filter(Boolean)
-                            .slice(0, 3);
-                          const priority = (lead.priority || 'Medium').toLowerCase();
+                            .filter(Boolean).length;
+                          const sourceLabel =
+                            lead.company_name?.trim() ||
+                            [lead.city, lead.country].filter(Boolean).join(', ') ||
+                            'Direct Outreach';
+                          const valueLabel = lead.deal_value?.trim() || '$0.00';
+
                           return (
                             <article
                               key={lead.id}
@@ -1049,77 +1073,96 @@ export function AdminOutreachPanel({
                               }}
                               onClick={() => openLeadProfile(lead)}
                             >
-                              <div className="kb-card-top">
-                                <span className={`kb-priority-badge is-${priority}`}>
-                                  {lead.priority || 'Medium'}
+                              <div className="kb-card-head">
+                                <button
+                                  type="button"
+                                  className="kb-card-name"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    openLeadProfile(lead);
+                                  }}
+                                >
+                                  {displayName}
+                                </button>
+                                <span className="kb-card-avatar" aria-hidden="true">
+                                  {getInitials(displayName)}
                                 </span>
-                                {lead.deal_value && (
-                                  <span className="kb-card-val">{lead.deal_value}</span>
-                                )}
                               </div>
 
-                              <button
-                                type="button"
-                                className="kb-card-name"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  openLeadProfile(lead);
-                                }}
-                              >
-                                {displayName}
-                              </button>
-
-                              {(lead.company_name || lead.role_title) && (
-                                <p className="kb-card-sub">
-                                  {[lead.role_title, lead.company_name].filter(Boolean).join(' · ')}
-                                </p>
-                              )}
-
-                              {(lead.city || lead.country || lead.next_follow_up) && (
-                                <div className="kb-card-meta">
-                                  {(lead.city || lead.country) && (
-                                    <span>
-                                      📍 {[lead.city, lead.country].filter(Boolean).join(', ')}
-                                    </span>
-                                  )}
-                                  {lead.next_follow_up && <span>📅 {lead.next_follow_up}</span>}
+                              <dl className="kb-card-kv">
+                                <div className="kb-card-kv-row">
+                                  <dt>Company:</dt>
+                                  <dd>{sourceLabel}</dd>
                                 </div>
-                              )}
-
-                              {tags.length > 0 && (
-                                <div className="kb-card-tags">
-                                  {tags.map((t) => (
-                                    <span key={t} className="kb-tag-pill">
-                                      {t}
-                                    </span>
-                                  ))}
+                                <div className="kb-card-kv-row">
+                                  <dt>Value:</dt>
+                                  <dd>{valueLabel}</dd>
                                 </div>
-                              )}
+                              </dl>
 
-                              <div className="kb-card-footer">
-                                <div className="kb-card-icons">
-                                  {lead.email && <span title={lead.email}>✉️</span>}
-                                  {lead.phone && <span title={lead.phone}>📞</span>}
-                                  {lead.linkedin_link && <span title="LinkedIn">💼</span>}
-                                  {lead.website && <span title={lead.website}>🌐</span>}
-                                </div>
-                                <span className="kb-card-open">Profile →</span>
+                              <div className="kb-card-icon-row">
+                                <span
+                                  className={`kb-mini-ico ${lead.phone ? 'has-val' : ''}`}
+                                  title={lead.phone || 'No phone'}
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                                  </svg>
+                                </span>
+
+                                <span
+                                  className={`kb-mini-ico ${lead.email ? 'has-val' : ''}`}
+                                  title={lead.email || 'No email'}
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                  </svg>
+                                </span>
+
+                                <span
+                                  className={`kb-mini-ico ${tagCount > 0 ? 'has-val' : ''}`}
+                                  title={lead.tags || 'No tags'}
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                    <line x1="7" y1="7" x2="7.01" y2="7" />
+                                  </svg>
+                                  {tagCount > 0 && <span className="kb-ico-badge">{tagCount}</span>}
+                                </span>
+
+                                <span
+                                  className={`kb-mini-ico ${lead.notes || lead.job_summary ? 'has-val' : ''}`}
+                                  title={lead.notes ? 'Has notes' : 'No notes'}
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                  </svg>
+                                </span>
+
+                                <span
+                                  className={`kb-mini-ico ${lead.next_follow_up ? 'has-val' : ''}`}
+                                  title={
+                                    lead.next_follow_up
+                                      ? `Follow-up: ${lead.next_follow_up}`
+                                      : 'No follow-up date'
+                                  }
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                  </svg>
+                                </span>
                               </div>
                             </article>
                           );
                         })
                       )}
                     </div>
-
-                    {canAddRow && (
-                      <button
-                        type="button"
-                        className="kb-col-add-btn"
-                        onClick={() => void handleCreateLead(stage)}
-                      >
-                        + Add to {stage}
-                      </button>
-                    )}
                   </div>
                 );
               })}
