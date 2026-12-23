@@ -121,6 +121,12 @@ export function createHomePageRuntime(
     if (name === 'briefing' || name === 'workspace') {
       markActivityCycleEntered();
     }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      });
+    }
     persist();
   };
 

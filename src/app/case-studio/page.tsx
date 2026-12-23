@@ -16,6 +16,9 @@ export default function CaseStudioPage() {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     const root = containerRef.current;
     if (!root) return;
 

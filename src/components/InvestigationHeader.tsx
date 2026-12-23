@@ -1,12 +1,36 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BrandWordmark } from '@/components/BrandWordmark';
 
+function resolveReturnLabel(href: string): string {
+  if (href.includes('tab=library')) return '← Library';
+  if (href.includes('tab=course-view')) return '← Course';
+  if (href.includes('tab=courses')) return '← Courses';
+  if (href.includes('tab=assignments')) return '← Assignments';
+  if (href.includes('tab=cases')) return '← Case Studio';
+  return '← Home';
+}
+
 export function InvestigationHeader() {
+  const [returnHref, setReturnHref] = useState('/dashboard');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('returnTo');
+    if (raw && raw.startsWith('/dashboard')) {
+      const t = window.setTimeout(() => setReturnHref(raw), 0);
+      return () => window.clearTimeout(t);
+    }
+  }, []);
+
+  const returnLabel = resolveReturnLabel(returnHref);
+
   return (
     <header id="app-header" className="app-header hidden">
-      <Link href="/" className="wordmark-link" title="Return to Case Archive Landing Page">
+      <Link href="/dashboard" className="wordmark-link" title="Return to Dashboard Home">
         <BrandWordmark
           title="CASE ARCHIVE"
           subtitle="MODULAR INVESTIGATION"
@@ -27,7 +51,7 @@ export function InvestigationHeader() {
           <strong id="hdr-accuracy">—</strong>
         </div>
         <button className="btn btn-paper btn-sm" id="btn-hdr-guide">Guide &amp; Tutor</button>
-        <Link href="/dashboard" className="btn btn-secondary btn-sm">← Home</Link>
+        <Link href={returnHref} className="btn btn-secondary btn-sm">{returnLabel}</Link>
       </div>
     </header>
   );

@@ -144,8 +144,9 @@ export function CourseViewerPanel({
                       </div>
                     );
                   }
+                  const returnToUrl = `/dashboard?tab=course-view&course=${encodeURIComponent(course.id)}`;
                   const href = fromDashboard
-                    ? `/case-studio?caseId=${encodeURIComponent(cs.id)}&from=dashboard`
+                    ? `/case-studio?caseId=${encodeURIComponent(cs.id)}&from=dashboard&returnTo=${encodeURIComponent(returnToUrl)}`
                     : `/case-studio?caseId=${encodeURIComponent(cs.id)}`;
                   return (
                     <div key={`${mod.id}-${cs.id}`} className="saas-course-activity-bar">

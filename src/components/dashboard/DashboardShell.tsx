@@ -51,6 +51,42 @@ type DashboardTab =
   | 'opportunities'
   | 'students';
 
+const VALID_DASHBOARD_TABS: DashboardTab[] = [
+  'home',
+  'cases',
+  'courses',
+  'course-studio',
+  'course-view',
+  'create-case',
+  'library',
+  'users',
+  'assignments',
+  'outreach',
+  'scripts',
+  'magazines',
+  'merge-pdf',
+  'opportunities',
+  'students',
+];
+
+function syncUrlTab(
+  tab: DashboardTab,
+  opts?: { courseId?: string | null; fromTab?: string | null }
+) {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams();
+  if (tab !== 'home') {
+    params.set('tab', tab);
+  }
+  if (tab === 'course-view' && opts?.courseId) {
+    params.set('course', opts.courseId);
+    if (opts.fromTab) params.set('fromTab', opts.fromTab);
+  }
+  const qs = params.toString();
+  const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
+  window.history.replaceState(window.history.state, '', nextUrl);
+}
+
 const TABLE_PAGE_SIZE = 10;
 const LIB_PAGE_SIZE = 18;
 
@@ -164,9 +200,11 @@ export function DashboardShell() {
         loadedCases = cj.items ?? [];
         setCases(loadedCases);
       }
+      let loadedCourses: CourseRow[] = [];
       if (coursesRes.ok) {
         const crj = await coursesRes.json();
-        setCourses(crj.items ?? []);
+        loadedCourses = crj.items ?? [];
+        setCourses(loadedCourses);
       }
       if (assignRes.ok) {
         const aj = await assignRes.json();
@@ -207,7 +245,7 @@ export function DashboardShell() {
         setMagazines(mj.items ?? []);
       }
 
-      // Pre-open Assign modal if returning from Case Studio with ?assign=<caseId>
+      // Restore active tab / course on refresh or when returning from Case Studio, and handle ?assign=<caseId>
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
         const assignCaseId = params.get('assign');
@@ -217,6 +255,56 @@ export function DashboardShell() {
           params.delete('assign');
           const clean = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
           window.history.replaceState(window.history.state, '', clean);
+        }
+
+        if (isInitial) {
+          const rawTab = params.get('tab') as DashboardTab | null;
+          if (rawTab && VALID_DASHBOARD_TABS.includes(rawTab)) {
+            const role = currentProfile.role;
+            const isAllowed =
+              (rawTab === 'users' && role === 'admin') ||
+              (rawTab === 'students' && role === 'instructor') ||
+              ((rawTab === 'cases' || rawTab === 'course-studio' || rawTab === 'create-case') &&
+                (role === 'admin' || role === 'instructor')) ||
+              (rawTab === 'opportunities' && role !== 'instructor') ||
+              ![
+                'users',
+                'students',
+                'cases',
+                'course-studio',
+                'create-case',
+                'opportunities',
+              ].includes(rawTab);
+
+            if (isAllowed) {
+              if (rawTab === 'course-view') {
+                const courseParam = params.get('course');
+                const matchedCourse = courseParam
+                  ? loadedCourses.find((cr) => cr.id === courseParam || cr.slug === courseParam)
+                  : null;
+                if (matchedCourse) {
+                  setViewingCourse(matchedCourse);
+                  const fromTabParam = params.get('fromTab');
+                  if (
+                    fromTabParam === 'courses' ||
+                    fromTabParam === 'course-studio' ||
+                    fromTabParam === 'assignments'
+                  ) {
+                    setCourseViewerReturnTab(fromTabParam);
+                  }
+                  setActiveTab('course-view');
+                } else {
+                  setActiveTab('courses');
+                  syncUrlTab('courses');
+                }
+              } else {
+                setActiveTab(rawTab);
+              }
+            } else {
+              setActiveTab('home');
+              syncUrlTab('home');
+            }
+          }
         }
       }
     } finally {
@@ -973,13 +1061,22 @@ export function DashboardShell() {
     const creatorTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case'];
     if (nextRole !== 'admin' && adminOnlyTabs.includes(activeTab)) {
       setActiveTab('home');
+      syncUrlTab('home');
+    } else if (nextRole === 'instructor' && activeTab === 'opportunities') {
+      setActiveTab('home');
+      syncUrlTab('home');
     } else if (nextRole === 'user' && (creatorTabs.includes(activeTab) || activeTab === 'students')) {
       setActiveTab('home');
+      syncUrlTab('home');
     }
   };
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
+    syncUrlTab(tab);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     if (!isDesktop) setDrawerOpen(false);
   };
 
@@ -993,6 +1090,10 @@ export function DashboardShell() {
     setViewingCourse(course);
     setCourseViewerReturnTab(returnTab);
     setActiveTab('course-view');
+    syncUrlTab('course-view', { courseId: course.id, fromTab: returnTab });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     if (!isDesktop) setDrawerOpen(false);
   };
 
@@ -1582,7 +1683,7 @@ export function DashboardShell() {
                       <td>
                         <div className="saas-row-actions">
                           <Link
-                            href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
+                            href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard&returnTo=${encodeURIComponent('/dashboard?tab=cases')}`}
                             className="saas-icon-btn"
                             data-tooltip="Inspect Case Study"
                             aria-label="Inspect Case Study"
@@ -1799,7 +1900,7 @@ export function DashboardShell() {
                     </div>
                     <div className="saas-row-actions">
                       <Link
-                        href={`/case-studio?caseId=${encodeURIComponent(c.id)}`}
+                        href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard&returnTo=${encodeURIComponent('/dashboard?tab=library')}`}
                         className="btn btn-secondary btn-sm"
                       >
                         Open Case →
@@ -2618,7 +2719,7 @@ export function DashboardShell() {
                             <td>
                               <div className="saas-row-actions">
                                 <Link
-                                  href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard`}
+                                  href={`/case-studio?caseId=${encodeURIComponent(c.id)}&from=dashboard&returnTo=${encodeURIComponent('/dashboard?tab=assignments')}`}
                                   className="btn btn-primary btn-sm"
                                 >
                                   {isInstructor ? 'Inspect →' : 'Launch →'}
