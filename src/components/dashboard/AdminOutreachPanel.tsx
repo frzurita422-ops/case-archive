@@ -136,6 +136,21 @@ function ensureHttp(url: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
+function splitContactSlots(raw: string): [string, string, string] {
+  const parts = (raw || '')
+    .split(/\s*(?:,|;|\n|\/)\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return [parts[0] || '', parts[1] || '', parts[2] || ''];
+}
+
+function joinContactSlots(slots: [string, string, string]): string {
+  return slots
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(', ');
+}
+
 export function AdminOutreachPanel({
   leads,
   canImportJson = true,
@@ -164,6 +179,8 @@ export function AdminOutreachPanel({
   // Dedicated Lead Profile Page state
   const [selectedLead, setSelectedLead] = useState<OutreachLeadRow | null>(null);
   const [profileDraft, setProfileDraft] = useState<OutreachLeadRow | null>(null);
+  const [emailSlots, setEmailSlots] = useState<[string, string, string]>(['', '', '']);
+  const [phoneSlots, setPhoneSlots] = useState<[string, string, string]>(['', '', '']);
   const [savingProfile, setSavingProfile] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -227,6 +244,8 @@ export function AdminOutreachPanel({
   const openLeadProfile = (lead: OutreachLeadRow) => {
     setSelectedLead(lead);
     setProfileDraft({ ...lead, status: normalizeStatus(lead.status) });
+    setEmailSlots(splitContactSlots(lead.email));
+    setPhoneSlots(splitContactSlots(lead.phone));
   };
 
   const handleMoveStage = async (leadId: string, nextStage: string) => {
@@ -302,6 +321,8 @@ export function AdminOutreachPanel({
     };
     setSelectedLead(emptyDraft);
     setProfileDraft(emptyDraft);
+    setEmailSlots(['', '', '']);
+    setPhoneSlots(['', '', '']);
   };
 
   const handleSaveProfile = async () => {
@@ -366,6 +387,8 @@ export function AdminOutreachPanel({
       if (savedLead) {
         setSelectedLead(savedLead);
         setProfileDraft(savedLead);
+        setEmailSlots(splitContactSlots(savedLead.email));
+        setPhoneSlots(splitContactSlots(savedLead.phone));
       }
       await onRefresh();
       onBanner({
@@ -457,6 +480,23 @@ export function AdminOutreachPanel({
       setProfileDraft((prev) => (prev ? { ...prev, [key]: value } : prev));
     };
 
+    const updateEmailSlot = (idx: 0 | 1 | 2, val: string) => {
+      const next: [string, string, string] = [...emailSlots] as [string, string, string];
+      next[idx] = val;
+      setEmailSlots(next);
+      updateField('email', joinContactSlots(next));
+    };
+
+    const updatePhoneSlot = (idx: 0 | 1 | 2, val: string) => {
+      const next: [string, string, string] = [...phoneSlots] as [string, string, string];
+      next[idx] = val;
+      setPhoneSlots(next);
+      updateField('phone', joinContactSlots(next));
+    };
+
+    const filledEmails = emailSlots.map((e) => e.trim()).filter(Boolean);
+    const filledPhones = phoneSlots.map((p) => p.trim()).filter(Boolean);
+
     return (
       <div className="kb-profile-root">
         {/* Profile Header Card */}
@@ -537,16 +577,16 @@ export function AdminOutreachPanel({
 
               {/* Quick Launch Action Pills */}
               <div className="kb-quick-actions">
-                {profileDraft.email && (
-                  <a href={`mailto:${profileDraft.email}`} className="kb-quick-pill">
-                    ✉️ {profileDraft.email}
+                {filledEmails.map((em, i) => (
+                  <a key={`em-${i}`} href={`mailto:${em}`} className="kb-quick-pill">
+                    ✉️ {em}
                   </a>
-                )}
-                {profileDraft.phone && (
-                  <a href={`tel:${profileDraft.phone}`} className="kb-quick-pill">
-                    📞 {profileDraft.phone}
+                ))}
+                {filledPhones.map((ph, i) => (
+                  <a key={`ph-${i}`} href={`tel:${ph}`} className="kb-quick-pill">
+                    📞 {ph}
                   </a>
-                )}
+                ))}
                 {profileDraft.website && (
                   <a
                     href={ensureHttp(profileDraft.website)}
@@ -631,26 +671,6 @@ export function AdminOutreachPanel({
                     onChange={(e) => updateField('role_title', e.target.value)}
                   />
                 </label>
-                <label className="saas-field">
-                  <span className="micro-label">EMAIL</span>
-                  <input
-                    type="email"
-                    className="saas-input"
-                    placeholder="name@company.com"
-                    value={profileDraft.email || ''}
-                    onChange={(e) => updateField('email', e.target.value)}
-                  />
-                </label>
-                <label className="saas-field">
-                  <span className="micro-label">PHONE</span>
-                  <input
-                    type="text"
-                    className="saas-input"
-                    placeholder="+1 (555) 000-0000"
-                    value={profileDraft.phone || ''}
-                    onChange={(e) => updateField('phone', e.target.value)}
-                  />
-                </label>
                 <div className="kb-form-grid-2" style={{ gap: '8px' }}>
                   <label className="saas-field">
                     <span className="micro-label">CITY</span>
@@ -673,6 +693,70 @@ export function AdminOutreachPanel({
                     />
                   </label>
                 </div>
+
+                {/* 3 Email Slots */}
+                <label className="saas-field">
+                  <span className="micro-label">EMAIL 1 (PRIMARY)</span>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    placeholder="primary@company.com"
+                    value={emailSlots[0]}
+                    onChange={(e) => updateEmailSlot(0, e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">PHONE 1 (PRIMARY)</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="+1 (555) 000-0001"
+                    value={phoneSlots[0]}
+                    onChange={(e) => updatePhoneSlot(0, e.target.value)}
+                  />
+                </label>
+
+                <label className="saas-field">
+                  <span className="micro-label">EMAIL 2 (SECONDARY)</span>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    placeholder="secondary@company.com"
+                    value={emailSlots[1]}
+                    onChange={(e) => updateEmailSlot(1, e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">PHONE 2 (SECONDARY)</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="+1 (555) 000-0002"
+                    value={phoneSlots[1]}
+                    onChange={(e) => updatePhoneSlot(1, e.target.value)}
+                  />
+                </label>
+
+                <label className="saas-field">
+                  <span className="micro-label">EMAIL 3 (ALTERNATE)</span>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    placeholder="alternate@company.com"
+                    value={emailSlots[2]}
+                    onChange={(e) => updateEmailSlot(2, e.target.value)}
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">PHONE 3 (ALTERNATE)</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="+1 (555) 000-0003"
+                    value={phoneSlots[2]}
+                    onChange={(e) => updatePhoneSlot(2, e.target.value)}
+                  />
+                </label>
               </div>
             </article>
 
