@@ -1264,13 +1264,15 @@ export function DashboardShell() {
           >
             <span>📎 Merge PDF</span>
           </button>
-          <button
-            type="button"
-            className={`saas-sidebar-item ${activeTab === 'opportunities' ? 'active' : ''}`}
-            onClick={() => selectTab('opportunities')}
-          >
-            <span>✨ Opportunities</span>
-          </button>
+          {!isInstructor && (
+            <button
+              type="button"
+              className={`saas-sidebar-item ${activeTab === 'opportunities' ? 'active' : ''}`}
+              onClick={() => selectTab('opportunities')}
+            >
+              <span>✨ Opportunities</span>
+            </button>
+          )}
         </div>
 
         {/* Sticky Sidebar Account Footer */}
@@ -2131,7 +2133,7 @@ export function DashboardShell() {
       {activeTab === 'merge-pdf' && <PdfMergerPanel onBanner={setBanner} />}
 
       {/* ===================== OPPORTUNITIES (INSTRUCTOR UPGRADE) ===================== */}
-      {activeTab === 'opportunities' && (
+      {activeTab === 'opportunities' && !isInstructor && (
         <OpportunitiesPanel
           userEmail={profile.email}
           userRole={effectiveRole}
@@ -2152,44 +2154,177 @@ export function DashboardShell() {
 
       {/* ===================== ASSIGNMENTS TAB (ADMIN & INSTRUCTOR TABLE / LEARNER CARDS) ===================== */}
       {activeTab === 'assignments' && canCreateContent && (
-        <>
-          <article className="paper-card">
-            <div className="card-band">
-              <div>
-                <span className="micro-label">ASSIGNED COURSES</span>
-                <strong style={{ display: 'block', fontSize: '15px' }}>
-                  Assigned Modular Courses ({courseAssignments.length})
-                </strong>
-              </div>
+        <article className="paper-card">
+          <div className="card-band">
+            <div>
+              <span className="micro-label">
+                {myAssignmentsTab === 'courses' ? 'ASSIGNED COURSES' : 'ALL ACTIVE ASSIGNMENTS'}
+              </span>
+              <strong style={{ display: 'block', fontSize: '15px' }}>
+                {myAssignmentsTab === 'courses'
+                  ? `Assigned Modular Courses (${courseAssignments.length})`
+                  : `Assigned Case Studies (${assignments.length})`}
+              </strong>
             </div>
-            <div className="card-body">
-              <div className="saas-table-wrap">
-                <table className="saas-table">
-                  <thead>
-                    <tr>
-                      <th>Course</th>
-                      <th>Recipient</th>
-                      <th>Progress</th>
-                      <th>Assigned By</th>
-                      <th>Due Date</th>
-                      <th>Notes</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pagedCourseAssignments.map((a) => {
-                      const stStatus = getCourseProgress(a.course_id, a.assignee_id);
-                      return (
+            <div className="saas-auth-tabs" role="tablist" aria-label="Switch assignments table">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={myAssignmentsTab === 'cases'}
+                className={`saas-tab-btn ${myAssignmentsTab === 'cases' ? 'active' : ''}`}
+                onClick={() => {
+                  setMyAssignmentsTab('cases');
+                  setAssignTablePage(1);
+                }}
+              >
+                🔎 Case Studies ({assignments.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={myAssignmentsTab === 'courses'}
+                className={`saas-tab-btn ${myAssignmentsTab === 'courses' ? 'active' : ''}`}
+                onClick={() => {
+                  setMyAssignmentsTab('courses');
+                  setCourseAssignTablePage(1);
+                }}
+              >
+                🎓 Modular Courses ({courseAssignments.length})
+              </button>
+            </div>
+          </div>
+
+          <div className="card-body">
+            {myAssignmentsTab === 'courses' ? (
+              <>
+                <div className="saas-table-wrap">
+                  <table className="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Course</th>
+                        <th>Recipient</th>
+                        <th>Progress</th>
+                        <th>Assigned By</th>
+                        <th>Due Date</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pagedCourseAssignments.map((a) => {
+                        const stStatus = getCourseProgress(a.course_id, a.assignee_id);
+                        return (
+                          <tr key={a.id}>
+                            <td>
+                              <strong>
+                                {a.course?.emoji || '🎓'} {a.course?.title || a.course_id}
+                              </strong>
+                              {a.course && (
+                                <div className="saas-muted" style={{ fontSize: '12px' }}>
+                                  {a.course.module_count} Modules · {a.course.activity_count} Case Studies
+                                </div>
+                              )}
+                            </td>
+                            <td>
+                              {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
+                              {a.assignee?.role && (
+                                <span className={`saas-role-pill saas-role-${a.assignee.role}`}>
+                                  {a.assignee.role}
+                                </span>
+                              )}
+                            </td>
+                            <td>
+                              <span className={`saas-status-pill saas-progress-${stStatus}`}>
+                                {stStatus === 'completed'
+                                  ? '✓ Completed'
+                                  : stStatus === 'in_progress'
+                                    ? '● In Progress'
+                                    : '○ Pending'}
+                              </span>
+                            </td>
+                            <td className="saas-muted">
+                              {a.assigner?.full_name || a.assigner?.email || '—'}
+                            </td>
+                            <td className="saas-muted">{a.due_date || '—'}</td>
+                            <td className="saas-muted">{a.notes || '—'}</td>
+                            <td>
+                              <button
+                                type="button"
+                                className="saas-icon-btn saas-icon-btn-danger"
+                                title="Remove Course Assignment"
+                                aria-label="Remove Course Assignment"
+                                disabled={busyId === a.id}
+                                onClick={() => handleRemoveCourseAssignment(a.id)}
+                              >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <polyline points="3 6 5 6 21 6" />
+                                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                  <path d="M10 11v6" />
+                                  <path d="M14 11v6" />
+                                </svg>
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {pagedCourseAssignments.length === 0 && (
+                        <tr>
+                          <td colSpan={7} className="saas-muted" style={{ textAlign: 'center', padding: '22px' }}>
+                            No Course assignments yet. Open <strong>Course Studio</strong> or the Courses tab to assign a Course.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                {courseAssignTotalPages > 1 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                    <span className="micro-label">
+                      PAGE {safeCourseAssignPage} OF {courseAssignTotalPages} ({courseAssignments.length} COURSE ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                    </span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeCourseAssignPage <= 1}
+                        onClick={() => setCourseAssignTablePage((p) => Math.max(1, p - 1))}
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeCourseAssignPage >= courseAssignTotalPages}
+                        onClick={() => setCourseAssignTablePage((p) => Math.min(courseAssignTotalPages, p + 1))}
+                      >
+                        Next →
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="saas-table-wrap">
+                  <table className="saas-table">
+                    <thead>
+                      <tr>
+                        <th>Case Study</th>
+                        <th>Recipient</th>
+                        <th>Assigned By</th>
+                        <th>Due Date</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pagedAssignments.map((a) => (
                         <tr key={a.id}>
                           <td>
                             <strong>
-                              {a.course?.emoji || '🎓'} {a.course?.title || a.course_id}
+                              {a.case_study?.emoji || '🔎'} {a.case_study?.title || a.case_study_id}
                             </strong>
-                            {a.course && (
-                              <div className="saas-muted" style={{ fontSize: '12px' }}>
-                                {a.course.module_count} Modules · {a.course.activity_count} Case Studies
-                              </div>
-                            )}
                           </td>
                           <td>
                             {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
@@ -2198,15 +2333,6 @@ export function DashboardShell() {
                                 {a.assignee.role}
                               </span>
                             )}
-                          </td>
-                          <td>
-                            <span className={`saas-status-pill saas-progress-${stStatus}`}>
-                              {stStatus === 'completed'
-                                ? '✓ Completed'
-                                : stStatus === 'in_progress'
-                                  ? '● In Progress'
-                                  : '○ Pending'}
-                            </span>
                           </td>
                           <td className="saas-muted">
                             {a.assigner?.full_name || a.assigner?.email || '—'}
@@ -2217,10 +2343,10 @@ export function DashboardShell() {
                             <button
                               type="button"
                               className="saas-icon-btn saas-icon-btn-danger"
-                              title="Remove Course Assignment"
-                              aria-label="Remove Course Assignment"
+                              title="Remove Case Assignment"
+                              aria-label="Remove Case Assignment"
                               disabled={busyId === a.id}
-                              onClick={() => handleRemoveCourseAssignment(a.id)}
+                              onClick={() => handleRemoveAssignment(a.id)}
                             >
                               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="3 6 5 6 21 6" />
@@ -2231,148 +2357,47 @@ export function DashboardShell() {
                             </button>
                           </td>
                         </tr>
-                      );
-                    })}
-                    {pagedCourseAssignments.length === 0 && (
-                      <tr>
-                        <td colSpan={7} className="saas-muted" style={{ textAlign: 'center', padding: '22px' }}>
-                          No Course assignments yet. Open <strong>Course Studio</strong> or the Courses tab to assign a Course.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
+                      ))}
+                      {pagedAssignments.length === 0 && (
+                        <tr>
+                          <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
+                            No assignments yet. Use the <strong>Assign</strong> button on any published Case Study.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
 
-              {courseAssignTotalPages > 1 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
-                  <span className="micro-label">
-                    PAGE {safeCourseAssignPage} OF {courseAssignTotalPages} ({courseAssignments.length} COURSE ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
-                  </span>
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      disabled={safeCourseAssignPage <= 1}
-                      onClick={() => setCourseAssignTablePage((p) => Math.max(1, p - 1))}
-                    >
-                      ← Prev
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      disabled={safeCourseAssignPage >= courseAssignTotalPages}
-                      onClick={() => setCourseAssignTablePage((p) => Math.min(courseAssignTotalPages, p + 1))}
-                    >
-                      Next →
-                    </button>
+                {assignTotalPages > 1 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+                    <span className="micro-label">
+                      PAGE {safeAssignPage} OF {assignTotalPages} ({assignments.length} ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                    </span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeAssignPage <= 1}
+                        onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={safeAssignPage >= assignTotalPages}
+                        onClick={() => setAssignTablePage((p) => Math.min(assignTotalPages, p + 1))}
+                      >
+                        Next →
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </article>
-
-          <article className="paper-card">
-          <div className="card-band">
-            <div>
-              <span className="micro-label">ALL ACTIVE ASSIGNMENTS</span>
-              <strong style={{ display: 'block', fontSize: '15px' }}>
-                Assigned Case Studies ({assignments.length})
-              </strong>
-            </div>
-          </div>
-          <div className="card-body">
-            <div className="saas-table-wrap">
-              <table className="saas-table">
-                <thead>
-                  <tr>
-                    <th>Case Study</th>
-                    <th>Recipient</th>
-                    <th>Assigned By</th>
-                    <th>Due Date</th>
-                    <th>Notes</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pagedAssignments.map((a) => (
-                    <tr key={a.id}>
-                      <td>
-                        <strong>
-                          {a.case_study?.emoji || '🔎'} {a.case_study?.title || a.case_study_id}
-                        </strong>
-                      </td>
-                      <td>
-                        {a.assignee?.full_name || a.assignee?.email || a.assignee_id}{' '}
-                        {a.assignee?.role && (
-                          <span className={`saas-role-pill saas-role-${a.assignee.role}`}>
-                            {a.assignee.role}
-                          </span>
-                        )}
-                      </td>
-                      <td className="saas-muted">
-                        {a.assigner?.full_name || a.assigner?.email || '—'}
-                      </td>
-                      <td className="saas-muted">{a.due_date || '—'}</td>
-                      <td className="saas-muted">{a.notes || '—'}</td>
-                      <td>
-                        <button
-                          type="button"
-                          className="saas-icon-btn saas-icon-btn-danger"
-                          title="Remove Case Assignment"
-                          aria-label="Remove Case Assignment"
-                          disabled={busyId === a.id}
-                          onClick={() => handleRemoveAssignment(a.id)}
-                        >
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                            <path d="M10 11v6" />
-                            <path d="M14 11v6" />
-                          </svg>
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                  {pagedAssignments.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
-                        No assignments yet. Use the <strong>Assign</strong> button on any published Case Study.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            {assignTotalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
-                <span className="micro-label">
-                  PAGE {safeAssignPage} OF {assignTotalPages} ({assignments.length} ASSIGNMENTS · {TABLE_PAGE_SIZE} PER PAGE)
-                </span>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={safeAssignPage <= 1}
-                    onClick={() => setAssignTablePage((p) => Math.max(1, p - 1))}
-                  >
-                    ← Prev
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={safeAssignPage >= assignTotalPages}
-                    onClick={() => setAssignTablePage((p) => Math.min(assignTotalPages, p + 1))}
-                  >
-                    Next →
-                  </button>
-                </div>
-              </div>
+                )}
+              </>
             )}
           </div>
         </article>
-        </>
       )}
 
       {activeTab === 'assignments' && isLearner && (
