@@ -857,6 +857,10 @@ export function DashboardShell() {
               </Link>
             </div>
 
+            <div className="saas-guest-banner-wrap">
+              <PromoBannerCarousel role="user" onNavigate={() => goToLogin()} />
+            </div>
+
             <div className="saas-guest-preview-grid">
               {guestModules.map((mod) => (
                 <button
