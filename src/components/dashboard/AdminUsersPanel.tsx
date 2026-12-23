@@ -308,11 +308,18 @@ export function AdminUsersPanel({
                       <div className="saas-row-actions">
                         <button
                           type="button"
-                          className="btn btn-sm saas-btn-danger"
+                          className="saas-icon-btn saas-icon-btn-danger"
+                          title="Delete User"
+                          aria-label={`Delete ${u.email}`}
                           disabled={busy || u.id === currentUserId}
                           onClick={() => handleDeleteUser(u)}
                         >
-                          Delete
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                          </svg>
                         </button>
                       </div>
                     </td>

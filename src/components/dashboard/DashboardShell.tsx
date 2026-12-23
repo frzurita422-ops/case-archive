@@ -106,6 +106,12 @@ export function DashboardShell() {
   const [banner, setBanner] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
+  // Instructor Create User form state
+  const [newStudentName, setNewStudentName] = useState('');
+  const [newStudentEmail, setNewStudentEmail] = useState('');
+  const [newStudentPassword, setNewStudentPassword] = useState('');
+  const [creatingStudent, setCreatingStudent] = useState(false);
+
   const loadAll = useCallback(async (isInitial = false) => {
     if (isInitial) {
       setLoading(true);
@@ -289,6 +295,38 @@ export function DashboardShell() {
       }
     } finally {
       setResendingEmail(false);
+    }
+  };
+
+  const handleInstructorCreateUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingStudent(true);
+    setBanner(null);
+    try {
+      const res = await fetch('/api/instructor/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: newStudentName.trim(),
+          email: newStudentEmail.trim(),
+          password: newStudentPassword,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setBanner({ type: 'error', text: json.error || 'Could not create user.' });
+        return;
+      }
+      setNewStudentName('');
+      setNewStudentEmail('');
+      setNewStudentPassword('');
+      await loadAll(false);
+      setBanner({
+        type: 'ok',
+        text: `Created user ${json.user?.email} and linked to your roster.`,
+      });
+    } finally {
+      setCreatingStudent(false);
     }
   };
 
@@ -553,12 +591,6 @@ export function DashboardShell() {
   }, [courseAssignments, profile]);
 
   // Pagination helpers (10 per page for all Dashboard tables; Library stays at 18)
-  const tableTotalPages = Math.max(1, Math.ceil(filteredCases.length / TABLE_PAGE_SIZE));
-  const safeTablePage = Math.min(tablePage, tableTotalPages);
-  const pagedTableCases = filteredCases.slice(
-    (safeTablePage - 1) * TABLE_PAGE_SIZE,
-    safeTablePage * TABLE_PAGE_SIZE
-  );
 
   const assignTotalPages = Math.max(1, Math.ceil(assignments.length / TABLE_PAGE_SIZE));
   const safeAssignPage = Math.min(assignTablePage, assignTotalPages);
@@ -914,6 +946,24 @@ export function DashboardShell() {
   const publishedCount = cases.filter((c) => c.status === 'published').length;
   const publishedCoursesCount = courses.filter((c) => c.status === 'published').length;
 
+  // Instructor's own studios start empty and show only content created by that Instructor
+  const studioCases = isAdmin
+    ? filteredCases
+    : isRealAdmin
+      ? []
+      : filteredCases.filter((c) => c.created_by === profile.id);
+  const studioCourses = isAdmin
+    ? courses
+    : isRealAdmin
+      ? []
+      : courses.filter((cr) => cr.created_by === profile.id);
+  const studioTableTotalPages = Math.max(1, Math.ceil(studioCases.length / TABLE_PAGE_SIZE));
+  const safeStudioTablePage = Math.min(tablePage, studioTableTotalPages);
+  const pagedStudioCases = studioCases.slice(
+    (safeStudioTablePage - 1) * TABLE_PAGE_SIZE,
+    safeStudioTablePage * TABLE_PAGE_SIZE
+  );
+
   const handleCycleAdminRole = () => {
     if (!isRealAdmin) return;
     const nextRole: UserRole =
@@ -1126,32 +1176,14 @@ export function DashboardShell() {
           {isInstructor && (
             <>
               <div className="saas-sidebar-divider" />
-              <span className="saas-sidebar-label">Teaching</span>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
-                onClick={() => selectTab('assignments')}
-              >
-                <span>📋 My Activities</span>
-                <span className="saas-sidebar-count">
-                  {myDirectAssignments.length + myDirectCourseAssignments.length}
-                </span>
-              </button>
-              <button
-                type="button"
-                className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
-                onClick={() => selectTab('students')}
-              >
-                <span>🎓 My Students</span>
-                <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
-              </button>
+              <span className="saas-sidebar-label">Administration</span>
               <button
                 type="button"
                 className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
                 onClick={() => selectTab('cases')}
               >
-                <span>🔎 Case Studies</span>
-                <span className="saas-sidebar-count">{cases.length}</span>
+                <span>🔎 Case Studio</span>
+                <span className="saas-sidebar-count">{studioCases.length}</span>
               </button>
               <button
                 type="button"
@@ -1159,7 +1191,25 @@ export function DashboardShell() {
                 onClick={() => selectTab('course-studio')}
               >
                 <span>🧩 Course Studio</span>
-                <span className="saas-sidebar-count">{courses.length}</span>
+                <span className="saas-sidebar-count">{studioCourses.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'students' ? 'active' : ''}`}
+                onClick={() => selectTab('students')}
+              >
+                <span>👥 My Users</span>
+                <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'assignments' ? 'active' : ''}`}
+                onClick={() => selectTab('assignments')}
+              >
+                <span>📌 Assignments</span>
+                <span className="saas-sidebar-count">
+                  {assignments.length + courseAssignments.length}
+                </span>
               </button>
             </>
           )}
@@ -1450,9 +1500,13 @@ export function DashboardShell() {
         <article className="paper-card">
           <div className="card-band">
             <div>
-              <span className="micro-label">ADMIN CASE STUDY MANAGER</span>
+              <span className="micro-label">
+                {isAdmin ? 'ADMIN CASE STUDY MANAGER' : 'INSTRUCTOR CASE STUDIO'}
+              </span>
               <strong style={{ display: 'block', fontSize: '15px' }}>
-                Create, Inspect, Publish, Assign &amp; Delete Case Studies
+                {isAdmin
+                  ? 'Create, Inspect, Publish, Assign & Delete Case Studies'
+                  : 'Create & Manage Your Custom Case Studies (Published to Library)'}
               </strong>
             </div>
             <button
@@ -1508,7 +1562,7 @@ export function DashboardShell() {
                   </tr>
                 </thead>
                 <tbody>
-                  {pagedTableCases.map((c) => (
+                  {pagedStudioCases.map((c) => (
                     <tr key={c.id}>
                       <td>
                         <strong>
@@ -1585,19 +1639,21 @@ export function DashboardShell() {
                           >
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="3 6 5 6 21 6" />
-                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                              <line x1="10" y1="11" x2="10" y2="17" />
-                              <line x1="14" y1="11" x2="14" y2="17" />
+                              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                              <path d="M10 11v6" />
+                              <path d="M14 11v6" />
                             </svg>
                           </button>
                         </div>
                       </td>
                     </tr>
                   ))}
-                  {pagedTableCases.length === 0 && (
+                  {pagedStudioCases.length === 0 && (
                     <tr>
                       <td colSpan={5} className="saas-muted" style={{ textAlign: 'center', padding: '28px' }}>
-                        No Case Studies in Supabase yet. Click <strong>+ Create Case Study (JSON)</strong> or run the 740-case migration script.
+                        {isInstructor
+                          ? 'Your Case Studio is empty. Click "+ Create Case Study (JSON)" above to create your first Case Study and publish it to the Library.'
+                          : 'No Case Studies match your filter.'}
                       </td>
                     </tr>
                   )}
@@ -1605,16 +1661,16 @@ export function DashboardShell() {
               </table>
             </div>
 
-            {tableTotalPages > 1 && (
+            {studioTableTotalPages > 1 && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
                 <span className="micro-label">
-                  PAGE {safeTablePage} OF {tableTotalPages} ({filteredCases.length} CASES)
+                  PAGE {safeStudioTablePage} OF {studioTableTotalPages} ({studioCases.length} CASES)
                 </span>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    disabled={safeTablePage <= 1}
+                    disabled={safeStudioTablePage <= 1}
                     onClick={() => setTablePage((p) => Math.max(1, p - 1))}
                   >
                     ← Prev
@@ -1622,8 +1678,8 @@ export function DashboardShell() {
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    disabled={safeTablePage >= tableTotalPages}
-                    onClick={() => setTablePage((p) => Math.min(tableTotalPages, p + 1))}
+                    disabled={safeStudioTablePage >= studioTableTotalPages}
+                    onClick={() => setTablePage((p) => Math.min(studioTableTotalPages, p + 1))}
                   >
                     Next →
                   </button>
@@ -2006,7 +2062,7 @@ export function DashboardShell() {
       {/* ===================== ADMIN & INSTRUCTOR TAB: COURSE STUDIO ===================== */}
       {canCreateContent && activeTab === 'course-studio' && (
         <CourseStudioPanel
-          courses={courses}
+          courses={studioCourses}
           cases={cases}
           onRefresh={loadAll}
           onBanner={setBanner}
@@ -2096,8 +2152,8 @@ export function DashboardShell() {
         />
       )}
 
-      {/* ===================== ASSIGNMENTS TAB (ADMIN TABLE / INSTRUCTOR & USER CARDS) ===================== */}
-      {activeTab === 'assignments' && isAdmin && (
+      {/* ===================== ASSIGNMENTS TAB (ADMIN & INSTRUCTOR TABLE / LEARNER CARDS) ===================== */}
+      {activeTab === 'assignments' && canCreateContent && (
         <>
           <article className="paper-card">
             <div className="card-band">
@@ -2162,11 +2218,18 @@ export function DashboardShell() {
                           <td>
                             <button
                               type="button"
-                              className="btn btn-sm saas-btn-danger"
+                              className="saas-icon-btn saas-icon-btn-danger"
+                              title="Remove Course Assignment"
+                              aria-label="Remove Course Assignment"
                               disabled={busyId === a.id}
                               onClick={() => handleRemoveCourseAssignment(a.id)}
                             >
-                              Remove
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                <path d="M10 11v6" />
+                                <path d="M14 11v6" />
+                              </svg>
                             </button>
                           </td>
                         </tr>
@@ -2257,11 +2320,18 @@ export function DashboardShell() {
                       <td>
                         <button
                           type="button"
-                          className="btn btn-sm saas-btn-danger"
+                          className="saas-icon-btn saas-icon-btn-danger"
+                          title="Remove Case Assignment"
+                          aria-label="Remove Case Assignment"
                           disabled={busyId === a.id}
                           onClick={() => handleRemoveAssignment(a.id)}
                         >
-                          Remove
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                          </svg>
                         </button>
                       </td>
                     </tr>
@@ -2307,7 +2377,7 @@ export function DashboardShell() {
         </>
       )}
 
-      {activeTab === 'assignments' && !isAdmin && (
+      {activeTab === 'assignments' && isLearner && (
         <article className="paper-card">
           <div className="card-band">
             <div>
@@ -2595,17 +2665,89 @@ export function DashboardShell() {
         </article>
       )}
 
-      {/* ===================== INSTRUCTOR TAB: MY LINKED STUDENTS ===================== */}
+      {/* ===================== INSTRUCTOR TAB: MY USERS (CREATE + ASSIGNED ROSTER) ===================== */}
       {isInstructor && activeTab === 'students' && (
-        <article className="paper-card">
-          <div className="card-band">
-            <div>
-              <span className="micro-label">MY LINKED LEARNERS</span>
-              <strong style={{ display: 'block', fontSize: '15px' }}>
-                Students Assigned to You by Admin ({effectiveLinkedStudents.length})
-              </strong>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <article className="paper-card">
+            <div className="card-band">
+              <div>
+                <span className="micro-label">INSTRUCTOR ADMINISTRATION · CREATE USER</span>
+                <strong style={{ display: 'block', fontSize: '15px' }}>
+                  Add a New Learner to Your Roster
+                </strong>
+              </div>
             </div>
-          </div>
+            <div className="card-body">
+              <form
+                onSubmit={handleInstructorCreateUser}
+                autoComplete="off"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                  gap: '12px',
+                  alignItems: 'end',
+                }}
+              >
+                <label className="saas-field">
+                  <span className="micro-label">FULL NAME</span>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    placeholder="e.g., Sofia Rivera"
+                    autoComplete="off"
+                    value={newStudentName}
+                    onChange={(e) => setNewStudentName(e.target.value)}
+                    required
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">EMAIL ADDRESS</span>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    placeholder="learner@example.com"
+                    autoComplete="off"
+                    value={newStudentEmail}
+                    onChange={(e) => setNewStudentEmail(e.target.value)}
+                    required
+                  />
+                </label>
+                <label className="saas-field">
+                  <span className="micro-label">TEMPORARY PASSWORD</span>
+                  <input
+                    type="password"
+                    className="saas-input"
+                    placeholder="Min 6 characters"
+                    autoComplete="new-password"
+                    minLength={6}
+                    value={newStudentPassword}
+                    onChange={(e) => setNewStudentPassword(e.target.value)}
+                    required
+                  />
+                </label>
+                <div>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-sm"
+                    style={{ width: '100%', justifyContent: 'center', height: '38px' }}
+                    disabled={creatingStudent}
+                  >
+                    {creatingStudent ? 'Creating…' : '+ Create & Link User'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <article className="paper-card">
+            <div className="card-band">
+              <div>
+                <span className="micro-label">MY USERS ROSTER</span>
+                <strong style={{ display: 'block', fontSize: '15px' }}>
+                  Users Created by You or Assigned by Admin ({effectiveLinkedStudents.length})
+                </strong>
+              </div>
+            </div>
           <div className="card-body">
             <div className="saas-table-wrap">
               <table className="saas-table">
@@ -2696,7 +2838,7 @@ export function DashboardShell() {
                   {pagedLinkedStudents.length === 0 && (
                     <tr>
                       <td colSpan={3} className="saas-muted" style={{ textAlign: 'center', padding: '24px' }}>
-                        No users have been linked to your Instructor account yet. Ask an Admin to link students in the Users tab.
+                        No users in your roster yet. Use the form above to create a new learner, or have an Admin link students to you.
                       </td>
                     </tr>
                   )}
@@ -2707,7 +2849,7 @@ export function DashboardShell() {
             {studentsTotalPages > 1 && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
                 <span className="micro-label">
-                  PAGE {safeStudentsPage} OF {studentsTotalPages} ({effectiveLinkedStudents.length} STUDENTS · {TABLE_PAGE_SIZE} PER PAGE)
+                  PAGE {safeStudentsPage} OF {studentsTotalPages} ({effectiveLinkedStudents.length} USERS · {TABLE_PAGE_SIZE} PER PAGE)
                 </span>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
@@ -2731,6 +2873,7 @@ export function DashboardShell() {
             )}
           </div>
         </article>
+        </div>
       )}
 
       {/* ===================== ADMIN & INSTRUCTOR DEDICATED PAGE: CREATE CASE STUDY ===================== */}
