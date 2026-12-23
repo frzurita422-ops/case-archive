@@ -22,22 +22,32 @@ export default function LoginPage() {
   useEffect(() => {
     loadGlobalTheme('clinical-sage');
     if (typeof window === 'undefined') return;
+    const handlePageShow = () => {
+      setGoogleBusy(false);
+      setBusy(false);
+    };
+    window.addEventListener('pageshow', handlePageShow);
     const params = new URLSearchParams(window.location.search);
     const isSignupMode = params.get('mode') === 'signup';
     const errParam = params.get('error');
     const errDesc = params.get('error_description');
-    if (!isSignupMode && !errParam) return;
-    const message = errParam
-      ? errDesc ||
-        (errParam === 'confirmation_failed'
-          ? 'Sign-in could not be completed. Please try again.'
-          : errParam)
-      : null;
-    const t = window.setTimeout(() => {
-      if (isSignupMode) setMode('signup');
-      if (message) setError(message);
-    }, 0);
-    return () => window.clearTimeout(t);
+    let t: number | undefined;
+    if (isSignupMode || errParam) {
+      const message = errParam
+        ? errDesc ||
+          (errParam === 'confirmation_failed'
+            ? 'Sign-in could not be completed. Please try again.'
+            : errParam)
+        : null;
+      t = window.setTimeout(() => {
+        if (isSignupMode) setMode('signup');
+        if (message) setError(message);
+      }, 0);
+    }
+    return () => {
+      window.removeEventListener('pageshow', handlePageShow);
+      if (t !== undefined) window.clearTimeout(t);
+    };
   }, []);
 
   const handleGoogleSignIn = async () => {
