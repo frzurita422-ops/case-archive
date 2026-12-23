@@ -2939,3 +2939,99 @@
   padding-top: 28px;
   padding-bottom: 52px;
 }
+
+/* ============================================================================
+   Merge PDF Studio
+   ============================================================================ */
+.pdfm-dropzone {
+  padding: 26px 18px;
+}
+
+.pdfm-meta-bar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pdfm-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdfm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  cursor: grab;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+}
+
+.pdfm-row:hover {
+  border-color: var(--border-strong, #cbd2db);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.pdfm-row.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.pdfm-row.is-drop-target {
+  border-color: var(--accent-green, #1f5c44);
+  background: #f3f9f6;
+}
+
+.pdfm-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pdfm-drag-handle {
+  color: #98a2b3;
+  font-size: 14px;
+  letter-spacing: -1px;
+  user-select: none;
+}
+
+.pdfm-order-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #eef0f3;
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pdfm-file-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pdfm-file-name {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

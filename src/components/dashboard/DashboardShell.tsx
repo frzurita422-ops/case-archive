@@ -11,6 +11,7 @@ import { AdminUsersPanel } from '@/components/dashboard/AdminUsersPanel';
 import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
 import { MagazineStudioPanel } from '@/components/dashboard/MagazineStudioPanel';
+import { PdfMergerPanel } from '@/components/dashboard/PdfMergerPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -44,6 +45,7 @@ type DashboardTab =
   | 'outreach'
   | 'scripts'
   | 'magazines'
+  | 'merge-pdf'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -671,6 +673,12 @@ export function DashboardShell() {
         desc: 'Continuous A4 document studio with 1- or 2-column flow, LaTeX math, full-bleed covers, and HTML/PDF export.',
         tag: 'Personal Tool',
       },
+      {
+        icon: '📎',
+        title: 'Merge PDF',
+        desc: 'Upload multiple PDFs, arrange their exact sequence, and combine them into one downloadable PDF.',
+        tag: 'Personal Tool',
+      },
     ];
 
     return (
@@ -788,6 +796,15 @@ export function DashboardShell() {
               title="Sign in to access PDF Creator"
             >
               <span>📰 PDF Creator</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to access Merge PDF"
+            >
+              <span>📎 Merge PDF</span>
               <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
             </button>
 
@@ -1148,6 +1165,13 @@ export function DashboardShell() {
             <span>📰 PDF Creator</span>
             <span className="saas-sidebar-count">{magazines.length}</span>
           </button>
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'merge-pdf' ? 'active' : ''}`}
+            onClick={() => selectTab('merge-pdf')}
+          >
+            <span>📎 Merge PDF</span>
+          </button>
         </div>
 
         {/* Sticky Sidebar Account Footer */}
@@ -1372,6 +1396,13 @@ export function DashboardShell() {
                           onClick={() => selectTab('magazines')}
                         >
                           📰 PDF Creator ({magazines.length})
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => selectTab('merge-pdf')}
+                        >
+                          📎 Merge PDF
                         </button>
                       </div>
                     </div>
@@ -2098,6 +2129,9 @@ export function DashboardShell() {
           onBanner={setBanner}
         />
       )}
+
+      {/* ===================== PERSONAL WORK TOOL: MERGE PDF ===================== */}
+      {activeTab === 'merge-pdf' && <PdfMergerPanel onBanner={setBanner} />}
 
       {/* ===================== ADMIN TAB: USERS & INSTRUCTORS ===================== */}
       {isAdmin && activeTab === 'users' && (
