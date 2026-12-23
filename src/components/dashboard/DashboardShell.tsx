@@ -56,6 +56,7 @@ export function DashboardShell() {
   const [confirmBannerDismissed, setConfirmBannerDismissed] = useState<boolean>(false);
   const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<DashboardTab>('home');
   const [isDesktop, setIsDesktop] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -103,6 +104,8 @@ export function DashboardShell() {
   const loadAll = useCallback(async (isInitial = false) => {
     if (isInitial) {
       setLoading(true);
+    } else {
+      setRefreshing(true);
     }
     try {
       const meRes = await fetch('/api/auth/me', { cache: 'no-store' });
@@ -207,6 +210,7 @@ export function DashboardShell() {
       }
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }, []);
 
@@ -626,14 +630,9 @@ export function DashboardShell() {
 
   if (loading) {
     return (
-      <main className="home-shell">
-        <div className="paper-card" style={{ marginTop: '36px' }}>
-          <div className="card-body" style={{ textAlign: 'center', padding: '40px' }}>
-            <span className="micro-label">LOADING WORKSPACE</span>
-            <p className="saas-muted">Connecting to Supabase and loading your dashboard…</p>
-          </div>
-        </div>
-      </main>
+      <div className="kb-sync-overlay" role="status" aria-live="polite" aria-label="Loading workspace">
+        <div className="kb-spinner" />
+      </div>
     );
   }
 
@@ -913,6 +912,11 @@ export function DashboardShell() {
 
   return (
     <div className={`saas-page-root ${drawerOpen ? 'has-sidebar-open' : ''}`}>
+      {(refreshing || busyId !== null) && (
+        <div className="kb-sync-overlay" role="status" aria-live="polite" aria-label="Loading">
+          <div className="kb-spinner" />
+        </div>
+      )}
       {/* Full-Width Top Header with Far-Left Drawer Trigger */}
       <header className="saas-topbar">
         <div className="saas-topbar-left">

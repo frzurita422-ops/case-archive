@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Global Translucent Spinner Overlay (Default App Loader) */
+.kb-sync-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(243, 244, 246, 0.62);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: wait;
+}
+
+.kb-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 3px solid #d7dce3;
+  border-top-color: #1f5c44;
+  animation: kbSpin 0.7s linear infinite;
+}
+
+@keyframes kbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* ==========================================================================
    1. DESIGN TOKENS & 27 LIVE EDITORIAL THEMES
    ========================================================================== */
