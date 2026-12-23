@@ -1283,6 +1283,31 @@ export function DashboardShell() {
           {/* ===================== CENTRAL HUB: HOME ===================== */}
           {activeTab === 'home' && (
             <div className="saas-home-stack">
+              {/* Executive Welcome Hero */}
+              <article className="paper-card saas-home-hero">
+                <div className="saas-home-hero-inner">
+                  <div>
+                    <span className="saas-home-eyebrow">
+                      {isAdmin
+                        ? '👑 Admin Central Hub · Guided Training Operations'
+                        : isInstructor
+                          ? '🎓 Instructor Hub · Coaching & Student Enablement'
+                          : '👤 Learner Hub · Guided Case Studies & Personal Tools'}
+                    </span>
+                    <h1 className="serif-title saas-home-title">
+                      Welcome back, {profile.full_name || profile.email.split('@')[0]}.
+                    </h1>
+                    <p className="saas-muted saas-home-sub">
+                      {isAdmin
+                        ? 'Manage shared Case Studies, Courses, and Assignments across your organization—or jump straight into your private Outreach, Script Studio, and PDF Creator.'
+                        : isInstructor
+                          ? 'Coach your linked students with shared Case Studies and Courses, and build your own private outreach pipelines, scripts, and PDF documents.'
+                          : 'Study assigned Case Studies and Courses, and organize your career with your private Outreach, Script Studio, and PDF Creator tools.'}
+                    </p>
+                  </div>
+                </div>
+              </article>
+
               {/* Elevated KPI Strip */}
               <section className="saas-kpi-grid" aria-label="Workspace metrics">
                 <div className="saas-kpi-card">
