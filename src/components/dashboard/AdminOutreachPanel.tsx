@@ -987,7 +987,7 @@ export function AdminOutreachPanel({
                 onBanner({ type: 'ok', text: 'Downloaded outreach-pipeline-ai-prompt.txt.' });
               }}
             >
-              ↓ Outreach Prompt
+              ↓ Prompt
             </button>
           )}
           {canImportJson && (
@@ -996,7 +996,7 @@ export function AdminOutreachPanel({
               className="btn btn-secondary btn-sm"
               onClick={() => setShowImport((v) => !v)}
             >
-              {showImport ? '✕ Close Import' : '+ Import JSON'}
+              {showImport ? '✕ Close' : '+ Import'}
             </button>
           )}
           {canAddRow && (
