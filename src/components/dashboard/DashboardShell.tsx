@@ -12,6 +12,7 @@ import { AdminOutreachPanel } from '@/components/dashboard/AdminOutreachPanel';
 import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
 import { MagazineStudioPanel } from '@/components/dashboard/MagazineStudioPanel';
 import { PdfMergerPanel } from '@/components/dashboard/PdfMergerPanel';
+import { PromoBannerCarousel } from '@/components/dashboard/PromoBannerCarousel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -988,6 +989,13 @@ export function DashboardShell() {
               {profile.role === 'instructor' ? '🎓 Instructor' : '👤 User'}
             </span>
           )}
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={handleSignOut}
+          >
+            Sign Out
+          </button>
         </div>
       </header>
 
@@ -1499,6 +1507,12 @@ export function DashboardShell() {
                   </>
                 )}
               </section>
+
+              {/* Auto-Sliding Promotional Feature Banner */}
+              <PromoBannerCarousel
+                role={effectiveRole}
+                onNavigate={(tab) => selectTab(tab)}
+              />
             </div>
           )}
 
