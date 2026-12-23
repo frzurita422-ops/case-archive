@@ -10,6 +10,7 @@ const TABLE_PAGE_SIZE = 10;
 export const OUTREACH_STATUS_OPTIONS = [
   'New',
   'Researching',
+  'Unresponsive',
   'Contacted',
   'Follow-Up',
   'In Progress',
@@ -73,7 +74,7 @@ Output ONLY one valid JSON object with an "items" array:
 }
 
 ALLOWED "status" VALUES:
-"New", "Researching", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Won", "Lost / Dropped"
+"New", "Researching", "Unresponsive", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Won", "Lost / Dropped"
 `;
 
 interface AdminOutreachPanelProps {
