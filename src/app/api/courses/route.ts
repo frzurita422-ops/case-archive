@@ -64,9 +64,9 @@ export async function POST(request: Request) {
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
     return NextResponse.json(
-      { error: 'Only Admins can create Courses.' },
+      { error: 'Only Admins and Instructors can create Courses.' },
       { status: 403 }
     );
   }

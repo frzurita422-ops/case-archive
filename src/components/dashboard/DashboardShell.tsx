@@ -13,6 +13,7 @@ import { ScriptStudioPanel } from '@/components/dashboard/ScriptStudioPanel';
 import { MagazineStudioPanel } from '@/components/dashboard/MagazineStudioPanel';
 import { PdfMergerPanel } from '@/components/dashboard/PdfMergerPanel';
 import { PromoBannerCarousel } from '@/components/dashboard/PromoBannerCarousel';
+import { OpportunitiesPanel } from '@/components/dashboard/OpportunitiesPanel';
 import { AdminCaseCreatorPage } from '@/components/dashboard/AdminCaseCreatorModal';
 import { AssignCaseModal } from '@/components/dashboard/AssignCaseModal';
 import { AssignCourseModal } from '@/components/dashboard/AssignCourseModal';
@@ -47,6 +48,7 @@ type DashboardTab =
   | 'scripts'
   | 'magazines'
   | 'merge-pdf'
+  | 'opportunities'
   | 'students';
 
 const TABLE_PAGE_SIZE = 10;
@@ -808,6 +810,16 @@ export function DashboardShell() {
               <span>📎 Merge PDF</span>
               <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
             </button>
+            <div className="saas-sidebar-divider" />
+            <button
+              type="button"
+              className="saas-sidebar-item is-locked"
+              onClick={goToLogin}
+              title="Sign in to view Instructor Opportunities"
+            >
+              <span>✨ Opportunities</span>
+              <span className="saas-sidebar-lock" aria-hidden="true">🔒</span>
+            </button>
 
             <div className="saas-sidebar-guest-hint">
               <span aria-hidden="true">ℹ️</span>
@@ -897,6 +909,7 @@ export function DashboardShell() {
   const isAdmin = effectiveRole === 'admin';
   const isInstructor = effectiveRole === 'instructor';
   const isLearner = effectiveRole === 'user';
+  const canCreateContent = isAdmin || isInstructor;
   const eligibleAssignRecipients = isAdmin ? users : effectiveLinkedStudents;
   const publishedCount = cases.filter((c) => c.status === 'published').length;
   const publishedCoursesCount = courses.filter((c) => c.status === 'published').length;
@@ -906,10 +919,11 @@ export function DashboardShell() {
     const nextRole: UserRole =
       viewAsRole === 'admin' ? 'instructor' : viewAsRole === 'instructor' ? 'user' : 'admin';
     setViewAsRole(nextRole);
-    const adminOnlyTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case', 'users'];
+    const adminOnlyTabs: DashboardTab[] = ['users'];
+    const creatorTabs: DashboardTab[] = ['cases', 'course-studio', 'create-case'];
     if (nextRole !== 'admin' && adminOnlyTabs.includes(activeTab)) {
       setActiveTab('home');
-    } else if (nextRole === 'user' && activeTab === 'students') {
+    } else if (nextRole === 'user' && (creatorTabs.includes(activeTab) || activeTab === 'students')) {
       setActiveTab('home');
     }
   };
@@ -1131,6 +1145,22 @@ export function DashboardShell() {
                 <span>🎓 My Students</span>
                 <span className="saas-sidebar-count">{effectiveLinkedStudents.length}</span>
               </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'cases' ? 'active' : ''}`}
+                onClick={() => selectTab('cases')}
+              >
+                <span>🔎 Case Studies</span>
+                <span className="saas-sidebar-count">{cases.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`saas-sidebar-item ${activeTab === 'course-studio' ? 'active' : ''}`}
+                onClick={() => selectTab('course-studio')}
+              >
+                <span>🧩 Course Studio</span>
+                <span className="saas-sidebar-count">{courses.length}</span>
+              </button>
             </>
           )}
 
@@ -1183,6 +1213,15 @@ export function DashboardShell() {
             onClick={() => selectTab('merge-pdf')}
           >
             <span>📎 Merge PDF</span>
+          </button>
+
+          <div className="saas-sidebar-divider" />
+          <button
+            type="button"
+            className={`saas-sidebar-item ${activeTab === 'opportunities' ? 'active' : ''}`}
+            onClick={() => selectTab('opportunities')}
+          >
+            <span>✨ Opportunities</span>
           </button>
         </div>
 
@@ -1406,8 +1445,8 @@ export function DashboardShell() {
             </div>
           )}
 
-      {/* ===================== ADMIN TAB: CASE STUDIES TABLE ===================== */}
-      {isAdmin && activeTab === 'cases' && (
+      {/* ===================== ADMIN & INSTRUCTOR TAB: CASE STUDIES TABLE ===================== */}
+      {canCreateContent && activeTab === 'cases' && (
         <article className="paper-card">
           <div className="card-band">
             <div>
@@ -1605,7 +1644,7 @@ export function DashboardShell() {
                 Browse &amp; Inspect Available Case Studies ({libraryCases.length})
               </strong>
             </div>
-            {isAdmin && (
+            {canCreateContent && (
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -1964,8 +2003,8 @@ export function DashboardShell() {
         </article>
       )}
 
-      {/* ===================== ADMIN TAB: COURSE STUDIO ===================== */}
-      {isAdmin && activeTab === 'course-studio' && (
+      {/* ===================== ADMIN & INSTRUCTOR TAB: COURSE STUDIO ===================== */}
+      {canCreateContent && activeTab === 'course-studio' && (
         <CourseStudioPanel
           courses={courses}
           cases={cases}
@@ -2036,6 +2075,15 @@ export function DashboardShell() {
 
       {/* ===================== PERSONAL WORK TOOL: MERGE PDF ===================== */}
       {activeTab === 'merge-pdf' && <PdfMergerPanel onBanner={setBanner} />}
+
+      {/* ===================== OPPORTUNITIES (INSTRUCTOR UPGRADE) ===================== */}
+      {activeTab === 'opportunities' && (
+        <OpportunitiesPanel
+          userEmail={profile.email}
+          userRole={effectiveRole}
+          onBanner={setBanner}
+        />
+      )}
 
       {/* ===================== ADMIN TAB: USERS & INSTRUCTORS ===================== */}
       {isAdmin && activeTab === 'users' && (
@@ -2685,8 +2733,8 @@ export function DashboardShell() {
         </article>
       )}
 
-      {/* ===================== ADMIN DEDICATED PAGE: CREATE CASE STUDY ===================== */}
-      {isAdmin && activeTab === 'create-case' && (
+      {/* ===================== ADMIN & INSTRUCTOR DEDICATED PAGE: CREATE CASE STUDY ===================== */}
+      {canCreateContent && activeTab === 'create-case' && (
         <AdminCaseCreatorPage
           backLabel={
             creatorReturnTab === 'library' ? '← Back to Library' : '← Back to Case Studies'

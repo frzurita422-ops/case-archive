@@ -3199,3 +3199,191 @@
     padding: 18px 20px;
   }
 }
+
+/* ============================================================================
+   Instructor Opportunities & PayPal Upgrade Page
+   ============================================================================ */
+.opp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.opp-hero-card {
+  overflow: hidden;
+}
+
+.opp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 290px;
+}
+
+.opp-hero-copy {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+}
+
+.opp-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.opp-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-green, #1f5c44);
+}
+
+.opp-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.opp-hero-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.opp-price-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.opp-price-amount {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-right: 8px;
+  letter-spacing: -0.02em;
+}
+
+.opp-price-term {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.opp-hero-media {
+  position: relative;
+  background: #eef0f3;
+  overflow: hidden;
+  min-height: 240px;
+}
+
+.opp-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.opp-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.opp-benefit-card {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.opp-benefit-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-green, #1f5c44);
+  letter-spacing: 0.08em;
+}
+
+.opp-benefit-title {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--ink-primary);
+}
+
+.opp-benefit-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.opp-paypal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f5f9ff;
+  border: 1px solid #d0e2ff;
+}
+
+.opp-paypal-wordmark {
+  font-size: 15px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.opp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.opp-step-box {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f8f9fb;
+  border: 1px solid var(--border-subtle);
+}
+
+.opp-email-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opp-email-code {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong, #cbd2db);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 900px) {
+  .opp-hero-grid,
+  .opp-steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opp-hero-media {
+    order: -1;
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+  }
+}

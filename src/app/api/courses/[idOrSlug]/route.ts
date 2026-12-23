@@ -79,8 +79,11 @@ export async function PATCH(
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Only Admins can update Courses.' }, { status: 403 });
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json(
+      { error: 'Only Admins and Instructors can update Courses.' },
+      { status: 403 }
+    );
   }
 
   const { idOrSlug } = await context.params;
@@ -127,10 +130,11 @@ export async function PATCH(
 
   const supabase = await createSupabaseServerClient();
   const filterCol = UUID_REGEX.test(idOrSlug) ? 'id' : 'slug';
-  const { data, error } = await supabase
-    .from('courses')
-    .update(patch)
-    .eq(filterCol, idOrSlug)
+  let updateQuery = supabase.from('courses').update(patch).eq(filterCol, idOrSlug);
+  if (auth.profile.role === 'instructor') {
+    updateQuery = updateQuery.eq('created_by', auth.userId);
+  }
+  const { data, error } = await updateQuery
     .select(
       'id, slug, title, subtitle, category, level, length_tier, emoji, tags, estimated_time, module_count, activity_count, modules, status, is_public_demo, created_by, created_at, updated_at'
     )
@@ -151,14 +155,21 @@ export async function DELETE(
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Only Admins can delete Courses.' }, { status: 403 });
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json(
+      { error: 'Only Admins and Instructors can delete Courses.' },
+      { status: 403 }
+    );
   }
 
   const { idOrSlug } = await context.params;
   const supabase = await createSupabaseServerClient();
   const filterCol = UUID_REGEX.test(idOrSlug) ? 'id' : 'slug';
-  const { error } = await supabase.from('courses').delete().eq(filterCol, idOrSlug);
+  let deleteQuery = supabase.from('courses').delete().eq(filterCol, idOrSlug);
+  if (auth.profile.role === 'instructor') {
+    deleteQuery = deleteQuery.eq('created_by', auth.userId);
+  }
+  const { error } = await deleteQuery;
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });

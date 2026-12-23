@@ -37,8 +37,8 @@ export async function PATCH(
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json({ error: 'Admin or Instructor access required' }, { status: 403 });
   }
 
   const { idOrSlug } = await context.params;
@@ -65,10 +65,11 @@ export async function PATCH(
 
   const supabase = await createSupabaseServerClient();
   const col = UUID_RE.test(idOrSlug) ? 'id' : 'slug';
-  const { data, error } = await supabase
-    .from('case_studies')
-    .update(updates)
-    .eq(col, idOrSlug)
+  let updateQuery = supabase.from('case_studies').update(updates).eq(col, idOrSlug);
+  if (auth.profile.role === 'instructor') {
+    updateQuery = updateQuery.eq('created_by', auth.userId);
+  }
+  const { data, error } = await updateQuery
     .select(
       'id, slug, title, subtitle, category, level, emoji, tags, stats, estimated_time, record_count, status, is_public_demo, created_by, created_at, updated_at'
     )
@@ -89,15 +90,19 @@ export async function DELETE(
   if (!auth) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (auth.profile.role !== 'admin') {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+  if (auth.profile.role !== 'admin' && auth.profile.role !== 'instructor') {
+    return NextResponse.json({ error: 'Admin or Instructor access required' }, { status: 403 });
   }
 
   const { idOrSlug } = await context.params;
   const supabase = await createSupabaseServerClient();
   const col = UUID_RE.test(idOrSlug) ? 'id' : 'slug';
 
-  const { error } = await supabase.from('case_studies').delete().eq(col, idOrSlug);
+  let deleteQuery = supabase.from('case_studies').delete().eq(col, idOrSlug);
+  if (auth.profile.role === 'instructor') {
+    deleteQuery = deleteQuery.eq('created_by', auth.userId);
+  }
+  const { error } = await deleteQuery;
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
