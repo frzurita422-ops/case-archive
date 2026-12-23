@@ -1264,8 +1264,6 @@ export function DashboardShell() {
           >
             <span>📎 Merge PDF</span>
           </button>
-
-          <div className="saas-sidebar-divider" />
           <button
             type="button"
             className={`saas-sidebar-item ${activeTab === 'opportunities' ? 'active' : ''}`}

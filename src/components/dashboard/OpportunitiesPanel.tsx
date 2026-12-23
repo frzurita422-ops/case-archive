@@ -62,19 +62,6 @@ export function OpportunitiesPanel({
                 library, and coach linked students directly on the platform.
               </p>
             </div>
-
-            <div className="opp-price-strip">
-              <div>
-                <span className="opp-price-amount">$20</span>
-                <span className="opp-price-term">one-time payment · no recurring subscription</span>
-              </div>
-              <a
-                href={`mailto:${PAYPAL_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`}
-                className="btn btn-primary btn-sm"
-              >
-                Email Payment Proof →
-              </a>
-            </div>
           </div>
 
           <div className="opp-hero-media">
