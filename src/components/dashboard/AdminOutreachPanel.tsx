@@ -59,8 +59,8 @@ Output ONLY one valid JSON object with an "items" array:
       "next_follow_up": "YYYY-MM-DD (or \"\")",
       "website": "https://company-website.com",
       "map": "https://maps.google.com/?q=Company+HQ+City",
-      "email": "decision.maker@company.com",
-      "phone": "+1 (555) 010-2000",
+      "email": "primary@company.com (up to 3 comma-separated emails auto-fill Email 1, 2, 3 slots; \"\" if unknown)",
+      "phone": "+1 (555) 010-2000 (up to 3 comma-separated phones auto-fill Phone 1, 2, 3 slots; \"\" if unknown)",
       "notes": "Why this company fits, personalized outreach hook, and next step.",
       "country": "USA",
       "city": "Austin",
@@ -73,8 +73,10 @@ Output ONLY one valid JSON object with an "items" array:
   ]
 }
 
-ALLOWED "status" VALUES:
-"New", "Researching", "Unresponsive", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Won", "Lost / Dropped"
+PIPELINE STAGE & FIELD RULES:
+- ALWAYS set "status": "New" for newly researched opportunities so they import directly into the "New" column of the Kanban board (unless the user explicitly tells you to place them in a different stage).
+- Allowed "status" values: "New", "Researching", "Unresponsive", "Contacted", "Follow-Up", "In Progress", "Qualified", "Interviewing", "Won", "Lost / Dropped".
+- "email" and "phone" each support up to 3 comma-separated entries (automatically mapped into the Lead Profile's Primary, Secondary, and Alternate slots). Never invent unverified contact info—leave as "" if unknown.
 `;
 
 interface AdminOutreachPanelProps {
