@@ -1280,7 +1280,7 @@ export function DashboardShell() {
                       <div className="saas-home-hero-actions">
                         <button
                           type="button"
-                          className="btn btn-primary btn-sm"
+                          className="btn btn-secondary btn-sm"
                           onClick={() => selectTab('library')}
                         >
                           📚 Browse Library
